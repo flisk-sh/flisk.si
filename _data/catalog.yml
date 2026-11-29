@@ -19,7 +19,7 @@ bar:
     - label: AI learn
       items: [Practice & Learn AI, DevEx Roadmap, Command Comparer, Personal Demos]
     - label: AI tools
-      items: [Pages, Citable, GEL, README Score, Gardener, README Diagram, Studio, Maps, Flisk Tools]
+      items: [Pages, Citable, GEL, README Score, Gardener, README Diagram, Studio, Maps, Videos, Translate, Library, Flisk Tools]
 
 sections:
   - id: chat
@@ -132,6 +132,24 @@ sections:
         url: https://maps.flisk.si
         icon: maps
         text: A free map on open data. Search places, get directions by car, bike or on foot, and find day out ideas for the family.
+        status: active
+        added: 2026-11-29
+      - name: Videos
+        url: https://videos.flisk.si
+        icon: videos
+        text: Search free, open videos from PeerTube and the Internet Archive, and watch them on one page.
+        status: active
+        added: 2026-11-29
+      - name: Translate
+        url: https://translate.flisk.si
+        icon: translate
+        text: Translate any text into over 40 languages. Type it in the address bar, no sign-in.
+        status: active
+        added: 2026-11-29
+      - name: Library
+        url: https://library.flisk.si
+        icon: library
+        text: Search and read the encyclopedia in 36 languages, with the source credited on every page.
         status: active
         added: 2026-11-29
       - name: Gardener
