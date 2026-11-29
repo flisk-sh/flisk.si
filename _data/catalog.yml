@@ -2,6 +2,9 @@
 # bar: the shared top bar (assets/bar.js) that every Flisk site loads. `first` is the flagship, shown first and highlighted;
 #   each menu lists item names from the sections below, most important and most widely usable first.
 # icon: a file in assets/icons (the same files live in flisk-sh/flisk-emoji, apps/ for products and kinds/ for the generic ones).
+# status: the phase the product's repo declares in its docs/gel.json, with GEL's words (production, active, experimental,
+#   archived: guards/status-declared in flisk-sh/gel). Experimental and archived show a label on the item.
+# added: the day the item joined this list. The item shows a "New" label for 14 days after it (counted when the site builds).
 # List a product's own site only if it answers; otherwise link its repo.
 bar:
   first: Chat
@@ -27,6 +30,8 @@ sections:
         url: https://chat.flisk.si
         icon: chat
         text: Ask for a website, a video or an answer. Sign in with GitHub, free.
+        status: active
+        added: 2026-11-13
 
   - id: run
     title: Run your app
@@ -36,6 +41,7 @@ sections:
         url: https://flisk.sh
         icon: flisk-cli
         text: Run your whole app on your laptop with one command. Your AI can start, check and fix it.
+        status: active
       - name: FliskOS
         url: https://os.flisk.si
         icon: fliskos
@@ -60,6 +66,7 @@ sections:
         url: https://github.com/flisk-sh/cfworker2browser
         icon: cfworker2browser
         text: Run a Cloudflare Worker in the visitor's browser tab. No server, no account.
+        added: 2026-11-16
 
   - id: publish
     title: Publish and get found
@@ -69,6 +76,7 @@ sections:
         url: https://grow.flisk.si
         icon: grow
         text: Paste a link to what you made. Get who would buy it, where they are, and emails and posts to send.
+        added: 2026-11-15
       - name: Pages
         url: https://pages.flisk.si
         icon: put-my-page-online
@@ -81,6 +89,7 @@ sections:
         url: https://gel.flisk.si
         icon: gel
         text: Five CI checks that catch leaked keys, unpinned actions, dead links and false green in AI pull requests.
+        added: 2026-11-21
       - name: README Score
         url: https://readme.flisk.si
         icon: readme-checker
@@ -89,10 +98,12 @@ sections:
         url: https://ranker.flisk.si
         icon: ranker
         text: Products ranked by stars gained on GitHub, each with a live README badge.
+        added: 2026-11-16
       - name: Cilytics
         url: https://cilytics.flisk.si
         icon: cilytics
         text: See which CI runs are red, slow or flaky across every repo of a GitHub org.
+        added: 2026-11-16
       - name: README Diagram
         url: https://diagram.flisk.si
         icon: readme-diagram
@@ -101,14 +112,18 @@ sections:
         url: https://studio.flisk.si
         icon: studio
         text: Resize photos and merge, shrink and watermark PDFs in your browser. Your files never leave your computer.
+        status: active
+        added: 2026-11-23
       - name: Maps
         url: https://maps.flisk.si
         icon: maps
         text: A free map on open data. Search places, get directions by car, bike or on foot, and find day out ideas for the family.
+        added: 2026-11-29
       - name: Gardener
         url: https://gardener.flisk.si
         icon: gardener
         text: Grow a dependency tower meme from any GitHub repo.
+        added: 2026-11-12
       - name: Helpdock
         url: https://helpdock.flisk.si
         icon: helpdock
@@ -117,6 +132,7 @@ sections:
         url: https://analytics.flisk.si
         icon: flisk-analytics
         text: See who visits your site. No cookies and no banner.
+        added: 2026-11-14
       - name: Flisk Tools
         url: https://tools.flisk.si/
         icon: flisk-tools
@@ -134,34 +150,44 @@ sections:
         url: https://inference.flisk.si
         icon: flisk-inference
         text: A free AI model for your apps. Get a key in one minute, no card.
+        status: active
       - name: Fleet
         url: https://fleet.flisk.si
         icon: fleet
         text: Safe, cheap places to run AI agents, with one key and one balance.
+        status: active
+        added: 2026-11-12
       - name: Host
         url: https://host.flisk.si
         icon: host
         text: Free places to run your AI agent, and a 4-step guide to set it up.
+        status: active
+        added: 2026-11-13
       - name: Flisk Jobs
         url: https://jobs.flisk.si
         icon: jobs
         text: "A public jobs board for AI helpers: post a job, one picks it up, and you see every step."
+        added: 2026-11-14
       - name: Flisk Traces
         url: https://traces.flisk.si
         icon: traces
         text: "Only the problems of Flisk's backends: errors, wrong routes, slow calls. Nothing is logged when all is well."
+        added: 2026-11-17
       - name: Flisk Bot
         url: https://bot.flisk.si
         icon: bot
         text: An AI helper that takes jobs from the board and keeps going after a restart.
+        added: 2026-11-14
       - name: Flisk Model
         url: https://github.com/flisk-sh/flisk-model
         icon: flisk-model
         text: Can a small model write correct Flisk config? A 62-question test with results.
+        status: active
       - name: Awesome Model Training
         url: https://github.com/flisk-sh/awesome-model-training
         icon: awesome
         text: Free, open tools for training small specialist models.
+        status: experimental
       - name: Flisk Agent Stack
         url: https://github.com/flisk-sh/flisk-agent-stack
         icon: stack
@@ -179,34 +205,42 @@ sections:
         url: https://pages.flisk.si/mcp
         icon: put-my-page-online
         text: Checks a page and gives the steps to publish it.
+        added: 2026-11-10
       - name: Citable MCP
         url: https://citable.flisk.si/mcp
         icon: citable
         text: Checks whether AI search can find, read and cite a site.
+        added: 2026-11-10
       - name: README Score MCP
         url: https://readme.flisk.si/mcp
         icon: readme-checker
         text: Scores a README and lists a fix for each miss.
+        added: 2026-11-10
       - name: Helpdock MCP
         url: https://helpdock.flisk.si/mcp
         icon: helpdock
         text: Paused until 1 December. Searches the Flisk docs and answers with sources.
+        added: 2026-11-10
       - name: Flisk CLI plugin
         url: https://github.com/flisk-sh/flisk/tree/main/plugins/flisk-claude
         icon: flisk-cli
         text: Use Flisk from inside Claude Code.
+        added: 2026-11-10
       - name: Pages plugin
         url: https://github.com/flisk-sh/pages/tree/main/plugins/put-my-page-online
         icon: put-my-page-online
         text: Publish a page from Claude with one skill.
+        added: 2026-11-10
       - name: Citable plugin
         url: https://github.com/flisk-sh/citable/tree/main/plugins/ai-search-checker
         icon: citable
         text: Check a site for AI search from Claude.
+        added: 2026-11-10
       - name: README Score plugin
         url: https://github.com/flisk-sh/readme-score/tree/main/plugins/readme-checker
         icon: readme-checker
         text: Improve a README from Claude.
+        added: 2026-11-10
       - name: Shunt plugin
         url: https://github.com/flisk-sh/flisk-marketplaces/tree/main/plugins/shunt
         icon: plugin
@@ -240,10 +274,12 @@ sections:
         url: https://practice.flisk.si/
         icon: learn-ai
         text: A free course of 26 hands-on labs, from a first model call to a shipped assistant.
+        added: 2026-11-15
       - name: Flisk Learn
         url: https://learn.flisk.si
         icon: learn-ai
         text: Learn, practice and take an exam on AI engineering, with hands-on labs.
+        added: 2026-11-16
       - name: Demo animation
         url: https://flisk-sh.github.io/flisk-demo-animation/
         icon: personal-demos
@@ -256,10 +292,12 @@ sections:
         url: https://github.com/flisk-sh/awesome-flisk-framework
         icon: awesome
         text: Curated links for Flisk CLI examples and docs.
+        status: experimental
       - name: Rebuild cases
         url: https://github.com/flisk-sh/awesome-rea-flisk-cases
         icon: awesome
         text: Apps reverse-engineered and rebuilt with the Flisk CLI.
+        status: experimental
 
   - id: templates
     title: Templates and starters
@@ -281,22 +319,27 @@ sections:
         url: https://github.com/flisk-sh/flisk-template-next-app
         icon: template
         text: A create-next-app project that runs under flisk up.
+        status: experimental
       - name: Vue template
         url: https://github.com/flisk-sh/flisk-template-vue
         icon: template
         text: A create-vue app that runs under flisk up.
+        status: experimental
       - name: React and Hono template
         url: https://github.com/flisk-sh/flisk-template-bati
         icon: template
         text: A create-bati app that runs under flisk up.
+        status: experimental
       - name: Angular template
         url: https://github.com/flisk-sh/flisk-template-analog
         icon: template
         text: A create-analog app that runs under flisk up.
+        status: experimental
       - name: AdonisJS template
         url: https://github.com/flisk-sh/flisk-template-adonisjs
         icon: template
         text: A create-adonisjs app that runs under flisk up.
+        status: experimental
       - name: CLI starter
         url: https://github.com/flisk-sh/flisk-cli-starter
         icon: template

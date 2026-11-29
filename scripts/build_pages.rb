@@ -5,6 +5,7 @@
 #   ruby scripts/build_pages.rb
 # Needs network. Job postings (jobs.flisk.si) are skipped: they come and go. Nothing here is a secret or an account.
 require "yaml"
+require "date"
 require "net/http"
 require "uri"
 require "cgi"
@@ -33,7 +34,7 @@ def norm(u)
   u.sub(/#.*/, "").sub(%r{/\z}, "")
 end
 
-catalog = YAML.load_file(File.join(__dir__, "..", "_data", "catalog.yml"))
+catalog = YAML.safe_load(File.read(File.join(__dir__, "..", "_data", "catalog.yml")), permitted_classes: [Date]) # `added:` is a date
 sites = {}
 catalog["sections"].each do |s|
   s["items"].each do |i|

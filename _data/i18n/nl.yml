@@ -5,6 +5,9 @@ title: "Flisk: alles wat wij bouwen"
 description: Elk product, elke plugin, elk sjabloon en elk voorbeeld van het Flisk-team, op één pagina.
 og_alt: "Flisk: alles wat wij bouwen. Elk product, elke plugin, elk sjabloon en elk voorbeeld, op één pagina. flisk.si"
 ui:
+  tag_new: Nieuw
+  tag_experimental: Experimenteel
+  tag_archived: Gearchiveerd
   skip: Naar de lijst
   home_label: Flisk-startpagina
   nav_label: Hoofdmenu
