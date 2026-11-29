@@ -350,10 +350,12 @@ sections:
         url: https://github.com/flisk-sh/flisk-template-launch
         icon: template
         text: One free Bun and Hono service with SEO and icons, no database.
+        status: active
       - name: Portal template
         url: https://github.com/flisk-sh/flisk-template-portal
         icon: template
         text: Sign in with GitHub, get keys and see what you used, in one service.
+        status: active
       - name: Flisk Stack
         url: https://github.com/flisk-sh/flisk-stack
         icon: stack
@@ -388,6 +390,7 @@ sections:
         url: https://github.com/flisk-sh/flisk-cli-starter
         icon: template
         text: A starter stack you can open in any cloud dev environment.
+        status: active
       - name: Create Flisk
         url: https://flisk-sh.github.io/create-flisk/
         icon: template
@@ -402,6 +405,7 @@ sections:
         url: https://github.com/flisk-sh/flisk-service-definitions
         icon: template
         text: A community registry of service files, one folder per app.
+        status: active
 
   - id: examples
     title: Examples
@@ -411,34 +415,42 @@ sections:
         url: https://github.com/flisk-sh/flisk-example
         icon: example
         text: The smallest example. Two stacks, four services.
+        status: active
       - name: Restaurant
         url: https://github.com/flisk-sh/flisk-restaurant-example
         icon: example
         text: Reservations, kitchen, menu and floor.
+        status: active
       - name: SaaS starter
         url: https://github.com/flisk-sh/flisk-saas-starter
         icon: example
         text: A local SaaS dashboard and a checkout button.
+        status: active
       - name: Ecommerce
         url: https://github.com/flisk-sh/flisk-ecommerce-example
         icon: example
         text: A Vue 3 storefront and a Hono catalog API.
+        status: active
       - name: Auth, queue and email
         url: https://github.com/flisk-sh/flisk-auth-queue-email-example
         icon: example
         text: Local OIDC, NATS JetStream and Mailpit.
+        status: active
       - name: User management
         url: https://github.com/flisk-sh/flisk-user-management
         icon: example
         text: Identity admin, portal and compliance stacks.
+        status: active
       - name: Person CRUD
         url: https://github.com/flisk-sh/flisk-person-crud-example
         icon: example
         text: React, Express, MongoDB, Redis and RabbitMQ.
+        status: active
       - name: Thor storefront
         url: https://github.com/flisk-sh/flisk-thor-storefront
         icon: example
         text: A storefront example for Thor Commerce.
+        status: active
       - name: Store with a Hono BFF
         url: https://github.com/flisk-sh/vercel-store
         icon: example
@@ -448,10 +460,12 @@ sections:
         url: https://github.com/flisk-sh/flisk-erp-system
         icon: stack
         text: 100 generated health services for testing scale. Not an ERP product.
+        status: active
       - name: Flisk in Docker Compose
         url: https://github.com/flisk-sh/flisk-docker-compose-example
         icon: example
         text: Run the Flisk CLI inside Docker Compose, so the host needs no install.
+        status: active
 
   - id: install
     title: Install and extras
