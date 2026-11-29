@@ -150,12 +150,12 @@ sections:
         url: https://inference.flisk.si
         icon: flisk-inference
         text: A free AI model for your apps. Get a key in one minute, no card.
-        status: active
+        status: experimental
       - name: Fleet
         url: https://fleet.flisk.si
         icon: fleet
         text: Safe, cheap places to run AI agents, with one key and one balance.
-        status: active
+        status: experimental
         added: 2026-11-12
       - name: Host
         url: https://host.flisk.si
