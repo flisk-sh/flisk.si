@@ -16,7 +16,7 @@ bar:
     - label: AI learn
       items: [Practice & Learn AI, DevEx Roadmap, Command Comparer, Personal Demos]
     - label: AI tools
-      items: [Pages, Citable, GEL, README Score, Gardener, README Diagram, Studio, Flisk Tools]
+      items: [Pages, Citable, GEL, README Score, Gardener, README Diagram, Studio, Maps, Flisk Tools]
 
 sections:
   - id: chat
@@ -101,6 +101,10 @@ sections:
         url: https://studio.flisk.si
         icon: studio
         text: Resize photos and merge, shrink and watermark PDFs in your browser. Your files never leave your computer.
+      - name: Maps
+        url: https://maps.flisk.si
+        icon: maps
+        text: A free map on open data. Search places, get directions by car, bike or on foot, and find day out ideas for the family.
       - name: Gardener
         url: https://gardener.flisk.si
         icon: gardener
