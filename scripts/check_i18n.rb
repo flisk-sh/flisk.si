@@ -6,13 +6,14 @@
 # An item with no translation is allowed (the page falls back to English) and is only counted; a translation for a url that is
 # no longer in catalog.yml, a missing section, or a missing interface string fails.
 require "yaml"
+require "date"
 
 root = File.expand_path("..", __dir__)
 LANGS = %w[nl de].freeze
 UI_KEYS = %w[skip home_label nav_label nav_cli nav_docs hero_before hero_after filter_label filter_placeholder sections_label empty foot_text foot_edit language].freeze
 errors = []
 
-catalog = YAML.safe_load(File.read(File.join(root, "_data/catalog.yml")))
+catalog = YAML.safe_load(File.read(File.join(root, "_data/catalog.yml")), permitted_classes: [Date]) # `added:` is a date
 sections = catalog["sections"]
 urls = sections.flat_map { |s| s["items"].map { |i| i["url"] } }
 
