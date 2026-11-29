@@ -93,7 +93,7 @@ sections:
         url: https://citable.flisk.si
         icon: citable
         text: Find out if AI answers can cite your site.
-        status: active
+        status: experimental
       - name: GEL
         url: https://gel.flisk.si
         icon: gel
@@ -126,7 +126,7 @@ sections:
         url: https://studio.flisk.si
         icon: studio
         text: Resize photos and merge, shrink and watermark PDFs in your browser. Your files never leave your computer.
-        status: active
+        status: production
         added: 2026-11-23
       - name: Maps
         url: https://maps.flisk.si
@@ -162,7 +162,7 @@ sections:
         url: https://helpdock.flisk.si
         icon: helpdock
         text: Paused until 1 December. Your docs as a help center that answers with sources.
-        status: active
+        status: experimental
       - name: Flisk Analytics
         url: https://analytics.flisk.si
         icon: flisk-analytics
@@ -223,7 +223,7 @@ sections:
         url: https://github.com/flisk-sh/flisk-model
         icon: flisk-model
         text: Can a small model write correct Flisk config? A 62-question test with results.
-        status: active
+        status: experimental
       - name: Awesome Model Training
         url: https://github.com/flisk-sh/awesome-model-training
         icon: awesome
@@ -254,7 +254,7 @@ sections:
         url: https://citable.flisk.si/mcp
         icon: citable
         text: Checks whether AI search can find, read and cite a site.
-        status: active
+        status: experimental
         added: 2026-11-10
       - name: README Score MCP
         url: https://readme.flisk.si/mcp
@@ -266,7 +266,7 @@ sections:
         url: https://helpdock.flisk.si/mcp
         icon: helpdock
         text: Paused until 1 December. Searches the Flisk docs and answers with sources.
-        status: active
+        status: experimental
         added: 2026-11-10
       - name: Flisk CLI plugin
         url: https://github.com/flisk-sh/flisk/tree/main/plugins/flisk-claude
@@ -284,7 +284,7 @@ sections:
         url: https://github.com/flisk-sh/citable/tree/main/plugins/ai-search-checker
         icon: citable
         text: Check a site for AI search from Claude.
-        status: active
+        status: experimental
         added: 2026-11-10
       - name: README Score plugin
         url: https://github.com/flisk-sh/readme-score/tree/main/plugins/readme-checker
