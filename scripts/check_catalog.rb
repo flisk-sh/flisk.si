@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # Checks _data/catalog.yml before it goes live on every Flisk site through assets/bar.js:
-# the YAML parses, every item has a name, url and text, every `icon:` names a file in assets/icons, a `status:` is
+# the YAML parses, every item has a name, url and text, every `icon:` names a file in assets/icons, every item has a `status:` that is
 # one of GEL's phases (flisk-sh/gel guards/status-declared), and an `added:` is a date.
 #   ruby scripts/check_catalog.rb
 require "yaml"
@@ -41,8 +41,9 @@ sections.each do |section|
     elsif !File.file?(File.join(root, "assets/icons", "#{icon}.svg"))
       errors << "#{label}: assets/icons/#{icon}.svg does not exist"
     end
-    if item.key?("status") && !STATUSES.include?(item["status"])
-      errors << "#{label}: status #{item["status"].inspect} is not one of #{STATUSES.join(", ")} (GEL's phases)"
+    # Every item shows its phase as a label, so an item with none would read as stable.
+    unless STATUSES.include?(item["status"])
+      errors << "#{label}: status #{item["status"].inspect} must be one of #{STATUSES.join(", ")} (GEL's phases)"
     end
     errors << "#{label}: added must be a date like 2026-11-29" if item.key?("added") && !item["added"].is_a?(Date)
   end

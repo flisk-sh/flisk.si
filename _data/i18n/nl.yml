@@ -6,6 +6,8 @@ description: Elk product, elke plugin, elk sjabloon en elk voorbeeld van het Fli
 og_alt: "Flisk: alles wat wij bouwen. Elk product, elke plugin, elk sjabloon en elk voorbeeld, op één pagina. flisk.si"
 ui:
   tag_new: Nieuw
+  tag_production: Productie
+  tag_active: Actief
   tag_experimental: Experimenteel
   tag_archived: Gearchiveerd
   skip: Naar de lijst

@@ -54,14 +54,14 @@
           'Products': 'Producten', 'All products': 'Alle producten', 'Every Flisk product →': 'Elk Flisk-product →', 'Flisk products': 'Flisk-producten',
           'Talk to a human engineer': 'Praat met een echte engineer', 'Talk to a human engineer on Discord': 'Praat op Discord met een engineer',
           'Get a free API key': 'Haal een gratis API-sleutel', 'Help us explore more': 'Help ons verder verkennen', 'Help us explore more: sponsor Flisk on GitHub': 'Help ons verder verkennen: sponsor Flisk op GitHub', 'Sponsor Flisk on GitHub': 'Sponsor Flisk op GitHub',
-          'Find a tool': 'Zoek een tool', 'Your tools': 'Jouw tools', 'Pin': 'Maak vast', 'Unpin': 'Maak los', 'No tool matches that.': 'Geen tool gevonden.', 'New': 'Nieuw', 'Experimental': 'Experimenteel', 'Archived': 'Gearchiveerd',
+          'Find a tool': 'Zoek een tool', 'Your tools': 'Jouw tools', 'Pin': 'Maak vast', 'Unpin': 'Maak los', 'No tool matches that.': 'Geen tool gevonden.', 'New': 'Nieuw', 'Production': 'Productie', 'Active': 'Actief', 'Experimental': 'Experimenteel', 'Archived': 'Gearchiveerd',
           'Star a tool to pin it. The last tools you opened show up here too.': 'Geef een tool een ster om hem vast te maken. Je laatst geopende tools staan hier ook.',
           'Account': 'Account', 'Sign in': 'Inloggen', 'Signed in as': 'Ingelogd als', 'Console': 'Console', 'Log out': 'Uitloggen' },
     de: { 'AI chat': 'KI-Chat', 'AI cloud': 'KI-Cloud', 'AI growth': 'KI-Wachstum', 'AI locally': 'KI lokal', 'AI learn': 'KI lernen', 'AI tools': 'KI-Tools',
           'Products': 'Produkte', 'All products': 'Alle Produkte', 'Every Flisk product →': 'Jedes Flisk-Produkt →', 'Flisk products': 'Flisk-Produkte',
           'Talk to a human engineer': 'Sprich mit einem echten Engineer', 'Talk to a human engineer on Discord': 'Sprich auf Discord mit einem Engineer',
           'Get a free API key': 'Hol dir einen kostenlosen API-Key', 'Help us explore more': 'Hilf uns, mehr zu entdecken', 'Help us explore more: sponsor Flisk on GitHub': 'Hilf uns, mehr zu entdecken: Flisk auf GitHub sponsern', 'Sponsor Flisk on GitHub': 'Flisk auf GitHub sponsern',
-          'Find a tool': 'Tool suchen', 'Your tools': 'Deine Tools', 'Pin': 'Anpinnen', 'Unpin': 'Lösen', 'No tool matches that.': 'Kein Tool gefunden.', 'New': 'Neu', 'Experimental': 'Experimentell', 'Archived': 'Archiviert',
+          'Find a tool': 'Tool suchen', 'Your tools': 'Deine Tools', 'Pin': 'Anpinnen', 'Unpin': 'Lösen', 'No tool matches that.': 'Kein Tool gefunden.', 'New': 'Neu', 'Production': 'Produktion', 'Active': 'Aktiv', 'Experimental': 'Experimentell', 'Archived': 'Archiviert',
           'Star a tool to pin it. The last tools you opened show up here too.': 'Markiere ein Tool mit dem Stern, um es anzupinnen. Zuletzt geöffnete Tools erscheinen hier auch.',
           'Account': 'Konto', 'Sign in': 'Anmelden', 'Signed in as': 'Angemeldet als', 'Console': 'Console', 'Log out': 'Abmelden' },
   };
@@ -139,7 +139,7 @@
 
   // In the wide panels each item also gets a pin button next to its link (a sibling, never nested inside the link).
   // Labels next to a name: "New" for a recently added tool, and its GEL phase when experimental or archived.
-  const TAG = { new: 'New', experimental: 'Experimental', archived: 'Archived' };
+  const TAG = { new: 'New', production: 'Production', active: 'Active', experimental: 'Experimental', archived: 'Archived' };
   const tagsOf = (tags) => String(tags || '').split(' ').filter((k) => TAG[k]).map((k) => `<i class="tag ${k}">${esc(t(TAG[k]))}</i>`).join('');
   const panel = (items, pins) => items.map(([name, url, icon, text, tags]) => {
     const link = `<a class="item" href="${esc(carry(url))}"${isHere(url) ? ' aria-current="page"' : ''}>
@@ -273,6 +273,8 @@
       .item b { color: var(--ink); font-weight: 400; }
       .item .tag { display: inline-block; margin-left: 0.4rem; padding: 0 0.35rem; border-radius: 0.6rem; font: 600 10px/1.6 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; font-style: normal; vertical-align: 1px; letter-spacing: 0.02em; }
       .item .tag.new { background: #16a34a; color: #fff; }
+      .item .tag.production { background: rgba(34, 197, 94, 0.16); color: #22c55e; }
+      .item .tag.active { background: rgba(96, 165, 250, 0.16); color: #60a5fa; }
       .item .tag.experimental { background: rgba(245, 158, 11, 0.18); color: #f59e0b; }
       .item .tag.archived { background: rgba(148, 163, 184, 0.2); color: var(--dim); }
       .item small { color: var(--dim); font: 400 12px/1.4 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; }
