@@ -66,7 +66,7 @@ sections:
         url: https://github.com/flisk-sh/live-preview
         icon: live-preview
         text: Share an app running on your GitHub as a public link.
-        status: production
+        status: active
       - name: cfworker2browser
         url: https://github.com/flisk-sh/cfworker2browser
         icon: cfworker2browser
@@ -88,23 +88,23 @@ sections:
         url: https://pages.flisk.si
         icon: put-my-page-online
         text: Your AI builds a page. One command puts it online.
-        status: production
+        status: active
       - name: Citable
         url: https://citable.flisk.si
         icon: citable
         text: Find out if AI answers can cite your site.
-        status: production
+        status: active
       - name: GEL
         url: https://gel.flisk.si
         icon: gel
         text: Five CI checks that catch leaked keys, unpinned actions, dead links and false green in AI pull requests.
-        status: production
+        status: active
         added: 2026-11-21
       - name: README Score
         url: https://readme.flisk.si
         icon: readme-checker
         text: Your README scored out of 100, with a fix for every miss.
-        status: production
+        status: active
       - name: Ranker
         url: https://ranker.flisk.si
         icon: ranker
@@ -115,7 +115,7 @@ sections:
         url: https://cilytics.flisk.si
         icon: cilytics
         text: See which CI runs are red, slow or flaky across every repo of a GitHub org.
-        status: production
+        status: active
         added: 2026-11-16
       - name: README Diagram
         url: https://diagram.flisk.si
@@ -230,19 +230,19 @@ sections:
         url: https://pages.flisk.si/mcp
         icon: put-my-page-online
         text: Checks a page and gives the steps to publish it.
-        status: production
+        status: active
         added: 2026-11-10
       - name: Citable MCP
         url: https://citable.flisk.si/mcp
         icon: citable
         text: Checks whether AI search can find, read and cite a site.
-        status: production
+        status: active
         added: 2026-11-10
       - name: README Score MCP
         url: https://readme.flisk.si/mcp
         icon: readme-checker
         text: Scores a README and lists a fix for each miss.
-        status: production
+        status: active
         added: 2026-11-10
       - name: Helpdock MCP
         url: https://helpdock.flisk.si/mcp
@@ -490,12 +490,12 @@ sections:
         url: https://github.com/flisk-sh/releases
         icon: download
         text: Prebuilt CLI binaries for Linux and macOS, with checksums.
-        status: production
+        status: active
       - name: Flisk emoji
         url: https://github.com/flisk-sh/flisk-emoji
         icon: emoji
         text: The Flisk bolt as a custom emoji, in SVG and PNG.
-        status: production
+        status: active
       - name: md2html
         url: https://github.com/flisk-sh/md2html
         icon: doc
