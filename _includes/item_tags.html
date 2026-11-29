@@ -1,6 +1,7 @@
 {%- comment -%}
   The labels of one catalog item, as space-separated keys: "new" for 14 days after its `added:` day (counted when the
-  site builds), then its GEL phase when that is experimental or archived. Usage:
+  site builds), then its GEL phase (production, active, experimental or archived). Every item shows its phase, so
+  an item without a label never reads as stable. Usage:
   {% capture tags %}{% include item_tags.html item=item %}{% endcapture %}
 {%- endcomment -%}
 {%- assign it = include.item -%}
@@ -11,5 +12,5 @@
   {%- assign age = now_s | minus: added_s -%}
   {%- if age >= 0 and age < 1209600 -%}{%- assign out = "new" -%}{%- endif -%}
 {%- endif -%}
-{%- if it.status == "experimental" or it.status == "archived" -%}{%- assign out = out | append: " " | append: it.status | strip -%}{%- endif -%}
+{%- if it.status -%}{%- assign out = out | append: " " | append: it.status | strip -%}{%- endif -%}
 {{- out -}}
