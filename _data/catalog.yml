@@ -132,7 +132,7 @@ sections:
         url: https://maps.flisk.si
         icon: maps
         text: A free map on open data. Search places, get directions by car, bike or on foot, and find day out ideas for the family.
-        status: active
+        status: production
         added: 2026-11-29
       - name: Videos
         url: https://videos.flisk.si
@@ -211,7 +211,7 @@ sections:
         url: https://traces.flisk.si
         icon: traces
         text: "Only the problems of Flisk's backends: errors, wrong routes, slow calls. Nothing is logged when all is well."
-        status: active
+        status: production
         added: 2026-11-17
       - name: Flisk Bot
         url: https://bot.flisk.si
