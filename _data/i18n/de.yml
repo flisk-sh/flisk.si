@@ -5,6 +5,9 @@ title: "Flisk: alles, was wir bauen"
 description: Jedes Produkt, Plugin, Template und Beispiel des Flisk-Teams auf einer Seite.
 og_alt: "Flisk: alles, was wir bauen. Jedes Produkt, Plugin, Template und Beispiel auf einer Seite. flisk.si"
 ui:
+  tag_new: Neu
+  tag_experimental: Experimentell
+  tag_archived: Archiviert
   skip: Zur Liste springen
   home_label: Flisk-Startseite
   nav_label: Hauptmenü

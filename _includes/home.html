@@ -103,7 +103,8 @@
           <li data-row data-text="{{ item.name | downcase | escape }} {{ item_text | downcase | escape }} {{ host }} {{ st.title | default: section.title | downcase }}">
             <a href="{{ item.url }}">
               <img class="link-icon" src="/assets/icons/{{ item.icon }}.svg" width="40" height="40" alt="" loading="lazy" decoding="async" />
-              <span class="link-name">{{ item.name }}</span>
+              {%- capture tags %}{% include item_tags.html item=item %}{% endcapture %}
+              <span class="link-name">{{ item.name }}{% assign tag_keys = tags | strip | split: " " %}{% for k in tag_keys %}{% assign tag_ui = "tag_" | append: k %}<em class="tag {{ k }}">{{ ui[tag_ui] | default: k | capitalize }}</em>{% endfor %}</span>
               <span class="link-text">{{ item_text }}</span>
               <span class="link-host">{% if host == "github.com" %}github{% else %}{{ host }}{% endif %} <span aria-hidden="true">↗</span></span>
             </a>

@@ -1,15 +1,20 @@
 # frozen_string_literal: true
 
 # Checks _data/catalog.yml before it goes live on every Flisk site through assets/bar.js:
-# the YAML parses, every item has a name, url and text, and every `icon:` names a file in assets/icons.
+# the YAML parses, every item has a name, url and text, every `icon:` names a file in assets/icons, a `status:` is
+# one of GEL's phases (flisk-sh/gel guards/status-declared), and an `added:` is a date.
 #   ruby scripts/check_catalog.rb
 require "yaml"
+require "date"
+
+# The phases GEL accepts in a repo's docs/gel.json (guards/status-declared/index.mjs, STATUSES).
+STATUSES = %w[production active experimental archived].freeze
 
 root = File.expand_path("..", __dir__)
 errors = []
 
 begin
-  catalog = YAML.safe_load(File.read(File.join(root, "_data/catalog.yml")))
+  catalog = YAML.safe_load(File.read(File.join(root, "_data/catalog.yml")), permitted_classes: [Date])
 rescue Psych::Exception => e
   abort "catalog.yml does not parse: #{e.message}"
 end
@@ -36,6 +41,10 @@ sections.each do |section|
     elsif !File.file?(File.join(root, "assets/icons", "#{icon}.svg"))
       errors << "#{label}: assets/icons/#{icon}.svg does not exist"
     end
+    if item.key?("status") && !STATUSES.include?(item["status"])
+      errors << "#{label}: status #{item["status"].inspect} is not one of #{STATUSES.join(", ")} (GEL's phases)"
+    end
+    errors << "#{label}: added must be a date like 2026-11-29" if item.key?("added") && !item["added"].is_a?(Date)
   end
 end
 
