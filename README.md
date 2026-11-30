@@ -6,7 +6,7 @@ One page that links to everything the [Flisk](https://flisk.sh) org builds: prod
 
 Every link is one entry in [`_data/catalog.yml`](_data/catalog.yml): `name`, `url` and one plain sentence in `text`. Add `bar: true` to show it in the shared bar.
 
-The bar's pills come from `bar.menus` in the same file: **Everyday** (Maps, Translate, Library), **Desk** (Studio, Pages), **Play** (Videos), **Learn**, and one **Build** pill. A menu with no `group` is a pill of its own; menus that share a `group` (Cloud, Growth, Local and Tools share `Build`) sit under one pill, each label a heading in its panel. The home page footer is built from the same list, so the two never drift. Menu labels are translated in `assets/bar.js` and `_data/i18n/*.yml`.
+The bar's pills come from `bar.menus` in the same file: **Everyday** (Search, Maps, Translate, Library), **Desk** (Studio, Pages), **Play** (Videos), **Learn**, and one **Build** pill. A menu with no `group` is a pill of its own; menus that share a `group` (Cloud, Growth, Local and Tools share `Build`) sit under one pill, each label a heading in its panel. The home page footer is built from the same list, so the two never drift. Menu labels are translated in `assets/bar.js` and `_data/i18n/*.yml`.
 
 ## Checks
 

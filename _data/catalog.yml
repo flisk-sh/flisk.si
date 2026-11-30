@@ -14,7 +14,7 @@ bar:
   # Menus that share a `group` sit under one pill of that name (Build), with each menu's label as a heading in its panel.
   menus:
     - label: Everyday
-      items: [Maps, Translate, Library]
+      items: [Search, Maps, Translate, Library]
     - label: Desk
       items: [Studio, Pages, README Diagram, Build Me an App]
     - label: Play
@@ -147,6 +147,12 @@ sections:
         text: Resize photos and merge, shrink and watermark PDFs in your browser. Your files never leave your computer.
         status: production
         added: 2026-11-23
+      - name: Search
+        url: https://search.flisk.si
+        icon: search
+        text: Search the web and the map in one box. Free, no sign-in, and you can make it your default search.
+        status: active
+        added: 2026-11-30
       - name: Maps
         url: https://maps.flisk.si
         icon: maps
