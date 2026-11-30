@@ -45,6 +45,9 @@
     "workflow-checkout-safety": "report",
     "model-deprecation": "report",
     "llm-surface": "report",
-    "grasp": "report"
+    "grasp": "report",
+    "worker-site-hygiene": "report",
+    "package-metadata": "report",
+    "wrangler-observability": "report"
   }
 }
