@@ -23,6 +23,8 @@ ui:
   empty: "Keine Treffer. Lösche den Filter, um alle %d Links zu sehen."
   foot_text: Flisk ist Open Source. Das meiste hier steht unter der MIT-Lizenz und läuft auf deinem eigenen Rechner.
   foot_edit: Diese Seite auf GitHub bearbeiten
+  foot_privacy: Datenschutz
+  foot_terms: Nutzungsbedingungen
   language: Sprache
   foot_cats: Flisk entdecken
   bar: {Everyday: Alltag, Desk: Arbeit, Play: Spielen, Learn: Lernen, Build: Bauen, Cloud: Cloud, Growth: Wachstum, Local: Lokal, Tools: Tools}

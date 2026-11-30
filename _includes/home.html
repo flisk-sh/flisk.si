@@ -141,7 +141,7 @@
       {%- endfor %}
     </nav>
     <p>{{ ui.foot_text | default: "Flisk is open source. Most of what is listed here is MIT licensed and runs on your own machine." }}</p>
-    <p><a href="mailto:hello@flisk.sh">hello@flisk.sh</a> <a href="https://github.com/flisk-sh/flisk.si">{{ ui.foot_edit | default: "Edit this page on GitHub" }}</a></p>
+    {% include legal_footer.html ui=ui %}
     <p class="lang" aria-label="{{ ui.language | default: 'Language' }}">
       <a href="/" hreflang="en" lang="en" data-lang="en"{% if code == "en" %} aria-current="true"{% endif %}>English</a>
       <a href="/nl/" hreflang="nl" lang="nl" data-lang="nl"{% if code == "nl" %} aria-current="true"{% endif %}>Nederlands</a>
@@ -149,7 +149,7 @@
     </p>
   </footer>
 
-  <script src="/assets/bar.js" data-product="Flisk" data-icon="flisk-cli" data-accent="#22c55e" data-text="Everything Flisk builds, in one place." defer></script>
+  <script src="/assets/bar.js?v={{ site.time | date: '%s' }}" data-product="Flisk" data-icon="flisk-cli" data-accent="#22c55e" data-text="Everything Flisk builds, in one place." defer></script>
   <script src="/assets/site.js" defer></script>
 </body>
 </html>

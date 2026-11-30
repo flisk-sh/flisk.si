@@ -1,0 +1,11 @@
+{%- comment -%}
+  Contact and legal links, shared by the home page footer and the privacy and terms pages. Pass ui= for translated labels.
+  email_off stops Cloudflare from replacing the address with "[email protected]", which visitors without JavaScript,
+  crawlers and AI agents would otherwise see.
+{%- endcomment -%}
+<p class="legal-links">
+  <!--email_off--><a href="mailto:hello@flisk.sh">hello@flisk.sh</a><!--/email_off-->
+  <a href="/privacy/">{{ include.ui.foot_privacy | default: "Privacy" }}</a>
+  <a href="/terms/">{{ include.ui.foot_terms | default: "Terms" }}</a>
+  <a href="https://github.com/flisk-sh/flisk.si">{{ include.ui.foot_edit | default: "Edit this page on GitHub" }}</a>
+</p>

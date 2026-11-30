@@ -48,6 +48,8 @@
     "grasp": "report",
     "worker-site-hygiene": "report",
     "package-metadata": "report",
-    "wrangler-observability": "report"
+    "wrangler-observability": "report",
+    "legal-pages": "block",
+    "html-a11y-basics": "report"
   }
 }
