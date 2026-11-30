@@ -50,6 +50,6 @@
     "package-metadata": "report",
     "wrangler-observability": "report",
     "legal-pages": "block",
-    "html-a11y-basics": "report"
+    "html-a11y-basics": "block"
   }
 }
