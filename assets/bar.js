@@ -65,6 +65,13 @@
           'Find a tool': 'Tool suchen', 'Your tools': 'Deine Tools', 'Pin': 'Anpinnen', 'Unpin': 'Lösen', 'No tool matches that.': 'Kein Tool gefunden.', 'New': 'Neu', 'Production': 'Produktion', 'Active': 'Aktiv', 'Experimental': 'Experimentell', 'Archived': 'Archiviert',
           'Star a tool to pin it. The last tools you opened show up here too.': 'Markiere ein Tool mit dem Stern, um es anzupinnen. Zuletzt geöffnete Tools erscheinen hier auch.',
           'Account': 'Konto', 'Sign in': 'Anmelden', 'Signed in as': 'Angemeldet als', 'Console': 'Console', 'Log out': 'Abmelden' },
+    hi: { 'AI chat': 'AI चैट', 'Everyday': 'रोज़मर्रा', 'Desk': 'काम', 'Play': 'खेल', 'Learn': 'सीखें', 'Build': 'बनाएँ', 'Cloud': 'क्लाउड', 'Growth': 'विकास', 'Local': 'लोकल', 'Tools': 'टूल्स',
+          'Products': 'प्रोडक्ट', 'All products': 'सभी प्रोडक्ट', 'Every Flisk product →': 'हर Flisk प्रोडक्ट →', 'Flisk products': 'Flisk प्रोडक्ट',
+          'Talk to a human engineer': 'किसी इंजीनियर से बात करें', 'Talk to a human engineer on Discord': 'Discord पर किसी इंजीनियर से बात करें',
+          'Get a free API key': 'मुफ़्त API कुंजी पाएँ', 'Help us explore more': 'और खोजने में हमारी मदद करें', 'Help us explore more: sponsor Flisk on GitHub': 'और खोजने में हमारी मदद करें: GitHub पर Flisk को स्पॉन्सर करें', 'Sponsor Flisk on GitHub': 'GitHub पर Flisk को स्पॉन्सर करें',
+          'Find a tool': 'टूल खोजें', 'Your tools': 'आपके टूल', 'Pin': 'पिन करें', 'Unpin': 'पिन हटाएँ', 'No tool matches that.': 'कोई टूल नहीं मिला।', 'New': 'नया', 'Production': 'प्रोडक्शन', 'Active': 'सक्रिय', 'Experimental': 'प्रयोगात्मक', 'Archived': 'संग्रहीत',
+          'Star a tool to pin it. The last tools you opened show up here too.': 'किसी टूल को पिन करने के लिए स्टार लगाएँ। आपके हाल में खोले गए टूल भी यहाँ दिखते हैं।',
+          'Account': 'खाता', 'Sign in': 'साइन इन', 'Signed in as': 'इस रूप में साइन इन', 'Console': 'कंसोल', 'Log out': 'लॉग आउट' },
   };
   const words = WORDS[(document.documentElement.lang || '').slice(0, 2).toLowerCase()] || {};
   const t = (text) => words[text] || text;

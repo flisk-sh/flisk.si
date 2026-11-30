@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Allow: /hi/
 
 Sitemap: https://flisk.si/sitemap.xml

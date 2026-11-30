@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /hi/index.md
+---
+{% include home_md.txt lang="hi" %}
