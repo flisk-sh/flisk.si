@@ -118,6 +118,28 @@
   </main>
 
   <footer class="foot">
+    {%- comment -%} The same categories as the bar, from the same bar.menus, so the footer and the bar never drift. {%- endcomment %}
+    <nav class="foot-cats" aria-label="{{ ui.foot_cats | default: 'Explore Flisk' }}">
+      {%- assign last_group = "" %}
+      {%- for menu in site.data.catalog.bar.menus %}
+      {%- if menu.group %}
+        {%- if menu.group != last_group %}
+      <div class="foot-col foot-build"><h2>{{ ui.bar[menu.group] | default: menu.group }}</h2><div class="foot-subs">
+        {%- endif %}
+        <div class="foot-sub"><h3>{{ ui.bar[menu.label] | default: menu.label }}</h3>
+      {%- else %}
+      <div class="foot-col"><h2>{{ ui.bar[menu.label] | default: menu.label }}</h2>
+      {%- endif %}
+        <ul>
+          {%- for name in menu.items %}{% for section in sections %}{% for item in section.items %}{% if item.name == name %}
+          <li><a href="{{ item.url }}">{{ item.name }}</a></li>
+          {%- endif %}{% endfor %}{% endfor %}{% endfor %}
+        </ul>
+      {%- assign next_menu = site.data.catalog.bar.menus[forloop.index] %}
+      {%- if menu.group %}</div>{% if next_menu.group != menu.group %}</div></div>{% endif %}{% else %}</div>{% endif %}
+      {%- assign last_group = menu.group | default: "" %}
+      {%- endfor %}
+    </nav>
     <p>{{ ui.foot_text | default: "Flisk is open source. Most of what is listed here is MIT licensed and runs on your own machine." }}</p>
     <p><a href="mailto:hello@flisk.sh">hello@flisk.sh</a> <a href="https://github.com/flisk-sh/flisk.si">{{ ui.foot_edit | default: "Edit this page on GitHub" }}</a></p>
     <p class="lang" aria-label="{{ ui.language | default: 'Language' }}">

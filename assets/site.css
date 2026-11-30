@@ -192,3 +192,15 @@ h1 {
 .foot .lang { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 1rem; }
 .foot .lang a { margin-right: 0; color: var(--muted); }
 .foot .lang a[aria-current] { color: #fff; text-decoration: none; cursor: default; }
+
+/* Footer categories: the same columns as the bar (Everyday, Desk, Play, Learn, Build). */
+.foot-cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1.5rem 2rem; margin-bottom: 2rem; }
+.foot-col h2 { margin: 0 0 0.6rem; color: #fff; font-size: 0.95rem; font-weight: 500; }
+.foot-col h3 { margin: 0.9rem 0 0.4rem; color: var(--muted); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+.foot-build { grid-column: 1 / -1; }
+.foot-subs { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem 2rem; }
+.foot-sub h3 { margin-top: 0; }
+.foot-col ul { margin: 0; padding: 0; list-style: none; }
+.foot-col li { margin: 0 0 0.35rem; }
+.foot-col a { margin-right: 0; color: var(--muted); }
+.foot-col a:hover { color: var(--mint); }
