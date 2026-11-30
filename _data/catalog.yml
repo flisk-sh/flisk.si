@@ -9,17 +9,29 @@
 bar:
   first: Chat
   first_label: AI chat
+  # Menus with no `group` are pills of their own, for everyone: what you do every day, at your desk, for fun, to learn.
+  # Menus that share a `group` sit under one pill of that name (Build), with each menu's label as a heading in its panel.
   menus:
-    - label: AI cloud
-      items: [Fleet, Flisk Inference, Host, Flisk Bot]
-    - label: AI growth
-      items: [Grow, Ranker, Voto, Cilytics, Flisk Analytics, Flisk Jobs, Flisk Traces]
-    - label: AI locally
-      items: [Flisk CLI, FliskOS, Run My Agents]
-    - label: AI learn
+    - label: Everyday
+      items: [Maps, Translate, Library]
+    - label: Desk
+      items: [Studio, Pages, README Diagram]
+    - label: Play
+      items: [Videos]
+    - label: Learn
       items: [Practice & Learn AI, DevEx Roadmap, Command Comparer, Personal Demos]
-    - label: AI tools
-      items: [Pages, Citable, GEL, README Score, Gardener, README Diagram, Studio, Maps, Videos, Translate, Library, Flisk Tools]
+    - label: Cloud
+      group: Build
+      items: [Fleet, Flisk Inference, Host, Flisk Bot]
+    - label: Growth
+      group: Build
+      items: [Grow, Ranker, Voto, Cilytics, Flisk Analytics, Flisk Jobs, Flisk Traces]
+    - label: Local
+      group: Build
+      items: [Flisk CLI, FliskOS, Run My Agents]
+    - label: Tools
+      group: Build
+      items: [Citable, GEL, README Score, Gardener, Flisk Tools]
 
 sections:
   - id: chat

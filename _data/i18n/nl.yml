@@ -24,6 +24,8 @@ ui:
   foot_text: Flisk is open source. Het meeste hier heeft een MIT-licentie en draait op je eigen computer.
   foot_edit: Bewerk deze pagina op GitHub
   language: Taal
+  foot_cats: Ontdek Flisk
+  bar: {Everyday: Dagelijks, Desk: Werk, Play: Spelen, Learn: Leren, Build: Bouwen, Cloud: Cloud, Growth: Groei, Local: Lokaal, Tools: Tools}
 sections:
   chat: {title: Chat, text: Vraag het in gewone woorden. Flisk doet het werk op een computer en geeft je een link.}
   run: {title: Draai je app, text: Start, controleer en repareer een hele app op je eigen computer.}

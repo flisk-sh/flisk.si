@@ -26,7 +26,7 @@
       {%- capture tags %}{% include item_tags.html item=item %}{% endcapture %}
       [{{ item.name | jsonify }}, {{ item.url | jsonify }}, {{ item.icon | jsonify }}, {{ item.text | jsonify }}, {{ tags | strip | jsonify }}],
       {%- endif %}{% endfor %}{% endfor %}{% endfor %}
-    ]],
+    ], {{ menu.group | jsonify }}],
     {%- endfor %}
   ];
   const THEMES = {{ site.data.bar_themes | jsonify }};
@@ -51,14 +51,14 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   // The bar's own words follow the language of the page it sits on (<html lang>). Product names and the sentences under them stay English.
   const WORDS = {
-    nl: { 'AI chat': 'AI-chat', 'AI cloud': 'AI-cloud', 'AI growth': 'AI-groei', 'AI locally': 'AI lokaal', 'AI learn': 'AI leren', 'AI tools': 'AI-tools',
+    nl: { 'AI chat': 'AI-chat', 'Everyday': 'Dagelijks', 'Desk': 'Werk', 'Play': 'Spelen', 'Learn': 'Leren', 'Build': 'Bouwen', 'Cloud': 'Cloud', 'Growth': 'Groei', 'Local': 'Lokaal', 'Tools': 'Tools',
           'Products': 'Producten', 'All products': 'Alle producten', 'Every Flisk product →': 'Elk Flisk-product →', 'Flisk products': 'Flisk-producten',
           'Talk to a human engineer': 'Praat met een echte engineer', 'Talk to a human engineer on Discord': 'Praat op Discord met een engineer',
           'Get a free API key': 'Haal een gratis API-sleutel', 'Help us explore more': 'Help ons verder verkennen', 'Help us explore more: sponsor Flisk on GitHub': 'Help ons verder verkennen: sponsor Flisk op GitHub', 'Sponsor Flisk on GitHub': 'Sponsor Flisk op GitHub',
           'Find a tool': 'Zoek een tool', 'Your tools': 'Jouw tools', 'Pin': 'Maak vast', 'Unpin': 'Maak los', 'No tool matches that.': 'Geen tool gevonden.', 'New': 'Nieuw', 'Production': 'Productie', 'Active': 'Actief', 'Experimental': 'Experimenteel', 'Archived': 'Gearchiveerd',
           'Star a tool to pin it. The last tools you opened show up here too.': 'Geef een tool een ster om hem vast te maken. Je laatst geopende tools staan hier ook.',
           'Account': 'Account', 'Sign in': 'Inloggen', 'Signed in as': 'Ingelogd als', 'Console': 'Console', 'Log out': 'Uitloggen' },
-    de: { 'AI chat': 'KI-Chat', 'AI cloud': 'KI-Cloud', 'AI growth': 'KI-Wachstum', 'AI locally': 'KI lokal', 'AI learn': 'KI lernen', 'AI tools': 'KI-Tools',
+    de: { 'AI chat': 'KI-Chat', 'Everyday': 'Alltag', 'Desk': 'Arbeit', 'Play': 'Spielen', 'Learn': 'Lernen', 'Build': 'Bauen', 'Cloud': 'Cloud', 'Growth': 'Wachstum', 'Local': 'Lokal', 'Tools': 'Tools',
           'Products': 'Produkte', 'All products': 'Alle Produkte', 'Every Flisk product →': 'Jedes Flisk-Produkt →', 'Flisk products': 'Flisk-Produkte',
           'Talk to a human engineer': 'Sprich mit einem echten Engineer', 'Talk to a human engineer on Discord': 'Sprich auf Discord mit einem Engineer',
           'Get a free API key': 'Hol dir einen kostenlosen API-Key', 'Help us explore more': 'Hilf uns, mehr zu entdecken', 'Help us explore more: sponsor Flisk on GitHub': 'Hilf uns, mehr zu entdecken: Flisk auf GitHub sponsern', 'Sponsor Flisk on GitHub': 'Flisk auf GitHub sponsern',
@@ -135,7 +135,7 @@
   const card = !PRODUCT ? '' : `<div class="card" part="tone">
       <a class="pil" href="${esc(location.origin + '/')}" tabindex="-1" aria-hidden="true"><img class="pi" src="${esc(iconSrc(OPT.icon || 'flisk-cli'))}" alt="" width="40" height="40"></a>
       <a class="pn"${tip(PRODUCT, OPT.text)} href="${esc(location.origin + '/')}">${esc(PRODUCT)}</a>
-      <a class="fl"${tip('All Flisk products', 'AI chat, cloud, growth, locally, learn and tools')} href="${esc(carry(HOME + '/'))}">from <img src="${HOME}/assets/icons/flisk-cli.svg" alt="" width="14" height="14"><strong translate="no">Flisk</strong></a></div>
+      <a class="fl"${tip('All Flisk products', 'AI chat, everyday, desk, play, learn and build')} href="${esc(carry(HOME + '/'))}">from <img src="${HOME}/assets/icons/flisk-cli.svg" alt="" width="14" height="14"><strong translate="no">Flisk</strong></a></div>
     <span class="sibs">${siblings.map(([n, u, i, t]) => `<a class="sib" part="tone"${tip(n, t)} href="${esc(carry(u))}"><img src="${HOME}/assets/icons/${esc(i)}.svg" alt="" width="26" height="26"><span class="sr">${esc(n)}</span></a>`).join('')}</span>`;
 
   // In the wide panels each item also gets a pin button next to its link (a sibling, never nested inside the link).
@@ -152,22 +152,29 @@
   const finder = `<div class="find"><input type="search" placeholder="${esc(t('Find a tool'))}" aria-label="${esc(t('Find a tool'))}" autocomplete="off"><span class="cnt" aria-live="polite"></span></div>
       <div class="mine"><p>${esc(t('Your tools'))}</p><p class="hint">${esc(t('Star a tool to pin it. The last tools you opened show up here too.'))}</p><div class="mineList"></div></div>
       <p class="none" hidden>${esc(t('No tool matches that.'))}</p>`;
-  const menus = MENUS.map(([label, items], i) => {
-    const current = items.some(([, url]) => isHere(url)) ? ' data-current' : '';
-    return `<div class="menu">
+  // A menu with no group is a pill of its own. Menus that share a group (Build) sit under one pill, each menu's label a heading in its panel.
+  const pills = [];
+  MENUS.forEach(([label, items, group]) => {
+    const found = group && pills.find((p) => p.group === group);
+    if (found) found.parts.push([label, items]); else pills.push({ label: group || label, group, parts: [[label, items]] });
+  });
+  const menus = pills.map(({ label, group, parts }, i) => {
+    const current = parts.some(([, items]) => items.some(([, url]) => isHere(url))) ? ' data-current' : '';
+    const body = !group ? panel(parts[0][1]) : parts.map(([l, items]) => `<div class="grp"><p>${esc(t(l))}</p>${panel(items)}</div>`).join('');
+    return `<div class="menu${group ? ' build' : ''}">
       <button part="tone" type="button" aria-expanded="false" aria-controls="m${i}"${current}>${esc(t(label))}<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
-      <div class="panel" part="tone" id="m${i}" hidden>${panel(items)}</div></div>`;
+      <div class="panel${group ? ' mega' : ''}" part="tone" id="m${i}" hidden>${body}</div></div>`;
   }).join('');
   // On the compact bar the pill is hidden and the same entry sits at the top of the Products menu (it is hidden on the full bar).
   const keyIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="11" r="2.75"/><path d="M7 9l6.5-6.5M11 4.5l1.75 1.75M9.5 6l1.5 1.5"/></svg>';
   const keyItem = !keyUrl ? '' : `<a class="item keyitem" href="${esc(keyUrl)}" target="_blank" rel="noopener">${keyIcon}<span><b>${esc(t('Get a free API key'))}</b></span></a>`;
   const switcher = !PRODUCT ? '' : `<div class="menu all-menu sw">
       <button part="tone" type="button" aria-expanded="false" aria-controls="msw" aria-label="${esc(t('All Flisk products'))}"${tip(t('All Flisk products'), t('Switch to any Flisk product'))}><svg class="gr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h3.5v3.5H2zM6.25 2h3.5v3.5h-3.5zM10.5 2H14v3.5h-3.5zM2 6.25h3.5v3.5H2zM6.25 6.25h3.5v3.5h-3.5zM10.5 6.25H14v3.5h-3.5zM2 10.5h3.5V14H2zM6.25 10.5h3.5V14h-3.5zM10.5 10.5H14V14h-3.5z"/></svg></button>
-      <div class="panel wide mega" part="tone" id="msw" hidden>${keyItem}${finder}${MENUS.map(([label, items]) => `<div class="grp"><p>${esc(t(label))}</p>${panel(items, true)}</div>`).join('')}
+      <div class="panel wide mega" part="tone" id="msw" hidden>${keyItem}${finder}${MENUS.map(([label, items, group]) => `<div class="grp"><p>${esc(group ? t(group) + ' · ' + t(label) : t(label))}</p>${panel(items, true)}</div>`).join('')}
         <a class="every" href="${esc(carry(HOME + '/'))}">${esc(t('Every Flisk product →'))}</a></div></div>`;
   const all = PRODUCT ? '' : `<div class="menu all-menu always">
       <button part="tone" type="button" aria-expanded="false" aria-controls="mall">${esc(t('Products'))}<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
-      <div class="panel wide mega" part="tone" id="mall" hidden>${keyItem}${finder}${MENUS.map(([label, items]) => `<div class="grp"><p>${esc(t(label))}</p>${panel(items, true)}</div>`).join('')}
+      <div class="panel wide mega" part="tone" id="mall" hidden>${keyItem}${finder}${MENUS.map(([label, items, group]) => `<div class="grp"><p>${esc(group ? t(group) + ' · ' + t(label) : t(label))}</p>${panel(items, true)}</div>`).join('')}
         ${here === 'flisk.si' ? '' : `<a class="every" href="${esc(carry(HOME + '/'))}">${esc(t('Every Flisk product →'))}</a>`}</div></div>`;
   const [firstName, firstUrl] = FIRST;
   const acct = ACCOUNT[here];
@@ -196,6 +203,9 @@
       button[aria-expanded="true"] svg { transform: rotate(180deg); }
       button[data-current] { color: var(--hi); }
       .menu { position: relative; }
+      /* The Build menu holds several columns, so its panel hangs from the bar like the Products panel, not from its own pill. */
+      .menu.build { position: static; }
+      .menu.build .panel.mega:not([hidden]) { width: min(80rem, 96vw); grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
       .all-menu { display: none; margin-left: auto; }
       /* A site without its own logo card shows one Products menu, the same panel as the product switcher, instead of five small ones. */
       .all-menu.always { display: block; position: static; }
