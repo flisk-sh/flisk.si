@@ -9,29 +9,30 @@
 bar:
   first: Chat
   first_label: AI chat
+  # Each menu lists its items most stable first (production, active, experimental), then in the order given.
   # Menus with no `group` are pills of their own, for everyone: what you do every day, at your desk, for fun, to learn.
   # Menus that share a `group` sit under one pill of that name (Build), with each menu's label as a heading in its panel.
   menus:
     - label: Everyday
       items: [Maps, Translate, Library]
     - label: Desk
-      items: [Studio, Pages, README Diagram]
+      items: [Studio, Pages, README Diagram, Build Me an App]
     - label: Play
-      items: [Videos]
+      items: [Videos, Games]
     - label: Learn
       items: [Practice & Learn AI, DevEx Roadmap, Command Comparer, Personal Demos]
     - label: Cloud
       group: Build
-      items: [Fleet, Flisk Inference, Host, Flisk Bot]
+      items: [Host, Flisk Bot, Fleet, Flisk Inference]
     - label: Growth
       group: Build
-      items: [Grow, Ranker, Voto, Cilytics, Flisk Analytics, Flisk Jobs, Flisk Traces]
+      items: [Flisk Traces, Grow, Ranker, Cilytics, Flisk Analytics, Flisk Jobs, Voto]
     - label: Local
       group: Build
-      items: [Flisk CLI, FliskOS, Run My Agents]
+      items: [Flisk CLI, Run My Agents, FliskOS]
     - label: Tools
       group: Build
-      items: [Citable, GEL, README Score, Gardener, Flisk Tools]
+      items: [GEL, README Score, Gardener, Flisk Tools, Citable]
 
 sections:
   - id: chat
@@ -158,6 +159,12 @@ sections:
         text: Search free, open videos from PeerTube and the Internet Archive, and watch them on one page.
         status: active
         added: 2026-11-29
+      - name: Games
+        url: https://games.flisk.si
+        icon: games
+        text: Free browser games and playable pages, all on one page.
+        status: experimental
+        added: 2026-11-30
       - name: Translate
         url: https://translate.flisk.si
         icon: translate
