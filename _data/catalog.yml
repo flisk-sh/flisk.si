@@ -13,7 +13,7 @@ bar:
     - label: AI cloud
       items: [Fleet, Flisk Inference, Host, Flisk Bot]
     - label: AI growth
-      items: [Grow, Ranker, Cilytics, Flisk Analytics, Flisk Jobs, Flisk Traces]
+      items: [Grow, Ranker, Voto, Cilytics, Flisk Analytics, Flisk Jobs, Flisk Traces]
     - label: AI locally
       items: [Flisk CLI, FliskOS, Run My Agents]
     - label: AI learn
@@ -111,6 +111,12 @@ sections:
         text: Products ranked by stars gained on GitHub, each with a live README badge.
         status: active
         added: 2026-11-16
+      - name: Voto
+        url: https://voto.flisk.si
+        icon: voto
+        text: A daily launch board where votes stay sealed until the day ends, then count by trust.
+        status: experimental
+        added: 2026-11-30
       - name: Cilytics
         url: https://cilytics.flisk.si
         icon: cilytics
