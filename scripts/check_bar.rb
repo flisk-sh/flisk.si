@@ -26,7 +26,7 @@ check.(src.include?("for (const step of ['tight', 'tighter', 'tightest'])"), 'fi
 check.(src.include?("nav.classList.remove('tight', 'tighter', 'tightest')"), 'fit() must clear all three steps before measuring')
 check.(src.include?('nav.tighter .menu.acct { margin-left: 0; margin-right: 0; }'), 'the tighter bar must drop the margins between its controls')
 check.(src.include?('nav.tightest .first { display: none; }'), 'the tightest bar must drop the first-product chip')
-%w[nl de].each do |lang|
+%w[nl de hi].each do |lang|
   check.(src.match?(/^\s*#{lang}: \{.*?'Get a free API key': '[^']+'/m), "the #{lang} bar words must translate 'Get a free API key'")
 end
 

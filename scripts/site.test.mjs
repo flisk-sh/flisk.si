@@ -26,6 +26,24 @@ test('language redirects preserve the query and fragment', () => {
   ]);
 });
 
+test('a Hindi cookie sends the English home page to /hi/', () => {
+  const redirects = [];
+  runInNewContext(site, {
+    document: { getElementById: () => null, querySelectorAll: () => [], cookie: 'flisk_lang=hi', documentElement: { lang: 'en' } },
+    location: { pathname: '/', search: '', hash: '', replace: (next) => redirects.push(next) },
+  });
+  assert.deepEqual(redirects, ['/hi/']);
+});
+
+test('the Hindi page itself is never redirected', () => {
+  const redirects = [];
+  runInNewContext(site, {
+    document: { getElementById: () => null, querySelectorAll: () => [], cookie: 'flisk_lang=nl', documentElement: { lang: 'hi' } },
+    location: { pathname: '/hi/', search: '', hash: '', replace: (next) => redirects.push(next) },
+  });
+  assert.deepEqual(redirects, []);
+});
+
 test('an explicit language query still skips the redirect', () => {
   assert.deepEqual(redirectsFrom('/?lang=en#catalog'), []);
 });

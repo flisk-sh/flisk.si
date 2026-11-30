@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Checks the Dutch and German strings in _data/i18n and, with --built, the pages Jekyll made from them.
+# Checks the Dutch, German and Hindi strings in _data/i18n and, with --built, the pages Jekyll made from them.
 #   ruby scripts/check_i18n.rb            data files only
 #   ruby scripts/check_i18n.rb --built    also the built _site (run after `bundle exec jekyll build`)
 # An item with no translation is allowed (the page falls back to English) and is only counted; a translation for a url that is
@@ -9,7 +9,7 @@ require "yaml"
 require "date"
 
 root = File.expand_path("..", __dir__)
-LANGS = %w[nl de].freeze
+LANGS = %w[nl de hi].freeze
 UI_KEYS = %w[skip home_label nav_label nav_cli nav_docs hero_before hero_after filter_label filter_placeholder sections_label empty foot_text foot_edit language].freeze
 errors = []
 
@@ -39,7 +39,7 @@ end
 
 if ARGV.include?("--built")
   site = File.join(root, "_site")
-  { "en" => "index.html", "nl" => "nl/index.html", "de" => "de/index.html" }.each do |lang, path|
+  { "en" => "index.html", "nl" => "nl/index.html", "de" => "de/index.html", "hi" => "hi/index.html" }.each do |lang, path|
     file = File.join(site, path)
     unless File.file?(file)
       errors << "built: #{path} is missing"
@@ -47,14 +47,19 @@ if ARGV.include?("--built")
     end
     html = File.read(file)
     errors << "built #{path}: <html lang=\"#{lang}\"> missing" unless html.include?("<html lang=\"#{lang}\">")
-    %w[en nl de x-default].each { |h| errors << "built #{path}: hreflang #{h} missing" unless html.include?("hreflang=\"#{h}\"") }
+    errors << "built #{path}: og:locale should be hi_IN" if lang == "hi" && !html.include?('property="og:locale" content="hi_IN"')
+    errors << "built #{path}: no redirect by browser language allowed" if html.include?("navigator.language")
+    %w[en nl de hi x-default].each { |h| errors << "built #{path}: hreflang #{h} missing" unless html.include?("hreflang=\"#{h}\"") }
     canon = lang == "en" ? "https://flisk.si/" : "https://flisk.si/#{lang}/"
     errors << "built #{path}: canonical should be #{canon}" unless html.include?("rel=\"canonical\" href=\"#{canon}\"")
-    errors << "built #{path}: language switcher missing" unless html.scan('data-lang="').size == 3
+    errors << "built #{path}: language switcher missing" unless html.scan('data-lang="').size == 4
     errors << "built #{path}: unrendered Liquid or %d left over" if html.include?("{{") || html.include?("%d")
   end
   map = File.read(File.join(site, "sitemap.xml"))
-  %w[https://flisk.si/ https://flisk.si/nl/ https://flisk.si/de/].each { |u| errors << "built sitemap.xml: #{u} missing" unless map.include?("<loc>#{u}</loc>") }
+  %w[https://flisk.si/ https://flisk.si/nl/ https://flisk.si/de/ https://flisk.si/hi/].each { |u| errors << "built sitemap.xml: #{u} missing" unless map.include?("<loc>#{u}</loc>") }
+  errors << "built sitemap.xml: hi alternate missing" unless map.scan('hreflang="hi" href="https://flisk.si/hi/"').size >= 4
+  robots = File.read(File.join(site, "robots.txt"))
+  errors << "built robots.txt: /hi/ must not be disallowed" if robots.match?(%r{^Disallow:\s*/(hi/?)?\s*$})
 end
 
 if errors.empty?

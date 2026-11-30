@@ -1,6 +1,6 @@
 {%- comment -%}
-  The home page for one language. Included by index.html (en), nl/index.html and de/index.html with `lang`.
-  Strings and item texts for nl and de come from _data/i18n/<lang>.yml; anything missing there falls back to the English catalog.
+  The home page for one language. Included by index.html (en), nl/index.html, de/index.html and hi/index.html with `lang`.
+  Strings and item texts for nl, de and hi come from _data/i18n/<lang>.yml; anything missing there falls back to the English catalog.
 {%- endcomment -%}
 {%- assign code = include.lang | default: "en" -%}
 {%- assign tr = site.data.i18n[code] -%}
@@ -24,10 +24,11 @@
   <link rel="alternate" hreflang="en" href="{{ site.url }}/" />
   <link rel="alternate" hreflang="nl" href="{{ site.url }}/nl/" />
   <link rel="alternate" hreflang="de" href="{{ site.url }}/de/" />
+  <link rel="alternate" hreflang="hi" href="{{ site.url }}/hi/" />
   <link rel="alternate" hreflang="x-default" href="{{ site.url }}/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Flisk" />
-  <meta property="og:locale" content="{% case code %}{% when 'nl' %}nl_NL{% when 'de' %}de_DE{% else %}en_US{% endcase %}" />
+  <meta property="og:locale" content="{% case code %}{% when 'nl' %}nl_NL{% when 'de' %}de_DE{% when 'hi' %}hi_IN{% else %}en_US{% endcase %}" />
   <meta property="og:title" content="{{ page_title }}" />
   <meta property="og:description" content="{{ page_desc }}" />
   <meta property="og:url" content="{{ site.url }}{{ prefix }}/" />
@@ -146,6 +147,7 @@
       <a href="/" hreflang="en" lang="en" data-lang="en"{% if code == "en" %} aria-current="true"{% endif %}>English</a>
       <a href="/nl/" hreflang="nl" lang="nl" data-lang="nl"{% if code == "nl" %} aria-current="true"{% endif %}>Nederlands</a>
       <a href="/de/" hreflang="de" lang="de" data-lang="de"{% if code == "de" %} aria-current="true"{% endif %}>Deutsch</a>
+      <a href="/hi/" hreflang="hi" lang="hi" data-lang="hi"{% if code == "hi" %} aria-current="true"{% endif %}>हिन्दी</a>
     </p>
   </footer>
 

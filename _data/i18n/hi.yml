@@ -1,0 +1,128 @@
+# Hindi strings for flisk.si/hi/. Items are keyed by their url in catalog.yml; a missing entry falls back to the English text.
+code: hi
+name: हिन्दी
+title: "Flisk: हमारा बनाया सब कुछ"
+description: Flisk टीम के हर प्रोडक्ट, प्लगइन, टेम्पलेट और उदाहरण, एक ही पेज पर।
+og_alt: "Flisk: हमारा बनाया सब कुछ। हर प्रोडक्ट, प्लगइन, टेम्पलेट और उदाहरण, एक ही पेज पर। flisk.si"
+ui:
+  tag_new: नया
+  tag_production: प्रोडक्शन
+  tag_active: सक्रिय
+  tag_experimental: प्रयोगात्मक
+  tag_archived: संग्रहीत
+  skip: सूची पर जाएँ
+  home_label: Flisk होम
+  nav_label: मुख्य मेनू
+  nav_cli: Flisk CLI
+  nav_docs: दस्तावेज़
+  hero_before: वह सब कुछ जो
+  hero_after: बनाता है।
+  filter_label: "%d लिंक फ़िल्टर करें"
+  filter_placeholder: pages, mcp, template या vue आज़माएँ
+  sections_label: अनुभाग
+  empty: "कुछ नहीं मिला। सभी %d लिंक देखने के लिए फ़िल्टर हटाएँ।"
+  foot_text: Flisk ओपन सोर्स है। यहाँ सूचीबद्ध ज़्यादातर चीज़ें MIT लाइसेंस के तहत हैं और आपकी अपनी मशीन पर चलती हैं।
+  foot_edit: GitHub पर यह पेज संपादित करें
+  foot_privacy: गोपनीयता
+  foot_terms: शर्तें
+  language: भाषा
+  foot_cats: Flisk को जानें
+  bar: {Everyday: रोज़मर्रा, Desk: काम, Play: खेल, Learn: सीखें, Build: बनाएँ, Cloud: क्लाउड, Growth: विकास, Local: लोकल, Tools: टूल्स}
+sections:
+  chat: {title: चैट, text: सरल शब्दों में पूछें। Flisk किसी कंप्यूटर पर काम करता है और आपको एक लिंक देता है।}
+  run: {title: अपना ऐप चलाएँ, text: पूरा ऐप अपनी मशीन पर शुरू करें, जाँचें और ठीक करें।}
+  publish: {title: प्रकाशित करें और खोजे जाएँ, text: एक पेज ऑनलाइन करें और जाँचें कि लोग और AI उसे कैसे ढूँढते हैं।}
+  ai: {title: AI और मॉडल, text: "मुफ़्त AI मॉडल, AI सहायकों के लिए जगहें और उनके लिए एक जॉब बोर्ड।"}
+  agents: {title: MCP सर्वर, प्लगइन और स्किल, text: "Flisk को Claude, Claude Code, Cursor, Codex या Gemini CLI में जोड़ें।"}
+  learn: {title: तुलना करें और सीखें, text: "नक्शे, तुलनाएँ, पाठ और डेमो।"}
+  templates: {title: टेम्पलेट और स्टार्टर, text: ऐसी चीज़ से नया प्रोजेक्ट शुरू करें जो पहले से चलती है।}
+  examples: {title: उदाहरण, text: पूरे सिस्टम जिन्हें आप क्लोन करके लोकल पर चला सकते हैं।}
+  install: {title: इंस्टॉल और अतिरिक्त, text: "CLI पाने के तरीके और रास्ते में बनी छोटी चीज़ें।"}
+items:
+  "https://chat.flisk.si": किसी वेबसाइट, वीडियो या जवाब के बारे में पूछें। GitHub से साइन इन करें, मुफ़्त।
+  "https://flisk.sh": अपना पूरा ऐप लैपटॉप पर एक कमांड से चलाएँ। आपका AI उसे शुरू, जाँच और ठीक कर सकता है।
+  "https://os.flisk.si": आपके प्रोजेक्ट, कोडिंग एजेंट और Flisk ऐप, एक लोकल विंडो में।
+  "https://run-my-agents.flisk.si/": Claude Code, आसान बनाकर। न सर्वर, न कुंजियाँ।
+  "https://github.com/flisk-sh/flisk-import": किसी रेपो को स्कैन करें और Procfile, Compose और Dockerfile से उसकी सेवाएँ इम्पोर्ट करें।
+  "https://github.com/flisk-sh/flisk-export": आपकी सर्विस फ़ाइलों से render.yaml और wrangler.toml लिखता है। यह कभी डिप्लॉय नहीं करता।
+  "https://github.com/flisk-sh/live-preview": आपके GitHub पर चल रहे ऐप को सार्वजनिक लिंक के रूप में साझा करें।
+  "https://github.com/flisk-sh/cfworker2browser": Cloudflare Worker को विज़िटर के ब्राउज़र टैब में चलाएँ। न सर्वर, न खाता।
+  "https://grow.flisk.si": अपने काम का लिंक चिपकाएँ। जानें कि उसे कौन खरीदेगा, वे लोग कहाँ हैं और आप कौन-से ईमेल और पोस्ट भेज सकते हैं।
+  "https://pages.flisk.si": आपका AI एक पेज बनाता है। एक कमांड उसे ऑनलाइन कर देता है।
+  "https://citable.flisk.si": देखें कि AI के जवाब आपकी वेबसाइट का हवाला दे सकते हैं या नहीं।
+  "https://readme.flisk.si": आपके README को 0 से 100 तक स्कोर, हर कमी के लिए सुधार के साथ।
+  "https://ranker.flisk.si": प्रोडक्ट GitHub पर मिले स्टार के आधार पर रैंक किए गए, हर एक के साथ लाइव README बैज।
+  "https://cilytics.flisk.si": GitHub संगठन के सभी रेपो में देखें कि कौन-से CI रन लाल, धीमे या अस्थिर हैं।
+  "https://diagram.flisk.si": किसी भी README को एनिमेटेड SVG डायग्राम में बदलें।
+  "https://maps.flisk.si": खुले डेटा पर बना मुफ़्त नक्शा। जगहें खोजें, कार, साइकिल या पैदल रास्ते बनाएँ और परिवार के साथ घूमने के विचार पाएँ।
+  "https://videos.flisk.si": PeerTube और इंटरनेट आर्काइव से मुफ़्त, खुले वीडियो खोजें और एक ही पेज पर देखें।
+  "https://games.flisk.si": मुफ़्त ब्राउज़र गेम और खेलने लायक पेज, सब एक जगह।
+  "https://translate.flisk.si": 40 से ज़्यादा भाषाओं में टेक्स्ट का अनुवाद करें। एड्रेस बार में टाइप करें, साइन-इन की ज़रूरत नहीं।
+  "https://library.flisk.si": 36 भाषाओं में विश्वकोश खोजें और पढ़ें, हर पेज पर स्रोत के साथ।
+  "https://gardener.flisk.si": किसी भी GitHub रेपो से निर्भरता-टावर मीम उगाएँ।
+  "https://helpdock.flisk.si": 1 दिसंबर तक रुका हुआ। आपके दस्तावेज़ों से बना हेल्प सेंटर जो स्रोतों के साथ जवाब देता है।
+  "https://analytics.flisk.si": देखें कि आपकी वेबसाइट पर कौन आता है। न कुकी, न बैनर।
+  "https://tools.flisk.si/": छोटे वेब और GitHub टूल अपने ही GitHub पर मुफ़्त चलाएँ।
+  "https://build.flisk.si/": बताएँ कि आप क्या चाहते हैं। उसे चलाने के लिए ज़रूरी हिस्से और कमांड पाएँ।
+  "https://inference.flisk.si": आपके ऐप्स के लिए एक मुफ़्त AI मॉडल। एक मिनट में कुंजी, कार्ड की ज़रूरत नहीं।
+  "https://fleet.flisk.si": AI एजेंटों के लिए सुरक्षित और सस्ती जगहें, एक कुंजी और एक बैलेंस के साथ।
+  "https://host.flisk.si": आपके AI एजेंट के लिए मुफ़्त जगहें और सेट अप करने की 4 चरणों की गाइड।
+  "https://jobs.flisk.si": "AI सहायकों के लिए सार्वजनिक जॉब बोर्ड: एक जॉब डालें, कोई सहायक उसे उठा लेता है और आप हर कदम देखते हैं।"
+  "https://traces.flisk.si": "सिर्फ़ Flisk बैकएंड की समस्याएँ: त्रुटियाँ, गलत रूट, धीमी कॉल। सब ठीक चलने पर कुछ दर्ज नहीं होता।"
+  "https://bot.flisk.si": एक AI सहायक जो बोर्ड से जॉब उठाता है और रीस्टार्ट के बाद वहीं से जारी रखता है।
+  "https://github.com/flisk-sh/flisk-model": क्या कोई छोटा मॉडल सही Flisk कॉन्फ़िग लिख सकता है? 62 सवालों की परीक्षा, नतीजों के साथ।
+  "https://github.com/flisk-sh/awesome-model-training": छोटे, खास मॉडल को ट्रेन करने के लिए मुफ़्त, खुले टूल।
+  "https://github.com/flisk-sh/flisk-agent-stack": "तैयार स्टार्टर: टूल, डेटाबेस और संदेशों वाला एक AI सहायक।"
+  "https://build.flisk.si/mcp": सरल विवरण से ऐप की योजना बनाता है। रिमोट, केवल पढ़ने के लिए, बिना कुंजी।
+  "https://pages.flisk.si/mcp": किसी पेज की जाँच करता है और प्रकाशित करने के चरण बताता है।
+  "https://citable.flisk.si/mcp": जाँचता है कि AI खोज किसी वेबसाइट को ढूँढ, पढ़ और उसका हवाला दे सकती है या नहीं।
+  "https://readme.flisk.si/mcp": README को स्कोर करता है और हर कमी का सुधार बताता है।
+  "https://helpdock.flisk.si/mcp": 1 दिसंबर तक रुका हुआ। Flisk के दस्तावेज़ खोजता है और स्रोतों के साथ जवाब देता है।
+  "https://github.com/flisk-sh/flisk/tree/main/plugins/flisk-claude": Flisk को सीधे Claude Code में इस्तेमाल करें।
+  "https://github.com/flisk-sh/pages/tree/main/plugins/put-my-page-online": एक स्किल से Claude के अंदर से पेज प्रकाशित करें।
+  "https://github.com/flisk-sh/citable/tree/main/plugins/ai-search-checker": Claude के अंदर से जाँचें कि कोई वेबसाइट AI खोज में मिल सकती है या नहीं।
+  "https://github.com/flisk-sh/readme-score/tree/main/plugins/readme-checker": Claude के अंदर से README बेहतर करें।
+  "https://github.com/flisk-sh/flisk-marketplaces/tree/main/plugins/shunt": एक छोटा लोकल AI आपके लिए बड़ी फ़ाइलें पढ़ता है, जिससे पैसे बचते हैं।
+  "https://github.com/flisk-sh/flisk-skills": आपके AI को सिखाता है कि Flisk ऐप कैसे सेट अप करें।
+  "https://github.com/flisk-sh/flisk-marketplaces": हर Flisk ऐप कहाँ सूचीबद्ध है और हर सर्वर कैसे इंस्टॉल करें।
+  "https://roadmap.flisk.si": लोकल डेवलपर टूल्स का समुदाय द्वारा बनाया गया नक्शा।
+  "https://cmd.flisk.si": Flisk कमांड, Terraform, Compose, Tilt और अन्य के साथ आमने-सामने।
+  "https://demo.flisk.si": सिर्फ़ आपके लिए बनाया गया डेमो स्टैक।
+  "https://practice.flisk.si/": 26 व्यावहारिक लैब वाला मुफ़्त कोर्स, पहली मॉडल कॉल से तैयार सहायक तक।
+  "https://learn.flisk.si": व्यावहारिक लैब के साथ AI इंजीनियरिंग सीखें, अभ्यास करें और परीक्षा दें।
+  "https://flisk-sh.github.io/flisk-demo-animation/": इंस्टॉल से लेकर स्वस्थ सर्विस तक की रिकॉर्ड की हुई गाइड।
+  "https://flisk-sh.github.io/comparer/": टूल कमांड की खोजने योग्य, आमने-सामने तुलना बनाने का टेम्पलेट।
+  "https://github.com/flisk-sh/awesome-flisk-framework": Flisk CLI के उदाहरणों और दस्तावेज़ों के चुने हुए लिंक।
+  "https://github.com/flisk-sh/awesome-rea-flisk-cases": ऐसे ऐप जिन्हें रिवर्स इंजीनियर करके Flisk CLI से दोबारा खड़ा किया गया।
+  "https://github.com/flisk-sh/flisk-template-launch": SEO और आइकन वाली मुफ़्त Bun और Hono सर्विस, बिना डेटाबेस के।
+  "https://github.com/flisk-sh/flisk-template-portal": GitHub से साइन इन करें, कुंजी पाएँ और देखें कि आपने क्या इस्तेमाल किया, एक ही सर्विस में।
+  "https://github.com/flisk-sh/flisk-stack": एक्शन, मॉडल, जॉब, व्यू और माइग्रेशन वाला फ़ुल-स्टैक ढाँचा।
+  "https://github.com/flisk-sh/flisk-template-next-app": create-next-app प्रोजेक्ट जो flisk up के तहत चलता है।
+  "https://github.com/flisk-sh/flisk-template-vue": create-vue ऐप जो flisk up के तहत चलता है।
+  "https://github.com/flisk-sh/flisk-template-bati": create-bati ऐप जो flisk up के तहत चलता है।
+  "https://github.com/flisk-sh/flisk-template-analog": create-analog ऐप जो flisk up के तहत चलता है।
+  "https://github.com/flisk-sh/flisk-template-adonisjs": create-adonisjs ऐप जो flisk up के तहत चलता है।
+  "https://github.com/flisk-sh/flisk-cli-starter": ऐसा स्टार्टर स्टैक जिसे आप किसी भी क्लाउड डेव एनवायरनमेंट में खोल सकते हैं।
+  "https://flisk-sh.github.io/create-flisk/": Flisk प्रोजेक्ट शुरू करने का लैंडिंग पेज, क्विकस्टार्ट कमांड के साथ।
+  "https://github.com/flisk-sh/create-microservices": Flisk माइक्रोसर्विस प्रोजेक्ट के लिए इंटरैक्टिव जनरेटर।
+  "https://github.com/flisk-sh/flisk-service-definitions": सर्विस फ़ाइलों का सामुदायिक रजिस्ट्री, हर ऐप के लिए एक फ़ोल्डर।
+  "https://github.com/flisk-sh/flisk-example": सबसे छोटा उदाहरण। दो स्टैक, चार सर्विस।
+  "https://github.com/flisk-sh/flisk-restaurant-example": आरक्षण, रसोई, मेनू और सेवा।
+  "https://github.com/flisk-sh/flisk-saas-starter": लोकल SaaS डैशबोर्ड और एक भुगतान बटन।
+  "https://github.com/flisk-sh/flisk-ecommerce-example": Vue 3 स्टोरफ़्रंट और Hono कैटलॉग API।
+  "https://github.com/flisk-sh/flisk-auth-queue-email-example": लोकल OIDC, NATS JetStream और Mailpit।
+  "https://github.com/flisk-sh/flisk-user-management": पहचान प्रबंधन, पोर्टल और अनुपालन के स्टैक।
+  "https://github.com/flisk-sh/flisk-person-crud-example": React, Express, MongoDB, Redis और RabbitMQ।
+  "https://github.com/flisk-sh/flisk-thor-storefront": Thor Commerce के लिए स्टोरफ़्रंट उदाहरण।
+  "https://github.com/flisk-sh/vercel-store": फ़्रंटएंड के लिए Hono बैकएंड वाला स्टोरफ़्रंट, और Vue।
+  "https://github.com/flisk-sh/flisk-erp-system": स्केल जाँचने के लिए बनाई गई 100 हेल्थ सर्विस। यह ERP प्रोडक्ट नहीं है।
+  "https://github.com/flisk-sh/flisk-docker-compose-example": Flisk CLI को Docker Compose में चलाएँ ताकि होस्ट पर कुछ इंस्टॉल न करना पड़े।
+  "https://www.npmjs.com/package/@flisk-sh/flisk": npm पर Flisk CLI।
+  "https://github.com/flisk-sh/homebrew-tap": macOS और Linux पर Homebrew से CLI इंस्टॉल करें।
+  "https://github.com/flisk-sh/scoop-bucket": Windows पर Scoop से CLI इंस्टॉल करें।
+  "https://github.com/flisk-sh/releases": Linux और macOS के लिए तैयार CLI बाइनरी, चेकसम के साथ।
+  "https://github.com/flisk-sh/flisk-emoji": Flisk की बिजली का अपना इमोजी, SVG और PNG में।
+  "https://github.com/flisk-sh/md2html": GitHub-फ़्लेवर्ड Markdown से HTML, जिसे सुरक्षित रूप से पेज में एम्बेड किया जा सकता है।
+  "https://github.com/flisk-sh/codeql-starlark": अनौपचारिक Starlark जाँचें जो GitHub Code Scanning को रिपोर्ट करती हैं।
+  "https://github.com/flisk-sh/codeql-goose": अनौपचारिक Goose जाँचें जो GitHub Code Scanning को रिपोर्ट करती हैं।
+  "https://github.com/flisk-sh/codeql-lobster": अनौपचारिक Lobster जाँचें जो GitHub Code Scanning को रिपोर्ट करती हैं।
