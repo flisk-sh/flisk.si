@@ -48,11 +48,12 @@
     :host { display: block; }
     footer { margin-top: 3rem; padding: 2rem 1.25rem 3rem; background: #0a0a0e; color: #9a9aa8;
       font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; border-top: 1px solid #22222c; }
-    .cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1.5rem 2rem;
+    .cats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 2rem;
       max-width: 1100px; margin: 0 auto 2rem; }
     .col h2 { margin: 0 0 .6rem; color: #fff; font-size: .95rem; font-weight: 500; }
     .wide { grid-column: 1 / -1; }
-    .subs { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem 2rem; }
+    .subs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 2rem; }
+    @media (max-width: 700px) { .cats, .subs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .sub h3 { margin: .4rem 0; color: #9a9aa8; font-size: .7rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
     ul { margin: 0; padding: 0; list-style: none; }
     li { margin: 0 0 .35rem; }
