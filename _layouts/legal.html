@@ -24,7 +24,9 @@
   <main class="legal" id="main">
     <p><a href="/">← flisk.si</a></p>
     <h1>{{ page.title }}</h1>
+    {%- if page.updated %}
     <p class="updated">Last updated {{ page.updated | date: "%-d %B %Y" }}</p>
+    {%- endif %}
     {{ content }}
   </main>
   <footer class="foot">
