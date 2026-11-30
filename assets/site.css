@@ -204,3 +204,15 @@ h1 {
 .foot-col li { margin: 0 0 0.35rem; }
 .foot-col a { margin-right: 0; color: var(--muted); }
 .foot-col a:hover { color: var(--mint); }
+
+/* Contact and legal links at the foot of every page. */
+.foot .legal-links a { margin-right: 1.25rem; }
+/* The privacy and terms pages: one readable column. */
+.legal { width: min(44rem, 100%); margin: 0 auto; padding: 3rem clamp(1rem, 3vw, 2.5rem) 4rem; box-sizing: border-box; line-height: 1.6; }
+.legal h1 { margin: 1rem 0 0.25rem; font-size: clamp(2rem, 5vw, 2.75rem); }
+.legal h2 { margin: 2rem 0 0.5rem; font-size: 1.2rem; }
+.legal .updated { color: var(--muted); margin-top: 0; }
+.legal a { color: var(--mint); }
+.legal ul { padding-left: 1.25rem; }
+.legal li { margin: 0.35rem 0; }
+.legal code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.9em; }
