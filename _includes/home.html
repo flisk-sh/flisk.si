@@ -68,15 +68,15 @@
     </nav>
     {%- comment %} The language picker: one row per language this site serves (the same four as the footer list). {%- endcomment %}
     <details class="lang-pill">
-      <summary aria-label="{{ ui.language | default: 'Language' }}">
+      <summary aria-label="Language">
         <svg class="lang-globe" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 12h19M12 2.5c2.5 2.7 3.8 5.9 3.8 9.5s-1.3 6.8-3.8 9.5c-2.5-2.7-3.8-5.9-3.8-9.5s1.3-6.8 3.8-9.5z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
         <span>{{ code | upcase }}</span>
       </summary>
       <div class="lang-menu">
-        <a href="/" hreflang="en" lang="en"{% if code == "en" %} aria-current="true"{% endif %}>English</a>
-        <a href="/nl/" hreflang="nl" lang="nl"{% if code == "nl" %} aria-current="true"{% endif %}>Nederlands</a>
-        <a href="/de/" hreflang="de" lang="de"{% if code == "de" %} aria-current="true"{% endif %}>Deutsch</a>
-        <a href="/hi/" hreflang="hi" lang="hi"{% if code == "hi" %} aria-current="true"{% endif %}>हिन्दी</a>
+        <a href="/" hreflang="en" lang="en" data-lang="en"{% if code == "en" %} aria-current="true"{% endif %}>English</a>
+        <a href="/nl/" hreflang="nl" lang="nl" data-lang="nl"{% if code == "nl" %} aria-current="true"{% endif %}>Nederlands</a>
+        <a href="/de/" hreflang="de" lang="de" data-lang="de"{% if code == "de" %} aria-current="true"{% endif %}>Deutsch</a>
+        <a href="/hi/" hreflang="hi" lang="hi" data-lang="hi"{% if code == "hi" %} aria-current="true"{% endif %}>हिन्दी</a>
       </div>
     </details>
   </header>

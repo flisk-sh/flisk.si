@@ -52,7 +52,8 @@ if ARGV.include?("--built")
     %w[en nl de hi x-default].each { |h| errors << "built #{path}: hreflang #{h} missing" unless html.include?("hreflang=\"#{h}\"") }
     canon = lang == "en" ? "https://flisk.si/" : "https://flisk.si/#{lang}/"
     errors << "built #{path}: canonical should be #{canon}" unless html.include?("rel=\"canonical\" href=\"#{canon}\"")
-    errors << "built #{path}: language switcher missing" unless html.scan('data-lang="').size == 4
+    errors << "built #{path}: language switcher missing" unless html.scan('data-lang="').size == 8
+    errors << "built #{path}: header language picker missing" unless html.include?('<details class="lang-pill">')
     errors << "built #{path}: unrendered Liquid or %d left over" if html.include?("{{") || html.include?("%d")
   end
   map = File.read(File.join(site, "sitemap.xml"))

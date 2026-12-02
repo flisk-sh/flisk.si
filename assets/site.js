@@ -49,7 +49,7 @@
   });
 })();
 
-/* Language: picking one in the footer is remembered in a cookie, so the next visit to the English home page goes to it.
+/* Language: picking one in the header or the footer is remembered in a cookie, so the next visit to the English home page goes to it.
    The pages are static, so there is no redirect from the browser language: search engines and first-time visitors always
    get the page they asked for (hreflang tells search engines about the other languages). */
 (function () {
@@ -58,7 +58,8 @@
   const write = (lang) => {
     try { document.cookie = `flisk_lang=${lang}; Path=/; Max-Age=31536000; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`; } catch (e) { /* cookies blocked: the choice is just not remembered */ }
   };
-  document.querySelectorAll('.foot .lang a[data-lang]').forEach((a) => {
+  // Picking a language in the header or the footer remembers it, so the English home page does not send the visitor back.
+  document.querySelectorAll('.foot .lang a[data-lang], .lang-pill .lang-menu a[data-lang]').forEach((a) => {
     a.addEventListener('click', () => write(a.dataset.lang));
   });
   const wanted = read();
