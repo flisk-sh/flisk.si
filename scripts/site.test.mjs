@@ -47,3 +47,165 @@ test('the Hindi page itself is never redirected', () => {
 test('an explicit language query still skips the redirect', () => {
   assert.deepEqual(redirectsFrom('/?lang=en#catalog'), []);
 });
+
+const home = readFileSync(new URL('../_includes/home.html', import.meta.url), 'utf8');
+const css = readFileSync(new URL('../assets/site.css', import.meta.url), 'utf8');
+const header = home.slice(home.indexOf('<header class="top">'), home.indexOf('</header>'));
+const picker = header.slice(header.indexOf('<details class="lang-pill">'), header.indexOf('</details>'));
+const footerCodes = [...home.slice(home.indexOf('<p class="lang"')).matchAll(/data-lang="(\w+)"/g)].map((m) => m[1]);
+
+// A tiny stand-in for the DOM that assets/site.js touches: the header picker, the footer list, the document and the cookie jar.
+function el(extra = {}) {
+  return {
+    dataset: {}, open: false, focused: false, listeners: {},
+    addEventListener(type, fn) { (this.listeners[type] ??= []).push(fn); },
+    focus() { this.focused = true; },
+    ...extra,
+  };
+}
+
+function loadSite({ pathname = '/', search = '', cookie = '', lang = 'en' } = {}) {
+  const writes = [];
+  const redirects = [];
+  const docListeners = {};
+  const pill = el();
+  const summary = el();
+  pill.querySelector = (sel) => (sel === 'summary' ? summary : null);
+  const headerLinks = ['en', 'nl', 'de', 'hi'].map((code) => el({ dataset: { lang: code } }));
+  const footerLinks = ['en', 'nl', 'de', 'hi'].map((code) => el({ dataset: { lang: code } }));
+  pill.contains = (node) => node === pill || node === summary || headerLinks.includes(node);
+  const document = {
+    getElementById: () => null,
+    querySelectorAll(sel) {
+      if (sel.includes('data-lang')) return [...headerLinks, ...footerLinks];
+      if (sel.includes('.lang-pill')) return [pill];
+      return [];
+    },
+    addEventListener(type, fn) { (docListeners[type] ??= []).push(fn); },
+    documentElement: { lang },
+    set cookie(value) { writes.push(value); },
+    get cookie() { return cookie; },
+  };
+  const location = { pathname, search, hash: '', protocol: 'https:', replace: (next) => redirects.push(next) };
+  runInNewContext(site, { document, location });
+  const fire = (listeners, event) => (listeners ?? []).forEach((fn) => fn(event));
+  return {
+    pill, summary, headerLinks, footerLinks, writes, redirects,
+    clickRow: (link) => fire(link.listeners.click, { target: link }),
+    keyOn: (node, key) => fire(node.listeners.keydown, { key, target: node }),
+    clickDocument: (target) => fire(docListeners.click, { target }),
+    // The cookie a browser would send on the next visit, taken from the last flisk_lang write.
+    cookieAfterWrites: () => {
+      const last = writes.filter((w) => w.startsWith('flisk_lang=')).pop();
+      return last ? last.split(';')[0] : '';
+    },
+  };
+}
+
+test('language redirects preserve the query and fragment', () => {
+  const page = loadSite({ pathname: '/', search: '?flisk_theme=forest&utm_source=flisk.sh', cookie: 'flisk_lang=nl' });
+  assert.deepEqual(page.redirects, ['/nl/?flisk_theme=forest&utm_source=flisk.sh']);
+});
+
+test('a Hindi cookie sends the English home page to /hi/', () => {
+  assert.deepEqual(loadSite({ cookie: 'flisk_lang=hi' }).redirects, ['/hi/']);
+});
+
+test('the Hindi page itself is never redirected', () => {
+  const page = loadSite({ pathname: '/hi/', cookie: 'flisk_lang=nl', lang: 'hi' });
+  assert.deepEqual(page.redirects, []);
+});
+
+test('an explicit language query still skips the redirect', () => {
+  assert.deepEqual(loadSite({ search: '?lang=en', cookie: 'flisk_lang=nl' }).redirects, []);
+});
+
+test('picking a language in the header remembers it, as the footer does', () => {
+  const page = loadSite({ cookie: '' });
+  page.clickRow(page.headerLinks[2]);
+  assert.match(page.cookieAfterWrites(), /^flisk_lang=de$/);
+});
+
+test('English can be picked from the header while a Hindi cookie exists', () => {
+  // The failure case: the visitor chose Hindi earlier, then opens /hi/ and picks English in the header.
+  const first = loadSite({ pathname: '/hi/', cookie: 'flisk_lang=hi', lang: 'hi' });
+  first.clickRow(first.headerLinks[0]);
+  const cookie = first.cookieAfterWrites();
+  assert.equal(cookie, 'flisk_lang=en');
+  // The browser now loads / with the new cookie: it must stay on English.
+  const next = loadSite({ pathname: '/', cookie });
+  assert.deepEqual(next.redirects, []);
+});
+
+test('the footer list still writes the cookie', () => {
+  const page = loadSite({ cookie: '' });
+  page.clickRow(page.footerLinks[3]);
+  assert.equal(page.cookieAfterWrites(), 'flisk_lang=hi');
+});
+
+test('Escape with focus in the picker closes it and returns focus to the summary', () => {
+  const page = loadSite();
+  page.pill.open = true;
+  page.keyOn(page.pill, 'Escape');
+  assert.equal(page.pill.open, false);
+  assert.equal(page.summary.focused, true);
+});
+
+test('other keys leave the picker open', () => {
+  const page = loadSite();
+  page.pill.open = true;
+  page.keyOn(page.pill, 'ArrowDown');
+  assert.equal(page.pill.open, true);
+  assert.equal(page.summary.focused, false);
+});
+
+test('a click outside the picker closes it', () => {
+  const page = loadSite();
+  page.pill.open = true;
+  page.clickDocument(el());
+  assert.equal(page.pill.open, false);
+});
+
+test('a click inside the picker keeps it open', () => {
+  const page = loadSite();
+  page.pill.open = true;
+  page.clickDocument(page.headerLinks[1]);
+  assert.equal(page.pill.open, true);
+});
+
+test('the header picker sits in the header and lists exactly the served languages, English first', () => {
+  assert.notEqual(picker, '', 'the picker is inside the header');
+  const codes = [...picker.matchAll(/hreflang="(\w+)"/g)].map((m) => m[1]);
+  assert.deepEqual(codes, ['en', 'nl', 'de', 'hi']);
+  assert.deepEqual(codes, footerCodes);
+  for (const code of codes) {
+    const row = picker.split('\n').find((line) => line.includes(`hreflang="${code}"`));
+    assert.match(row, new RegExp(`data-lang="${code}"`), `${code} row is wired to the cookie`);
+    assert.match(row, new RegExp(`lang="${code}"`), `${code} row carries lang`);
+    assert.match(row, new RegExp(`\\{% if code == "${code}" %\\} aria-current="true"`), `${code} row is marked when current`);
+  }
+});
+
+test('the header picker is a details/summary labelled exactly Language, with no chevron', () => {
+  assert.match(picker, /<summary aria-label="Language">/);
+  assert.doesNotMatch(picker, /chevron/i);
+});
+
+test('the header picker never wraps or shrinks, so it cannot push the other header items off the bar', () => {
+  const rule = (selector) => {
+    const start = css.indexOf(`${selector} {`);
+    assert.notEqual(start, -1, `${selector} has a rule`);
+    return css.slice(start, css.indexOf('}', start));
+  };
+  assert.match(rule('.lang-pill'), /flex: 0 0 auto/);
+  assert.match(rule('.lang-pill > summary'), /white-space: nowrap/);
+  assert.match(rule('.top'), /justify-content: space-between/);
+  assert.doesNotMatch(rule('.top'), /flex-wrap/);
+  assert.match(css, /\.top-links \{ white-space: nowrap; \}/);
+});
+
+test('the site never redirects by browser language', () => {
+  for (const source of [site, home, picker]) {
+    assert.doesNotMatch(source, /navigator\.language|Accept-Language/);
+  }
+});
