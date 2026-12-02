@@ -34,6 +34,21 @@
   apply();
 })();
 
+/* Header language picker: a details/summary. Escape (with focus on it) and a click outside close it. */
+(function () {
+  document.querySelectorAll('.lang-pill').forEach((pill) => {
+    pill.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && pill.open) {
+        pill.open = false;
+        pill.querySelector('summary').focus();
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (pill.open && !pill.contains(event.target)) pill.open = false;
+    });
+  });
+})();
+
 /* Language: picking one in the footer is remembered in a cookie, so the next visit to the English home page goes to it.
    The pages are static, so there is no redirect from the browser language: search engines and first-time visitors always
    get the page they asked for (hreflang tells search engines about the other languages). */

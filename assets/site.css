@@ -56,6 +56,20 @@ a { color: inherit; }
 .top-links a { color: var(--muted); text-decoration: none; }
 .top-links a:hover { color: #fff; }
 
+/* The language picker in the header: a pill with a globe and the current code. It never wraps and never shrinks, at any width. */
+.top-links { white-space: nowrap; }
+.lang-pill { position: relative; flex: 0 0 auto; }
+.lang-pill > summary { display: inline-flex; align-items: center; gap: 0.4rem; list-style: none; white-space: nowrap; cursor: pointer; padding: 0.3rem 0.8rem; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 999px; background: rgba(255, 255, 255, 0.05); color: #fff; font: 500 0.8rem var(--mono); letter-spacing: 0.06em; }
+.lang-pill > summary::-webkit-details-marker { display: none; }
+.lang-pill > summary:hover, .lang-pill[open] > summary { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.32); }
+.lang-pill > summary:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.lang-globe { flex: 0 0 auto; }
+.lang-menu { position: absolute; right: 0; top: calc(100% + 0.35rem); z-index: 11; display: grid; min-width: 11rem; padding: 0.4rem 0.9rem 0.5rem; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 0.6rem; background: var(--raised); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); }
+.lang-menu a { padding: 0.4rem 0; color: var(--muted); text-decoration: none; font: 500 0.8rem var(--mono); white-space: nowrap; }
+.lang-menu a:hover { color: #fff; }
+.lang-menu a[aria-current] { color: var(--mint); }
+.lang-menu a[aria-current]::after { content: " \2713"; }
+
 .frame { width: min(82.5rem, 100%); margin: 0 auto; border-inline: 1px solid var(--hair); }
 
 .hero {
