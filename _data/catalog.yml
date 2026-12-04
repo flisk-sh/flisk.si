@@ -28,18 +28,30 @@ bar:
       items: [Videos, Games]
     - label: Learn
       items: [Practice & Learn AI, DevEx Roadmap, Command Comparer, Personal Demos]
-    - label: Cloud
+    - label: Start
       group: Build
-      items: [Host, Flisk Bot, Fleet, Flisk Inference]
-    - label: Growth
+      items: [Chat, Flisk CLI, Code]
+    - label: Agents
       group: Build
-      items: [Flisk Traces, Grow, Ranker, Cilytics, Flisk Analytics, Flisk Jobs, Voto, Founder]
-    - label: Local
+      items: [Run My Agents, Flisk Bot, Fleet]
+    - label: Run
       group: Build
-      items: [Flisk CLI, Run My Agents, Code, FliskOS]
-    - label: Tools
+      items: [Host, Flisk Inference, FliskOS]
+    - label: Watch
       group: Build
-      items: [GEL, README Score, Gardener, Flisk Tools, Citable]
+      items: [Flisk Traces, Flisk Analytics, Cilytics]
+    - label: Grow
+      group: Build
+      items: [Grow, Ranker, Voto]
+    - label: Business
+      group: Build
+      items: [Founder, Flisk Jobs]
+    - label: Check
+      group: Build
+      items: [GEL, README Score, Citable]
+    - label: Small tools
+      group: Build
+      items: [Flisk Tools, Gardener]
 
 sections:
   - id: chat
