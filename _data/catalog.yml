@@ -9,6 +9,13 @@
 bar:
   first: Chat
   first_label: AI chat
+  # The card that opens when the pointer rests on the flagship pill: a heading, a few things to ask for, and a link. English; the bar falls back to it.
+  first_title: Ask in plain words. Flisk builds it.
+  first_examples:
+    - A website for my bakery, live in a minute
+    - A short video that explains my product
+    - A small game I can send to a friend
+    - Compare two tools and tell me which to pick
   # Each menu lists its items most stable first (production, active, experimental), then in the order given.
   # Menus with no `group` are pills of their own, for everyone: what you do every day, at your desk, for fun, to learn.
   # Menus that share a `group` sit under one pill of that name (Build), with each menu's label as a heading in its panel.

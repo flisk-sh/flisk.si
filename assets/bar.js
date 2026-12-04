@@ -19,6 +19,7 @@
     {{ bar.first_label | default: item.name | jsonify }}, {{ item.url | jsonify }},
     {%- endif %}{% endfor %}{% endfor %}
   ];
+  const PEEK = [{{ bar.first_title | jsonify }}, {{ bar.first_examples | jsonify }}];
   const MENUS = [
     {%- for menu in bar.menus %}
     [{{ menu.label | jsonify }}, [
@@ -202,6 +203,17 @@
       .first { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.7rem; border-radius: 999px;
                background: color-mix(in srgb, var(--acc) 16%, transparent); color: var(--hi); font-weight: 300; margin-right: 0.35rem; }
       .first::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 25%, transparent); }
+      .firstw { position: relative; display: inline-flex; }
+      .peek { position: absolute; top: calc(100% + 0.45rem); left: 0; z-index: 6; width: 17rem; box-sizing: border-box; padding: 0.8rem 0.9rem; border-radius: 0.6rem; background: var(--panel); border: 1px solid var(--line);
+              box-shadow: 0 18px 40px rgba(0,0,0,0.3); color: var(--ink); white-space: normal; font: 400 13px/1.4 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+              opacity: 0; visibility: hidden; transform: translate(0, 4px); transition: opacity .14s .12s, transform .14s .12s, visibility 0s .26s; }
+      .peek::before { content: ''; position: absolute; left: 0; right: 0; top: -0.6rem; height: 0.6rem; }
+      .firstw:hover .peek, .firstw:focus-within .peek { opacity: 1; visibility: visible; transform: translate(0, 0); transition-delay: .12s, .12s, 0s; }
+      .peek b { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+      .peek ul { margin: 0 0 0.6rem; padding: 0; list-style: none; display: grid; gap: 0.3rem; }
+      .peek li { padding: 0.35rem 0.55rem; border-radius: 0.4rem; background: color-mix(in srgb, var(--acc) 12%, transparent); color: var(--hi); }
+      .peek a { color: var(--hi); font-weight: 500; }
+      @media (hover: none) { .peek { display: none; } }
       .first:hover, .first[aria-current] { background: var(--acc); color: var(--on); }
       .first[aria-current]::before, .first:hover::before { background: var(--on); box-shadow: none; }
       button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.55rem; border-radius: 0.3rem; }
@@ -380,7 +392,7 @@
       ${card}
       ${switcher}
       ${ownsBrand || PRODUCT ? '' : `<a class="home" part="tone" href="${esc(carry(HOME + '/'))}"><span class="mark" aria-hidden="true">&gt;_</span>flisk</a>`}
-      ${firstUrl ? `<a class="first" part="tone" href="${esc(carry(tracked(firstUrl)))}"${isHere(firstUrl) ? ' aria-current="page"' : ''}>${esc(t(firstName))}</a>` : ''}
+      ${firstUrl ? `<span class="firstw"><a class="first" part="tone" href="${esc(carry(tracked(firstUrl)))}"${isHere(firstUrl) ? ' aria-current="page"' : ''}>${esc(t(firstName))}</a>${PEEK[1] && PEEK[1].length ? `<div class="peek" part="tone"><b>${esc(t(PEEK[0]))}</b><ul>${PEEK[1].map((x) => `<li>${esc(t(x))}</li>`).join('')}</ul><a href="${esc(carry(tracked(firstUrl)))}">${esc(t('Try it free'))} →</a></div>` : ''}</span>` : ''}
       ${PRODUCT ? menus : ''}
       ${here === 'flisk.si' || PRODUCT ? '' : `<a class="every-link" part="tone" href="${esc(carry(HOME + '/'))}">${esc(t('All products'))}</a>`}
       ${all}
