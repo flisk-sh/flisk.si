@@ -145,7 +145,7 @@
       <div class="foot-col"><h2>{{ ui.bar[menu.label] | default: menu.label }}</h2>
       {%- endif %}
         <ul>
-          {%- for name in menu.items %}{% for section in sections %}{% for item in section.items %}{% if item.name == name %}
+          {%- for name in menu.items limit: 3 %}{% for section in sections %}{% for item in section.items %}{% if item.name == name %}
           <li><a href="{{ item.url }}">{{ item.name }}</a></li>
           {%- endif %}{% endfor %}{% endfor %}{% endfor %}
         </ul>
