@@ -26,10 +26,10 @@ bar:
       items: [Host, Flisk Bot, Fleet, Flisk Inference]
     - label: Growth
       group: Build
-      items: [Flisk Traces, Grow, Ranker, Cilytics, Flisk Analytics, Flisk Jobs, Voto]
+      items: [Flisk Traces, Grow, Ranker, Cilytics, Flisk Analytics, Flisk Jobs, Voto, Founder]
     - label: Local
       group: Build
-      items: [Flisk CLI, Run My Agents, FliskOS]
+      items: [Flisk CLI, Run My Agents, Code, FliskOS]
     - label: Tools
       group: Build
       items: [GEL, README Score, Gardener, Flisk Tools, Citable]
@@ -60,6 +60,12 @@ sections:
         icon: fliskos
         text: Your projects, coding agents and Flisk apps in one local window.
         status: experimental
+      - name: Code
+        url: https://code.flisk.si
+        icon: code
+        text: A lean coding agent that runs on your own machine.
+        status: experimental
+        added: 2026-12-04
       - name: Run My Agents
         url: https://run-my-agents.flisk.si/
         icon: run-my-agents
@@ -124,6 +130,12 @@ sections:
         text: Products ranked by stars gained on GitHub, each with a live README badge.
         status: active
         added: 2026-11-16
+      - name: Founder
+        url: https://founder.flisk.si
+        icon: founder
+        text: A private cabinet that runs a small app business.
+        status: experimental
+        added: 2026-12-04
       - name: Voto
         url: https://voto.flisk.si
         icon: voto
