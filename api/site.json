@@ -1,0 +1,10 @@
+{
+  "name": "Flisk",
+  "product": "Flisk",
+  "description": "Every product, plugin, template and example from the Flisk team, on one page.",
+  "url": "https://flisk.si",
+  "docs": "https://flisk.sh/docs/",
+  "llms": "https://flisk.si/llms.txt",
+  "openapi": "https://flisk.si/openapi.json",
+  "developers": "https://flisk.si/developers/"
+}

@@ -1,0 +1,200 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Flisk site API",
+    "version": "1.0.0",
+    "description": "The public, read-only API for flisk.si. It exposes one JSON file with the site's identity and links, and the OpenAPI document itself. Both are static files; there is no upstream service and no authentication.",
+    "contact": {
+      "name": "Flisk",
+      "email": "hello@flisk.sh",
+      "url": "https://flisk.si/contact/"
+    },
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/flisk-sh/flisk.si/blob/main/LICENSE"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://flisk.si",
+      "description": "Production"
+    }
+  ],
+  "paths": {
+    "/api/site.json": {
+      "get": {
+        "operationId": "getFliskSiteInfo",
+        "summary": "Get basic information about flisk.si",
+        "description": "Returns the site's name, product name, description and canonical links to the docs, llms.txt, OpenAPI spec and developer portal. The response is a static file and is safe to cache.",
+        "responses": {
+          "200": {
+            "description": "The site's identity and links.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiteInfo"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No site info at this address.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "operationId": "getOpenApiSpec",
+        "summary": "Get this OpenAPI document",
+        "description": "Returns this OpenAPI 3.1 document, which describes every public endpoint, its response schema and the shared error shape. The response is a static file and is safe to cache.",
+        "responses": {
+          "200": {
+            "description": "The OpenAPI document for the Flisk site API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["openapi", "info", "paths"],
+                  "properties": {
+                    "openapi": {
+                      "type": "string",
+                      "description": "The OpenAPI version, 3.1.0."
+                    },
+                    "info": {
+                      "type": "object",
+                      "description": "Title, version, description and contact for the API.",
+                      "additionalProperties": true
+                    },
+                    "servers": {
+                      "type": "array",
+                      "description": "The servers this API is reachable on.",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true
+                      }
+                    },
+                    "paths": {
+                      "type": "object",
+                      "description": "Every public endpoint, keyed by path.",
+                      "additionalProperties": true
+                    },
+                    "components": {
+                      "type": "object",
+                      "description": "Shared schemas, including SiteInfo and Error.",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The spec is not available at this address.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SiteInfo": {
+        "type": "object",
+        "description": "Basic information about flisk.si and where to find its docs and developer resources.",
+        "required": ["name", "product", "description", "url", "docs", "llms", "openapi", "developers"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The organisation's name.",
+            "examples": ["Flisk"]
+          },
+          "product": {
+            "type": "string",
+            "description": "The product name for this site.",
+            "examples": ["Flisk"]
+          },
+          "description": {
+            "type": "string",
+            "description": "One sentence describing the site.",
+            "examples": ["Every product, plugin, template and example from the Flisk team, on one page."]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "The canonical site URL.",
+            "examples": ["https://flisk.si"]
+          },
+          "docs": {
+            "type": "string",
+            "format": "uri",
+            "description": "The documentation home.",
+            "examples": ["https://flisk.sh/docs/"]
+          },
+          "llms": {
+            "type": "string",
+            "format": "uri",
+            "description": "The llms.txt file for agents.",
+            "examples": ["https://flisk.si/llms.txt"]
+          },
+          "openapi": {
+            "type": "string",
+            "format": "uri",
+            "description": "This OpenAPI document.",
+            "examples": ["https://flisk.si/openapi.json"]
+          },
+          "developers": {
+            "type": "string",
+            "format": "uri",
+            "description": "The developer portal.",
+            "examples": ["https://flisk.si/developers/"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "Error": {
+        "type": "object",
+        "description": "A structured error returned by the Flisk site API.",
+        "required": ["error"],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": ["code", "message", "hint"],
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "A stable, machine-readable error code.",
+                "examples": ["not_found"]
+              },
+              "message": {
+                "type": "string",
+                "description": "A human-readable description of what went wrong.",
+                "examples": ["No API route at /api/example."]
+              },
+              "hint": {
+                "type": "string",
+                "description": "Where to look next, usually the OpenAPI document.",
+                "examples": ["See https://flisk.si/openapi.json for available endpoints."]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
