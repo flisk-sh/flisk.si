@@ -35,6 +35,7 @@ sections.each do |section|
       errors << "#{label}: missing #{key}" unless item[key].is_a?(String) && !item[key].strip.empty?
     end
     errors << "#{label}: url must start with https://" if item["url"].is_a?(String) && !item["url"].start_with?("https://")
+    errors << "#{label}: lab must be true or false" if item.key?("lab") && ![true, false].include?(item["lab"])
     icon = item["icon"]
     if icon.nil?
       errors << "#{label}: missing icon"

@@ -19,6 +19,11 @@ ui:
   hero_after: baut.
   filter_label: "%d Links filtern"
   filter_placeholder: Probier pages, mcp, template oder vue
+  show_all: "Alle"
+  show_lab: "Lab"
+  phases_label: "Alle Links zeigen oder nur das Lab"
+  lab_hint: "Frühe, Nischen- und pausierte Projekte"
+  empty_lab: "Im Lab nichts gefunden. Filter löschen oder zurück zu Alle."
   sections_label: Bereiche
   empty: "Keine Treffer. Lösche den Filter, um alle %d Links zu sehen."
   foot_text: Flisk ist Open Source. Das meiste hier steht unter der MIT-Lizenz und läuft auf deinem eigenen Rechner.

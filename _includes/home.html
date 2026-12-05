@@ -6,7 +6,13 @@
 {%- assign tr = site.data.i18n[code] -%}
 {%- assign sections = site.data.catalog.sections -%}
 {%- assign total = 0 -%}
+{%- assign labcount = 0 -%}
 {%- for section in sections %}{% assign total = total | plus: section.items.size %}{% endfor -%}
+{%- for section in sections %}{% for item in section.items %}{% if item.lab %}{% assign labcount = labcount | plus: 1 %}{% endif %}{% endfor %}{% endfor -%}
+{%- assign allcount = total | minus: labcount -%}
+{%- assign empty_all = ui.empty | default: "Nothing matches. Clear the filter to see all %d links." -%}
+{%- assign empty_all = empty_all | replace: "%d", allcount -%}
+{%- assign empty_lab = ui.empty_lab | default: "Nothing matches in the lab. Clear the filter, or switch back to All." %}
 {%- if code == "en" -%}{%- assign prefix = "" -%}{%- else -%}{%- assign prefix = "/" | append: code -%}{%- endif -%}
 {%- assign page_title = tr.title | default: "Flisk: everything we build" -%}
 {%- assign page_desc = tr.description | default: site.description -%}
@@ -127,14 +133,20 @@
       {%- endif %}
       <p class="hero-sub">{{ page_desc }}</p>
       <label class="filter">
-        <span class="filter-label">{% if ui %}{{ ui.filter_label | replace: "%d", total }}{% else %}Filter {{ total }} links{% endif %}</span>
+        <span class="filter-label">{% if ui %}{{ ui.filter_label | replace: "%d", allcount }}{% else %}Filter {{ allcount }} links{% endif %}</span>
         <input type="search" id="filter" placeholder="{{ ui.filter_placeholder | default: 'Try pages, mcp, template or vue' }}" autocomplete="off" spellcheck="false" />
         <kbd aria-hidden="true">/</kbd>
       </label>
+      <nav class="phases" aria-label="{{ ui.phases_label | default: 'Show every link, or only the lab' }}">
+        <button type="button" data-phase="all" aria-pressed="true">{{ ui.show_all | default: "All" }} <span>{{ allcount }}</span></button>
+        <button type="button" data-phase="lab" aria-pressed="false" title="{{ ui.lab_hint | default: 'Early, niche and paused projects' }}">{{ ui.show_lab | default: "Lab" }} <span>{{ labcount }}</span></button>
+      </nav>
       <nav class="jump" aria-label="{{ ui.sections_label | default: 'Sections' }}">
         {%- for section in sections %}
         {%- assign st = tr.sections[section.id] %}
-        <a href="#{{ section.id }}" data-jump="{{ section.id }}">{{ st.title | default: section.title }} <span>{{ section.items.size }}</span></a>
+        {%- assign shown_here = 0 %}
+        {%- for item in section.items %}{% unless item.lab %}{% assign shown_here = shown_here | plus: 1 %}{% endunless %}{% endfor %}
+        <a href="#{{ section.id }}" data-jump="{{ section.id }}">{{ st.title | default: section.title }} <span>{{ shown_here }}</span></a>
         {%- endfor %}
       </nav>
     </section>
@@ -151,7 +163,7 @@
           {%- for item in section.items %}
           {%- assign host = item.url | remove: "https://" | remove: "www." | split: "/" | first %}
           {%- assign item_text = tr.items[item.url] | default: item.text %}
-          <li data-row data-text="{{ item.name | downcase | escape }} {{ item_text | downcase | escape }} {{ host }} {{ st.title | default: section.title | downcase }}">
+          <li data-row{% if item.lab %} data-lab="1"{% endif %} data-text="{{ item.name | downcase | escape }} {{ item_text | downcase | escape }} {{ host }} {{ st.title | default: section.title | downcase }}">
             <a href="{{ item.url }}">
               <img class="link-icon" src="/assets/icons/{{ item.icon }}.svg" width="40" height="40" alt="" loading="lazy" decoding="async" />
               {%- capture tags %}{% include item_tags.html item=item %}{% endcapture %}
@@ -164,7 +176,7 @@
         </ul>
       </section>
       {%- endfor %}
-      <p class="empty" id="empty" hidden>{% if ui %}{{ ui.empty | replace: "%d", total }}{% else %}Nothing matches. Clear the filter to see all {{ total }} links.{% endif %}</p>
+      <p class="empty" id="empty" data-all="{{ empty_all }}" data-lab="{{ empty_lab }}" hidden>{{ empty_all }}</p>
     </div>
   </main>
 

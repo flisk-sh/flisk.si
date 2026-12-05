@@ -111,6 +111,7 @@ sections:
         url: https://github.com/flisk-sh/cfworker2browser
         icon: cfworker2browser
         text: Run a Cloudflare Worker in the visitor's browser tab. No server, no account.
+        lab: true
         status: experimental
         added: 2026-11-16
 
@@ -155,12 +156,14 @@ sections:
         url: https://founder.flisk.si
         icon: founder
         text: A private cabinet that runs a small app business.
+        lab: true
         status: experimental
         added: 2026-12-04
       - name: Voto
         url: https://voto.flisk.si
         icon: voto
         text: A daily launch board where votes stay sealed until the day ends, then count by trust.
+        lab: true
         status: experimental
         added: 2026-11-30
       - name: Cilytics
@@ -202,6 +205,7 @@ sections:
         url: https://games.flisk.si
         icon: games
         text: Free browser games and playable pages, all on one page.
+        lab: true
         status: experimental
         added: 2026-11-30
       - name: Translate
@@ -292,6 +296,7 @@ sections:
         url: https://github.com/flisk-sh/awesome-model-training
         icon: awesome
         text: Free, open tools for training small specialist models.
+        lab: true
         status: experimental
       - name: Flisk Agent Stack
         url: https://github.com/flisk-sh/flisk-agent-stack
@@ -360,6 +365,7 @@ sections:
         url: https://github.com/flisk-sh/flisk-marketplaces/tree/main/plugins/shunt
         icon: plugin
         text: Saves money by letting a small local AI read big files for you.
+        lab: true
         status: experimental
       - name: Flisk Skills
         url: https://github.com/flisk-sh/flisk-skills
@@ -417,11 +423,13 @@ sections:
         url: https://github.com/flisk-sh/awesome-flisk-framework
         icon: awesome
         text: Curated links for Flisk CLI examples and docs.
+        lab: true
         status: experimental
       - name: Rebuild cases
         url: https://github.com/flisk-sh/awesome-rea-flisk-cases
         icon: awesome
         text: Apps reverse-engineered and rebuilt with the Flisk CLI.
+        lab: true
         status: experimental
 
   - id: templates
@@ -462,11 +470,13 @@ sections:
         url: https://github.com/flisk-sh/flisk-template-analog
         icon: template
         text: A create-analog app that runs under flisk up.
+        lab: true
         status: experimental
       - name: AdonisJS template
         url: https://github.com/flisk-sh/flisk-template-adonisjs
         icon: template
         text: A create-adonisjs app that runs under flisk up.
+        lab: true
         status: experimental
       - name: CLI starter
         url: https://github.com/flisk-sh/flisk-cli-starter
@@ -482,6 +492,7 @@ sections:
         url: https://github.com/flisk-sh/create-microservices
         icon: template
         text: An interactive scaffolder for a Flisk microservice project.
+        lab: true
         status: experimental
       - name: Service definitions
         url: https://github.com/flisk-sh/flisk-service-definitions
@@ -582,19 +593,23 @@ sections:
         url: https://github.com/flisk-sh/md2html
         icon: doc
         text: GitHub-flavored Markdown to HTML that is safe to put in a page.
+        lab: true
         status: experimental
       - name: Starlark checks
         url: https://github.com/flisk-sh/codeql-starlark
         icon: checks
         text: Unofficial Starlark checks that report to GitHub code scanning.
+        lab: true
         status: experimental
       - name: Goose checks
         url: https://github.com/flisk-sh/codeql-goose
         icon: checks
         text: Unofficial Goose checks that report to GitHub code scanning.
+        lab: true
         status: experimental
       - name: Lobster checks
         url: https://github.com/flisk-sh/codeql-lobster
         icon: checks
         text: Unofficial Lobster checks that report to GitHub code scanning.
+        lab: true
         status: experimental
