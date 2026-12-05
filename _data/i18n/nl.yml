@@ -19,6 +19,11 @@ ui:
   hero_after: bouwt.
   filter_label: "Filter %d links"
   filter_placeholder: Probeer pages, mcp, sjabloon of vue
+  show_all: "Alles"
+  show_lab: "Lab"
+  phases_label: "Toon alle links of alleen het lab"
+  lab_hint: "Vroege, niche- en gepauzeerde projecten"
+  empty_lab: "Niets gevonden in het lab. Wis het filter of ga terug naar Alles."
   sections_label: Secties
   empty: "Niets gevonden. Wis het filter om alle %d links te zien."
   foot_text: Flisk is open source. Het meeste hier heeft een MIT-licentie en draait op je eigen computer.

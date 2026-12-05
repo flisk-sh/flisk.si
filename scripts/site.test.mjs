@@ -209,3 +209,49 @@ test('the site never redirects by browser language', () => {
     assert.doesNotMatch(source, /navigator\.language|Accept-Language/);
   }
 });
+
+// The lab switch: the main list leaves out the early, niche and paused entries, and the Lab button shows only them.
+function filterDom(rows) {
+  const input = { value: '', addEventListener() {} };
+  const empty = { hidden: true, dataset: { all: 'all text', lab: 'lab text' }, textContent: '' };
+  const group = { hidden: false, querySelectorAll: () => rows };
+  const phases = ['all', 'lab'].map((phase) => ({
+    dataset: { phase },
+    attrs: {},
+    addEventListener(_event, fn) { this.onclick = fn; },
+    setAttribute(name, value) { this.attrs[name] = value; },
+    click() { this.onclick(); },
+    pressed() { return this.attrs['aria-pressed']; },
+  }));
+  runInNewContext(site, {
+    document: {
+      getElementById: (id) => (id === 'filter' ? input : empty),
+      querySelectorAll: (selector) => (selector === '[data-group]' ? [group] : selector === '[data-phase]' ? phases : []),
+      addEventListener() {},
+      cookie: '',
+      documentElement: { lang: 'en' },
+    },
+    location: { pathname: '/', search: '', hash: '', replace() {} },
+  });
+  return { rows, empty, phases };
+}
+
+const row = (text, lab) => ({ hidden: false, dataset: lab ? { text, lab: '1' } : { text } });
+
+test('the main list hides the lab rows, and the Lab button shows only them', () => {
+  const rows = [row('github  public', false), row('games  play', true)];
+  const { empty, phases } = filterDom(rows);
+  assert.deepEqual(rows.map((r) => r.hidden), [false, true], 'lab row is hidden by default');
+  assert.equal(empty.hidden, true, 'the empty message stays hidden while rows are shown');
+  assert.equal(phases[0].pressed(), 'true');
+
+  phases[1].click();
+  assert.deepEqual(rows.map((r) => r.hidden), [true, false], 'only the lab row stays');
+  assert.equal(phases[1].pressed(), 'true');
+  assert.equal(phases[0].pressed(), 'false');
+  assert.equal(empty.textContent, 'lab text');
+
+  phases[0].click();
+  assert.deepEqual(rows.map((r) => r.hidden), [false, true]);
+  assert.equal(empty.textContent, 'all text');
+});

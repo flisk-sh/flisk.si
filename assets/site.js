@@ -3,7 +3,12 @@
   const input = document.getElementById('filter');
   const empty = document.getElementById('empty');
   const groups = Array.from(document.querySelectorAll('[data-group]'));
+  const phases = Array.from(document.querySelectorAll('[data-phase]'));
   if (!input) return;
+
+  // 'all' is everything except the lab; 'lab' is only the early, niche and paused entries, so the main
+  // page stays a list of products that answer today.
+  let phase = 'all';
 
   function apply() {
     const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
@@ -11,7 +16,8 @@
     groups.forEach((group) => {
       let inGroup = 0;
       group.querySelectorAll('[data-row]').forEach((row) => {
-        const match = words.every((word) => row.dataset.text.includes(word));
+        const inPhase = phase === 'lab' ? row.dataset.lab === '1' : row.dataset.lab !== '1';
+        const match = inPhase && words.every((word) => row.dataset.text.includes(word));
         row.hidden = !match;
         if (match) inGroup += 1;
       });
@@ -19,8 +25,14 @@
       shown += inGroup;
     });
     empty.hidden = shown > 0;
+    if (empty.dataset[phase]) empty.textContent = empty.dataset[phase];
+    phases.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.phase === phase)));
   }
 
+  phases.forEach((button) => button.addEventListener('click', () => {
+    phase = button.dataset.phase === 'lab' ? 'lab' : 'all';
+    apply();
+  }));
   input.addEventListener('input', apply);
   document.addEventListener('keydown', (event) => {
     if (event.key === '/' && document.activeElement !== input) {
