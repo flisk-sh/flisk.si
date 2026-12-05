@@ -45,7 +45,8 @@ export default {
     // The Markdown home page: fetch /index.md from the same origin, keep the
     // origin page's status and headers, swap in the Markdown body.
     if (wantsMarkdown && url.pathname === '/') {
-      const markdown = await globalThis.fetch(new URL('/index.md', request.url), {
+      // The ?flisk-md query keeps this subrequest out of any stale cached 404 for the bare path.
+      const markdown = await globalThis.fetch(new URL('/index.md?flisk-md=1', request.url), {
         headers: request.headers,
       });
       if (markdown.ok) {
