@@ -250,7 +250,7 @@ sections:
         url: https://inference.flisk.si
         icon: flisk-inference
         text: A free AI model for your apps. Get a key in one minute, no card.
-        status: experimental
+        status: active
       - name: Fleet
         url: https://fleet.flisk.si
         icon: fleet
