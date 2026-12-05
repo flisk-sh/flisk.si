@@ -131,7 +131,7 @@ sections:
         url: https://citable.flisk.si
         icon: citable
         text: Find out if AI answers can cite your site.
-        status: experimental
+        status: active
       - name: GEL
         url: https://gel.flisk.si
         icon: gel
@@ -255,7 +255,7 @@ sections:
         url: https://fleet.flisk.si
         icon: fleet
         text: Safe, cheap places to run AI agents, with one key and one balance.
-        status: experimental
+        status: active
         added: 2026-11-12
       - name: Host
         url: https://host.flisk.si
@@ -316,7 +316,7 @@ sections:
         url: https://citable.flisk.si/mcp
         icon: citable
         text: Checks whether AI search can find, read and cite a site.
-        status: experimental
+        status: active
         added: 2026-11-10
       - name: README Score MCP
         url: https://readme.flisk.si/mcp
@@ -346,7 +346,7 @@ sections:
         url: https://github.com/flisk-sh/citable/tree/main/plugins/ai-search-checker
         icon: citable
         text: Check a site for AI search from Claude.
-        status: experimental
+        status: active
         added: 2026-11-10
       - name: README Score plugin
         url: https://github.com/flisk-sh/readme-score/tree/main/plugins/readme-checker
