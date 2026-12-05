@@ -185,6 +185,12 @@
       <div class="panel wide mega" part="tone" id="mall" hidden>${keyItem}${finder}${MENUS.map(([label, items, group]) => `<div class="grp"><p>${esc(group ? t(group) + ' · ' + t(label) : t(label))}</p>${panel(items, true)}</div>`).join('')}
         ${here === 'flisk.si' ? '' : `<a class="every" href="${esc(carry(HOME + '/'))}">${esc(t('Every Flisk product →'))}</a>`}</div></div>`;
   const [firstName, firstUrl] = FIRST;
+  // Each line of the AI chat peek card opens the flagship with that question typed: chat.flisk.si reads ?q= on arrival,
+  // puts it in the composer and never sends it (the visitor presses Enter). Built with the URL API so spaces and & in the
+  // sentence are encoded, and applied before tracked()/carry(), which append their own parameters. Only Chat reads ?q=,
+  // so the lines stay plain text if the flagship ever changes; on Chat itself the card is left out (see the nav markup).
+  const readsQ = (() => { try { return /(^|\.)chat\.flisk\.si$/.test(new URL(firstUrl).hostname); } catch (e) { return false; } })();
+  const peekAsk = (text) => { try { const u = new URL(firstUrl); u.searchParams.set('q', text); return u.toString(); } catch (e) { return firstUrl; } };
   const acct = ACCOUNT[here];
 
   root.innerHTML = `
@@ -211,7 +217,12 @@
       .firstw:hover .peek, .firstw:focus-within .peek { opacity: 1; visibility: visible; transform: translate(0, 0); transition-delay: .12s, .12s, 0s; }
       .peek b { display: block; margin-bottom: 0.5rem; font-weight: 600; }
       .peek ul { margin: 0 0 0.6rem; padding: 0; list-style: none; display: grid; gap: 0.3rem; }
-      .peek li { padding: 0.35rem 0.55rem; border-radius: 0.4rem; background: color-mix(in srgb, var(--acc) 12%, transparent); color: var(--hi); }
+      .peek li { padding: 0; }
+      /* The whole line is the link, so the pill is the click and focus target, not just its text. */
+      .peek li a { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.35rem 0.55rem; border-radius: 0.4rem; background: color-mix(in srgb, var(--acc) 12%, transparent); color: var(--hi); text-decoration: none; }
+      .peek li a:hover, .peek li a:focus-visible { background: color-mix(in srgb, var(--acc) 22%, transparent); color: var(--ink); }
+      .peek .exa { opacity: 0.35; transition: opacity .12s; }
+      .peek li a:hover .exa, .peek li a:focus-visible .exa { opacity: 0.9; }
       .peek a { color: var(--hi); font-weight: 500; }
       @media (hover: none) { .peek { display: none; } }
       .first:hover, .first[aria-current] { background: var(--acc); color: var(--on); }
@@ -392,7 +403,7 @@
       ${card}
       ${switcher}
       ${ownsBrand || PRODUCT ? '' : `<a class="home" part="tone" href="${esc(carry(HOME + '/'))}"><span class="mark" aria-hidden="true">&gt;_</span>flisk</a>`}
-      ${firstUrl ? `<span class="firstw"><a class="first" part="tone" href="${esc(carry(tracked(firstUrl)))}"${isHere(firstUrl) ? ' aria-current="page"' : ''}>${esc(t(firstName))}</a>${PEEK[1] && PEEK[1].length ? `<div class="peek" part="tone"><b>${esc(t(PEEK[0]))}</b><ul>${PEEK[1].map((x) => `<li>${esc(t(x))}</li>`).join('')}</ul><a href="${esc(carry(tracked(firstUrl)))}">${esc(t('Try it free'))} →</a></div>` : ''}</span>` : ''}
+      ${firstUrl ? `<span class="firstw"><a class="first" part="tone" href="${esc(carry(tracked(firstUrl)))}"${isHere(firstUrl) ? ' aria-current="page"' : ''}>${esc(t(firstName))}</a>${PEEK[1] && PEEK[1].length && !isHere(firstUrl) ? `<div class="peek" part="tone"><b>${esc(t(PEEK[0]))}</b><ul>${PEEK[1].map((x) => { const q = t(x); return readsQ ? `<li><a href="${esc(carry(tracked(peekAsk(q))))}">${esc(q)}<span class="exa" aria-hidden="true">→</span></a></li>` : `<li>${esc(q)}</li>`; }).join('')}</ul><a href="${esc(carry(tracked(firstUrl)))}">${esc(t('Try it free'))} →</a></div>` : ''}</span>` : ''}
       ${PRODUCT ? menus : ''}
       ${here === 'flisk.si' || PRODUCT ? '' : `<a class="every-link" part="tone" href="${esc(carry(HOME + '/'))}">${esc(t('All products'))}</a>`}
       ${all}

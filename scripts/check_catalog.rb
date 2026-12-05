@@ -60,6 +60,18 @@ else
     errors << "bar: #{name.inspect} matches #{count} catalog items, needs exactly 1" unless count == 1
   end
   bar["menus"].each { |m| errors << "bar: a menu has no label" unless m["label"].is_a?(String) && !m["label"].empty? }
+  # The AI chat peek card: every idea becomes a ?q= link, so each must be a one-line sentence that reads well as a question.
+  [["first_title", bar["first_title"]], ["first_examples", bar["first_examples"]]].each do |key, value|
+    if key == "first_title" && !(value.is_a?(String) && !value.strip.empty?)
+      errors << "bar: first_title must be a one-line sentence"
+    elsif key == "first_examples" && !(value.is_a?(Array) && !value.empty?)
+      errors << "bar: first_examples must be a non-empty list of sentences"
+    elsif key == "first_examples"
+      value.each do |ex|
+        errors << "bar: every first_examples entry must be a one-line sentence" unless ex.is_a?(String) && !ex.strip.empty? && !ex.match?(/[\r\n]/)
+      end
+    end
+  end
 end
 
 if errors.empty?
