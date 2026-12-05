@@ -16,7 +16,9 @@
     groups.forEach((group) => {
       let inGroup = 0;
       group.querySelectorAll('[data-row]').forEach((row) => {
-        const inPhase = phase === 'lab' ? row.dataset.lab === '1' : row.dataset.lab !== '1';
+        // Browsing follows the switch; a search looks at everything, so typing "games" finds the lab item
+        // instead of an empty page that never mentions where it went.
+        const inPhase = words.length > 0 || (phase === 'lab' ? row.dataset.lab === '1' : row.dataset.lab !== '1');
         const match = inPhase && words.every((word) => row.dataset.text.includes(word));
         row.hidden = !match;
         if (match) inGroup += 1;
