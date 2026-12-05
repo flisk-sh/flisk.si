@@ -212,7 +212,7 @@ test('the site never redirects by browser language', () => {
 
 // The lab switch: the main list leaves out the early, niche and paused entries, and the Lab button shows only them.
 function filterDom(rows) {
-  const input = { value: '', addEventListener() {} };
+  const input = { value: '', addEventListener(_event, fn) { this.oninput = fn; } };
   const empty = { hidden: true, dataset: { all: 'all text', lab: 'lab text' }, textContent: '' };
   const group = { hidden: false, querySelectorAll: () => rows };
   const phases = ['all', 'lab'].map((phase) => ({
@@ -233,7 +233,7 @@ function filterDom(rows) {
     },
     location: { pathname: '/', search: '', hash: '', replace() {} },
   });
-  return { rows, empty, phases };
+  return { rows, empty, phases, input };
 }
 
 const row = (text, lab) => ({ hidden: false, dataset: lab ? { text, lab: '1' } : { text } });
@@ -254,4 +254,18 @@ test('the main list hides the lab rows, and the Lab button shows only them', () 
   phases[0].click();
   assert.deepEqual(rows.map((r) => r.hidden), [false, true]);
   assert.equal(empty.textContent, 'all text');
+});
+
+test('a search looks in the lab too, so a lab item is never silently missing', () => {
+  const rows = [row('github  public', false), row('games  play', true)];
+  const { input } = filterDom(rows);
+  assert.deepEqual(rows.map((r) => r.hidden), [false, true], 'the lab row is hidden while browsing');
+
+  input.value = 'games';
+  input.oninput();
+  assert.deepEqual(rows.map((r) => r.hidden), [true, false], 'searching finds the lab item anyway');
+
+  input.value = '';
+  input.oninput();
+  assert.deepEqual(rows.map((r) => r.hidden), [false, true], 'clearing the search goes back to browsing');
 });
