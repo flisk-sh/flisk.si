@@ -52,6 +52,7 @@
     "legal-pages": "block",
     "html-a11y-basics": "block",
     "repeat-fix": "report",
-    "crawl-trap": "report"
+    "crawl-trap": "report",
+    "agent-surface": "report"
   }
 }
