@@ -8,6 +8,9 @@ layout: null
   <url><loc>https://flisk.si/nl/</loc><lastmod>{{ site.time | date: '%Y-%m-%d' }}</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://flisk.si/"/><xhtml:link rel="alternate" hreflang="nl" href="https://flisk.si/nl/"/><xhtml:link rel="alternate" hreflang="de" href="https://flisk.si/de/"/><xhtml:link rel="alternate" hreflang="hi" href="https://flisk.si/hi/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://flisk.si/"/></url>
   <url><loc>https://flisk.si/de/</loc><lastmod>{{ site.time | date: '%Y-%m-%d' }}</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://flisk.si/"/><xhtml:link rel="alternate" hreflang="nl" href="https://flisk.si/nl/"/><xhtml:link rel="alternate" hreflang="de" href="https://flisk.si/de/"/><xhtml:link rel="alternate" hreflang="hi" href="https://flisk.si/hi/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://flisk.si/"/></url>
   <url><loc>https://flisk.si/hi/</loc><lastmod>{{ site.time | date: '%Y-%m-%d' }}</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://flisk.si/"/><xhtml:link rel="alternate" hreflang="nl" href="https://flisk.si/nl/"/><xhtml:link rel="alternate" hreflang="de" href="https://flisk.si/de/"/><xhtml:link rel="alternate" hreflang="hi" href="https://flisk.si/hi/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://flisk.si/"/></url>
+  <url><loc>https://flisk.si/about/</loc></url>
+  <url><loc>https://flisk.si/contact/</loc></url>
+  <url><loc>https://flisk.si/developers/</loc></url>
   <url><loc>https://flisk.si/privacy/</loc></url>
   <url><loc>https://flisk.si/terms/</loc></url>
   <url><loc>https://flisk.si/llms.txt</loc></url>

@@ -41,6 +41,8 @@ jobs:
         run: node --check _site/assets/bar.js
       - name: Check the free API key entry in the built bar
         run: ruby scripts/check_bar.rb
+      - name: Run the Node tests
+        run: node --test scripts/*.test.mjs
       - name: Check llms.txt and the Markdown home pages list every catalog item
         run: |
           n=$(grep -c '^        url: ' _data/catalog.yml)

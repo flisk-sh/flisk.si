@@ -24,6 +24,16 @@ Every page on flisk.si is also available as Markdown: `{{ site.url }}/index.md` 
 - [{{ pg.title }}]({{ pg.url }}){% if pg.text != "" %}: {{ pg.text }}{% endif %}
 {% endfor -%}
 {% endfor %}
+## When to use Flisk
+
+Use this page when you need to:
+
+- **Find and use the right Flisk tool or MCP server.** Match the job to a product in the catalog above, then open that product's own `/llms.txt` for its tools, pages and install steps.
+- **Get an agent integrated with Flisk products.** Build Me an App, Pages, Citable and README Score publish an MCP server; see https://flisk.sh/mcp/ for the full list and install steps. Each product's own `/llms.txt`, when it has one, lists its pages.
+- **Check what the org ships.** The catalog above is the source of truth: each entry has a name, a URL and one sentence on what it does.
+
+How to navigate: start with the catalog on this page; follow a product's `/llms.txt` for its own pages; read the [OpenAPI spec](https://flisk.si/openapi.json) for the public API; use the [developer portal](https://flisk.si/developers/) for keys, the quickstart, the sandbox and support.
+
 ## This site
 
 - [Home as Markdown]({{ site.url }}/index.md): every product on one page
@@ -31,4 +41,6 @@ Every page on flisk.si is also available as Markdown: `{{ site.url }}/index.md` 
 - [German]({{ site.url }}/de/index.md): the same page in German
 - [Hindi]({{ site.url }}/hi/index.md): the same page in Hindi
 - [Sitemap]({{ site.url }}/sitemap.xml): every page, with language links
+- [OpenAPI spec]({{ site.url }}/openapi.json): the public API contract
+- [Developer portal]({{ site.url }}/developers/): API, OpenAPI, MCP servers and keys
 - [Source](https://github.com/flisk-sh/flisk.si): edit the catalog in `_data/catalog.yml`

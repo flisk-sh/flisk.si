@@ -1,0 +1,58 @@
+// flisk.si edge Worker.
+//
+// GitHub Pages serves flisk.si; this Worker sits in front of it and proxies
+// the origin with fetch(request). It adds:
+//   1. an `Accept: text/markdown` view of the home page, served from /index.md;
+//   2. Markdown 404s for requests that prefer Markdown;
+//   3. structured JSON 404s for unknown or missing /api/* routes;
+//   4. `Vary: Accept` on every response.
+// Every other request and every existing header passes through untouched.
+
+import {
+  KNOWN_API_ROUTES,
+  prefersMarkdown,
+  withVary,
+  markdownFrom,
+  markdownNotFound,
+  jsonNotFound,
+} from './negotiate.js';
+
+export default {
+  async fetch(request) {
+    const url = new URL(request.url);
+    const wantsMarkdown = prefersMarkdown(request.headers.get('accept'));
+
+    // An /api/ path that is not one of the published static endpoints cannot
+    // exist, so answer without bothering the origin.
+    if (url.pathname.startsWith('/api/') && !KNOWN_API_ROUTES.has(url.pathname)) {
+      return withVary(jsonNotFound(url.pathname, url.host));
+    }
+
+    const origin = await globalThis.fetch(request);
+
+    if (origin.status === 404) {
+      // A published API route that the origin is missing still gets the
+      // structured JSON error, not an HTML or Markdown page.
+      if (url.pathname.startsWith('/api/')) {
+        return withVary(jsonNotFound(url.pathname, url.host, origin));
+      }
+      if (wantsMarkdown) {
+        return withVary(markdownNotFound(url.host, origin));
+      }
+      return withVary(origin);
+    }
+
+    // The Markdown home page: fetch /index.md from the same origin, keep the
+    // origin page's status and headers, swap in the Markdown body.
+    if (wantsMarkdown && url.pathname === '/') {
+      const markdown = await globalThis.fetch(new URL('/index.md', request.url), {
+        headers: request.headers,
+      });
+      if (markdown.ok) {
+        return withVary(markdownFrom(markdown, origin));
+      }
+    }
+
+    return withVary(origin);
+  },
+};

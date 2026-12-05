@@ -1,0 +1,14 @@
+# The Worker that fronts flisk.si on GitHub Pages: content negotiation for
+# Markdown, structured 404s, and Vary: Accept. See src/index.js.
+name = "flisk-si-edge"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+workers_dev = false
+
+[[routes]]
+pattern = "flisk.si/*"
+zone_name = "flisk.si"
+
+[[routes]]
+pattern = "www.flisk.si/*"
+zone_name = "flisk.si"
