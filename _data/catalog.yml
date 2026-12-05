@@ -10,6 +10,8 @@ bar:
   first: Chat
   first_label: AI chat
   # The card that opens when the pointer rests on the flagship pill: a heading, a few things to ask for, and a link. English; the bar falls back to it.
+  # Each example is a link that opens the flagship with that sentence typed in the composer (?q=...), never sent; it shows only when the
+  # flagship is Chat (the one product that reads ?q=) and is left out on Chat itself.
   first_title: Ask in plain words. Flisk builds it.
   first_examples:
     - A website for my bakery, live in a minute

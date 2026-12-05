@@ -29,6 +29,13 @@ check.(src.include?('nav.tightest .first { display: none; }'), 'the tightest bar
 %w[nl de hi].each do |lang|
   check.(src.match?(/^\s*#{lang}: \{.*?'Get a free API key': '[^']+'/m), "the #{lang} bar words must translate 'Get a free API key'")
 end
+# The AI chat peek card: each idea is a link that opens chat with the question typed (?q=), built with the URL API and
+# wrapped in the same tracking and look carry as every other bar link. Plain text lines silently drop the feature.
+check.(src.include?("u.searchParams.set('q', text)"), 'peek ideas must set q with the URL API, never by string concatenation')
+check.(src.include?('carry(tracked(peekAsk('), 'peek idea links must go through carry(tracked(...))')
+check.(src.include?('!isHere(firstUrl) ? `<div class="peek"'), 'the peek card must be left out on the flagship itself')
+check.(!src.include?('`<li>${esc(t(x))}</li>`'), 'peek ideas must be links, not inert list items')
+check.(src.include?('.peek li a { display: flex;'), 'the peek link must own the pill styling so the whole row is clickable')
 
 if errors.empty?
   puts "ok: free key entry in #{path}"
