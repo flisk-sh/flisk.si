@@ -89,6 +89,12 @@ h1 {
 
 .hero-sub { max-width: 40rem; margin: 0 0 2.25rem; color: var(--muted); font-size: clamp(1.05rem, 1.5vw, 1.3rem); }
 
+.start { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; width: min(40rem, 100%); margin-bottom: 1.5rem; }
+.start p { grid-column: 1 / -1; margin: 0; color: var(--faint); font: 500 0.8rem var(--mono); }
+.start a { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-width: 0; padding: 0.6rem 0.4rem; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 0.6rem; background: var(--raised); color: #fff; font-size: 0.9375rem; font-weight: 700; text-decoration: none; }
+.start a:hover { border-color: var(--mint); }
+.start img { flex: none; border-radius: 0.45rem; }
+
 .filter {
   display: flex;
   align-items: center;
@@ -198,6 +204,9 @@ h1 {
 }
 
 @media (max-width: 640px) {
+  /* Less air above the title and under the subtitle, so the start row is on the first screen. */
+  .hero { padding-top: 2rem; }
+  .hero-sub { margin-bottom: 1.25rem; }
   .top-links a:nth-child(-n + 2) { display: none; }
   .links { grid-template-columns: minmax(0, 1fr); }
   .filter-label, .filter kbd { display: none; }

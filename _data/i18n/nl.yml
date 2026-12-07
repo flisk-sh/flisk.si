@@ -17,6 +17,7 @@ ui:
   nav_docs: Documentatie
   hero_before: Alles wat
   hero_after: bouwt.
+  start_here: Begin hier
   filter_label: "Filter %d links"
   filter_placeholder: Probeer pages, mcp, sjabloon of vue
   show_all: "Alles"
@@ -45,7 +46,7 @@ sections:
   examples: {title: Voorbeelden, text: Complete systemen die je kunt klonen en lokaal kunt starten.}
   install: {title: Installeren en extra's, text: "Manieren om de CLI te krijgen en kleine dingen die we onderweg maakten."}
 items:
-  "https://chat.flisk.si": Vraag om een website, een video of een antwoord. Log gratis in met GitHub.
+  "https://chat.flisk.si": Vraag om een website, een video of een antwoord. Gratis, zonder aanmelden; inloggen met GitHub is optioneel.
   "https://flisk.sh": Draai je hele app op je laptop met één commando. Je AI kan hem starten, controleren en repareren.
   "https://os.flisk.si": Je projecten, codeeragents en Flisk-apps in één lokaal venster.
   "https://run-my-agents.flisk.si/": Claude Code, eenvoudiger. Geen server, geen sleutels.
