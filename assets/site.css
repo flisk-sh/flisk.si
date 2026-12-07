@@ -93,6 +93,9 @@ h1 {
 .start p { grid-column: 1 / -1; margin: 0; color: var(--faint); font: 500 0.8rem var(--mono); }
 .start a { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-width: 0; padding: 0.6rem 0.4rem; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 0.6rem; background: var(--raised); color: #fff; font-size: 0.9375rem; font-weight: 700; text-decoration: none; }
 .start a:hover { border-color: var(--mint); }
+/* Chat, the first one, is the primary button. */
+.start a:first-of-type { border-color: var(--green); background: var(--green); color: var(--void); }
+.start a:first-of-type:hover { border-color: var(--mint); background: var(--mint); }
 .start img { flex: none; border-radius: 0.45rem; }
 
 .filter {
