@@ -204,6 +204,19 @@ test('the header picker never wraps or shrinks, so it cannot push the other head
   assert.match(css, /\.top-links \{ white-space: nowrap; \}/);
 });
 
+// The stylesheet is cached for four hours and the HTML for ten minutes, so an unversioned URL pairs new markup with old styles.
+test('every page loads the stylesheet with the build version', () => {
+  const legal = readFileSync(new URL('../_layouts/legal.html', import.meta.url), 'utf8');
+  for (const source of [home, legal]) {
+    assert.ok(source.includes(`href="/assets/site.css?v={{ site.time | date: '%s' }}"`));
+  }
+});
+
+test('Chat, the first link of the start row, is the filled primary button', () => {
+  assert.match(home, /assign starters = "Chat,/);
+  assert.match(css, /\.start a:first-of-type \{[^}]*background: var\(--green\);[^}]*color: var\(--void\);/);
+});
+
 test('the site never redirects by browser language', () => {
   for (const source of [site, home, picker]) {
     assert.doesNotMatch(source, /navigator\.language|Accept-Language/);
