@@ -63,7 +63,7 @@ sections:
       - name: Chat
         url: https://chat.flisk.si
         icon: chat
-        text: Ask for a website, a video or an answer. Sign in with GitHub, free.
+        text: Ask for a website, a video or an answer. Free, no sign-up; GitHub sign-in is optional.
         status: active
         added: 2026-11-13
 

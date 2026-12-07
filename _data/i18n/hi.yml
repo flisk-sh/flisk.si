@@ -17,6 +17,7 @@ ui:
   nav_docs: दस्तावेज़
   hero_before: वह सब कुछ जो
   hero_after: बनाता है।
+  start_here: यहाँ से शुरू करें
   filter_label: "%d लिंक फ़िल्टर करें"
   filter_placeholder: pages, mcp, template या vue आज़माएँ
   show_all: "सभी"
@@ -45,7 +46,7 @@ sections:
   examples: {title: उदाहरण, text: पूरे सिस्टम जिन्हें आप क्लोन करके लोकल पर चला सकते हैं।}
   install: {title: इंस्टॉल और अतिरिक्त, text: "CLI पाने के तरीके और रास्ते में बनी छोटी चीज़ें।"}
 items:
-  "https://chat.flisk.si": किसी वेबसाइट, वीडियो या जवाब के बारे में पूछें। GitHub से साइन इन करें, मुफ़्त।
+  "https://chat.flisk.si": किसी वेबसाइट, वीडियो या जवाब के बारे में पूछें। मुफ़्त, साइन-अप की ज़रूरत नहीं; GitHub से साइन इन करना वैकल्पिक है।
   "https://flisk.sh": अपना पूरा ऐप लैपटॉप पर एक कमांड से चलाएँ। आपका AI उसे शुरू, जाँच और ठीक कर सकता है।
   "https://os.flisk.si": आपके प्रोजेक्ट, कोडिंग एजेंट और Flisk ऐप, एक लोकल विंडो में।
   "https://run-my-agents.flisk.si/": Claude Code, आसान बनाकर। न सर्वर, न कुंजियाँ।

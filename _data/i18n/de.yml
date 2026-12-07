@@ -17,6 +17,7 @@ ui:
   nav_docs: Dokumentation
   hero_before: Alles, was
   hero_after: baut.
+  start_here: Hier starten
   filter_label: "%d Links filtern"
   filter_placeholder: Probier pages, mcp, template oder vue
   show_all: "Alle"
@@ -45,7 +46,7 @@ sections:
   examples: {title: Beispiele, text: Ganze Systeme, die du klonen und lokal starten kannst.}
   install: {title: Installation und Extras, text: "Wege, die CLI zu bekommen, und kleine Dinge, die nebenbei entstanden sind."}
 items:
-  "https://chat.flisk.si": Frag nach einer Website, einem Video oder einer Antwort. Kostenlos mit GitHub anmelden.
+  "https://chat.flisk.si": Frag nach einer Website, einem Video oder einer Antwort. Kostenlos, ohne Registrierung; die GitHub-Anmeldung ist optional.
   "https://flisk.sh": Führe deine ganze App mit einem Befehl auf dem Laptop aus. Deine KI kann sie starten, prüfen und reparieren.
   "https://os.flisk.si": Deine Projekte, Coding-Agenten und Flisk-Apps in einem lokalen Fenster.
   "https://run-my-agents.flisk.si/": Claude Code, vereinfacht. Kein Server, keine Schlüssel.

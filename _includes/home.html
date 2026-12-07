@@ -132,6 +132,14 @@
       <h1>{{ ui.hero_before }} <span class="accent">Flisk</span> {{ ui.hero_after }}</h1>
       {%- endif %}
       <p class="hero-sub">{{ page_desc }}</p>
+      {%- comment -%} Three products to try, high enough to show on the first phone screen. Url and icon come from the catalog. {%- endcomment %}
+      <nav class="start" aria-labelledby="start-here">
+        <p id="start-here">{{ ui.start_here | default: "Start here" }}</p>
+        {%- assign starters = "Chat,Pages,Citable" | split: "," %}
+        {%- for name in starters %}{% for section in sections %}{% for item in section.items %}{% if item.name == name %}
+        <a href="{{ item.url }}"><img src="/assets/icons/{{ item.icon }}.svg" width="28" height="28" alt="" />{{ item.name }}</a>
+        {%- endif %}{% endfor %}{% endfor %}{% endfor %}
+      </nav>
       <label class="filter">
         <span class="filter-label">{% if ui %}{{ ui.filter_label | replace: "%d", allcount }}{% else %}Filter {{ allcount }} links{% endif %}</span>
         <input type="search" id="filter" placeholder="{{ ui.filter_placeholder | default: 'Try pages, mcp, template or vue' }}" autocomplete="off" spellcheck="false" />
