@@ -595,7 +595,7 @@
   if (mapFlag === '1' && window.innerWidth >= 760) {
     const ms = document.createElement('script');
     ms.src = `${HOME}/assets/bar-map.js`;
-    ms.onload = () => { if (window.fliskBarMap) window.fliskBarMap(root.getElementById('mall'), { home: HOME, carry }); };
+    ms.onload = () => { if (window.fliskBarMap) window.fliskBarMap(root.getElementById('mall') || root.getElementById('msw'), { home: HOME, carry }); };
     document.head.appendChild(ms);
   }
   const nav = root.querySelector('nav');
