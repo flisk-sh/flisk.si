@@ -594,7 +594,7 @@
   } else mapFlag = (document.cookie.match(/(?:^|;\s*)flisk_map=(1)/) || [])[1] || '';
   if (mapFlag === '1' && window.innerWidth >= 760) {
     const ms = document.createElement('script');
-    ms.src = `${HOME}/assets/bar-map.js`;
+    ms.src = `${HOME}/assets/bar-map.js?v={{ site.time | date: '%s' }}`; // a new build gets a new URL, so the CDN cache never serves an old map
     ms.onload = () => { if (window.fliskBarMap) window.fliskBarMap(root.getElementById('mall') || root.getElementById('msw'), { home: HOME, carry }); };
     document.head.appendChild(ms);
   }
