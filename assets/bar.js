@@ -585,6 +585,19 @@
   window.addEventListener('resize', () => wide.forEach((p) => { if (!p.hidden) fitPanel(p); }));
   document.addEventListener('click', (e) => { if (!e.composedPath().includes(host)) close(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  // Behind a flag while we test it: the Products menu shows the product map. ?flisk_map=1 turns it on and remembers it, ?flisk_map=0 turns it off.
+  // Off by default; the map script loads only when the flag is on and the window is wide enough for it.
+  const MAPKEY = 'flisk_map';
+  let mapFlag = new URLSearchParams(location.search).get(MAPKEY);
+  if (mapFlag === '1' || mapFlag === '0') {
+    try { document.cookie = `${MAPKEY}=${mapFlag}; Path=/; Max-Age=${mapFlag === '1' ? 31536000 : 0}; SameSite=Lax${onFlisk ? '; Domain=.flisk.si' : ''}${location.protocol === 'https:' ? '; Secure' : ''}`; } catch (e) { /* cookies blocked: the link parameter still works for this page */ }
+  } else mapFlag = (document.cookie.match(/(?:^|;\s*)flisk_map=(1)/) || [])[1] || '';
+  if (mapFlag === '1' && window.innerWidth >= 760) {
+    const ms = document.createElement('script');
+    ms.src = `${HOME}/assets/bar-map.js`;
+    ms.onload = () => { if (window.fliskBarMap) window.fliskBarMap(root.getElementById('mall'), { home: HOME, carry }); };
+    document.head.appendChild(ms);
+  }
   const nav = root.querySelector('nav');
   // Switch to the compact bar when the full one would run past the right edge. Measures the bar's own items
   // (open menu panels are absolute, so they do not count), and again on resize and once the fonts load.
