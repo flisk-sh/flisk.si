@@ -5,7 +5,9 @@
 //   1. an `Accept: text/markdown` view of the home page, served from /index.md;
 //   2. Markdown 404s for requests that prefer Markdown;
 //   3. structured JSON 404s for unknown or missing /api/* routes;
-//   4. `Vary: Accept` on every response.
+//   4. `Vary: Accept` on every response;
+//   5. a 5-minute browser cache for /assets/bar.js, which every Flisk site
+//      loads from one fixed URL, so a fix reaches browsers in minutes, not 4 hours.
 // Every other request and every existing header passes through untouched.
 
 import {
@@ -52,6 +54,12 @@ export default {
       if (markdown.ok) {
         return withVary(markdownFrom(markdown, origin));
       }
+    }
+
+    if (url.pathname === '/assets/bar.js' && origin.ok) {
+      const res = new Response(origin.body, origin);
+      res.headers.set('Cache-Control', 'public, max-age=300');
+      return withVary(res);
     }
 
     return withVary(origin);
