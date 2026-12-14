@@ -85,7 +85,7 @@ items:
   "https://citable.flisk.si/mcp": जाँचता है कि AI खोज किसी वेबसाइट को ढूँढ, पढ़ और उसका हवाला दे सकती है या नहीं।
   "https://readme.flisk.si/mcp": README को स्कोर करता है और हर कमी का सुधार बताता है।
   "https://helpdock.flisk.si/mcp": 1 दिसंबर तक रुका हुआ। Flisk के दस्तावेज़ खोजता है और स्रोतों के साथ जवाब देता है।
-  "https://github.com/flisk-sh/flisk/tree/main/plugins/flisk-claude": Flisk को सीधे Claude Code में इस्तेमाल करें।
+  "https://github.com/flisk-sh/flisk-cli/tree/main/plugins/flisk-claude": Flisk को सीधे Claude Code में इस्तेमाल करें।
   "https://github.com/flisk-sh/pages/tree/main/plugins/put-my-page-online": एक स्किल से Claude के अंदर से पेज प्रकाशित करें।
   "https://github.com/flisk-sh/citable/tree/main/plugins/ai-search-checker": Claude के अंदर से जाँचें कि कोई वेबसाइट AI खोज में मिल सकती है या नहीं।
   "https://github.com/flisk-sh/readme-score/tree/main/plugins/readme-checker": Claude के अंदर से README बेहतर करें।

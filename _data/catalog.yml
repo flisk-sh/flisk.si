@@ -338,7 +338,7 @@ sections:
         status: experimental
         added: 2026-11-10
       - name: Flisk CLI plugin
-        url: https://github.com/flisk-sh/flisk/tree/main/plugins/flisk-claude
+        url: https://github.com/flisk-sh/flisk-cli/tree/main/plugins/flisk-claude
         icon: flisk-cli
         text: Use Flisk from inside Claude Code.
         status: active

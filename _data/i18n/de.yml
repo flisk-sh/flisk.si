@@ -85,7 +85,7 @@ items:
   "https://citable.flisk.si/mcp": Prüft, ob die KI-Suche eine Website finden, lesen und zitieren kann.
   "https://readme.flisk.si/mcp": Bewertet ein README und nennt für jeden Fehler eine Korrektur.
   "https://helpdock.flisk.si/mcp": Pausiert bis zum 1. Dezember. Durchsucht die Flisk-Doku und antwortet mit Quellen.
-  "https://github.com/flisk-sh/flisk/tree/main/plugins/flisk-claude": Nutze Flisk direkt in Claude Code.
+  "https://github.com/flisk-sh/flisk-cli/tree/main/plugins/flisk-claude": Nutze Flisk direkt in Claude Code.
   "https://github.com/flisk-sh/pages/tree/main/plugins/put-my-page-online": Veröffentliche eine Seite aus Claude heraus mit einem Skill.
   "https://github.com/flisk-sh/citable/tree/main/plugins/ai-search-checker": Prüfe aus Claude heraus, ob eine Website für die KI-Suche auffindbar ist.
   "https://github.com/flisk-sh/readme-score/tree/main/plugins/readme-checker": Verbessere ein README aus Claude heraus.
