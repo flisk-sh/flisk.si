@@ -91,7 +91,7 @@ items:
   "https://citable.flisk.si/mcp": Controleert of AI-zoekmachines een site kunnen vinden, lezen en citeren.
   "https://readme.flisk.si/mcp": Beoordeelt een README en noemt een oplossing voor elke misser.
   "https://helpdock.flisk.si/mcp": Gepauzeerd tot 1 december. Doorzoekt de Flisk-documentatie en antwoordt met bronnen.
-  "https://github.com/flisk-sh/flisk/tree/main/plugins/flisk-claude": Gebruik Flisk vanuit Claude Code.
+  "https://github.com/flisk-sh/flisk-cli/tree/main/plugins/flisk-claude": Gebruik Flisk vanuit Claude Code.
   "https://github.com/flisk-sh/pages/tree/main/plugins/put-my-page-online": Publiceer een pagina vanuit Claude met één skill.
   "https://github.com/flisk-sh/citable/tree/main/plugins/ai-search-checker": Controleer vanuit Claude of een site vindbaar is voor AI-zoekmachines.
   "https://github.com/flisk-sh/readme-score/tree/main/plugins/readme-checker": Verbeter een README vanuit Claude.
