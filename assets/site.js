@@ -2,6 +2,7 @@
 (function () {
   const input = document.getElementById('filter');
   const empty = document.getElementById('empty');
+  const found = document.getElementById('found');
   const groups = Array.from(document.querySelectorAll('[data-group]'));
   const phases = Array.from(document.querySelectorAll('[data-phase]'));
   const jumps = Array.from(document.querySelectorAll('[data-jump]'));
@@ -38,11 +39,14 @@
     empty.hidden = shown > 0;
     if (empty.dataset[phase]) empty.textContent = empty.dataset[phase];
     phases.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.phase === phase)));
+    return shown;
   }
 
   // A shorter list can leave a reader below its first result, looking at the footer: go back to the top of the list.
   function update() {
-    apply();
+    const shown = apply();
+    // Tell a screen reader what the list shows now.
+    if (found && found.dataset.label) found.textContent = shown ? `${found.dataset.label}: ${shown}` : empty.textContent;
     const list = empty.parentElement;
     if (list && list.getBoundingClientRect().top < 0) list.scrollIntoView({ behavior: 'instant', block: 'start' });
   }
@@ -53,7 +57,9 @@
   }));
   input.addEventListener('input', update);
   document.addEventListener('keydown', (event) => {
-    if (event.key === '/' && document.activeElement !== input) {
+    // Ctrl+/ and Cmd+/ belong to the browser and its extensions. AltGr, which some keyboards need for "/", sets Ctrl and Alt.
+    const shortcut = event.metaKey || (event.ctrlKey && !event.altKey);
+    if (event.key === '/' && !shortcut && document.activeElement !== input) {
       event.preventDefault();
       input.focus();
     } else if (event.key === 'Escape' && document.activeElement === input) {

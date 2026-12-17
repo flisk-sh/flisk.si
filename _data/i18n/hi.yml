@@ -25,7 +25,8 @@ ui:
   shot_chat: "Flisk Chat में लिखा हुआ अनुरोध: मेरी बेकरी की वेबसाइट, खुलने के समय के साथ"
   start_here: यहाँ से शुरू करें
   filter_label: "%d लिंक फ़िल्टर करें"
-  filter_placeholder: pages, mcp, template या vue आज़माएँ
+  filter_placeholder: "जैसे pages, mcp या vue"
+  found: "दिखाए गए लिंक"
   show_all: "सभी"
   show_lab: "लैब"
   phases_label: "सभी लिंक दिखाएँ या सिर्फ़ लैब"

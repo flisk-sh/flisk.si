@@ -330,3 +330,51 @@ test('filtering from below the top of the list goes back to its first result', (
   above.input.oninput();
   assert.equal(above.scrolls.length, 0, 'the page stays still while the list top is on screen');
 });
+
+// The filter with its status line, and the page's one key handler.
+function keysDom() {
+  let onKey;
+  const input = { value: '', focused: 0, focus() { this.focused += 1; }, addEventListener(_event, fn) { this.oninput = fn; } };
+  const empty = { hidden: true, dataset: {}, textContent: 'Nothing matches.' };
+  const found = { dataset: { label: 'Links shown' }, textContent: '' };
+  const rows = [row('chat  ask', false), row('pages  publish', false)];
+  runInNewContext(site, {
+    document: {
+      getElementById: (id) => ({ filter: input, empty, found })[id],
+      querySelectorAll: (selector) => (selector === '[data-group]' ? [{ id: 'all', hidden: false, querySelectorAll: () => rows }] : []),
+      addEventListener(event, fn) { if (event === 'keydown') onKey = fn; },
+      activeElement: null,
+      cookie: '',
+      documentElement: { lang: 'en' },
+    },
+    location: { pathname: '/', search: '', hash: '', replace() {} },
+  });
+  const press = (keys) => onKey({ key: '/', ctrlKey: false, metaKey: false, altKey: false, preventDefault() {}, ...keys });
+  return { input, found, press };
+}
+
+test('"/" goes to the filter, a shortcut with Ctrl or Cmd does not', () => {
+  const { input, press } = keysDom();
+  press({ ctrlKey: true });
+  press({ metaKey: true });
+  assert.equal(input.focused, 0);
+  press({});
+  press({ ctrlKey: true, altKey: true }); // AltGr
+  assert.equal(input.focused, 2);
+});
+
+test('a screen reader is told what the filter found, and nothing on load', () => {
+  const { input, found } = keysDom();
+  assert.equal(found.textContent, '');
+  input.value = 'pages';
+  input.oninput();
+  assert.equal(found.textContent, 'Links shown: 1');
+  input.value = 'zzz';
+  input.oninput();
+  assert.equal(found.textContent, 'Nothing matches.');
+});
+
+test('the focused skip link is drawn above the shared bar', () => {
+  const z = Number(css.match(/\.skip:focus \{[^}]*z-index: (\d+)/)[1]);
+  assert.ok(z > 2147483000, `the bar is at 2147483000, the link at ${z}`);
+});

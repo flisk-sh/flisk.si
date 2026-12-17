@@ -41,7 +41,9 @@ img, picture { display: block; max-width: 100%; }
 [hidden] { display: none !important; }
 
 .skip { position: absolute; left: -999rem; }
-.skip:focus { left: 1rem; top: 1rem; z-index: 20; padding: 0.7rem 1.1rem; border-radius: 99px; background: var(--ink); color: #fff; }
+/* Read out by screen readers, not shown. */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 2147483100; padding: 0.7rem 1.1rem; border-radius: 99px; background: var(--ink); color: #fff; }
 
 .top,
 main > section,

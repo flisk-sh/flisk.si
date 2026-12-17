@@ -10,7 +10,7 @@ require "date"
 
 root = File.expand_path("..", __dir__)
 LANGS = %w[nl de hi].freeze
-UI_KEYS = %w[skip home_label nav_label nav_cli nav_docs hero_before hero_after hero_title hero_title_end hero_sub open_chat see_all shot_chat start_here filter_label filter_placeholder sections_label empty foot_text foot_edit language].freeze
+UI_KEYS = %w[skip home_label nav_label nav_cli nav_docs hero_before hero_after hero_title hero_title_end hero_sub open_chat see_all shot_chat start_here filter_label filter_placeholder found sections_label empty foot_text foot_edit language].freeze
 errors = []
 
 catalog = YAML.safe_load(File.read(File.join(root, "_data/catalog.yml")), permitted_classes: [Date]) # `added:` is a date

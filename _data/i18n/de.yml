@@ -25,7 +25,8 @@ ui:
   shot_chat: "Flisk Chat mit einer getippten Bitte: eine Website für meine Bäckerei, mit Öffnungszeiten"
   start_here: Hier starten
   filter_label: "%d Links filtern"
-  filter_placeholder: Probier pages, mcp, template oder vue
+  filter_placeholder: "z. B. pages, mcp oder vue"
+  found: "Angezeigte Links"
   show_all: "Alle"
   show_lab: "Lab"
   phases_label: "Alle Links zeigen oder nur das Lab"
