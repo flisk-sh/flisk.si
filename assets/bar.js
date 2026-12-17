@@ -594,7 +594,11 @@
   };
   fit();
   if (window.ResizeObserver) new ResizeObserver(fit).observe(host); else window.addEventListener('resize', fit);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  if (document.fonts) {
+    if (document.fonts.ready) document.fonts.ready.then(fit);
+    if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fit); // a font that arrives later widens the words
+  }
+  window.addEventListener('load', fit);
   const set = (k, v) => nav.style.setProperty(`--${k}`, v);
   // Colour helpers for paint(): parse #hex, rgb()/rgba() or any other CSS colour, lay a colour over a background, and
   // measure WCAG contrast.
@@ -623,8 +627,12 @@
   // that paints no colour at all but writes in light text (a gradient or an image behind it) counts as dark.
   const pageColour = () => {
     const layers = [document.documentElement, document.body].map((el) => el && rgb(getComputedStyle(el).backgroundColor)).filter((c) => c && c[3] > 0);
-    if (!layers.length && document.body && lum(rgb(getComputedStyle(document.body).color).slice(0, 3)) > 0.4) return [10, 10, 14];
-    return layers.reduce((under, c) => over(c, under), [255, 255, 255]);
+    // With no colour of its own, the page shows the browser's canvas: white, or near-black for a dark color-scheme.
+    let under = [255, 255, 255];
+    if (!layers.length && document.body && lum(rgb(getComputedStyle(document.body).color).slice(0, 3)) > 0.4) {
+      under = /dark/.test(getComputedStyle(document.documentElement).colorScheme) ? [18, 18, 18] : [10, 10, 14];
+    }
+    return layers.reduce((u, c) => over(c, u), under);
   };
   const paint = () => {
     if (OPT.accent) nav.style.setProperty('--pa', OPT.accent);

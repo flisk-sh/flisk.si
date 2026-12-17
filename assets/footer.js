@@ -88,7 +88,10 @@
   const lum = (c) => { const [r, g, b] = c.slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
   const paint = () => {
     const layers = [document.documentElement, document.body].map((n) => rgb(getComputedStyle(n).backgroundColor)).filter((c) => c[3] > 0);
-    const bg = !layers.length && lum(rgb(getComputedStyle(document.body).color)) > 0.4 ? [10, 10, 14] : layers.reduce((under, c) => over(c, under), [255, 255, 255]);
+    // With no colour of its own, the page shows the browser's canvas: white, or near-black for a dark color-scheme.
+    let under = [255, 255, 255];
+    if (!layers.length && lum(rgb(getComputedStyle(document.body).color)) > 0.4) under = /dark/.test(getComputedStyle(document.documentElement).colorScheme) ? [18, 18, 18] : [10, 10, 14];
+    const bg = layers.reduce((u, c) => over(c, u), under);
     const dark = 1.05 / (lum(bg) + 0.05) > (lum(bg) + 0.05) / 0.05; // white text reads better here than black
     footer.style.setProperty('--bg', `rgb(${bg.join(', ')})`);
     footer.style.setProperty('--ink', dark ? '#ececf1' : '#16161a');
