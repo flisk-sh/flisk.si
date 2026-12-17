@@ -284,3 +284,49 @@ test('a search looks in the lab too, so a lab item is never silently missing', (
   input.oninput();
   assert.deepEqual(rows.map((r) => r.hidden), [false, true], 'clearing the search goes back to browsing');
 });
+
+// A tiny catalogue with two sections, their links in the side column and the list they sit in.
+function sectionDom({ listTop = 100 } = {}) {
+  const rows = { chat: [row('chat  ask', false)], play: [row('games  play', true)] };
+  const groups = Object.entries(rows).map(([id, list]) => ({ id, hidden: false, querySelectorAll: () => list }));
+  const jumps = Object.keys(rows).map((id) => {
+    const span = { textContent: '1' };
+    return { dataset: { jump: id }, hidden: false, span, querySelector: () => span };
+  });
+  const scrolls = [];
+  const parentElement = { getBoundingClientRect: () => ({ top: listTop }), scrollIntoView: (how) => scrolls.push(how) };
+  const input = { value: '', addEventListener(_event, fn) { this.oninput = fn; } };
+  const empty = { hidden: true, dataset: {}, textContent: '', parentElement };
+  runInNewContext(site, {
+    document: {
+      getElementById: (id) => (id === 'filter' ? input : empty),
+      querySelectorAll: (selector) => (selector === '[data-group]' ? groups : selector === '[data-jump]' ? jumps : []),
+      addEventListener() {},
+      cookie: '',
+      documentElement: { lang: 'en' },
+    },
+    location: { pathname: '/', search: '', hash: '', replace() {} },
+  });
+  return { input, jumps, scrolls };
+}
+
+test('a section with nothing to show has no link, and the counts follow the filter', () => {
+  const { input, jumps } = sectionDom();
+  assert.deepEqual(jumps.map((j) => [j.hidden, j.span.textContent]), [[false, '1'], [true, '0']], 'the lab-only section');
+  input.value = 'games';
+  input.oninput();
+  assert.deepEqual(jumps.map((j) => [j.hidden, j.span.textContent]), [[true, '0'], [false, '1']]);
+});
+
+test('filtering from below the top of the list goes back to its first result', () => {
+  const below = sectionDom({ listTop: -400 });
+  assert.equal(below.scrolls.length, 0, 'loading the page never scrolls');
+  below.input.value = 'chat';
+  below.input.oninput();
+  assert.equal(below.scrolls.length, 1);
+
+  const above = sectionDom({ listTop: 200 });
+  above.input.value = 'chat';
+  above.input.oninput();
+  assert.equal(above.scrolls.length, 0, 'the page stays still while the list top is on screen');
+});

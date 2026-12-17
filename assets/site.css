@@ -135,7 +135,9 @@ h1 span { display: inline-block; }
 .jump a:hover { background: var(--tint); }
 .jump a span { color: var(--soft); font-variant-numeric: tabular-nums; }
 
-.group + .group { margin-top: 3.5rem; }
+/* Only after a section that is on screen, so a filtered list starts level with the filter. */
+.group:not([hidden]) ~ .group { margin-top: 3.5rem; }
+.list { scroll-margin-top: 1rem; }
 .group-head { padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); }
 .group-head h3 { font-size: 1.5rem; font-weight: 620; line-height: 1.25; letter-spacing: -0.025em; }
 .group-head p { color: var(--soft); }
@@ -179,10 +181,13 @@ h1 span { display: inline-block; }
 .foot .legal-links a { margin-right: 1.25rem; }
 /* The privacy and terms pages: one readable column. */
 .legal { width: min(44rem, 100%); margin: 0 auto; padding: 3rem 1.25rem 4rem; line-height: 1.6; }
-.legal h1 { margin: 1rem 0 0.25rem; font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.1; }
+.legal h1 { margin: 1rem 0; font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.1; }
+.legal h1 + .updated { margin-top: -0.5rem; }
+/* The footer of a text page starts where its column does. */
+.legal + .foot { padding-inline: max(1.25rem, calc(50% - 20.75rem)); }
 .legal h2 { margin: 2rem 0 0.5rem; font-size: 1.25rem; letter-spacing: -0.02em; }
 .legal p { margin: 0 0 1rem; }
-.legal .updated { color: var(--soft); margin-top: 0; }
+.legal .updated { color: var(--soft); }
 .legal a { color: var(--green); }
 .legal ul { padding-left: 1.25rem; }
 .legal li { margin: 0.35rem 0; }
@@ -198,6 +203,8 @@ h1 span { display: inline-block; }
   .jump { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 0.5rem; }
   .jump a { font-size: 0.875rem; }
   .links { grid-template-columns: minmax(0, 1fr); }
+  /* While there are words in the filter, the results come straight under it, above the phone keyboard. */
+  .tools:has(input:not(:placeholder-shown)) .jump { display: none; }
 }
 
 @media (max-width: 640px) {
@@ -205,6 +212,28 @@ h1 span { display: inline-block; }
   .window { max-width: 24rem; }
   .top-links a:nth-child(-n + 2) { display: none; }
   .filter kbd { display: none; }
+}
+
+/* Small phones: the longest headline, the German one, stays two lines. */
+@media (max-width: 400px) {
+  h1 { font-size: 2.6rem; }
+}
+
+/* The narrowest phones: the header and the headline still fit. */
+@media (max-width: 374px) {
+  .top { gap: 0.5rem; padding-inline: 0.875rem; }
+  .top-links { gap: 0.6rem; font-size: 0.875rem; }
+  .brand { gap: 0.4rem; }
+  .lang-pill > summary { gap: 0.3rem; padding: 0 0.6rem; }
+  h1 { font-size: 2.375rem; }
+}
+
+/* A phone on its side: the button stays on the first screen. */
+@media (max-height: 500px) and (min-width: 641px) {
+  .hero { padding-top: 1.25rem; }
+  h1 { font-size: 3rem; }
+  .lede { margin-top: 0.75rem; }
+  .actions { margin-top: 1rem; }
 }
 
 /* Without JavaScript the filter and the switch cannot work, so they are not shown. Every link is on the page. */

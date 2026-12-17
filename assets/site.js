@@ -4,6 +4,7 @@
   const empty = document.getElementById('empty');
   const groups = Array.from(document.querySelectorAll('[data-group]'));
   const phases = Array.from(document.querySelectorAll('[data-phase]'));
+  const jumps = Array.from(document.querySelectorAll('[data-jump]'));
   if (!input) return;
 
   // 'all' is everything except the lab; 'lab' is only the early, niche and paused entries, so the main
@@ -13,6 +14,7 @@
   function apply() {
     const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
     let shown = 0;
+    const counts = {};
     groups.forEach((group) => {
       let inGroup = 0;
       group.querySelectorAll('[data-row]').forEach((row) => {
@@ -25,24 +27,38 @@
       });
       group.hidden = inGroup === 0;
       shown += inGroup;
+      counts[group.id] = inGroup;
+    });
+    // The section links say what the list shows now, and a section with nothing in it has no link.
+    jumps.forEach((link) => {
+      const count = counts[link.dataset.jump] || 0;
+      link.hidden = count === 0;
+      link.querySelector('span').textContent = String(count);
     });
     empty.hidden = shown > 0;
     if (empty.dataset[phase]) empty.textContent = empty.dataset[phase];
     phases.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.phase === phase)));
   }
 
+  // A shorter list can leave a reader below its first result, looking at the footer: go back to the top of the list.
+  function update() {
+    apply();
+    const list = empty.parentElement;
+    if (list && list.getBoundingClientRect().top < 0) list.scrollIntoView({ behavior: 'instant', block: 'start' });
+  }
+
   phases.forEach((button) => button.addEventListener('click', () => {
     phase = button.dataset.phase === 'lab' ? 'lab' : 'all';
-    apply();
+    update();
   }));
-  input.addEventListener('input', apply);
+  input.addEventListener('input', update);
   document.addEventListener('keydown', (event) => {
     if (event.key === '/' && document.activeElement !== input) {
       event.preventDefault();
       input.focus();
     } else if (event.key === 'Escape' && document.activeElement === input) {
       input.value = '';
-      apply();
+      update();
     }
   });
   apply();
