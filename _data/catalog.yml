@@ -25,7 +25,7 @@ bar:
     - label: Everyday
       items: [Search, Maps, Translate, Library]
     - label: Desk
-      items: [Studio, Pages, README Diagram, Build Me an App]
+      items: [Studio, Pages, README Diagram, Build Me an App, Flisk Control]
     - label: Play
       items: [Videos, Games]
     - label: Learn
@@ -252,6 +252,12 @@ sections:
         icon: build-me-an-app
         text: Say what you want. Get the parts and the commands to run it.
         status: active
+      - name: Flisk Control
+        url: https://control.flisk.si
+        icon: control
+        text: Free voice control for your Mac that clicks and types for you.
+        status: experimental
+        added: 2026-12-17
       - name: Flisk Inference
         url: https://inference.flisk.si
         icon: flisk-inference

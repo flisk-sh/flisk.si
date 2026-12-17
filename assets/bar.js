@@ -3,9 +3,10 @@
 /* The Flisk bar: one slim strip that every Flisk site can put at the top of its page, so moving between our sites feels
    like one site. Add it with one line:  <script src="https://flisk.si/assets/bar.js" defer></script>
    It sits in the page flow (it never covers content), keeps its styles to itself, and is built from the `bar:` block of
-   _data/catalog.yml: the flagship first, then a few menus, each item with its icon and one plain sentence.
-   The page it is on is marked as current.
-   A site can also show its own logo card in the bar, with a "from Flisk" line, its sibling products and tooltips:
+   _data/catalog.yml. It is quiet on purpose: the site's name, one menu with every Flisk product (with search and pins),
+   one link to the flagship, and the sponsor link. The page it is on is marked as current in the menu. The bar takes the
+   colour of the page it sits on, light or dark.
+   A site can name itself in the bar (data-icon, data-text for its title, data-accent for its mark in the menu):
    <script src="https://flisk.si/assets/bar.js" data-product="GEL" data-icon="gel" data-accent="#b49cff" data-text="One plain sentence about the site" defer></script> */
 /* A page can restyle every part of the bar except the sponsor button with flisk-bar::part(tone), for example
    flisk-bar::part(tone) { filter: grayscale(1) } for a colourless look that still keeps the button pink. */
@@ -124,66 +125,47 @@
     document.head.appendChild(f);
   }
   const root = host.attachShadow({ mode: 'open' });
-  // Product mode: the site's own logo card, its sibling products, and tooltips on the small controls.
+  // Product mode: the bar names the site it is on (data-product, data-icon, data-text); data-accent marks it in the menu.
   const PRODUCT = OPT.product || '';
-  const find = (name) => MENUS.flatMap(([, items]) => items).find(([n]) => n === name);
   const iconSrc = (i) => /^(https?:|\/|data:)/.test(i) ? i : `${HOME}/assets/icons/${i}.svg`;
-  const tip = (title, text) => ` data-tip="${esc(text ? title + '\n' + text : title)}"`;
-  // Siblings come from the catalog: the two nearest products in this product's own bar menu (matched by icon, then name).
-  // A product that is in no menu (the flagship, or one not listed yet) shows none; data-siblings is no longer read.
-  const neighbours = () => {
-    for (const [, items] of MENUS) {
-      const at = items.findIndex(([n, , i]) => (OPT.icon && i === OPT.icon) || n === PRODUCT);
-      if (at < 0) continue;
-      return items.map((it, k) => [Math.abs(k - at), k, it]).filter(([d]) => d > 0).sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 2).map(([, , it]) => it);
-    }
-    return null;
-  };
-  const siblings = !PRODUCT ? [] : (neighbours() || []);
-  const card = !PRODUCT ? '' : `<div class="card" part="tone">
-      <a class="pil" href="${esc(location.origin + '/')}" tabindex="-1" aria-hidden="true"><img class="pi" src="${esc(iconSrc(OPT.icon || 'flisk-cli'))}" alt="" width="40" height="40"></a>
-      <a class="pn"${tip(PRODUCT, OPT.text)} href="${esc(location.origin + '/')}">${esc(PRODUCT)}</a>
-      <a class="fl"${tip('All Flisk products', 'AI chat, everyday, desk, play, learn and build')} href="${esc(carry(HOME + '/'))}">from <img src="${HOME}/assets/icons/flisk-cli.svg" alt="" width="14" height="14"><strong translate="no">Flisk</strong></a></div>
-    <span class="sibs">${siblings.map(([n, u, i, t]) => `<a class="sib" part="tone"${tip(n, t)} href="${esc(carry(u))}"><img src="${HOME}/assets/icons/${esc(i)}.svg" alt="" width="26" height="26"><span class="sr">${esc(n)}</span></a>`).join('')}</span>`;
+  const chevron = '<svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>';
 
-  // In the wide panels each item also gets a pin button next to its link (a sibling, never nested inside the link).
-  // Labels next to a name: "New" for a recently added tool, and its GEL phase when experimental or archived.
+  // Labels next to a name: "New" for a recently added tool, and its GEL phase.
   const TAG = { new: 'New', production: 'Production', active: 'Active', experimental: 'Experimental', archived: 'Archived' };
   const tagsOf = (tags) => String(tags || '').split(' ').filter((k) => TAG[k]).map((k) => `<i class="tag ${k}">${esc(t(TAG[k]))}</i>`).join('');
-  const panel = (items, pins) => items.map(([name, url, icon, text, tags]) => {
-    const link = `<a class="item" href="${esc(carry(url))}"${isHere(url) ? ' aria-current="page"' : ''}>
-       <img src="${HOME}/assets/icons/${esc(icon)}.svg" alt="" width="28" height="28">
-       <span><b>${esc(name)}${tagsOf(tags)}</b><small>${esc(text)}</small></span></a>`;
-    return pins ? `<div class="it" data-icon="${esc(icon)}">${link}<button class="pin" type="button" aria-pressed="false" data-name="${esc(name)}" aria-label="${esc(t('Pin'))} ${esc(name)}">☆</button></div>` : link;
+  // One product in the menu. The pin button sits next to the link (a sibling, never nested inside it).
+  const entry = ([name, url, icon, text, tags]) => `<div class="it" data-icon="${esc(icon)}"><a class="item" href="${esc(carry(url))}"${isHere(url) ? ' aria-current="page"' : ''}>
+       <img src="${HOME}/assets/icons/${esc(icon)}.svg" alt="" width="20" height="20">
+       <span><b>${esc(name)}${tagsOf(tags)}</b><small>${esc(text)}</small></span></a><button class="pin" type="button" aria-pressed="false" data-name="${esc(name)}" aria-label="${esc(t('Pin'))} ${esc(name)}">☆</button></div>`;
+  const column = ([label, items, group]) => `<div class="grp"${group ? ' data-sub' : ''}><p>${esc(t(label))}</p>${items.map(entry).join('')}</div>`;
+  // Menus with no group are the first row. Menus that share a group (Build) follow under one heading with that name.
+  let lastGroup = '';
+  const columns = MENUS.map((menu) => {
+    const [, , group] = menu;
+    const head = group && group !== lastGroup ? `<h2 class="gh">${esc(t(group))}</h2>` : '';
+    lastGroup = group || '';
+    return head + column(menu);
   }).join('');
-  // The top of a wide panel: a search box, the visitor's pinned and recent tools, and the empty-search message.
+  // The top of the menu: a search box, the visitor's pinned and recent tools, and the empty-search message.
   const finder = `<div class="find"><input type="search" placeholder="${esc(t('Find a tool'))}" aria-label="${esc(t('Find a tool'))}" autocomplete="off"><span class="cnt" aria-live="polite"></span></div>
-      <div class="mine"><p>${esc(t('Your tools'))}</p><p class="hint">${esc(t('Star a tool to pin it. The last tools you opened show up here too.'))}</p><div class="mineList"></div></div>
+      <div class="mine"><p>${esc(t('Your tools'))}</p><span class="hint">${esc(t('Star a tool to pin it. The last tools you opened show up here too.'))}</span><div class="mineList"></div></div>
       <p class="none" hidden>${esc(t('No tool matches that.'))}</p>`;
-  // A menu with no group is a pill of its own. Menus that share a group (Build) sit under one pill, each menu's label a heading in its panel.
-  const pills = [];
-  MENUS.forEach(([label, items, group]) => {
-    const found = group && pills.find((p) => p.group === group);
-    if (found) found.parts.push([label, items]); else pills.push({ label: group || label, group, parts: [[label, items]] });
-  });
-  const menus = pills.map(({ label, group, parts }, i) => {
-    const current = parts.some(([, items]) => items.some(([, url]) => isHere(url))) ? ' data-current' : '';
-    const body = !group ? panel(parts[0][1]) : parts.map(([l, items]) => `<div class="grp"><p>${esc(t(l))}</p>${panel(items)}</div>`).join('');
-    return `<div class="menu${group ? ' build' : ''}">
-      <button part="tone" type="button" aria-expanded="false" aria-controls="m${i}"${current}>${esc(t(label))}<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
-      <div class="panel${group ? ' mega' : ''}" part="tone" id="m${i}" hidden>${body}</div></div>`;
-  }).join('');
-  // On the compact bar the pill is hidden and the same entry sits at the top of the Products menu (it is hidden on the full bar).
+  // On the compact bar the key link is hidden and the same entry sits at the top of the menu (it is hidden on the full bar).
   const keyIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="11" r="2.75"/><path d="M7 9l6.5-6.5M11 4.5l1.75 1.75M9.5 6l1.5 1.5"/></svg>';
   const keyItem = !keyUrl ? '' : `<a class="item keyitem" href="${esc(keyUrl)}" target="_blank" rel="noopener">${keyIcon}<span><b>${esc(t('Get a free API key'))}</b></span></a>`;
-  const switcher = !PRODUCT ? '' : `<div class="menu all-menu sw">
-      <button part="tone" type="button" aria-expanded="false" aria-controls="msw" aria-label="${esc(t('All Flisk products'))}"${tip(t('All Flisk products'), t('Switch to any Flisk product'))}><svg class="gr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h3.5v3.5H2zM6.25 2h3.5v3.5h-3.5zM10.5 2H14v3.5h-3.5zM2 6.25h3.5v3.5H2zM6.25 6.25h3.5v3.5h-3.5zM10.5 6.25H14v3.5h-3.5zM2 10.5h3.5V14H2zM6.25 10.5h3.5V14h-3.5zM10.5 10.5H14V14h-3.5z"/></svg></button>
-      <div class="panel wide mega" part="tone" id="msw" hidden>${keyItem}${finder}${MENUS.map(([label, items, group]) => `<div class="grp"><p>${esc(group ? t(group) + ' · ' + t(label) : t(label))}</p>${panel(items, true)}</div>`).join('')}
-        <a class="every" href="${esc(carry(HOME + '/'))}">${esc(t('Every Flisk product →'))}</a></div></div>`;
-  const all = PRODUCT ? '' : `<div class="menu all-menu always">
-      <button part="tone" type="button" aria-expanded="false" aria-controls="mall">${esc(t('Products'))}<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
-      <div class="panel wide mega" part="tone" id="mall" hidden>${keyItem}${finder}${MENUS.map(([label, items, group]) => `<div class="grp"><p>${esc(group ? t(group) + ' · ' + t(label) : t(label))}</p>${panel(items, true)}</div>`).join('')}
-        ${here === 'flisk.si' ? '' : `<a class="every" href="${esc(carry(HOME + '/'))}">${esc(t('Every Flisk product →'))}</a>`}</div></div>`;
+  const chatIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg>';
+  // The foot of the menu: the sentence of the tool under the pointer, then the two ways out.
+  const foot = `<div class="foot"><span class="desc" aria-hidden="true"></span>
+        <a class="help" href="https://discord.gg/qMu5Xn8Kaq" target="_blank" rel="noopener" aria-label="${esc(t('Talk to a human engineer on Discord'))}">${chatIcon}<span>${esc(t('Talk to a human engineer'))}</span></a>
+        ${here === 'flisk.si' ? '' : `<a class="every" href="${esc(carry(HOME + '/'))}">${esc(t('Every Flisk product →'))}</a>`}</div>`;
+  // One way to the other products: one button, one menu. Its id stays msw on a product site and mall elsewhere.
+  const menuId = PRODUCT ? 'msw' : 'mall';
+  const all = `<div class="menu all-menu">
+      <button part="tone" class="allb" type="button" aria-expanded="false" aria-controls="${menuId}" aria-label="${esc(t('All products'))}"><svg class="gr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h3.5v3.5H2zM6.25 2h3.5v3.5h-3.5zM10.5 2H14v3.5h-3.5zM2 6.25h3.5v3.5H2zM6.25 6.25h3.5v3.5h-3.5zM10.5 6.25H14v3.5h-3.5zM2 10.5h3.5V14H2zM6.25 10.5h3.5V14h-3.5zM10.5 10.5H14V14h-3.5z"/></svg><span class="long">${esc(t('All products'))}</span><span class="short">${esc(t('Products'))}</span>${chevron}</button>
+      <div class="panel wide" part="tone" id="${menuId}" tabindex="-1" hidden>${keyItem}${finder}<div class="cols">${columns}</div>${foot}</div></div>`;
+  const brand = PRODUCT
+    ? `<a class="brand" part="tone" href="${esc(location.origin + '/')}"${OPT.text ? ` title="${esc(OPT.text)}"` : ''}><img class="pi" src="${esc(iconSrc(OPT.icon || 'flisk-cli'))}" alt="" width="28" height="28"><span class="pn">${esc(PRODUCT)}</span></a>`
+    : ownsBrand ? '' : `<a class="brand home" part="tone" href="${esc(carry(HOME + '/'))}"><span class="mark" aria-hidden="true">&gt;_</span><span class="pn" translate="no">flisk</span></a>`;
   const [firstName, firstUrl] = FIRST;
   // Each line of the AI chat peek card opens the flagship with that question typed: chat.flisk.si reads ?q= on arrival,
   // puts it in the composer and never sends it (the visitor presses Enter). Built with the URL API so spaces and & in the
@@ -191,247 +173,217 @@
   // so the lines stay plain text if the flagship ever changes; on Chat itself the card is left out (see the nav markup).
   const readsQ = (() => { try { return /(^|\.)chat\.flisk\.si$/.test(new URL(firstUrl).hostname); } catch (e) { return false; } })();
   const peekAsk = (text) => { try { const u = new URL(firstUrl); u.searchParams.set('q', text); return u.toString(); } catch (e) { return firstUrl; } };
+  // On Chat itself the product name is already the way to Chat, so the bar does not say it twice.
+  const chatIsBrand = PRODUCT && firstUrl && isHere(firstUrl);
+  const chat = !firstUrl || chatIsBrand ? '' : `<span class="firstw"><a class="first" part="tone" href="${esc(carry(tracked(firstUrl)))}"${isHere(firstUrl) ? ' aria-current="page"' : ''}>${esc(t(firstName))}</a>${PEEK[1] && PEEK[1].length && !isHere(firstUrl) ? `<div class="peek" part="tone"><b>${esc(t(PEEK[0]))}</b><ul>${PEEK[1].map((x) => { const q = t(x); return readsQ ? `<li><a href="${esc(carry(tracked(peekAsk(q))))}">${esc(q)}<span class="exa" aria-hidden="true">→</span></a></li>` : `<li>${esc(q)}</li>`; }).join('')}</ul><a href="${esc(carry(tracked(firstUrl)))}">${esc(t('Try it free'))} →</a></div>` : ''}</span>`;
   const acct = ACCOUNT[here];
 
   root.innerHTML = `
     <style>
       :host { all: initial; }
-      /* Every colour comes from these tokens. They default to the dark Flisk look; the script below overrides them from the shared Flisk theme, or from the page's own colour. */
-      nav { --bg: #0a0a0e; --panel: #111116; --ink: #ececf1; --line: rgba(255,255,255,0.1); --acc: #22c55e; --hi: #6ee7a0; --on: #0a0a0e;
-            --dim: color-mix(in srgb, var(--ink) 66%, transparent); --faint: color-mix(in srgb, var(--ink) 45%, transparent); --wash: color-mix(in srgb, var(--ink) 7%, transparent);
-            display: flex; align-items: center; gap: 0.35rem; padding: 0 1rem; height: 2.5rem;
+      /* Every colour comes from these tokens. They default to the dark Flisk look; paint() overrides them from the shared
+         Flisk theme, or from the colour of the page the bar sits on. --pa is the site's own accent (data-accent). */
+      nav { --bg: #0a0a0e; --panel: #141419; --ink: #ececf1; --line: rgba(255,255,255,0.1); --acc: #22c55e; --hi: #6ee7a0; --on: #0a0a0e; --warn: #fbbf24; --give: #f472b6; --pa: var(--acc);
+            --dim: color-mix(in srgb, var(--ink) 72%, transparent); --wash: color-mix(in srgb, var(--ink) 7%, transparent);
+            position: relative; display: flex; align-items: center; gap: 0.25rem; padding: 0 1rem; height: 2.5rem;
             background: var(--bg); border-bottom: 1px solid var(--line); color: var(--dim);
-            font: 200 14px/1 Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: -0.02em; white-space: nowrap; }
+            font: 400 14px/1 Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: -0.005em; white-space: nowrap; -webkit-font-smoothing: antialiased; }
+      nav.prod { height: 4rem; }
       a { color: inherit; text-decoration: none; }
-      a:focus-visible, button:focus-visible { outline: 2px solid #4dd0ff; outline-offset: 2px; }
-      .home { display: inline-flex; align-items: center; gap: 0.45rem; margin-right: 0.6rem; color: var(--ink); font: 600 12px/1 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0; }
-      .mark { display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 0.25rem; background: var(--acc); color: var(--on); font-size: 9px; font-weight: 700; }
-      .first { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.7rem; border-radius: 999px;
-               background: color-mix(in srgb, var(--acc) 16%, transparent); color: var(--hi); font-weight: 300; margin-right: 0.35rem; }
-      .first::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 25%, transparent); }
+      nav > * { flex-shrink: 0; }
+      button { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; border-radius: 0.5rem; }
+      a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+      svg { flex: none; }
+      /* The name of the site, then the one way to the others. */
+      .brand { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.25rem; padding: 0 0.25rem; border-radius: 0.5rem; color: var(--ink); font-weight: 600; font-size: 15px; }
+      .pi { width: 1.75rem; height: 1.75rem; border-radius: 0.45rem; }
+      .pn { overflow: hidden; text-overflow: ellipsis; }
+      .mark { display: grid; place-items: center; width: 1.35rem; height: 1.35rem; border-radius: 0.35rem; background: var(--acc); color: var(--on); font: 700 9px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0; }
+      .brand + .all-menu { margin-left: 0.5rem; padding-left: 0.75rem; border-left: 1px solid var(--line); }
+      .allb, .first, .key, .give { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.25rem; padding: 0 0.65rem; border-radius: 0.5rem; }
+      .allb:hover, .allb[aria-expanded="true"], .first:hover, .key:hover, .give:hover { color: var(--ink); background: var(--wash); }
+      .allb .gr { display: none; width: 16px; height: 16px; fill: currentColor; }
+      .allb .short { display: none; }
+      .chev { width: 8px; height: 6px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform .15s; }
+      button[aria-expanded="true"] .chev { transform: rotate(180deg); }
+      .end { margin-left: auto; }
       .firstw { position: relative; display: inline-flex; }
-      .peek { position: absolute; top: calc(100% + 0.45rem); left: 0; z-index: 6; width: 17rem; box-sizing: border-box; padding: 0.8rem 0.9rem; border-radius: 0.6rem; background: var(--panel); border: 1px solid var(--line);
-              box-shadow: 0 18px 40px rgba(0,0,0,0.3); color: var(--ink); white-space: normal; font: 400 13px/1.4 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      .first { color: var(--ink); font-weight: 500; }
+      .first[aria-current] { background: var(--wash); }
+      .key svg, .keyitem svg, .help svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+      /* The sponsor link: quiet words with a pink heart, so it is easy to find and never louder than the page's own button. */
+      .give svg { width: 13px; height: 13px; fill: var(--give); }
+      /* The card under the chat link. It hangs from the link's right edge, so a hidden card never makes the page wider. */
+      .peek { position: absolute; top: calc(100% + 0.5rem); right: 0; z-index: 6; width: 18rem; box-sizing: border-box; padding: 0.9rem; border-radius: 0.75rem; background: var(--panel); border: 1px solid var(--line);
+              box-shadow: 0 16px 40px rgba(0,0,0,0.18); color: var(--ink); white-space: normal; font-size: 13px; line-height: 1.4;
               opacity: 0; visibility: hidden; transform: translate(0, 4px); transition: opacity .14s .12s, transform .14s .12s, visibility 0s .26s; }
       .peek::before { content: ''; position: absolute; left: 0; right: 0; top: -0.6rem; height: 0.6rem; }
-      .firstw:hover .peek, .firstw:focus-within .peek { opacity: 1; visibility: visible; transform: translate(0, 0); transition-delay: .12s, .12s, 0s; }
-      .peek b { display: block; margin-bottom: 0.5rem; font-weight: 600; }
-      .peek ul { margin: 0 0 0.6rem; padding: 0; list-style: none; display: grid; gap: 0.3rem; }
+      .firstw:hover .peek, .firstw:focus-within .peek { opacity: 1; visibility: visible; transform: translate(0, 0); transition-delay: .3s, .3s, 0s; }
+      .peek b { display: block; margin: 0 0.5rem 0.4rem; font-weight: 600; }
+      .peek ul { margin: 0 0 0.5rem; padding: 0; list-style: none; }
       .peek li { padding: 0; }
-      /* The whole line is the link, so the pill is the click and focus target, not just its text. */
-      .peek li a { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.35rem 0.55rem; border-radius: 0.4rem; background: color-mix(in srgb, var(--acc) 12%, transparent); color: var(--hi); text-decoration: none; }
-      .peek li a:hover, .peek li a:focus-visible { background: color-mix(in srgb, var(--acc) 22%, transparent); color: var(--ink); }
-      .peek .exa { opacity: 0.35; transition: opacity .12s; }
-      .peek li a:hover .exa, .peek li a:focus-visible .exa { opacity: 0.9; }
-      .peek a { color: var(--hi); font-weight: 500; }
+      /* The whole line is the link, so the row is the click and focus target, not just its text. */
+      .peek li a { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.45rem 0.5rem; border-radius: 0.5rem; color: var(--dim); }
+      .peek li a:hover, .peek li a:focus-visible { background: var(--wash); color: var(--ink); }
+      .peek .exa { opacity: 0; }
+      .peek li a:hover .exa, .peek li a:focus-visible .exa { opacity: 1; }
+      .peek > a { display: inline-block; margin-left: 0.5rem; color: var(--hi); font-weight: 500; }
       @media (hover: none) { .peek { display: none; } }
-      .first:hover, .first[aria-current] { background: var(--acc); color: var(--on); }
-      .first[aria-current]::before, .first:hover::before { background: var(--on); box-shadow: none; }
-      button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.55rem; border-radius: 0.3rem; }
-      button svg { width: 8px; height: 6px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform .15s; }
-      button:hover, button[aria-expanded="true"] { color: var(--ink); background: var(--wash); }
-      button[aria-expanded="true"] svg { transform: rotate(180deg); }
-      button[data-current] { color: var(--hi); }
+      /* The menu. It hangs from the bar, so its place never depends on where the button is. */
       .menu { position: relative; }
-      /* The Build menu holds several columns, so its panel hangs from the bar like the Products panel, not from its own pill. */
-      .menu.build { position: static; }
-      .menu.build .panel.mega:not([hidden]) { width: min(80rem, 96vw); grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
-      .all-menu { display: none; margin-left: auto; }
-      /* A site without its own logo card shows one Products menu, the same panel as the product switcher, instead of five small ones. */
-      .all-menu.always { display: block; position: static; }
-      nav { position: relative; }
-      .sw button[aria-expanded="true"]::after { display: none; }
-      .menu.sw { display: block; margin: 0 0.3rem 0 0; }
-      .sw button { padding: 0.45rem; } .sw .gr { width: 16px; height: 16px; fill: currentColor; stroke: none; }
-      .sw button svg { transform: none; }
-      .panel.mega:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0 0.4rem; width: min(58rem, 92vw); }
-      .mega .grp p:first-child { margin-top: 0.4rem; } .mega .every { grid-column: 1 / -1; }
-      .every-link { margin-left: auto; padding: 0.4rem 0.2rem; color: var(--ink); }
-      .every-link:hover { color: var(--hi); }
-      /* The sponsor link: GitHub Sponsors pink on every look, so it reads as the one ask on the bar. */
-      .give { display: inline-flex; align-items: center; gap: 0.35rem; margin-left: 0.5rem; padding: 0.4rem 0.7rem; border-radius: 999px;
-              border: 1px solid color-mix(in srgb, #ea4aaa 55%, transparent); color: #ea4aaa; font-weight: 600; }
-      .give svg { width: 12px; height: 12px; fill: currentColor; }
-      .give:hover { background: #ea4aaa; color: #fff; }
-      /* Get a free API key: a green pill that sits left of the chat icon. The compact bar hides it and shows .keyitem in the Products menu. */
-      .key { display: inline-flex; align-items: center; gap: 0.35rem; margin-left: 0.5rem; padding: 0.4rem 0.7rem; border-radius: 999px;
-             border: 1px solid color-mix(in srgb, var(--acc) 55%, transparent); color: var(--hi); font-weight: 400; }
-      .key svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-      .key:hover { background: var(--acc); color: var(--on); }
-      nav.prod .key { margin-left: auto; } nav.prod .key ~ .help { margin-left: 0.4rem; }
-      .item.keyitem { display: none; grid-column: 1 / -1; align-items: center; }
-      .keyitem svg { flex: none; width: 28px; height: 20px; fill: none; stroke: var(--hi); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-      .keyitem b { color: var(--hi); }
-      /* Talk to a human: a small chat icon that names itself on hover or focus, and opens the Flisk Discord. */
-      .help { position: relative; display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; margin-left: 0.4rem; border-radius: 50%; color: var(--dim); }
-      .help svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
-      .help:hover, .help:focus-visible { color: var(--ink); background: var(--wash); }
-      .help::after { content: attr(data-tip); position: absolute; top: calc(100% + 0.45rem); right: 0; padding: 0.45rem 0.7rem; border-radius: 0.4rem;
-                     background: var(--panel); border: 1px solid var(--line); color: var(--ink); font: 400 12px/1.2 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-                     letter-spacing: 0; box-shadow: 0 10px 24px rgba(0,0,0,0.25); opacity: 0; pointer-events: none; transition: opacity .12s; }
-      .help:hover::after, .help:focus-visible::after { opacity: 1; }
-      /* Product mode (data-product): the site's logo card with "from Flisk", its sibling products, and one tooltip style for the small controls. */
-      nav.prod { --pa: var(--acc); height: 4rem; gap: 0.2rem; background: radial-gradient(22rem 8rem at 0 0, color-mix(in srgb, var(--pa) 18%, transparent), transparent), var(--bg); }
-      .card { display: grid; grid-template-columns: auto 1fr; column-gap: 0.65rem; align-items: center; padding: 0.3rem 0.9rem 0.3rem 0.3rem; margin-right: 0.2rem; border-radius: 1rem;
-              background: var(--panel); box-shadow: 0 0 0 1px color-mix(in srgb, var(--pa) 55%, transparent), 0 8px 22px -10px var(--pa); }
-      .card .pil { grid-row: span 2; display: block; line-height: 0; }
-      .card .pi { width: 2.5rem; height: 2.5rem; border-radius: 0.7rem; transition: transform .25s; }
-      .card:hover .pi { transform: rotate(-6deg) scale(1.06); }
-      .pn { color: var(--ink); font: 700 1.35rem/1 'Space Grotesk', Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.03em; align-self: end; }
-      .fl { display: inline-flex; align-items: center; gap: 0.3rem; align-self: start; margin-top: 0.3rem; color: var(--faint); font: 500 0.78rem/1 Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: 0; }
-      .fl img { width: 14px; height: 14px; border-radius: 4px; }
-      .fl strong { font-weight: 600; background: linear-gradient(100deg, var(--faint) 20%, var(--pa) 42%, var(--ink) 50%, var(--pa) 58%, var(--faint) 80%) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 4s linear infinite; }
-      @keyframes shimmer { to { background-position: -300% 0; } }
-      @media (prefers-reduced-motion: reduce) { .fl strong { animation: none; } }
-      .sibs { display: inline-flex; gap: 0.1rem; margin: 0 0.4rem 0 0.2rem; padding-left: 0.5rem; border-left: 1px solid var(--line); }
-      .sib { display: inline-grid; place-items: center; padding: 0.3rem; border-radius: 0.6rem; }
-      .sib img { width: 26px; height: 26px; border-radius: 7px; transition: transform .2s; }
-      .sib:hover { background: var(--wash); } .sib:hover img { transform: scale(1.1) rotate(-4deg); }
-      .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-      nav.prod .first { margin-left: 0.2rem; }
-      nav.prod .help { margin-left: auto; }
-      /* Tooltips: a name, then one plain sentence. They appear on hover and keyboard focus, and never take the pointer. */
-      [data-tip] { position: relative; }
-      [data-tip]::after { content: attr(data-tip); position: absolute; top: calc(100% + 0.5rem); left: 50%; transform: translate(-50%, 4px); z-index: 5; width: max-content; max-width: 16rem; padding: 0.5rem 0.75rem;
-                          border-radius: 0.5rem; background: var(--panel); border: 1px solid var(--line); color: var(--dim); white-space: pre-line; text-align: left;
-                          font: 400 12px/1.4 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: 0; box-shadow: 0 12px 28px rgba(0,0,0,0.35);
-                          opacity: 0; pointer-events: none; transition: opacity .14s .15s, transform .14s .15s; }
-      [data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
-      .pn[data-tip]::after, .fl[data-tip]::after { left: 0; transform: translate(0, 4px); }
-      .pn[data-tip]:hover::after, .fl[data-tip]:hover::after, .pn[data-tip]:focus-visible::after, .fl[data-tip]:focus-visible::after { transform: translate(0, 0); }
-      .help[data-tip]::after { left: auto; right: 0; transform: none; }
-      .give[data-tip]::after { left: auto; right: 0; transform: translate(0, 4px); } .give[data-tip]:hover::after { transform: translate(0, 0); }
-      @media (hover: none) { [data-tip]::after { display: none; } }
-      .panel { position: absolute; top: calc(100% + 0.45rem); left: 0; width: 22rem; padding: 0.4rem; box-sizing: border-box;
-               background: var(--panel); border: 1px solid var(--line); border-radius: 0.6rem;
-               box-shadow: 0 18px 40px rgba(0,0,0,0.3); white-space: normal; }
+      .all-menu { position: static; }
+      .panel { position: absolute; top: calc(100% + 0.5rem); box-sizing: border-box; padding: 0.4rem; background: var(--panel); border: 1px solid var(--line); border-radius: 0.75rem;
+               box-shadow: 0 16px 48px rgba(0,0,0,0.18); color: var(--dim); white-space: normal; text-align: left; line-height: 1.4; }
       .panel[hidden] { display: none; }
-      /* An invisible bridge over the gap between the button and its panel, so the pointer never leaves the menu on the way down. */
-      .panel::before { content: ''; position: absolute; left: 0; right: 0; top: -0.6rem; height: 0.6rem; }
-      .item { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.55rem 0.6rem; border-radius: 0.4rem; }
-      .item img { flex: none; width: 28px; height: 28px; border-radius: 6px; }
-      .item span { display: grid; gap: 0.3rem; }
-      .item b { color: var(--ink); font-weight: 400; }
-      .item .tag { display: inline-block; margin-left: 0.4rem; padding: 0 0.35rem; border-radius: 0.6rem; font: 600 10px/1.6 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; font-style: normal; vertical-align: 1px; letter-spacing: 0.02em; }
-      .item .tag.new { background: #16a34a; color: #fff; }
-      .item .tag.production { background: rgba(34, 197, 94, 0.16); color: #22c55e; }
-      .item .tag.active { background: rgba(96, 165, 250, 0.16); color: #60a5fa; }
-      .item .tag.experimental { background: rgba(245, 158, 11, 0.18); color: #f59e0b; }
-      .item .tag.archived { background: rgba(148, 163, 184, 0.2); color: var(--dim); }
-      .item small { color: var(--dim); font: 400 12px/1.4 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; }
-      .item:hover { background: var(--wash); }
-      .item[aria-current] b { color: var(--hi); }
-      .panel p { margin: 0.6rem 0.6rem 0.2rem; color: var(--faint); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; }
-      .grp[hidden], .it[hidden], .mine[hidden], .none[hidden], .mine .hint[hidden] { display: none; }
-      .find, .mine, .none { grid-column: 1 / -1; }
-      .find { display: flex; align-items: center; gap: 0.5rem; margin: 0.2rem 0.2rem 0.5rem; padding: 0 0.7rem; border: 1px solid var(--line); border-radius: 0.4rem; }
-      .find:focus-within { border-color: var(--acc); }
-      .find input { flex: 1; min-width: 0; min-height: 2.5rem; padding: 0; border: 0; background: transparent; color: var(--ink); font: 400 13px/1.2 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: 0; outline: none; }
-      .find input::placeholder { color: var(--faint); }
-      .cnt { color: var(--dim); font: 400 12px/1 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: 0; }
-      .mine { margin: 0 0.2rem 0.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--line); }
-      .mine p { margin: 0.2rem 0.4rem 0.3rem; color: var(--hi); }
-      .mine .hint { margin: 0.1rem 0.4rem; color: var(--dim); font: 400 12px/1.4 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; text-transform: none; letter-spacing: 0; }
-      .none { margin: 0.4rem 0.6rem; color: var(--dim); font-size: 12px; text-transform: none; letter-spacing: 0; }
-      .mineList { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0.2rem; }
-      .mineList a { display: flex; align-items: center; gap: 0.45rem; min-height: 2.2rem; padding: 0 0.8rem 0 0.5rem; border: 1px solid var(--line); border-radius: 0.4rem; color: var(--ink); }
-      .mineList a:hover { background: var(--wash); }
-      .mineList img { width: 20px; height: 20px; border-radius: 4px; }
+      /* An invisible bridge over the gap between the bar and the panel, so the pointer never leaves the menu on the way down. */
+      .panel::before { content: ''; position: absolute; left: 0; right: 0; top: -1rem; height: 1rem; }
+      .panel.wide:focus { outline: none; }
+      .panel.wide { left: 0.5rem; width: min(64rem, calc(100vw - 1rem)); padding: 0.75rem 0.75rem 0; overflow-y: auto; overscroll-behavior: contain; }
+      .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem 0.5rem; align-items: start; }
+      .gh { grid-column: 1 / -1; margin: 0; padding: 0.9rem 0.5rem 0; border-top: 1px solid var(--line); color: var(--ink); font-size: 13px; font-weight: 600; }
+      .panel p { margin: 0 0 0.25rem; padding: 0 0.5rem; color: var(--dim); font-size: 12px; font-weight: 600; }
       .it { position: relative; }
-      .it .item { padding-right: 2.6rem; }
-      .panel.wide { overflow-y: auto; }
-      .pin { position: absolute; top: 0.3rem; right: 0.3rem; width: 2.2rem; height: 2.2rem; padding: 0; justify-content: center; color: var(--dim); font-size: 16px; }
+      .item { display: flex; align-items: center; gap: 0.6rem; min-height: 2.1rem; box-sizing: border-box; padding: 0.3rem 0.5rem; border-radius: 0.5rem; color: var(--ink); }
+      .it .item { padding-right: 2rem; }
+      .item img { flex: none; width: 20px; height: 20px; border-radius: 5px; }
+      .item span { min-width: 0; }
+      .item b { display: block; font-weight: 500; font-size: 13.5px; }
+      /* The sentence under a name is read out and searched on every screen; it shows while searching and where there is no pointer. */
+      .item small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .searching .item { align-items: flex-start; }
+      .searching .item img { margin-top: 1px; }
+      .searching .item small { position: static; display: block; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; color: var(--dim); font-size: 12px; }
+      .item:hover, .item:focus-visible { background: var(--wash); }
+      .item[aria-current] { background: color-mix(in srgb, var(--pa) 14%, transparent); }
+      .item .tag { display: inline-block; margin-left: 0.4rem; color: var(--dim); font-style: normal; font-weight: 400; font-size: 11px; }
+      .item .tag.new { color: var(--hi); font-weight: 600; }
+      .item .tag.experimental { color: var(--warn); }
+      .pin { position: absolute; top: 0.05rem; right: 0.1rem; width: 2rem; height: 2rem; color: var(--dim); font-size: 14px; }
       .pin[aria-pressed="true"] { color: var(--hi); }
       @media (hover: hover) { .pin[aria-pressed="false"] { opacity: 0; } .it:hover .pin, .pin:focus-visible { opacity: 1; } }
-      @media (hover: none) { .find input { font-size: 16px; } .item { padding-right: 2.8rem; } }
-      /* The profile icon: a round button like .help, always the last item of the bar. Signed out it is a person outline; signed in it is
-         the GitHub avatar over the login's initials (the initials stay when the image cannot load). Its panel hangs from the right edge. */
-      .menu.acct { margin-left: 0.4rem; }
-      .me { position: relative; width: 1.9rem; height: 1.9rem; padding: 0; justify-content: center; border-radius: 50%; color: var(--dim); font: 600 11px/1 Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: 0; text-transform: uppercase; }
-      .me svg, .me[aria-expanded="true"] svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; transform: none; }
-      .me .av { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
-      .me[data-in] { box-shadow: 0 0 0 1px var(--line); color: var(--ink); background: var(--wash); }
-      .acct .panel { left: auto; right: 0; width: 15rem; }
-      .acct .item { width: 100%; box-sizing: border-box; align-items: center; }
-      .acct .item b { font-weight: 400; }
-      .acct .panel p.who { margin: 0.4rem 0.6rem 0.3rem; text-transform: none; letter-spacing: 0; font: 400 12px/1.4 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; overflow-wrap: anywhere; }
+      .grp[hidden], .gh[hidden], .it[hidden], .mine[hidden], .none[hidden], .mine .hint[hidden] { display: none; }
+      .find { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.75rem; padding: 0 0.75rem; border: 1px solid var(--line); border-radius: 0.5rem; }
+      .find:focus-within { border-color: var(--ink); }
+      .find input { flex: 1; min-width: 0; min-height: 2.5rem; padding: 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 14px; outline: none; }
+      .find input::placeholder { color: var(--dim); }
+      .cnt { font-size: 12px; }
+      .mine { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; margin: 0 0 0.9rem; }
+      .mine p { margin: 0; }
+      .mine .hint { font-size: 12px; }
+      .none { margin: 0.5rem 0 1rem; font-size: 13px; }
+      .mineList { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+      .mineList a { display: flex; align-items: center; gap: 0.45rem; min-height: 2rem; padding: 0 0.7rem 0 0.45rem; border: 1px solid var(--line); border-radius: 0.5rem; color: var(--ink); font-size: 13px; }
+      .mineList a:hover { background: var(--wash); }
+      .mineList img { width: 18px; height: 18px; border-radius: 4px; }
+      .foot { position: sticky; bottom: 0; display: flex; align-items: center; gap: 1rem; margin: 0.75rem -0.75rem 0; padding: 0.6rem 1.25rem; min-height: 3.25rem; box-sizing: border-box; background: var(--panel); border-top: 1px solid var(--line); font-size: 13px; }
+      .desc { flex: 1; min-width: 0; font-size: 12.5px; }
+      .foot a { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 1.75rem; border-radius: 0.3rem; color: var(--ink); white-space: nowrap; }
+      .foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+      .item.keyitem { display: none; margin-bottom: 0.5rem; border: 1px solid var(--line); }
+      .keyitem svg { width: 20px; height: 16px; }
+      /* The profile icon: signed out it is a person outline; signed in it is the GitHub avatar over the login's initials
+         (the initials stay when the image cannot load). Its panel hangs from the right edge. */
+      .me { position: relative; width: 2.25rem; height: 2.25rem; border-radius: 50%; color: var(--dim); font-weight: 600; font-size: 11px; line-height: 1; text-transform: uppercase; }
+      .me:hover, .me[aria-expanded="true"] { color: var(--ink); background: var(--wash); }
+      .me svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+      .me .av { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); border-radius: 50%; object-fit: cover; }
+      .me[data-in] { color: var(--ink); background: var(--wash); }
+      .acct .panel { right: 0; width: 15rem; }
+      .acct .item { width: 100%; }
+      .acct .panel p.who { margin: 0.4rem 0 0.3rem; font-weight: 400; overflow-wrap: anywhere; }
       .acct .who b { color: var(--ink); font-weight: 600; }
-      .every { display: block; margin-top: 0.3rem; padding: 0.7rem 0.6rem; border-top: 1px solid var(--line); color: var(--ink); }
-      /* The compact bar: one Products menu and a heart-only sponsor button. Phones get it from the media query;
-         wider windows get it from the .tight class the script sets when the full bar does not fit (a site with
-         many menus, or a 768-980px window), so the bar never makes the page wider than the window. */
+      /* The compact bar: a short "Products" button and a heart for the sponsor link. Phones get it from the media query; wider
+         windows get it from the .tight class the script sets when the full bar does not fit, so the bar never makes the page
+         wider than the window. */
       @media (max-width: 760px) {
-        .menu:not(.all-menu):not(.acct), .every-link, .key { display: none; }
+        nav { padding: 0 0.6rem; }
+        .key { display: none; }
         .item.keyitem { display: flex; }
-        .all-menu { display: block; }
-        .give span { display: none; }
-        .give { padding: 0.4rem 0.5rem; }
-        .panel.wide { position: fixed; top: 2.9rem; left: 0.5rem; right: 0.5rem; width: auto; overflow-y: auto; }
+        .allb .long { display: none; }
+        .allb .short { display: inline; }
+        .give span, .peek { display: none; }
+        .give { justify-content: center; min-width: 2.25rem; padding: 0; }
+        .panel.wide { right: 0.5rem; width: auto; }
+        .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .item { align-items: flex-start; min-height: 2.75rem; padding-top: 0.5rem; }
+        .item img { margin-top: 1px; }
+        .desc { display: none; }
+        .foot { justify-content: space-between; flex-wrap: wrap; row-gap: 0; }
+        .pin { top: 0.2rem; right: -0.25rem; }
       }
-      /* Phones up to 420px (320px, and 375-414px iPhones with a product chip and an extra icon): tighter spacing so the sponsor heart is not cut off the right edge. */
+      /* A phone keeps two columns of names, so every product is a short scroll away; the sentences show while searching. */
+      @media (max-width: 560px) {
+        .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 0.25rem; }
+        .searching .cols { grid-template-columns: minmax(0, 1fr); }
+        .item { gap: 0.45rem; padding-left: 0.25rem; }
+        .it .item { padding-right: 2rem; }
+        .item .tag { display: block; margin-left: 0; }
+        .panel p, .gh { padding-left: 0.25rem; padding-right: 0.25rem; }
+        .pin { opacity: 0.55; } .pin[aria-pressed="true"] { opacity: 1; }
+        .mine .hint { flex-basis: 100%; padding: 0 0.25rem; }
+        .foot { padding: 0.5rem 0.9rem; gap: 0.75rem; }
+      }
       @media (max-width: 420px) {
-        nav { padding: 0 0.5rem; gap: 0.1rem; }
-        .home { margin-right: 0.2rem; }
-        .first { padding: 0.4rem 0.5rem; }
-        button { padding: 0.4rem 0.35rem; }
-        .give { margin-left: 0.2rem; }
-        .sibs { display: none; } /* a product bar keeps its card, the switcher and the profile icon on a phone */
+        nav { gap: 0.1rem; padding: 0 0.4rem; }
+        .brand { gap: 0.45rem; }
+        .brand + .all-menu { margin-left: 0.15rem; padding-left: 0.3rem; }
+        .allb, .first { padding: 0 0.4rem; }
       }
-      /* Touch screens: every control gets a hit area of at least 40px (the two stacked product-name links at least 24px, the
-         WCAG 2.2 minimum), so a thumb does not miss. Only coarse pointers: a mouse sees the same bar as before. */
+      /* Touch screens: every control gets a hit area of at least 40px. A mouse sees the same bar as before. */
       @media (pointer: coarse) {
-        .help { min-width: 1.5rem; height: 2.5rem; margin-left: 0; border-radius: 0.8rem; }
-        .me { width: 2.5rem; height: 2.5rem; }
-        .sw button { min-height: 2.5rem; }
-        .give, .first { min-height: 2.5rem; }
-        .pn, .fl { display: inline-flex; align-items: center; min-height: 1.5rem; margin-top: 0; }
-        .card { padding-right: 0.5rem; margin-right: 0; }
+        .brand, .allb, .first, .key, .give { min-height: 2.5rem; }
+        .give { min-width: 2.5rem; }
+        .me, .pin { width: 2.5rem; height: 2.5rem; }
+        .item, .mineList a, .foot a { min-height: 2.75rem; }
       }
-      nav.tight .menu:not(.all-menu):not(.acct), nav.tight .every-link, nav.tight .key { display: none; }
+      nav.tight .key { display: none; }
       nav.tight .item.keyitem { display: flex; }
-      nav.tight .all-menu { display: block; }
-      nav.tight .give span { display: none; }
-      nav.tight .give { padding: 0.4rem 0.5rem; }
-      nav.tighter .sibs { display: none; }
-      /* A signed-in-capable product bar on a 375-390px phone still ran a few px past the edge (chat.flisk.si, the profile icon):
-         the margins between the controls go next, and on 360px and narrower the first-product chip too (it stays in the Products menu). */
-      nav.tighter .menu.sw, nav.tighter .first, nav.tighter .help, nav.tighter .give, nav.tighter .menu.acct { margin-left: 0; margin-right: 0; }
+      nav.tight .allb .long, nav.tight .give span, nav.tight .peek { display: none; }
+      nav.tight .allb .short { display: inline; }
+      nav.tight .give { justify-content: center; min-width: 2.25rem; padding: 0; }
+      /* A product bar with a long name on a narrow phone: the Products button becomes a grid icon, and on the narrowest the chat
+         link goes too (Chat stays in the menu) and the name is shortened. */
+      nav.tighter { gap: 0; }
+      nav.tighter .allb .short, nav.tighter .allb .chev { display: none; }
+      nav.tighter .allb .gr { display: block; }
+      nav.tighter .brand + .all-menu, nav.tighter .help, nav.tighter .give, nav.tighter .menu.acct { margin-left: 0; margin-right: 0; }
+      nav.tighter .allb, nav.tighter .first { padding: 0 0.35rem; }
       nav.tightest .first { display: none; }
-      nav.tight .panel.wide { position: fixed; top: 2.9rem; left: 0.5rem; right: 0.5rem; width: auto; overflow-y: auto; }
+      nav.tightest > .brand { min-width: 0; flex-shrink: 1; }
+      @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
     </style>
     <nav aria-label="${esc(t('Flisk products'))}"${PRODUCT ? ' class="prod"' : ''}>
-      ${card}
-      ${switcher}
-      ${ownsBrand || PRODUCT ? '' : `<a class="home" part="tone" href="${esc(carry(HOME + '/'))}"><span class="mark" aria-hidden="true">&gt;_</span>flisk</a>`}
-      ${firstUrl ? `<span class="firstw"><a class="first" part="tone" href="${esc(carry(tracked(firstUrl)))}"${isHere(firstUrl) ? ' aria-current="page"' : ''}>${esc(t(firstName))}</a>${PEEK[1] && PEEK[1].length && !isHere(firstUrl) ? `<div class="peek" part="tone"><b>${esc(t(PEEK[0]))}</b><ul>${PEEK[1].map((x) => { const q = t(x); return readsQ ? `<li><a href="${esc(carry(tracked(peekAsk(q))))}">${esc(q)}<span class="exa" aria-hidden="true">→</span></a></li>` : `<li>${esc(q)}</li>`; }).join('')}</ul><a href="${esc(carry(tracked(firstUrl)))}">${esc(t('Try it free'))} →</a></div>` : ''}</span>` : ''}
-      ${PRODUCT ? menus : ''}
-      ${here === 'flisk.si' || PRODUCT ? '' : `<a class="every-link" part="tone" href="${esc(carry(HOME + '/'))}">${esc(t('All products'))}</a>`}
+      ${brand}
       ${all}
+      <span class="end"></span>
+      ${chat}
       ${keyUrl ? `<a class="key" part="tone" href="${esc(keyUrl)}" target="_blank" rel="noopener">${keyIcon}<span>${esc(t('Get a free API key'))}</span></a>` : ''}
-      <a class="help" part="tone" href="https://discord.gg/qMu5Xn8Kaq" target="_blank" rel="noopener" data-tip="${esc(t('Talk to a human engineer'))}" aria-label="${esc(t('Talk to a human engineer on Discord'))}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg></a>
-      <a class="give" href="https://github.com/sponsors/flisk-sh" target="_blank" rel="noopener" aria-label="${esc(t('Help us explore more: sponsor Flisk on GitHub'))}"${PRODUCT ? tip(t('Help us explore more'), t('Sponsor Flisk on GitHub')) : ` title="${esc(t('Sponsor Flisk on GitHub'))}"`}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.25s-5.75-3.4-5.75-7.6A3.15 3.15 0 0 1 8 4.7a3.15 3.15 0 0 1 5.75 1.95c0 4.2-5.75 7.6-5.75 7.6z"/></svg><span>${esc(t('Help us explore more'))}</span></a>
+      <a class="give" href="https://github.com/sponsors/flisk-sh" target="_blank" rel="noopener" aria-label="${esc(t('Help us explore more: sponsor Flisk on GitHub'))}" title="${esc(t('Sponsor Flisk on GitHub'))}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.25s-5.75-3.4-5.75-7.6A3.15 3.15 0 0 1 8 4.7a3.15 3.15 0 0 1 5.75 1.95c0 4.2-5.75 7.6-5.75 7.6z"/></svg><span>${esc(t('Help us explore more'))}</span></a>
       ${acct ? `<div class="menu acct"><button class="me" part="tone" type="button" aria-expanded="false" aria-controls="macct" aria-label="${esc(t('Account'))}"></button><div class="panel" part="tone" id="macct" hidden></div></div>` : ''}
     </nav>`;
 
   // A site whose CSP blocks images from flisk.si still gets a working menu, just without the icons.
   root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') e.target.remove(); }, true);
+  const nav = root.querySelector('nav');
   const buttons = [...root.querySelectorAll('.menu > button')];
+  const panelOf = (b) => root.getElementById(b.getAttribute('aria-controls'));
   const close = (except) => buttons.forEach((b) => {
     if (b === except) return;
     b.setAttribute('aria-expanded', 'false');
-    root.getElementById(b.getAttribute('aria-controls')).hidden = true;
+    panelOf(b).hidden = true;
   });
   const timers = new Map();
-  // A wide panel fits the window it is in: as wide as the window allows (58rem at most), kept between the window's edges,
-  // and no taller than the space under the bar, so a long list scrolls inside the panel instead of running off the page.
-  // The compact bar's fixed panel gets only the height.
+  const stopTimers = () => { timers.forEach((id) => clearTimeout(id)); timers.clear(); };
+  // The menu fits the window it is in: never taller than the space under the bar, so a long list scrolls inside it, and
+  // kept between the window's edges (it starts under the button's side of the bar).
   const fitPanel = (p) => {
-    p.style.maxHeight = ''; p.style.width = ''; p.style.left = ''; p.style.right = '';
+    p.style.maxHeight = ''; p.style.left = '';
     p.style.maxHeight = `${Math.max(240, window.innerHeight - p.getBoundingClientRect().top - 8)}px`;
-    if (getComputedStyle(p).position === 'fixed' || !p.offsetParent) return;
-    const gap = 8, width = Math.min(p.getBoundingClientRect().width, window.innerWidth - 2 * gap);
-    const x = Math.max(gap, Math.min(p.parentElement.getBoundingClientRect().left, window.innerWidth - width - gap));
-    p.style.width = `${width}px`; p.style.left = `${x - p.offsetParent.getBoundingClientRect().left}px`; p.style.right = 'auto';
+    if (nav.classList.contains('tight') || window.innerWidth <= 760 || !p.offsetParent) return;
+    const gap = 8, box = p.offsetParent.getBoundingClientRect(), width = p.getBoundingClientRect().width;
+    const at = p.parentElement.querySelector('button').getBoundingClientRect().left;
+    const x = Math.max(gap, Math.min(at, document.documentElement.clientWidth - width - gap));
+    p.style.left = `${x - box.left}px`;
   };
   const setOpen = (b, open) => {
     clearTimeout(timers.get(b));
@@ -439,45 +391,66 @@
     // timer from the menu the pointer just left cannot shut the menu it moved onto.
     if (open) close(b);
     b.setAttribute('aria-expanded', String(open));
-    const p = root.getElementById(b.getAttribute('aria-controls'));
+    const p = panelOf(b);
     p.hidden = !open;
     if (!open) { const q = p.querySelector('.find input'); if (q && q.value) { q.value = ''; q.dispatchEvent(new Event('input')); } }
     if (open && p.classList.contains('wide')) fitPanel(p);
     if (open && b.classList.contains('me')) paintAccount();
-    if (open && !p.classList.contains('wide') && !b.classList.contains('me')) {
-      // Keep the menu inside the window when its button sits near the right edge.
-      p.style.left = '0';
-      const over = p.getBoundingClientRect().right - (window.innerWidth - 8);
-      if (over > 0) p.style.left = `${-over}px`;
-    }
   };
+  const isOpen = (b) => b.getAttribute('aria-expanded') === 'true';
   const canHover = window.matchMedia('(hover: hover)').matches;
   let hoverOpened = null;
   buttons.forEach((b) => b.addEventListener('click', (e) => {
     // A click on a menu the pointer already opened keeps it open instead of toggling it shut.
     // Keyboard clicks (detail 0) and touch still toggle.
-    if (e.detail > 0 && hoverOpened === b) { setOpen(b, true); return; }
-    setOpen(b, b.getAttribute('aria-expanded') !== 'true');
+    stopTimers();
+    if (e.detail > 0 && hoverOpened === b) { hoverOpened = null; setOpen(b, true); return; }
+    setOpen(b, !isOpen(b));
   }));
-  // With a mouse, a menu also opens when the pointer rests on it and closes shortly after the pointer leaves. Touch keeps tap to open.
+  // With a mouse, a menu also opens when the pointer rests on its button and closes shortly after the pointer leaves. It
+  // stays open while the keyboard is inside it. Touch keeps tap to open.
   if (canHover) {
     root.querySelectorAll('.menu').forEach((m) => {
-      const b = m.querySelector('button');
-      m.addEventListener('pointerenter', (e) => {
+      const b = m.querySelector('button'), p = panelOf(b);
+      const enter = (e) => {
         if (e.pointerType === 'touch') return;
-        timers.forEach((t) => clearTimeout(t));
-        timers.clear();
-        hoverOpened = b;
-        setOpen(b, true);
-      });
-      m.addEventListener('pointerleave', (e) => {
+        stopTimers();
+        if (!isOpen(b)) timers.set(b, setTimeout(() => { hoverOpened = b; setOpen(b, true); }, 120));
+      };
+      const leave = (e) => {
         if (e.pointerType === 'touch') return;
-        if (hoverOpened === b) hoverOpened = null;
-        timers.set(b, setTimeout(() => setOpen(b, false), 300));
-      });
+        stopTimers();
+        const held = root.activeElement;
+        if (held && p.contains(held) && held.matches(':focus-visible')) return; // typing or tabbing inside it
+        timers.set(b, setTimeout(() => { if (hoverOpened === b) hoverOpened = null; setOpen(b, false); }, 300));
+      };
+      [b, p].forEach((el) => { el.addEventListener('pointerenter', enter); el.addEventListener('pointerleave', leave); });
     });
   }
-  // Search, pins and recent tools in the wide panels. Pins and recents are two small cookies, shared by every *.flisk.si site
+  // Keyboard: Down on a menu button opens it and moves in; Up and Down walk the links; Escape closes and returns to the
+  // button; tabbing out of a menu closes it.
+  const stops = (p) => [...p.querySelectorAll('a[href], input, button.out')].filter((el) => el.offsetParent || el.getClientRects().length);
+  root.querySelectorAll('.menu').forEach((m) => {
+    const b = m.querySelector('button'), p = panelOf(b);
+    m.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      if (e.target === b) {
+        e.preventDefault();
+        if (!isOpen(b)) setOpen(b, true);
+        const list = stops(p);
+        const to = e.key === 'ArrowDown' ? list[0] : list[list.length - 1];
+        if (to) to.focus();
+        return;
+      }
+      const list = stops(p), at = list.indexOf(e.target);
+      if (at < 0) return;
+      e.preventDefault();
+      const next = list[at + (e.key === 'ArrowDown' ? 1 : -1)];
+      (next || (e.key === 'ArrowUp' ? b : list[0])).focus();
+    });
+    m.addEventListener('focusout', (e) => { if (e.relatedTarget && !m.contains(e.relatedTarget)) setOpen(b, false); });
+  });
+  // Search, pins and recent tools in the menu. Pins and recents are two small cookies, shared by every *.flisk.si site
   // like the look; they are written only when the visitor pins a tool or opens one. Without cookies the search still works.
   const cookie = (k) => ((document.cookie.match(new RegExp('(?:^|;\\s*)' + k + '=([a-z0-9,-]*)')) || [])[1] || '').split(',').filter(Boolean);
   const keep = (k, list) => { try { document.cookie = `${k}=${list.join(',')}; Path=/; Max-Age=31536000; SameSite=Lax${onFlisk ? '; Domain=.flisk.si' : ''}${location.protocol === 'https:' ? '; Secure' : ''}`; } catch (e) { /* cookies blocked: nothing is remembered */ } };
@@ -489,7 +462,7 @@
       const list = [...pins, ...rec].filter(linkOf), box = p.querySelector('.mineList');
       box.replaceChildren(...list.map((i) => {
         const src = linkOf(i), a = document.createElement('a'), im = document.createElement('img'), s = document.createElement('span');
-        a.href = src.href; a.dataset.icon = i; im.src = src.querySelector('img').src; im.alt = ''; im.width = 20; im.height = 20; s.textContent = src.querySelector('b').textContent;
+        a.href = src.href; a.dataset.icon = i; im.src = `${HOME}/assets/icons/${i}.svg`; im.alt = ''; im.width = 18; im.height = 18; s.textContent = src.closest('.it').querySelector('.pin').dataset.name;
         a.append(im, s); return a;
       }));
       p.querySelector('.mine .hint').hidden = list.length > 0;
@@ -500,13 +473,15 @@
     });
   };
   wide.forEach((p) => {
-    const input = p.querySelector('.find input'), cnt = p.querySelector('.cnt'), none = p.querySelector('.none'), its = [...p.querySelectorAll('.it')];
+    const input = p.querySelector('.find input'), cnt = p.querySelector('.cnt'), none = p.querySelector('.none'), desc = p.querySelector('.desc'), its = [...p.querySelectorAll('.it')];
     const run = () => {
       const v = input.value.trim().toLowerCase();
       let n = 0;
       its.forEach((el) => { const hit = !v || el.textContent.toLowerCase().includes(v); el.hidden = !hit; if (hit) n += 1; });
       p.querySelectorAll('.grp').forEach((g) => { g.hidden = ![...g.querySelectorAll('.it')].some((el) => !el.hidden); });
+      p.querySelectorAll('.gh').forEach((h) => { h.hidden = ![...p.querySelectorAll('.grp[data-sub]')].some((g) => !g.hidden); });
       p.querySelector('.mine').hidden = !!v;
+      p.classList.toggle('searching', !!v);
       cnt.textContent = v ? `${n} / ${its.length}` : '';
       none.hidden = n > 0;
     };
@@ -515,6 +490,10 @@
       if (e.key === 'Escape' && input.value) { input.value = ''; run(); e.stopPropagation(); }
       if (e.key === 'Enter') { const a = p.querySelector('.it:not([hidden]) .item'); if (a) a.click(); }
     });
+    // The sentence of the tool under the pointer or the keyboard shows at the foot of the menu.
+    const say = (e) => { const it = e.target.closest && e.target.closest('.it'); if (it && desc) desc.textContent = it.querySelector('small').textContent; };
+    p.addEventListener('pointerover', say);
+    p.addEventListener('focusin', say);
   });
   root.addEventListener('click', (e) => {
     const el = e.composedPath()[0];
@@ -584,7 +563,13 @@
   }
   window.addEventListener('resize', () => wide.forEach((p) => { if (!p.hidden) fitPanel(p); }));
   document.addEventListener('click', (e) => { if (!e.composedPath().includes(host)) close(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const held = buttons.find((b) => isOpen(b) && panelOf(b).contains(root.activeElement));
+    stopTimers();
+    close();
+    if (held) held.focus();
+  });
   // Behind a flag while we test it: the Products menu shows the product map. ?flisk_map=1 turns it on and remembers it, ?flisk_map=0 turns it off.
   // Off by default; the map script loads only when the flag is on and the window is wide enough for it.
   const MAPKEY = 'flisk_map';
@@ -598,24 +583,29 @@
     ms.onload = () => { if (window.fliskBarMap) window.fliskBarMap(root.getElementById('mall') || root.getElementById('msw'), { home: HOME, carry }); };
     document.head.appendChild(ms);
   }
-  const nav = root.querySelector('nav');
   // Switch to the compact bar when the full one would run past the right edge. Measures the bar's own items
-  // (open menu panels are absolute, so they do not count), and again on resize and once the fonts load.
+  // (the menu panel is absolute, so it does not count), and again on resize and once the fonts load.
   const fit = () => {
     nav.classList.remove('tight', 'tighter', 'tightest');
     const edge = nav.getBoundingClientRect().right;
     const over = () => [...nav.children].some((c) => c.getBoundingClientRect().right > edge + 0.5);
-    // Still too wide after the compact bar (a product bar with a card, a switcher, help, heart and the profile icon): drop the sibling icons.
+    // Still too wide after the compact bar (a long product name, the free key and the profile icon): shrink the controls next.
     for (const step of ['tight', 'tighter', 'tightest']) { if (!over()) break; nav.classList.add(step); }
   };
   fit();
   if (window.ResizeObserver) new ResizeObserver(fit).observe(host); else window.addEventListener('resize', fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   const set = (k, v) => nav.style.setProperty(`--${k}`, v);
-  // Colour helpers for paint(): parse #hex or rgb()/rgba(), lay a colour over a background, and measure WCAG contrast.
+  // Colour helpers for paint(): parse #hex, rgb()/rgba() or any other CSS colour, lay a colour over a background, and
+  // measure WCAG contrast.
   const rgb = (c) => {
     if (c[0] === '#') { let h = c.slice(1); if (h.length === 3) h = [...h].map((x) => x + x).join(''); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)).concat(1); }
-    const m = c.match(/[\d.]+/g).map(Number); return [m[0], m[1], m[2], m.length > 3 ? m[3] : 1];
+    if (/^rgba?\(/.test(c)) { const m = c.match(/[\d.]+/g).map(Number); return [m[0], m[1], m[2], m.length > 3 ? m[3] : 1]; }
+    // oklch(), lab(), color() and friends: let a one-pixel canvas turn it into sRGB.
+    const x = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d');
+    if (!x) return [0, 0, 0, 0];
+    x.fillStyle = c; x.fillRect(0, 0, 1, 1);
+    const d = x.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255];
   };
   const over = (f, b) => f.slice(0, 3).map((v, i) => Math.round(v * f[3] + b[i] * (1 - f[3])));
   const lum = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
@@ -629,35 +619,58 @@
     for (let k = 1; k <= 10; k++) { const m = best.map((v, i) => Math.round(v + (ink[i] - v) * k / 10)); if (worst(m) >= 4.5) return m; }
     return ink;
   };
+  // The colour the visitor sees behind the page: the body's background over the root's, over the browser's own white. A page
+  // that paints no colour at all but writes in light text (a gradient or an image behind it) counts as dark.
+  const pageColour = () => {
+    const layers = [document.documentElement, document.body].map((el) => el && rgb(getComputedStyle(el).backgroundColor)).filter((c) => c && c[3] > 0);
+    if (!layers.length && document.body && lum(rgb(getComputedStyle(document.body).color).slice(0, 3)) > 0.4) return [10, 10, 14];
+    return layers.reduce((under, c) => over(c, under), [255, 255, 255]);
+  };
   const paint = () => {
     if (OPT.accent) nav.style.setProperty('--pa', OPT.accent);
     const t = THEMES[theme];
     if (t) {
       // A chosen look: its own tokens, made safe to read. A see-through surface (geist-glass) is laid over the bar colour so
-      // the menu panel is solid, and the accent text and the text on the accent pill are kept at 4.5:1 or better.
+      // the menu panel is solid, and the accent text is kept at 4.5:1 or better.
       const bg = rgb(t.bg), ink = rgb(t.ink), acc = rgb(t.accent);
       const panel = over(rgb(t.surface), bg);
       const first = t.mode === 'dark' ? [t.accentInk, t.accent] : [t.accent, t.accentInk];
+      const dark = lum(bg.slice(0, 3)) < 0.18;
       set('bg', t.bg); set('panel', css(panel)); set('ink', t.ink); set('line', t.line); set('acc', t.accent);
-      const tint = over([acc[0], acc[1], acc[2], 0.16], bg); // the pill behind accent text (.first)
-      set('hi', css(readable(first.map((c) => over(rgb(c), bg)), [bg, panel, tint], ink)));
+      set('hi', css(readable(first.map((c) => over(rgb(c), bg)), [bg, panel], ink)));
       set('on', css([rgb(t.onAccent), [255, 255, 255, 1], [0, 0, 0, 1]].map((c) => c.slice(0, 3))
         .reduce((a, c) => (ratio(a, acc) >= 4.5 || ratio(a, acc) >= ratio(c, acc) ? a : c))));
+      set('warn', dark ? '#fbbf24' : '#92400e'); set('give', dark ? '#f472b6' : '#db2777');
       return;
     }
-    // No look chosen: when the page behind the bar is light, use its colour and dark text.
-    for (const el of [document.body, document.documentElement]) {
-      const m = el && getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
-      if (!m || (m.length > 3 && +m[3] === 0)) continue;
-      const [r, g, b] = m.map(Number);
-      if (0.2126 * r + 0.7152 * g + 0.0722 * b > 160) {
-        set('bg', `rgb(${r}, ${g}, ${b})`); set('panel', '#fff'); set('ink', '#141418'); set('line', 'rgba(0,0,0,0.12)');
-        set('acc', '#15803d'); set('hi', '#15803d'); set('on', '#fff');
-      }
-      return;
-    }
+    // No look chosen: the bar takes the colour of the page it sits on, with light or dark text, whichever reads better.
+    const bg = pageColour();
+    const dark = ratio([255, 255, 255], bg) > ratio([0, 0, 0], bg);
+    set('bg', css(bg));
+    set('panel', dark ? css(over([255, 255, 255, 0.05], bg)) : '#ffffff');
+    set('ink', dark ? '#ececf1' : '#16161a');
+    set('line', dark ? 'rgba(255,255,255,0.11)' : 'rgba(0,0,0,0.1)');
+    set('acc', dark ? '#22c55e' : '#15803d'); set('hi', dark ? '#6ee7a0' : '#166534'); set('on', dark ? '#0a0a0e' : '#ffffff');
+    set('warn', dark ? '#fbbf24' : '#92400e'); set('give', dark ? '#f472b6' : '#db2777');
   };
-  const mount = () => { document.body.insertBefore(host, document.body.firstChild); paint(); };
+  // Pages change colour after the bar arrives (a late stylesheet, a theme switch, the system going dark), so paint again then.
+  const follow = () => {
+    let queued = false;
+    const soon = () => {
+      if (queued) return;
+      queued = true;
+      setTimeout(() => { queued = false; paint(); }, 60);
+      setTimeout(paint, 500); // after a colour transition on the page has finished
+    };
+    if (window.MutationObserver) {
+      const seen = new MutationObserver(soon);
+      for (const el of [document.documentElement, document.body]) seen.observe(el, { attributes: true, attributeFilter: ['class', 'style', 'data-theme', 'data-mode', 'data-color-scheme', 'data-bs-theme'] });
+    }
+    const scheme = window.matchMedia('(prefers-color-scheme: dark)');
+    if (scheme.addEventListener) scheme.addEventListener('change', soon);
+    window.addEventListener('load', soon);
+  };
+  const mount = () => { document.body.insertBefore(host, document.body.firstChild); paint(); fit(); follow(); };
   if (document.body) mount();
   else document.addEventListener('DOMContentLoaded', mount);
 })();

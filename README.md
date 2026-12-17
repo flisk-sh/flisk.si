@@ -6,7 +6,7 @@ One page that links to everything the [Flisk](https://flisk.sh) org builds: prod
 
 Every link is one entry in [`_data/catalog.yml`](_data/catalog.yml): `name`, `url` and one plain sentence in `text`. Add `bar: true` to show it in the shared bar.
 
-The bar's pills come from `bar.menus` in the same file: **Everyday** (Search, Maps, Translate, Library), **Desk** (Studio, Pages), **Play** (Videos), **Learn**, and one **Build** pill. A menu with no `group` is a pill of its own; menus that share a `group` (Cloud, Growth, Local and Tools share `Build`) sit under one pill, each label a heading in its panel. The home page footer is built from the same list, so the two never drift. Menu labels are translated in `assets/bar.js` and `_data/i18n/*.yml`.
+The bar's menu comes from `bar.menus` in the same file: **Everyday** (Search, Maps, Translate, Library), **Desk** (Studio, Pages), **Play** (Videos), **Learn**, and **Build**. A menu with no `group` is a column of its own; menus that share a `group` (Cloud, Growth, Local and Tools share `Build`) follow under one heading of that name. The shared footer (`assets/footer.js`) is built from the same list, so the two never drift. Menu labels are translated in `assets/bar.js` and `_data/i18n/*.yml`.
 
 ## The home page pictures
 
@@ -26,17 +26,18 @@ The home page is in English (`/`), Dutch (`/nl/`), German (`/de/`) and Hindi (`/
 
 ## The Flisk bar
 
-Any Flisk site can show the same slim strip of product links at the top of its page:
+Any Flisk site can show the same slim bar at the top of its page, and the same footer at the end:
 
 ```html
 <script src="https://flisk.si/assets/bar.js" defer></script>
+<script src="https://flisk.si/assets/footer.js" defer></script>
 ```
 
-It sits in the page flow, keeps its styles to itself, and marks the site it is on.
+Both sit in the page flow, keep their styles to themselves, and take the colour of the page they are on, light or dark.
 
-Its right end has a pink ♥ Help us explore more button to GitHub Sponsors. To restyle the rest of the bar (say, a colourless look), target `flisk-bar::part(tone)`: every part except that button carries it, so `flisk-bar::part(tone) { filter: grayscale(1) }` greys the bar and keeps the button pink.
+The bar is quiet on purpose: the site's name, one **All products** menu (search, pins, the whole list, and *Talk to a human engineer* on Discord), one **AI chat** link, and a **Help us explore more** link to GitHub Sponsors with a pink heart. A site names itself with `data-product`, `data-icon` (an icon name or a path), `data-text` (the name's title) and `data-accent` (its mark in the menu). To restyle everything except the sponsor link, target `flisk-bar::part(tone)`, for example `flisk-bar::part(tone) { filter: grayscale(1) }`.
 
-Next to it sits a green key pill, `Get a free API key`, which links to `https://inference.flisk.si/?section=keys&utm_source=<the site's host>&utm_medium=bar&utm_campaign=free-key` (analytics shows Source=<site>, Channel=bar, Campaign=free-key). It is opt-in: a site shows it only when its script tag carries `data-free-key` (sites that use keys, such as fleet and chat); every other site, pages.flisk.si included, gets no pill. A site that hands out its own keys (fleet) adds `data-key-url="/console?section=keys"`, a path on its own origin, and the pill goes there instead; a value that is not on the site's own origin is ignored. It is also left out on inference.flisk.si itself. On the compact bar (phones, and any window where the full bar does not fit) the pill is hidden and the same entry sits at the top of the Products menu. `ruby scripts/check_bar.rb` checks it.
+A `Get a free API key` link goes to `https://inference.flisk.si/?section=keys&utm_source=<the site's host>&utm_medium=bar&utm_campaign=free-key` (analytics shows Source=<site>, Channel=bar, Campaign=free-key). It is opt-in: a site shows it only when its script tag carries `data-free-key` (sites that use keys, such as fleet and chat). A site that hands out its own keys (fleet) adds `data-key-url="/console?section=keys"`, a path on its own origin, and the link goes there instead; a value that is not on the site's own origin is ignored. It is also left out on inference.flisk.si itself. On the compact bar (phones, and any window where the full bar does not fit) the link is hidden and the same entry sits at the top of the menu. `ruby scripts/check_bar.rb` checks it.
 
 ## The share card
 
