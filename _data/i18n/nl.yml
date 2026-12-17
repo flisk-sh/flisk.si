@@ -17,6 +17,12 @@ ui:
   nav_docs: Documentatie
   hero_before: Alles wat
   hero_after: bouwt.
+  hero_title: "Vraag het."
+  hero_title_end: "Krijg een link."
+  hero_sub: "Flisk maakt websites, video's en antwoorden van gewone woorden. Gratis, zonder aanmelden."
+  open_chat: "Open Chat"
+  see_all: "Bekijk alles"
+  shot_chat: "Flisk Chat met een getypte vraag: een website voor mijn bakkerij, met openingstijden"
   start_here: Begin hier
   filter_label: "Filter %d links"
   filter_placeholder: Probeer pages, mcp, sjabloon of vue

@@ -212,9 +212,11 @@ test('every page loads the stylesheet with the build version', () => {
   }
 });
 
-test('Chat, the first link of the start row, is the filled primary button', () => {
-  assert.match(home, /assign starters = "Chat,/);
-  assert.match(css, /\.start a:first-of-type \{[^}]*background: var\(--green\);[^}]*color: var\(--void\);/);
+test('Chat is the one filled button on the first screen', () => {
+  const hero = home.slice(home.indexOf('<section class="hero">'), home.indexOf('<section class="picks"'));
+  assert.equal([...hero.matchAll(/class="button primary"/g)].length, 1);
+  assert.match(hero, /class="button primary" href="\{\{ chat\.url \}\}"/);
+  assert.match(css, /\.button\.primary \{[^}]*background: var\(--ink\);[^}]*color: #fff;/);
 });
 
 test('the site never redirects by browser language', () => {

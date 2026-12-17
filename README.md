@@ -8,6 +8,10 @@ Every link is one entry in [`_data/catalog.yml`](_data/catalog.yml): `name`, `ur
 
 The bar's pills come from `bar.menus` in the same file: **Everyday** (Search, Maps, Translate, Library), **Desk** (Studio, Pages), **Play** (Videos), **Learn**, and one **Build** pill. A menu with no `group` is a pill of its own; menus that share a `group` (Cloud, Growth, Local and Tools share `Build`) sit under one pill, each label a heading in its panel. The home page footer is built from the same list, so the two never drift. Menu labels are translated in `assets/bar.js` and `_data/i18n/*.yml`.
 
+## The home page pictures
+
+The top of the home page shows Chat and four more products as real screenshots (`assets/shots/`). When one of them changes its look, take them again with `bash scripts/shots.sh`, look at each file, and commit.
+
 ## Checks
 
 Every other Flisk site loads `assets/bar.js`, which is built from the catalog, so a mistake goes live everywhere. Pull requests run `.github/workflows/ci.yml`: `ruby scripts/check_catalog.rb` (the YAML parses, each item has a name, url, text and an icon that exists in `assets/icons`), `bundle exec jekyll build`, and `node --check _site/assets/bar.js`. Run the first locally before you push.

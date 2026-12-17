@@ -17,6 +17,12 @@ ui:
   nav_docs: Dokumentation
   hero_before: Alles, was
   hero_after: baut.
+  hero_title: "Frag danach."
+  hero_title_end: "Du bekommst einen Link."
+  hero_sub: "Flisk macht aus einfachen Worten Websites, Videos und Antworten. Kostenlos, ohne Anmeldung."
+  open_chat: "Chat öffnen"
+  see_all: "Alles ansehen"
+  shot_chat: "Flisk Chat mit einer getippten Bitte: eine Website für meine Bäckerei, mit Öffnungszeiten"
   start_here: Hier starten
   filter_label: "%d Links filtern"
   filter_placeholder: Probier pages, mcp, template oder vue

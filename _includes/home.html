@@ -47,7 +47,7 @@
   <meta name="twitter:description" content="{{ page_desc }}" />
   <meta name="twitter:image" content="{{ site.url }}/og.png" />
   <meta name="keywords" content="Flisk, Flisk CLI, AI agent tooling, MCP servers" />
-  <meta name="theme-color" content="#0a0a0e" />
+  <meta name="theme-color" content="#f4faf6" />
   {%- comment -%} Organization and WebSite structured data, shared by every language of the home page. {%- endcomment %}
   <script type="application/ld+json">
   {
@@ -88,12 +88,9 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-  <link rel="preconnect" href="https://api.fontshare.com" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
-  <link rel="stylesheet" href="/assets/site.css?v={{ site.time | date: '%s' }}" />
+  <link rel="preload" href="/assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin />
+  {%- comment %} data-flisk-bar-font: the bar uses the page's font, so no visitor is sent to Google Fonts. {%- endcomment %}
+  <link rel="stylesheet" href="/assets/site.css?v={{ site.time | date: '%s' }}" data-flisk-bar-font />
 </head>
 <body>
   <a class="skip" href="#catalog">{{ ui.skip | default: "Skip to the list" }}</a>
@@ -124,47 +121,79 @@
     </details>
   </header>
 
-  <main class="frame">
+  <main>
     <section class="hero">
-      {%- if code == "en" %}
-      <h1>Everything <span class="accent">Flisk</span> builds.</h1>
-      {%- else %}
-      <h1>{{ ui.hero_before }} <span class="accent">Flisk</span> {{ ui.hero_after }}</h1>
-      {%- endif %}
-      <p class="hero-sub">{{ page_desc }}</p>
-      {%- comment -%} Three products to try, high enough to show on the first phone screen. Url and icon come from the catalog. {%- endcomment %}
-      <nav class="start" aria-labelledby="start-here">
-        <p id="start-here">{{ ui.start_here | default: "Start here" }}</p>
-        {%- assign starters = "Chat,Pages,Citable" | split: "," %}
-        {%- for name in starters %}{% for section in sections %}{% for item in section.items %}{% if item.name == name %}
-        <a href="{{ item.url }}"><img src="/assets/icons/{{ item.icon }}.svg" width="28" height="28" alt="" />{{ item.name }}</a>
-        {%- endif %}{% endfor %}{% endfor %}{% endfor %}
-      </nav>
-      <label class="filter">
-        <span class="filter-label">{% if ui %}{{ ui.filter_label | replace: "%d", allcount }}{% else %}Filter {{ allcount }} links{% endif %}</span>
-        <input type="search" id="filter" placeholder="{{ ui.filter_placeholder | default: 'Try pages, mcp, template or vue' }}" autocomplete="off" spellcheck="false" />
-        <kbd aria-hidden="true">/</kbd>
-      </label>
-      <nav class="phases" aria-label="{{ ui.phases_label | default: 'Show every link, or only the lab' }}">
-        <button type="button" data-phase="all" aria-pressed="true">{{ ui.show_all | default: "All" }} <span>{{ allcount }}</span></button>
-        <button type="button" data-phase="lab" aria-pressed="false" title="{{ ui.lab_hint | default: 'Early, niche and paused projects' }}">{{ ui.show_lab | default: "Lab" }} <span>{{ labcount }}</span></button>
-      </nav>
-      <nav class="jump" aria-label="{{ ui.sections_label | default: 'Sections' }}">
-        {%- for section in sections %}
-        {%- assign st = tr.sections[section.id] %}
-        {%- assign shown_here = 0 %}
-        {%- for item in section.items %}{% unless item.lab %}{% assign shown_here = shown_here | plus: 1 %}{% endunless %}{% endfor %}
-        <a href="#{{ section.id }}" data-jump="{{ section.id }}">{{ st.title | default: section.title }} <span>{{ shown_here }}</span></a>
-        {%- endfor %}
-      </nav>
+      <h1><span>{{ ui.hero_title | default: "Ask for it." }}</span> <span>{{ ui.hero_title_end | default: "Get a link." }}</span></h1>
+      <p class="lede">{{ ui.hero_sub | default: "Flisk makes websites, videos and answers from plain words. Free, no sign-up." }}</p>
+      {%- comment -%} Chat is where to start: the one filled button, and the picture under it. {%- endcomment %}
+      {%- assign chat = sections[0].items[0] %}
+      <p class="actions">
+        <a class="button primary" href="{{ chat.url }}">{{ ui.open_chat | default: "Open Chat" }}</a>
+        <a class="button" href="#catalog">{{ ui.see_all | default: "See everything" }}</a>
+      </p>
+      <a class="window" href="{{ chat.url }}">
+        <picture>
+          <source media="(max-width: 640px)" srcset="/assets/shots/chat-phone.webp" width="780" height="927" />
+          <img src="/assets/shots/chat-1920.webp" srcset="/assets/shots/chat-960.webp 960w, /assets/shots/chat-1920.webp 1920w" sizes="(min-width: 1180px) 1120px, 94vw" width="1920" height="830" fetchpriority="high" alt="{{ ui.shot_chat | default: 'Flisk Chat with a request typed in: a website for my bakery, with opening hours' }}" />
+        </picture>
+      </a>
     </section>
 
-    <div id="catalog">
+    {%- comment -%} Four more products, shown large with a real screenshot (scripts/shots.sh takes them again). Url and sentence come from the catalog. {%- endcomment %}
+    <section class="picks" aria-labelledby="start-here">
+      <h2 id="start-here">{{ ui.start_here | default: "Start here" }}</h2>
+      <ul class="cards">
+        {%- assign picks = "Pages:pages,Citable:citable,Flisk CLI:cli,Studio:studio" | split: "," %}
+        {%- for pick in picks %}{% assign pair = pick | split: ":" %}{% for section in sections %}{% for item in section.items %}{% if item.name == pair[0] %}
+        {%- assign item_text = tr.items[item.url] | default: item.text %}
+        <li>
+          <a href="{{ item.url }}">
+            <span class="shot"><img src="/assets/shots/{{ pair[1] }}-1280.webp" srcset="/assets/shots/{{ pair[1] }}-720.webp 720w, /assets/shots/{{ pair[1] }}-1280.webp 1280w" sizes="(min-width: 900px) 700px, 94vw" width="1280" height="800" alt="" loading="lazy" decoding="async" /></span>
+            <span class="card-name"><img src="/assets/icons/{{ item.icon }}.svg" width="28" height="28" alt="" loading="lazy" />{{ item.name }}</span>
+            <span class="card-text">{{ item_text }}</span>
+          </a>
+        </li>
+        {%- endif %}{% endfor %}{% endfor %}{% endfor %}
+      </ul>
+    </section>
+
+    <section id="catalog" class="all" aria-labelledby="all-title">
+      <div class="all-head">
+        {%- if code == "en" %}
+        <h2 id="all-title">Everything Flisk builds</h2>
+        {%- else %}
+        <h2 id="all-title">{{ ui.hero_before }} Flisk {{ ui.hero_after | remove: "." }}</h2>
+        {%- endif %}
+        <p>{{ page_desc }}</p>
+      </div>
+      <div class="all-body">
+        <div class="tools">
+          <label class="filter">
+            <span class="filter-label">{% if ui %}{{ ui.filter_label | replace: "%d", allcount }}{% else %}Filter {{ allcount }} links{% endif %}</span>
+            <span class="filter-box">
+              <input type="search" id="filter" placeholder="{{ ui.filter_placeholder | default: 'Try pages, mcp, template or vue' }}" autocomplete="off" spellcheck="false" />
+              <kbd aria-hidden="true">/</kbd>
+            </span>
+          </label>
+          <nav class="phases" aria-label="{{ ui.phases_label | default: 'Show every link, or only the lab' }}">
+            <button type="button" data-phase="all" aria-pressed="true">{{ ui.show_all | default: "All" }} <span>{{ allcount }}</span></button>
+            <button type="button" data-phase="lab" aria-pressed="false" title="{{ ui.lab_hint | default: 'Early, niche and paused projects' }}">{{ ui.show_lab | default: "Lab" }} <span>{{ labcount }}</span></button>
+          </nav>
+          <nav class="jump" aria-label="{{ ui.sections_label | default: 'Sections' }}">
+            {%- for section in sections %}
+            {%- assign st = tr.sections[section.id] %}
+            {%- assign shown_here = 0 %}
+            {%- for item in section.items %}{% unless item.lab %}{% assign shown_here = shown_here | plus: 1 %}{% endunless %}{% endfor %}
+            <a href="#{{ section.id }}" data-jump="{{ section.id }}">{{ st.title | default: section.title }} <span>{{ shown_here }}</span></a>
+            {%- endfor %}
+          </nav>
+        </div>
+        <div class="list">
       {%- for section in sections %}
       {%- assign st = tr.sections[section.id] %}
       <section class="group" id="{{ section.id }}" data-group>
         <div class="group-head">
-          <h2>{{ st.title | default: section.title }}</h2>
+          <h3>{{ st.title | default: section.title }}</h3>
           <p>{{ st.text | default: section.text }}</p>
         </div>
         <ul class="links">
@@ -173,7 +202,7 @@
           {%- assign item_text = tr.items[item.url] | default: item.text %}
           <li data-row{% if item.lab %} data-lab="1"{% endif %} data-text="{{ item.name | downcase | escape }} {{ item_text | downcase | escape }} {{ host }} {{ st.title | default: section.title | downcase }}">
             <a href="{{ item.url }}">
-              <img class="link-icon" src="/assets/icons/{{ item.icon }}.svg" width="40" height="40" alt="" loading="lazy" decoding="async" />
+              <img class="link-icon" src="/assets/icons/{{ item.icon }}.svg" width="36" height="36" alt="" loading="lazy" decoding="async" />
               {%- capture tags %}{% include item_tags.html item=item %}{% endcapture %}
               <span class="link-name">{{ item.name }}{% assign tag_keys = tags | strip | split: " " %}{% for k in tag_keys %}{% assign tag_ui = "tag_" | append: k %}<em class="tag {{ k }}">{{ ui[tag_ui] | default: k | capitalize }}</em>{% endfor %}</span>
               <span class="link-text">{{ item_text }}</span>
@@ -185,7 +214,9 @@
       </section>
       {%- endfor %}
       <p class="empty" id="empty" data-all="{{ empty_all }}" data-lab="{{ empty_lab }}" hidden>{{ empty_all }}</p>
-    </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="foot">
