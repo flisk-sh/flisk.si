@@ -17,6 +17,12 @@ ui:
   nav_docs: दस्तावेज़
   hero_before: वह सब कुछ जो
   hero_after: बनाता है।
+  hero_title: "बस कहिए।"
+  hero_title_end: "लिंक पाइए।"
+  hero_sub: "Flisk आपके सीधे शब्दों से वेबसाइट, वीडियो और जवाब बनाता है। मुफ़्त, बिना साइन-अप।"
+  open_chat: "Chat खोलें"
+  see_all: "सब कुछ देखें"
+  shot_chat: "Flisk Chat में लिखा हुआ अनुरोध: मेरी बेकरी की वेबसाइट, खुलने के समय के साथ"
   start_here: यहाँ से शुरू करें
   filter_label: "%d लिंक फ़िल्टर करें"
   filter_placeholder: pages, mcp, template या vue आज़माएँ
