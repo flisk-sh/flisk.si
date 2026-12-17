@@ -25,7 +25,8 @@ ui:
   shot_chat: "Flisk Chat met een getypte vraag: een website voor mijn bakkerij, met openingstijden"
   start_here: Begin hier
   filter_label: "Filter %d links"
-  filter_placeholder: Probeer pages, mcp, sjabloon of vue
+  filter_placeholder: "Probeer pages, mcp of vue"
+  found: "Getoonde links"
   show_all: "Alles"
   show_lab: "Lab"
   phases_label: "Toon alle links of alleen het lab"

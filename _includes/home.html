@@ -214,6 +214,7 @@
       </section>
       {%- endfor %}
       <p class="empty" id="empty" data-all="{{ empty_all }}" data-lab="{{ empty_lab }}" hidden>{{ empty_all }}</p>
+      <p class="sr-only" id="found" role="status" data-label="{{ ui.found | default: 'Links shown' }}"></p>
         </div>
       </div>
     </section>
