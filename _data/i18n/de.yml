@@ -103,6 +103,7 @@ items:
   "https://github.com/flisk-sh/flisk-marketplaces": Wo jede Flisk-App gelistet ist und wie du jeden Server installierst.
   "https://roadmap.flisk.si": Eine von der Community gepflegte Karte lokaler Entwickler-Tools.
   "https://cmd.flisk.si": Flisk-Befehle neben Terraform, Compose, Tilt und mehr.
+  "https://websites.flisk.si": Live-Websites, gebaut mit KI-Modellen, nebeneinander. Nach Modell filtern und vergleichen.
   "https://demo.flisk.si": Ein Demo-Stack, der extra für dich erzeugt wird.
   "https://practice.flisk.si/": Ein kostenloser Kurs mit 26 praktischen Labs, vom ersten Modellaufruf bis zum fertigen Assistenten.
   "https://learn.flisk.si": Lerne, übe und lege eine Prüfung in KI-Engineering ab, mit praktischen Labs.

@@ -29,7 +29,7 @@ bar:
     - label: Play
       items: [Videos, Games]
     - label: Learn
-      items: [Practice & Learn AI, DevEx Roadmap, Command Comparer, Personal Demos]
+      items: [Practice & Learn AI, DevEx Roadmap, Command Comparer, Websites, Personal Demos]
     - label: Start
       group: Build
       items: [Chat, Flisk CLI, Code]
@@ -404,6 +404,12 @@ sections:
         icon: command-comparer
         text: Flisk commands next to Terraform, Compose, Tilt and more.
         status: active
+      - name: Websites
+        url: https://websites.flisk.si
+        icon: websites
+        text: Live sites made with AI models, side by side. Filter by model and compare.
+        status: experimental
+        added: 2026-12-18
       - name: Personal Demos
         url: https://demo.flisk.si
         icon: personal-demos
