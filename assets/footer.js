@@ -2,16 +2,20 @@
 ---
 /* The Flisk footer: the same category nav as the home page footer, for every Flisk site. Add it with one line:
      <script src="https://flisk.si/assets/footer.js" defer></script>
-   It is built from the `bar:` menus and `sections` of _data/catalog.yml, so the footer and the bar never drift, and a
+   It is built from the `bar:` block and `sections` of _data/catalog.yml, so the footer and the bar never drift, and a
    change to the catalog here updates every site that loads it on its next load. It adds itself at the end of the page
-   unless the page already has a footer.foot or a flisk-footer. It takes the colour of the page it sits on, light or
-   dark, like the bar. Its styles stay in its own shadow root. */
+   unless the page already has a footer.foot or a flisk-footer. It is one framed card on a quiet band: on the left the
+   name, one sentence and one button to the flagship; on the right every product in four columns; below, the legal row.
+   It takes the colour of the page it sits on, light or dark, like the bar. Its styles stay in its own shadow root. */
 (function () {
   if (window.top !== window.self || document.querySelector('flisk-footer, footer.foot')) return;
 
   const MENUS = {{ site.data.catalog.bar.menus | jsonify }};
   const SECTIONS = {{ site.data.catalog.sections | jsonify }};
   const SITE = {{ site.url | jsonify }};
+  const FIRST = {{ site.data.catalog.bar.first | jsonify }};
+  const FIRST_LABEL = {{ site.data.catalog.bar.first_label | default: site.data.catalog.bar.first | jsonify }};
+  const FIRST_TITLE = {{ site.data.catalog.bar.first_title | jsonify }};
 
   const byName = {};
   for (const s of SECTIONS) for (const it of s.items || []) byName[it.name] = it;
@@ -25,45 +29,76 @@
   const link = (item) => el('a', { href: item.url }, [item.name]);
   const list = (items) => el('ul', {}, items.filter(Boolean).map((it) => el('li', {}, [link(it)])));
 
-  // Plain menus are the first row of columns; menus that share a `group` follow under one heading, as in the bar.
+  // Every menu of the bar is one group here, in the same order. They flow down four columns of about the same height.
   const nav = el('nav', { class: 'cats', 'aria-label': 'Explore Flisk' }, []);
-  let lastGroup = '';
   for (const menu of MENUS) {
     const items = (menu.items || []).map((n) => byName[n]);
-    if (menu.group && menu.group !== lastGroup) nav.append(el('h2', { class: 'gh' }, [menu.group]));
-    nav.append(el('div', { class: 'col' }, [el(menu.group ? 'h3' : 'h2', {}, [menu.label]), list(items)]));
-    lastGroup = menu.group || '';
+    nav.append(el('div', { class: 'col' }, [el('h2', {}, [menu.label]), list(items)]));
   }
+
+  // The brand block: the name, the flagship's own sentence and one button to it. On the flagship itself the button
+  // leads to the list of every product instead.
+  const first = byName[FIRST];
+  const sameHost = (u) => { try { return new URL(u).hostname === location.hostname; } catch (e) { return false; } };
+  const cta = first && !sameHost(first.url)
+    ? el('a', { class: 'cta', href: first.url }, [FIRST_LABEL])
+    : (sameHost(SITE) ? null : el('a', { class: 'cta', href: SITE + '/' }, ['Every Flisk product']));
+  const name = () => [el('span', { class: 'sq', 'aria-hidden': 'true' }, ['>_']), el('span', { translate: 'no' }, ['flisk'])];
+  const brand = el('div', { class: 'brand' }, [
+    el('a', { class: 'name', href: SITE + '/', 'aria-label': 'Flisk home' }, name()),
+    FIRST_TITLE ? el('p', {}, [FIRST_TITLE]) : '',
+    cta || '',
+  ]);
 
   const host = el('flisk-footer', {}, []);
   const root = host.attachShadow({ mode: 'open' });
   root.innerHTML = `<style>
     :host { display: block; }
-    /* paint() sets these from the colour of the page; the values here are the dark ones. */
+    /* paint() sets --bg, --ink and --line from the colour of the page; the values here are the dark ones. */
     footer { --bg: #0a0a0e; --ink: #ececf1; --line: rgba(255,255,255,0.11);
       --dim: color-mix(in srgb, var(--ink) 72%, transparent);
-      margin-top: 3rem; padding: 3rem 1.25rem 2.5rem; background: var(--bg); color: var(--dim); border-top: 1px solid var(--line);
-      font: 400 14px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: -0.005em; text-align: left; }
-    .wrap { max-width: 1100px; margin: 0 auto; }
-    .cats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem 1.5rem; align-items: start; }
-    h2, h3 { margin: 0 0 .5rem; font: inherit; font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; }
-    h2 { color: var(--ink); }
-    h3 { color: var(--dim); }
-    .gh { grid-column: 1 / -1; margin: .25rem 0 -.25rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+      --band: color-mix(in srgb, var(--ink) 4%, var(--bg));
+      position: relative; overflow: hidden; margin-top: 3rem; padding: 8.5rem clamp(0.75rem, 5.5vw, 5rem) 3rem;
+      background: var(--band); color: var(--dim); border-top: 1px solid var(--line);
+      font: 400 14px/20px Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: -0.005em; text-align: left; }
+    /* The name once more, very large and very faint, half hidden behind the card. Decoration only. */
+    .ghost { position: absolute; top: 2rem; left: 0; right: 0; margin: 0; text-align: center; white-space: nowrap; pointer-events: none; user-select: none;
+      font: 700 clamp(5.5rem, 15vw, 11rem)/1 "Space Grotesk", Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.05em;
+      color: color-mix(in srgb, var(--ink) 7%, transparent);
+      -webkit-mask-image: linear-gradient(#000 10%, transparent 75%); mask-image: linear-gradient(#000 10%, transparent 75%); }
+    .card { position: relative; max-width: 1280px; margin: 0 auto; padding: 3rem; box-sizing: border-box;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 20px; }
+    .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 3rem; align-items: start; }
+    .brand p { margin: 0.6rem 0 0; max-width: 18rem; }
+    .name { display: inline-flex; align-items: center; gap: 0.55rem; color: var(--ink); font-size: 18px; font-weight: 700; line-height: 28px; letter-spacing: -0.01em; }
+    .sq { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 0.4rem; background: var(--ink); color: var(--bg);
+      font: 700 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0; }
+    .cta { display: inline-flex; align-items: center; min-height: 42px; margin-top: 1.25rem; padding: 0 1.25rem; box-sizing: border-box; border-radius: 8px;
+      background: var(--ink); color: var(--bg); font-size: 15px; font-weight: 500; transition: opacity .15s ease, transform .1s ease; }
+    .cta:hover { opacity: 0.86; }
+    .cta:active { transform: translateY(1px); }
+    .cats { column-count: 4; column-gap: 2rem; }
+    .col { break-inside: avoid; margin: 0 0 1.75rem; }
+    h2 { margin: 0 0 0.25rem; color: var(--ink); font: inherit; font-weight: 600; letter-spacing: 0; text-transform: none; }
     ul { margin: 0; padding: 0; list-style: none; }
     li { margin: 0; padding: 0; }
-    a { display: inline-block; padding: .2rem 0; border-radius: 3px; color: var(--dim); text-decoration: none; }
-    a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+    a { border-radius: 4px; color: var(--dim); text-decoration: none; }
+    li a, .legal a { display: inline-block; padding: 5px 0; }
+    li a:hover, .legal a:hover { color: var(--ink); }
+    .name:hover { color: var(--ink); }
     a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-    .end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: 13px; }
-    .end p { margin: 0; padding: .2rem 0; max-width: 34rem; }
+    .end { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-top: 1.25rem; padding-top: 1.5rem;
+      border-top: 1px solid var(--line); font-size: 13px; }
+    .end p { margin: 0; padding: 5px 0; }
     .legal { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
-    @media (max-width: 700px) { .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); } footer { padding-top: 2rem; } }
-    @media (pointer: coarse) { a { padding: .6rem 0; } }
+    @media (max-width: 960px) { .top { grid-template-columns: 1fr; gap: 2.25rem; } .brand p { max-width: 26rem; } }
+    @media (max-width: 700px) { footer { padding-top: 5.75rem; padding-bottom: 0.75rem; } .ghost { top: 1.5rem; } .card { padding: 1.5rem; border-radius: 16px; } .cats { column-count: 2; column-gap: 1.25rem; } }
+    @media (pointer: coarse) { li a, .legal a { padding: 0.6rem 0; } .cta { min-height: 44px; } }
+    @media (prefers-reduced-motion: reduce) { .cta { transition: none; } }
   </style>`;
   const footer = el('footer', {}, []);
-  const wrap = el('div', { class: 'wrap' }, [nav]);
-  wrap.append(el('div', { class: 'end' }, [
+  const card = el('div', { class: 'card' }, [el('div', { class: 'top' }, [brand, nav])]);
+  card.append(el('div', { class: 'end' }, [
     el('p', {}, ['Flisk is open source. Most of what is listed here is MIT licensed and runs on your own machine.']),
     el('div', { class: 'legal' }, [
       el('a', { href: 'https://discord.gg/qMu5Xn8Kaq', target: '_blank', rel: 'noopener' }, ['Talk to a human engineer']),
@@ -72,7 +107,7 @@
       el('a', { href: SITE + '/terms/' }, ['Terms']),
     ]),
   ]));
-  footer.append(wrap);
+  footer.append(el('p', { class: 'ghost', 'aria-hidden': 'true' }, ['flisk']), card);
   root.append(footer);
 
   // The page's own colour, light or dark: the body's background over the root's, over the browser's white. A page that paints
