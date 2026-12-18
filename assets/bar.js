@@ -168,7 +168,7 @@
   });
   const menus = pills.map(({ label, group, parts }, i) => {
     const current = parts.some(([, items]) => items.some(([, url]) => isHere(url))) ? ' data-current' : '';
-    const body = !group ? panel(parts[0][1]) : parts.map(([l, items]) => `<div class="grp"><p>${esc(t(l))}</p>${panel(items)}</div>`).join('');
+    const body = !group ? panel(parts[0][1]) : `<div class="cols">${parts.map(([l, items]) => `<div class="grp"><p>${esc(t(l))}</p>${panel(items)}</div>`).join('')}</div>`;
     return `<div class="menu${group ? ' build' : ''}">
       <button part="tone" type="button" aria-expanded="false" aria-controls="m${i}"${current}>${esc(t(label))}<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
       <div class="panel${group ? ' mega' : ''}" part="tone" id="m${i}" hidden>${body}</div></div>`;
@@ -178,11 +178,11 @@
   const keyItem = !keyUrl ? '' : `<a class="item keyitem" href="${esc(keyUrl)}" target="_blank" rel="noopener">${keyIcon}<span><b>${esc(t('Get a free API key'))}</b></span></a>`;
   const switcher = !PRODUCT ? '' : `<div class="menu all-menu sw">
       <button part="tone" type="button" aria-expanded="false" aria-controls="msw" aria-label="${esc(t('All Flisk products'))}"${tip(t('All Flisk products'), t('Switch to any Flisk product'))}><svg class="gr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h3.5v3.5H2zM6.25 2h3.5v3.5h-3.5zM10.5 2H14v3.5h-3.5zM2 6.25h3.5v3.5H2zM6.25 6.25h3.5v3.5h-3.5zM10.5 6.25H14v3.5h-3.5zM2 10.5h3.5V14H2zM6.25 10.5h3.5V14h-3.5zM10.5 10.5H14V14h-3.5z"/></svg></button>
-      <div class="panel wide mega" part="tone" id="msw" hidden>${keyItem}${finder}${MENUS.map(([label, items, group]) => `<div class="grp"><p>${esc(group ? t(group) + ' · ' + t(label) : t(label))}</p>${panel(items, true)}</div>`).join('')}
+      <div class="panel wide mega" part="tone" id="msw" hidden>${keyItem}${finder}<div class="cols">${MENUS.map(([label, items, group]) => `<div class="grp"><p>${esc(group ? t(group) + ' · ' + t(label) : t(label))}</p>${panel(items, true)}</div>`).join('')}</div>
         <a class="every" href="${esc(carry(HOME + '/'))}">${esc(t('Every Flisk product →'))}</a></div></div>`;
   const all = PRODUCT ? '' : `<div class="menu all-menu always">
       <button part="tone" type="button" aria-expanded="false" aria-controls="mall">${esc(t('Products'))}<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
-      <div class="panel wide mega" part="tone" id="mall" hidden>${keyItem}${finder}${MENUS.map(([label, items, group]) => `<div class="grp"><p>${esc(group ? t(group) + ' · ' + t(label) : t(label))}</p>${panel(items, true)}</div>`).join('')}
+      <div class="panel wide mega" part="tone" id="mall" hidden>${keyItem}${finder}<div class="cols">${MENUS.map(([label, items, group]) => `<div class="grp"><p>${esc(group ? t(group) + ' · ' + t(label) : t(label))}</p>${panel(items, true)}</div>`).join('')}</div>
         ${here === 'flisk.si' ? '' : `<a class="every" href="${esc(carry(HOME + '/'))}">${esc(t('Every Flisk product →'))}</a>`}</div></div>`;
   const [firstName, firstUrl] = FIRST;
   // Each line of the AI chat peek card opens the flagship with that question typed: chat.flisk.si reads ?q= on arrival,
@@ -199,19 +199,23 @@
       /* Every colour comes from these tokens. They default to the dark Flisk look; the script below overrides them from the shared Flisk theme, or from the page's own colour. */
       nav { --bg: #0a0a0e; --panel: #111116; --ink: #ececf1; --line: rgba(255,255,255,0.1); --acc: #22c55e; --hi: #6ee7a0; --on: #0a0a0e;
             --dim: color-mix(in srgb, var(--ink) 66%, transparent); --faint: color-mix(in srgb, var(--ink) 45%, transparent); --wash: color-mix(in srgb, var(--ink) 7%, transparent);
+            /* Menus are frosted glass, a web approximation of the macOS look: the panel colour, a little see-through, over a blur of the page. */
+            --glass: color-mix(in srgb, var(--panel) 86%, transparent); --blur: blur(28px) saturate(170%);
+            --lift: inset 0 1px 0 color-mix(in srgb, var(--ink) 9%, transparent), 0 28px 64px -16px rgba(0,0,0,0.5), 0 3px 10px rgba(0,0,0,0.14);
             display: flex; align-items: center; gap: 0.35rem; padding: 0 1rem; height: 2.5rem;
             background: var(--bg); border-bottom: 1px solid var(--line); color: var(--dim);
-            font: 200 14px/1 Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: -0.02em; white-space: nowrap; }
+            font: 400 14px/1 Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: -0.02em; white-space: nowrap; }
+      /* Corners: panels 14px, rows and fields 10px, bar buttons 8px, pills fully round. */
       a { color: inherit; text-decoration: none; }
       a:focus-visible, button:focus-visible { outline: 2px solid #4dd0ff; outline-offset: 2px; }
       .home { display: inline-flex; align-items: center; gap: 0.45rem; margin-right: 0.6rem; color: var(--ink); font: 600 12px/1 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0; }
       .mark { display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 0.25rem; background: var(--acc); color: var(--on); font-size: 9px; font-weight: 700; }
       .first { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.7rem; border-radius: 999px;
-               background: color-mix(in srgb, var(--acc) 16%, transparent); color: var(--hi); font-weight: 300; margin-right: 0.35rem; }
+               background: color-mix(in srgb, var(--acc) 16%, transparent); color: var(--hi); font-weight: 500; margin-right: 0.35rem; }
       .first::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 25%, transparent); }
       .firstw { position: relative; display: inline-flex; }
-      .peek { position: absolute; top: calc(100% + 0.45rem); left: 0; z-index: 6; width: 17rem; box-sizing: border-box; padding: 0.8rem 0.9rem; border-radius: 0.6rem; background: var(--panel); border: 1px solid var(--line);
-              box-shadow: 0 18px 40px rgba(0,0,0,0.3); color: var(--ink); white-space: normal; font: 400 13px/1.4 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      .peek { position: absolute; top: calc(100% + 0.45rem); left: 0; z-index: 6; width: 17rem; box-sizing: border-box; padding: 0.8rem 0.9rem; border-radius: 0.875rem; background: var(--glass); border: 1px solid var(--line);
+              -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: var(--lift); color: var(--ink); white-space: normal; font: 400 13px/1.4 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
               opacity: 0; visibility: hidden; transform: translate(0, 4px); transition: opacity .14s .12s, transform .14s .12s, visibility 0s .26s; }
       .peek::before { content: ''; position: absolute; left: 0; right: 0; top: -0.6rem; height: 0.6rem; }
       .firstw:hover .peek, .firstw:focus-within .peek { opacity: 1; visibility: visible; transform: translate(0, 0); transition-delay: .12s, .12s, 0s; }
@@ -219,7 +223,7 @@
       .peek ul { margin: 0 0 0.6rem; padding: 0; list-style: none; display: grid; gap: 0.3rem; }
       .peek li { padding: 0; }
       /* The whole line is the link, so the pill is the click and focus target, not just its text. */
-      .peek li a { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.35rem 0.55rem; border-radius: 0.4rem; background: color-mix(in srgb, var(--acc) 12%, transparent); color: var(--hi); text-decoration: none; }
+      .peek li a { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.4rem 0.6rem; border-radius: 0.625rem; background: color-mix(in srgb, var(--acc) 12%, transparent); color: var(--hi); text-decoration: none; }
       .peek li a:hover, .peek li a:focus-visible { background: color-mix(in srgb, var(--acc) 22%, transparent); color: var(--ink); }
       .peek .exa { opacity: 0.35; transition: opacity .12s; }
       .peek li a:hover .exa, .peek li a:focus-visible .exa { opacity: 0.9; }
@@ -227,7 +231,7 @@
       @media (hover: none) { .peek { display: none; } }
       .first:hover, .first[aria-current] { background: var(--acc); color: var(--on); }
       .first[aria-current]::before, .first:hover::before { background: var(--on); box-shadow: none; }
-      button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.55rem; border-radius: 0.3rem; }
+      button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.5rem; border-radius: 0.5rem; }
       button svg { width: 8px; height: 6px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform .15s; }
       button:hover, button[aria-expanded="true"] { color: var(--ink); background: var(--wash); }
       button[aria-expanded="true"] svg { transform: rotate(180deg); }
@@ -235,7 +239,7 @@
       .menu { position: relative; }
       /* The Build menu holds several columns, so its panel hangs from the bar like the Products panel, not from its own pill. */
       .menu.build { position: static; }
-      .menu.build .panel.mega:not([hidden]) { width: min(80rem, 96vw); grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+      .menu.build .panel.mega:not([hidden]) { width: min(80rem, calc(100vw - 1.5rem)); margin-left: 0.75rem; }
       .all-menu { display: none; margin-left: auto; }
       /* A site without its own logo card shows one Products menu, the same panel as the product switcher, instead of five small ones. */
       .all-menu.always { display: block; position: static; }
@@ -244,8 +248,12 @@
       .menu.sw { display: block; margin: 0 0.3rem 0 0; }
       .sw button { padding: 0.45rem; } .sw .gr { width: 16px; height: 16px; fill: currentColor; stroke: none; }
       .sw button svg { transform: none; }
-      .panel.mega:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0 0.4rem; width: min(58rem, 92vw); }
-      .mega .grp p:first-child { margin-top: 0.4rem; } .mega .every { grid-column: 1 / -1; }
+      /* The groups flow down balanced columns, so a short group never leaves a hole under it. The panel itself scrolls when the window is short. */
+      .panel.mega:not([hidden]) { display: block; width: min(60rem, 92vw); }
+      .cols { columns: 17rem auto; column-gap: 0.5rem; }
+      /* Padding, not margin, above each heading: a margin at the top of a column is dropped, and the columns would start at different heights. */
+      .grp { break-inside: avoid; padding: 0.45rem 0 0.35rem; }
+      .mega .grp p:first-child { margin-top: 0; }
       .every-link { margin-left: auto; padding: 0.4rem 0.2rem; color: var(--ink); }
       .every-link:hover { color: var(--hi); }
       /* The sponsor link: GitHub Sponsors pink on every look, so it reads as the one ask on the bar. */
@@ -302,29 +310,35 @@
       .help[data-tip]::after { left: auto; right: 0; transform: none; }
       .give[data-tip]::after { left: auto; right: 0; transform: translate(0, 4px); } .give[data-tip]:hover::after { transform: translate(0, 0); }
       @media (hover: none) { [data-tip]::after { display: none; } }
-      .panel { position: absolute; top: calc(100% + 0.45rem); left: 0; width: 22rem; padding: 0.4rem; box-sizing: border-box;
-               background: var(--panel); border: 1px solid var(--line); border-radius: 0.6rem;
-               box-shadow: 0 18px 40px rgba(0,0,0,0.3); white-space: normal; }
+      .panel { position: absolute; top: calc(100% + 0.45rem); left: 0; width: 24rem; padding: 0.5rem; box-sizing: border-box;
+               background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border: 1px solid var(--line); border-radius: 0.875rem;
+               box-shadow: var(--lift); white-space: normal; }
       .panel[hidden] { display: none; }
+      /* No blur, or the visitor asked for less transparency: the panels are solid. */
+      @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .panel, .peek { background: var(--panel); } }
+      @media (prefers-reduced-transparency: reduce) { .panel, .peek { background: var(--panel); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+      /* A menu eases in when it opens, so the eye sees where it came from. */
+      @media (prefers-reduced-motion: no-preference) { .panel:not([hidden]) { animation: pop .16s cubic-bezier(.2, .8, .2, 1); } }
+      @keyframes pop { from { opacity: 0; transform: translateY(-4px); } }
       /* An invisible bridge over the gap between the button and its panel, so the pointer never leaves the menu on the way down. */
       .panel::before { content: ''; position: absolute; left: 0; right: 0; top: -0.6rem; height: 0.6rem; }
-      .item { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.55rem 0.6rem; border-radius: 0.4rem; }
-      .item img { flex: none; width: 28px; height: 28px; border-radius: 6px; }
+      .item { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.6rem 0.65rem; border-radius: 0.625rem; }
+      .item img { flex: none; width: 32px; height: 32px; border-radius: 8px; box-shadow: 0 0 0 1px var(--line); }
       .item span { display: grid; gap: 0.3rem; }
-      .item b { color: var(--ink); font-weight: 400; }
-      .item .tag { display: inline-block; margin-left: 0.4rem; padding: 0 0.35rem; border-radius: 0.6rem; font: 600 10px/1.6 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; font-style: normal; vertical-align: 1px; letter-spacing: 0.02em; }
-      .item .tag.new { background: #16a34a; color: #fff; }
-      .item .tag.production { background: rgba(34, 197, 94, 0.16); color: #22c55e; }
-      .item .tag.active { background: rgba(96, 165, 250, 0.16); color: #60a5fa; }
-      .item .tag.experimental { background: rgba(245, 158, 11, 0.18); color: #f59e0b; }
-      .item .tag.archived { background: rgba(148, 163, 184, 0.2); color: var(--dim); }
-      .item small { color: var(--dim); font: 400 12px/1.4 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+      .item b { color: var(--ink); font-weight: 500; }
+      /* A label says only what is not the usual: New, Experimental, Production, Archived. Active is the usual phase, so it is not shown.
+         The colours come from the theme, so they read on light and dark pages alike. */
+      .item .tag { display: inline-block; margin-left: 0.45rem; padding: 0 0.4rem; border-radius: 999px; font: 600 10px/1.7 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; font-style: normal; vertical-align: 1px; letter-spacing: 0.01em; }
+      .item .tag.new { background: color-mix(in srgb, var(--acc) 20%, transparent); color: var(--hi); }
+      .item .tag.production { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--acc) 50%, transparent); color: var(--hi); }
+      .item .tag.active { display: none; }
+      .item .tag.experimental, .item .tag.archived { background: var(--wash); color: var(--dim); }
+      .item small { color: var(--dim); font: 400 12.5px/1.45 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: 0; }
       .item:hover { background: var(--wash); }
       .item[aria-current] b { color: var(--hi); }
-      .panel p { margin: 0.6rem 0.6rem 0.2rem; color: var(--faint); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; }
+      .panel p { margin: 0.7rem 0.65rem 0.25rem; color: var(--dim); font-size: 11px; font-weight: 600; letter-spacing: 0.01em; }
       .grp[hidden], .it[hidden], .mine[hidden], .none[hidden], .mine .hint[hidden] { display: none; }
-      .find, .mine, .none { grid-column: 1 / -1; }
-      .find { display: flex; align-items: center; gap: 0.5rem; margin: 0.2rem 0.2rem 0.5rem; padding: 0 0.7rem; border: 1px solid var(--line); border-radius: 0.4rem; }
+      .find { display: flex; align-items: center; gap: 0.5rem; margin: 0.2rem 0.2rem 0.5rem; padding: 0 0.8rem; border: 1px solid var(--line); border-radius: 0.625rem; background: var(--wash); }
       .find:focus-within { border-color: var(--acc); }
       .find input { flex: 1; min-width: 0; min-height: 2.5rem; padding: 0; border: 0; background: transparent; color: var(--ink); font: 400 13px/1.2 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: 0; outline: none; }
       .find input::placeholder { color: var(--faint); }
@@ -334,7 +348,7 @@
       .mine .hint { margin: 0.1rem 0.4rem; color: var(--dim); font: 400 12px/1.4 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; text-transform: none; letter-spacing: 0; }
       .none { margin: 0.4rem 0.6rem; color: var(--dim); font-size: 12px; text-transform: none; letter-spacing: 0; }
       .mineList { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0.2rem; }
-      .mineList a { display: flex; align-items: center; gap: 0.45rem; min-height: 2.2rem; padding: 0 0.8rem 0 0.5rem; border: 1px solid var(--line); border-radius: 0.4rem; color: var(--ink); }
+      .mineList a { display: flex; align-items: center; gap: 0.45rem; min-height: 2.2rem; padding: 0 0.8rem 0 0.5rem; border: 1px solid var(--line); border-radius: 0.625rem; color: var(--ink); }
       .mineList a:hover { background: var(--wash); }
       .mineList img { width: 20px; height: 20px; border-radius: 4px; }
       .it { position: relative; }
@@ -398,6 +412,9 @@
       nav.tighter .menu.sw, nav.tighter .first, nav.tighter .help, nav.tighter .give, nav.tighter .menu.acct { margin-left: 0; margin-right: 0; }
       nav.tightest .first { display: none; }
       nav.tight .panel.wide { position: fixed; top: 2.9rem; left: 0.5rem; right: 0.5rem; width: auto; overflow-y: auto; }
+      /* The product bar is taller, so its compact menu starts lower and no longer covers the bar's bottom edge. */
+      nav.prod.tight .panel.wide { top: 4.4rem; }
+      @media (max-width: 760px) { nav.prod .panel.wide { top: 4.4rem; } }
     </style>
     <nav aria-label="${esc(t('Flisk products'))}"${PRODUCT ? ' class="prod"' : ''}>
       ${card}
