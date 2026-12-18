@@ -466,6 +466,10 @@
       p.style.left = '0';
       const over = p.getBoundingClientRect().right - (window.innerWidth - 8);
       if (over > 0) p.style.left = `${-over}px`;
+      // In a short window the panel scrolls inside itself, so its last rows stay in reach. Only then: a panel that fits keeps its hover bridge.
+      p.style.maxHeight = ''; p.style.overflowY = '';
+      const room = Math.max(240, window.innerHeight - p.getBoundingClientRect().top - 8);
+      if (p.scrollHeight > room) { p.style.maxHeight = `${room}px`; p.style.overflowY = 'auto'; }
     }
   };
   const canHover = window.matchMedia('(hover: hover)').matches;
