@@ -34,6 +34,8 @@ Any Flisk site can show the same slim strip of product links at the top of its p
 
 It sits in the page flow, keeps its styles to itself, and marks the site it is on.
 
+Its menus are frosted glass: the panel colour, a little see-through, over a blur of the page. They are solid where the browser has no blur or the visitor asked for less transparency. The groups of a wide menu flow down balanced columns, and the panel scrolls when the window is short. A product shows a label only when it is not in the usual phase: **New**, **Experimental**, **Production** or **Archived**. *Active* is the usual phase and is not shown.
+
 The shared footer is a second script, `https://flisk.si/assets/footer.js`. It is one framed card on a quiet band: on the left the name, the flagship's sentence (`bar.first_title`) and one button to it (`bar.first_label`); on the right every menu of the bar in four columns; below, the open source line, Discord, email, Privacy and Terms. On the flagship itself the button leads to flisk.si instead. It takes the colour of the page it is on, light or dark.
 
 Its right end has a pink ♥ Help us explore more button to GitHub Sponsors. To restyle the rest of the bar (say, a colourless look), target `flisk-bar::part(tone)`: every part except that button carries it, so `flisk-bar::part(tone) { filter: grayscale(1) }` greys the bar and keeps the button pink.
