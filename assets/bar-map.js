@@ -1,5 +1,5 @@
-/* The Flisk product map, shown in the bar's Products menu behind a flag. bar.js loads this file only when the flag is on
-   (?flisk_map=1 turns it on and remembers it, ?flisk_map=0 turns it off). Generated from the product map mock; edit the data, not the SVG, when products change. */
+/* The Flisk product map, shown by the map icon next to the bar's product list. bar.js loads this file on windows 760px and wider,
+   the first time the pointer or focus reaches the bar (?flisk_map=0 hides the map and remembers it, ?flisk_map=1 shows it again). Generated from the product map mock; edit the data, not the SVG, when products change. */
 (function () {
   window.fliskBarMap = function (panel, o) {
     const home = o.home;

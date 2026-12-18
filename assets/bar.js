@@ -58,21 +58,21 @@
           'Get a free API key': 'Haal een gratis API-sleutel', 'Help us explore more': 'Help ons verder verkennen', 'Help us explore more: sponsor Flisk on GitHub': 'Help ons verder verkennen: sponsor Flisk op GitHub', 'Sponsor Flisk on GitHub': 'Sponsor Flisk op GitHub',
           'Find a tool': 'Zoek een tool', 'Your tools': 'Jouw tools', 'Pin': 'Maak vast', 'Unpin': 'Maak los', 'No tool matches that.': 'Geen tool gevonden.', 'New': 'Nieuw', 'Production': 'Productie', 'Active': 'Actief', 'Experimental': 'Experimenteel', 'Archived': 'Gearchiveerd',
           'Star a tool to pin it. The last tools you opened show up here too.': 'Geef een tool een ster om hem vast te maken. Je laatst geopende tools staan hier ook.',
-          'Account': 'Account', 'Sign in': 'Inloggen', 'Signed in as': 'Ingelogd als', 'Console': 'Console', 'Log out': 'Uitloggen' },
+          'Account': 'Account', 'Sign in': 'Inloggen', 'Signed in as': 'Ingelogd als', 'Console': 'Console', 'Log out': 'Uitloggen', 'Product map': 'Productkaart' },
     de: { 'AI chat': 'KI-Chat', 'Everyday': 'Alltag', 'Desk': 'Arbeit', 'Play': 'Spielen', 'Learn': 'Lernen', 'Build': 'Bauen', 'Cloud': 'Cloud', 'Growth': 'Wachstum', 'Local': 'Lokal', 'Tools': 'Tools',
           'Products': 'Produkte', 'All products': 'Alle Produkte', 'Every Flisk product →': 'Jedes Flisk-Produkt →', 'Flisk products': 'Flisk-Produkte',
           'Talk to a human engineer': 'Sprich mit einem echten Engineer', 'Talk to a human engineer on Discord': 'Sprich auf Discord mit einem Engineer',
           'Get a free API key': 'Hol dir einen kostenlosen API-Key', 'Help us explore more': 'Hilf uns, mehr zu entdecken', 'Help us explore more: sponsor Flisk on GitHub': 'Hilf uns, mehr zu entdecken: Flisk auf GitHub sponsern', 'Sponsor Flisk on GitHub': 'Flisk auf GitHub sponsern',
           'Find a tool': 'Tool suchen', 'Your tools': 'Deine Tools', 'Pin': 'Anpinnen', 'Unpin': 'Lösen', 'No tool matches that.': 'Kein Tool gefunden.', 'New': 'Neu', 'Production': 'Produktion', 'Active': 'Aktiv', 'Experimental': 'Experimentell', 'Archived': 'Archiviert',
           'Star a tool to pin it. The last tools you opened show up here too.': 'Markiere ein Tool mit dem Stern, um es anzupinnen. Zuletzt geöffnete Tools erscheinen hier auch.',
-          'Account': 'Konto', 'Sign in': 'Anmelden', 'Signed in as': 'Angemeldet als', 'Console': 'Console', 'Log out': 'Abmelden' },
+          'Account': 'Konto', 'Sign in': 'Anmelden', 'Signed in as': 'Angemeldet als', 'Console': 'Console', 'Log out': 'Abmelden', 'Product map': 'Produktkarte' },
     hi: { 'AI chat': 'AI चैट', 'Everyday': 'रोज़मर्रा', 'Desk': 'काम', 'Play': 'खेल', 'Learn': 'सीखें', 'Build': 'बनाएँ', 'Cloud': 'क्लाउड', 'Growth': 'विकास', 'Local': 'लोकल', 'Tools': 'टूल्स',
           'Products': 'प्रोडक्ट', 'All products': 'सभी प्रोडक्ट', 'Every Flisk product →': 'हर Flisk प्रोडक्ट →', 'Flisk products': 'Flisk प्रोडक्ट',
           'Talk to a human engineer': 'किसी इंजीनियर से बात करें', 'Talk to a human engineer on Discord': 'Discord पर किसी इंजीनियर से बात करें',
           'Get a free API key': 'मुफ़्त API कुंजी पाएँ', 'Help us explore more': 'और खोजने में हमारी मदद करें', 'Help us explore more: sponsor Flisk on GitHub': 'और खोजने में हमारी मदद करें: GitHub पर Flisk को स्पॉन्सर करें', 'Sponsor Flisk on GitHub': 'GitHub पर Flisk को स्पॉन्सर करें',
           'Find a tool': 'टूल खोजें', 'Your tools': 'आपके टूल', 'Pin': 'पिन करें', 'Unpin': 'पिन हटाएँ', 'No tool matches that.': 'कोई टूल नहीं मिला।', 'New': 'नया', 'Production': 'प्रोडक्शन', 'Active': 'सक्रिय', 'Experimental': 'प्रयोगात्मक', 'Archived': 'संग्रहीत',
           'Star a tool to pin it. The last tools you opened show up here too.': 'किसी टूल को पिन करने के लिए स्टार लगाएँ। आपके हाल में खोले गए टूल भी यहाँ दिखते हैं।',
-          'Account': 'खाता', 'Sign in': 'साइन इन', 'Signed in as': 'इस रूप में साइन इन', 'Console': 'कंसोल', 'Log out': 'लॉग आउट' },
+          'Account': 'खाता', 'Sign in': 'साइन इन', 'Signed in as': 'इस रूप में साइन इन', 'Console': 'कंसोल', 'Log out': 'लॉग आउट', 'Product map': 'प्रोडक्ट मैप' },
   };
   const words = WORDS[(document.documentElement.lang || '').slice(0, 2).toLowerCase()] || {};
   const t = (text) => words[text] || text;
@@ -176,6 +176,18 @@
   // On the compact bar the pill is hidden and the same entry sits at the top of the Products menu (it is hidden on the full bar).
   const keyIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="11" r="2.75"/><path d="M7 9l6.5-6.5M11 4.5l1.75 1.75M9.5 6l1.5 1.5"/></svg>';
   const keyItem = !keyUrl ? '' : `<a class="item keyitem" href="${esc(keyUrl)}" target="_blank" rel="noopener">${keyIcon}<span><b>${esc(t('Get a free API key'))}</b></span></a>`;
+  // Two ways into the products: the grid icon (or the Products menu) opens the list with search and pins, and the map icon next to it
+  // opens the product map, where a visitor picks who they are and the arrows show how the products connect.
+  // The map is on for everyone on windows 760px and wider. ?flisk_map=0 hides it and remembers that, ?flisk_map=1 shows it again.
+  const MAPKEY = 'flisk_map';
+  let mapFlag = new URLSearchParams(location.search).get(MAPKEY);
+  if (mapFlag === '1' || mapFlag === '0') {
+    try { document.cookie = `${MAPKEY}=0; Path=/; Max-Age=${mapFlag === '0' ? 31536000 : 0}; SameSite=Lax${onFlisk ? '; Domain=.flisk.si' : ''}${location.protocol === 'https:' ? '; Secure' : ''}`; } catch (e) { /* cookies blocked: the link parameter still works for this page */ }
+  } else mapFlag = (document.cookie.match(/(?:^|;\s*)flisk_map=(0)/) || [])[1] || '1';
+  const mapOn = mapFlag === '1' && window.innerWidth >= 760;
+  const mapMenu = !mapOn ? '' : `<div class="menu map-menu">
+      <button part="tone" type="button" aria-expanded="false" aria-controls="mmap" aria-label="${esc(t('Product map'))}"${tip(t('Product map'), t('Pick who you are and see what fits'))}><svg class="mp" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="4" r="1.75"/><circle cx="12.5" cy="4" r="1.75"/><circle cx="8" cy="12" r="1.75"/><path d="M5.25 4h5.5M4.3 5.6l2.9 4.8M11.7 5.6l-2.9 4.8"/></svg></button>
+      <div class="panel mapp" part="tone" id="mmap" hidden><p class="mload">${esc(t('Product map'))}</p><a class="every" href="${esc(carry(HOME + '/'))}">${esc(t('Every Flisk product →'))}</a></div></div>`;
   const switcher = !PRODUCT ? '' : `<div class="menu all-menu sw">
       <button part="tone" type="button" aria-expanded="false" aria-controls="msw" aria-label="${esc(t('All Flisk products'))}"${tip(t('All Flisk products'), t('Switch to any Flisk product'))}><svg class="gr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h3.5v3.5H2zM6.25 2h3.5v3.5h-3.5zM10.5 2H14v3.5h-3.5zM2 6.25h3.5v3.5H2zM6.25 6.25h3.5v3.5h-3.5zM10.5 6.25H14v3.5h-3.5zM2 10.5h3.5V14H2zM6.25 10.5h3.5V14h-3.5zM10.5 10.5H14V14h-3.5z"/></svg></button>
       <div class="panel wide mega" part="tone" id="msw" hidden>${keyItem}${finder}<div class="cols">${MENUS.map(([label, items, group]) => `<div class="grp"><p>${esc(group ? t(group) + ' · ' + t(label) : t(label))}</p>${panel(items, true)}</div>`).join('')}</div>
@@ -248,6 +260,12 @@
       .menu.sw { display: block; margin: 0 0.3rem 0 0; }
       .sw button { padding: 0.45rem; } .sw .gr { width: 16px; height: 16px; fill: currentColor; stroke: none; }
       .sw button svg { transform: none; }
+      /* The map icon sits right of the list icon (or the Products menu) and looks like it. Its panel is placed by the map script. */
+      .menu.map-menu { position: static; margin: 0 0.3rem 0 0; }
+      .map-menu button { padding: 0.45rem; } .map-menu button::after { display: none; }
+      .map-menu .mp, .map-menu button[aria-expanded="true"] .mp { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; transform: none; }
+      .mload { margin: 1rem; color: var(--dim); }
+      @media (max-width: 760px) { .menu.map-menu { display: none; } }
       /* The groups flow down balanced columns, so a short group never leaves a hole under it. The panel itself scrolls when the window is short. */
       .panel.mega:not([hidden]) { display: block; width: min(60rem, 92vw); }
       .cols { columns: 17rem auto; column-gap: 0.5rem; }
@@ -401,7 +419,7 @@
         .pn, .fl { display: inline-flex; align-items: center; min-height: 1.5rem; margin-top: 0; }
         .card { padding-right: 0.5rem; margin-right: 0; }
       }
-      nav.tight .menu:not(.all-menu):not(.acct), nav.tight .every-link, nav.tight .key { display: none; }
+      nav.tight .menu:not(.all-menu):not(.acct):not(.map-menu), nav.tight .every-link, nav.tight .key { display: none; }
       nav.tight .item.keyitem { display: flex; }
       nav.tight .all-menu { display: block; }
       nav.tight .give span { display: none; }
@@ -415,15 +433,19 @@
       /* The product bar is taller, so its compact menu starts lower and no longer covers the bar's bottom edge. */
       nav.prod.tight .panel.wide { top: 4.4rem; }
       @media (max-width: 760px) { nav.prod .panel.wide { top: 4.4rem; } }
+      /* The map script places its panel under a 41px bar; under the taller product bar it starts lower so it does not cover the bar. */
+      nav.prod .panel.fmp { top: 4.4rem !important; max-height: calc(100vh - 5rem) !important; }
     </style>
     <nav aria-label="${esc(t('Flisk products'))}"${PRODUCT ? ' class="prod"' : ''}>
       ${card}
       ${switcher}
+      ${PRODUCT ? mapMenu : ''}
       ${ownsBrand || PRODUCT ? '' : `<a class="home" part="tone" href="${esc(carry(HOME + '/'))}"><span class="mark" aria-hidden="true">&gt;_</span>flisk</a>`}
       ${firstUrl ? `<span class="firstw"><a class="first" part="tone" href="${esc(carry(tracked(firstUrl)))}"${isHere(firstUrl) ? ' aria-current="page"' : ''}>${esc(t(firstName))}</a>${PEEK[1] && PEEK[1].length && !isHere(firstUrl) ? `<div class="peek" part="tone"><b>${esc(t(PEEK[0]))}</b><ul>${PEEK[1].map((x) => { const q = t(x); return readsQ ? `<li><a href="${esc(carry(tracked(peekAsk(q))))}">${esc(q)}<span class="exa" aria-hidden="true">→</span></a></li>` : `<li>${esc(q)}</li>`; }).join('')}</ul><a href="${esc(carry(tracked(firstUrl)))}">${esc(t('Try it free'))} →</a></div>` : ''}</span>` : ''}
       ${PRODUCT ? menus : ''}
       ${here === 'flisk.si' || PRODUCT ? '' : `<a class="every-link" part="tone" href="${esc(carry(HOME + '/'))}">${esc(t('All products'))}</a>`}
       ${all}
+      ${PRODUCT ? '' : mapMenu}
       ${keyUrl ? `<a class="key" part="tone" href="${esc(keyUrl)}" target="_blank" rel="noopener">${keyIcon}<span>${esc(t('Get a free API key'))}</span></a>` : ''}
       <a class="help" part="tone" href="https://discord.gg/qMu5Xn8Kaq" target="_blank" rel="noopener" data-tip="${esc(t('Talk to a human engineer'))}" aria-label="${esc(t('Talk to a human engineer on Discord'))}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg></a>
       <a class="give" href="https://github.com/sponsors/flisk-sh" target="_blank" rel="noopener" aria-label="${esc(t('Help us explore more: sponsor Flisk on GitHub'))}"${PRODUCT ? tip(t('Help us explore more'), t('Sponsor Flisk on GitHub')) : ` title="${esc(t('Sponsor Flisk on GitHub'))}"`}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.25s-5.75-3.4-5.75-7.6A3.15 3.15 0 0 1 8 4.7a3.15 3.15 0 0 1 5.75 1.95c0 4.2-5.75 7.6-5.75 7.6z"/></svg><span>${esc(t('Help us explore more'))}</span></a>
@@ -606,18 +628,16 @@
   window.addEventListener('resize', () => wide.forEach((p) => { if (!p.hidden) fitPanel(p); }));
   document.addEventListener('click', (e) => { if (!e.composedPath().includes(host)) close(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-  // Behind a flag while we test it: the Products menu shows the product map. ?flisk_map=1 turns it on and remembers it, ?flisk_map=0 turns it off.
-  // Off by default; the map script loads only when the flag is on and the window is wide enough for it.
-  const MAPKEY = 'flisk_map';
-  let mapFlag = new URLSearchParams(location.search).get(MAPKEY);
-  if (mapFlag === '1' || mapFlag === '0') {
-    try { document.cookie = `${MAPKEY}=${mapFlag}; Path=/; Max-Age=${mapFlag === '1' ? 31536000 : 0}; SameSite=Lax${onFlisk ? '; Domain=.flisk.si' : ''}${location.protocol === 'https:' ? '; Secure' : ''}`; } catch (e) { /* cookies blocked: the link parameter still works for this page */ }
-  } else mapFlag = (document.cookie.match(/(?:^|;\s*)flisk_map=(1)/) || [])[1] || '';
-  if (mapFlag === '1' && window.innerWidth >= 760) {
-    const ms = document.createElement('script');
-    ms.src = `${HOME}/assets/bar-map.js?v={{ site.time | date: '%s' }}`; // a new build gets a new URL, so the CDN cache never serves an old map
-    ms.onload = () => { if (window.fliskBarMap) window.fliskBarMap(root.getElementById('mall') || root.getElementById('msw'), { home: HOME, carry }); };
-    document.head.appendChild(ms);
+  // The map script loads the first time the pointer or focus reaches the bar, so a visitor who never uses the bar loads nothing extra.
+  if (mapOn) {
+    const loadMap = () => {
+      host.removeEventListener('pointerenter', loadMap); host.removeEventListener('focusin', loadMap);
+      const ms = document.createElement('script');
+      ms.src = `${HOME}/assets/bar-map.js?v={{ site.time | date: '%s' }}`; // a new build gets a new URL, so the CDN cache never serves an old map
+      ms.onload = () => { if (window.fliskBarMap) window.fliskBarMap(root.getElementById('mmap'), { home: HOME, carry }); };
+      document.head.appendChild(ms);
+    };
+    host.addEventListener('pointerenter', loadMap); host.addEventListener('focusin', loadMap);
   }
   const nav = root.querySelector('nav');
   // Switch to the compact bar when the full one would run past the right edge. Measures the bar's own items
@@ -625,13 +645,17 @@
   const fit = () => {
     nav.classList.remove('tight', 'tighter', 'tightest');
     const edge = nav.getBoundingClientRect().right;
-    const over = () => [...nav.children].some((c) => c.getBoundingClientRect().right > edge + 0.5);
+    // The bar's own links and buttons count too: a squeezed menu box can stay inside the edge while its button runs past it.
+    const over = () => [...nav.children, ...[...nav.querySelectorAll('a, button')].filter((el) => !el.closest('.panel, .peek'))].some((c) => c.getBoundingClientRect().right > edge + 0.5);
     // Still too wide after the compact bar (a product bar with a card, a switcher, help, heart and the profile icon): drop the sibling icons.
     for (const step of ['tight', 'tighter', 'tightest']) { if (!over()) break; nav.classList.add(step); }
   };
   fit();
   if (window.ResizeObserver) new ResizeObserver(fit).observe(host); else window.addEventListener('resize', fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  // Icons and the page's own styles can still change the bar's width after the first measure: measure again when they have loaded.
+  root.addEventListener('load', (e) => { if (e.target.tagName === 'IMG') fit(); }, true);
+  window.addEventListener('load', fit);
   const set = (k, v) => nav.style.setProperty(`--${k}`, v);
   // Colour helpers for paint(): parse #hex or rgb()/rgba(), lay a colour over a background, and measure WCAG contrast.
   const rgb = (c) => {
