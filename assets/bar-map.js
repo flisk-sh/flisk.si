@@ -15,6 +15,17 @@
     // A plate under every label, drawn just above the lines, so no line runs through a name. It is a copy of the labels with a thick stroke in the island colour.
     const plate = svg.querySelector('.lb').cloneNode(true); plate.setAttribute('class', 'lbk'); plate.setAttribute('aria-hidden', 'true'); plate.setAttribute('pointer-events', 'none');
     [...svg.querySelectorAll('.l')].pop().after(plate);
+    // Keyboard order follows reading order: the top row of groups first, each group left to right, and inside a group top to bottom, then left to right.
+    const isl = [...svg.querySelectorAll('.isl')].map((r) => ['x', 'y', 'width', 'height'].map((k) => +r.getAttribute(k)));
+    const spot = (a) => {
+      const c = a.querySelector('circle.v'), x = +c.getAttribute('cx'), y = +c.getAttribute('cy');
+      const b = isl.find((i) => x >= i[0] && x <= i[0] + i[2] && y >= i[1] && y <= i[1] + i[3]) || [x, y];
+      return [b[1], b[0], y, x];
+    };
+    const order = [...svg.querySelectorAll('a.fm-a')].filter((a) => a.querySelector('circle.v')).map((a) => [spot(a), a]);
+    order.sort((p, q) => { for (let i = 0; i < 4; i++) if (p[0][i] !== q[0][i]) return p[0][i] - q[0][i]; return 0; });
+    const labels = svg.querySelector('.lb');
+    order.forEach(([, a]) => labels.before(a));
     const PS = {
       unsure: ['Start here', 'chat build pages', 'Start here: tell Chat what you want. It builds it and gives you a link.'],
       everyday: ['Everyday person', 'browser chat search maps translate library videos games studio pages learn'],

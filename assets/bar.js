@@ -240,7 +240,7 @@
       .peek .exa { opacity: 0.35; transition: opacity .12s; }
       .peek li a:hover .exa, .peek li a:focus-visible .exa { opacity: 0.9; }
       .peek a { color: var(--hi); font-weight: 500; }
-      @media (hover: none) { .peek { display: none; } }
+      @media (hover: none), (max-width: 560px) { .peek { display: none; } } /* a hidden card still takes room, and on a narrow window it ran past the right edge */
       .first:hover, .first[aria-current] { background: var(--acc); color: var(--on); }
       .first[aria-current]::before, .first:hover::before { background: var(--on); box-shadow: none; }
       button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.5rem; border-radius: 0.5rem; }
@@ -292,7 +292,7 @@
       .help { position: relative; display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; margin-left: 0.4rem; border-radius: 50%; color: var(--dim); }
       .help svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
       .help:hover, .help:focus-visible { color: var(--ink); background: var(--wash); }
-      .help::after { content: attr(data-tip); position: absolute; top: calc(100% + 0.45rem); right: 0; padding: 0.45rem 0.7rem; border-radius: 0.4rem;
+      .help::after { content: attr(data-tip); content: attr(data-tip) / ""; position: absolute; top: calc(100% + 0.45rem); right: 0; padding: 0.45rem 0.7rem; border-radius: 0.4rem;
                      background: var(--panel); border: 1px solid var(--line); color: var(--ink); font: 400 12px/1.2 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
                      letter-spacing: 0; box-shadow: 0 10px 24px rgba(0,0,0,0.25); opacity: 0; pointer-events: none; transition: opacity .12s; }
       .help:hover::after, .help:focus-visible::after { opacity: 1; }
@@ -318,7 +318,8 @@
       nav.prod .help { margin-left: auto; }
       /* Tooltips: a name, then one plain sentence. They appear on hover and keyboard focus, and never take the pointer. */
       [data-tip] { position: relative; }
-      [data-tip]::after { content: attr(data-tip); position: absolute; top: calc(100% + 0.5rem); left: 50%; transform: translate(-50%, 4px); z-index: 5; width: max-content; max-width: 16rem; padding: 0.5rem 0.75rem;
+      /* A tooltip is for the eye: the empty alt text after the slash keeps screen readers from reading it into the link name. */
+      [data-tip]::after { content: attr(data-tip); content: attr(data-tip) / ""; position: absolute; top: calc(100% + 0.5rem); left: 50%; transform: translate(-50%, 4px); z-index: 5; width: max-content; max-width: 16rem; padding: 0.5rem 0.75rem;
                           border-radius: 0.5rem; background: var(--panel); border: 1px solid var(--line); color: var(--dim); white-space: pre-line; text-align: left;
                           font: 400 12px/1.4 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: 0; box-shadow: 0 12px 28px rgba(0,0,0,0.35);
                           opacity: 0; pointer-events: none; transition: opacity .14s .15s, transform .14s .15s; }
@@ -627,7 +628,14 @@
   }
   window.addEventListener('resize', () => wide.forEach((p) => { if (!p.hidden) fitPanel(p); }));
   document.addEventListener('click', (e) => { if (!e.composedPath().includes(host)) close(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  // Escape closes the open menu. If focus was in it, focus goes back to its button, so a keyboard user keeps their place.
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const open = buttons.find((b) => b.getAttribute('aria-expanded') === 'true');
+    const inside = open && root.activeElement && open.parentElement.contains(root.activeElement);
+    close();
+    if (inside) open.focus();
+  });
   // The map script loads the first time the pointer or focus reaches the bar, so a visitor who never uses the bar loads nothing extra.
   if (mapOn) {
     const loadMap = () => {
