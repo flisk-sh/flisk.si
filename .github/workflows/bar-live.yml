@@ -1,0 +1,86 @@
+# Every Flisk site loads assets/bar.js, bar-map.js and footer.js from flisk.si live, so a slip there breaks all of them at once.
+# On a pull request that touches them, this builds the site and swaps the built files into real pages of seven sites in Chrome:
+# one bar, 65px high, no sideways scroll, list search, Escape and focus, the map, and every map and footer link answers.
+# A green run is what lets gel's merge-green job merge the pull request by itself.
+# Each night it runs the same checks on the live files and opens an issue when one fails. See scripts/bar-live-test.mjs.
+name: Bar on live sites
+
+on:
+  pull_request:
+    paths:
+      - assets/bar.js
+      - assets/bar-map.js
+      - assets/footer.js
+      - _data/catalog.yml
+      - _data/bar_themes.json
+      - _data/i18n/**
+      - scripts/bar-live-test.mjs
+      - .github/workflows/bar-live.yml
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bar-live-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 22
+      - uses: ruby/setup-ruby@be3c7df29b3349ec6bcfc6b4792f1cf9f5237d18 # v1.343.0
+        if: github.event_name == 'pull_request'
+        with:
+          ruby-version: 3.3
+          bundler-cache: true
+      - name: Build the site
+        if: github.event_name == 'pull_request'
+        run: bundle exec jekyll build
+      - name: Install the browser driver (Chrome is on the runner)
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw"
+          npm install --prefix "$RUNNER_TEMP/pw" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+      - name: Test the bar and footer on seven sites
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+          SWAP: ${{ github.event_name == 'pull_request' && '_site/assets' || '' }}
+        run: node scripts/bar-live-test.mjs ${SWAP:+--swap "$SWAP"} --out bar-live-out
+      - name: Summary
+        if: always()
+        run: test -f bar-live-out/summary.md && cat bar-live-out/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: bar-live-pictures
+          path: bar-live-out
+          retention-days: 7
+
+  # Nightly only: a failure on the live files opens one issue (or comments on the open one), so nobody has to watch the runs.
+  report:
+    needs: live
+    if: failure() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="The shared header or footer fails on live sites"
+          n=$(gh issue list --repo "$REPO" --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          body="The nightly check failed: $RUN (the run summary lists each failure; pictures are in its artifact)."
+          if [ -n "$n" ]; then gh issue comment "$n" --repo "$REPO" --body "$body"; else gh issue create --repo "$REPO" --title "$title" --body "$body"; fi
