@@ -79,7 +79,9 @@
   const here = window.location.hostname.replace(/^www\./, '');
   const isHere = (url) => new URL(url).hostname.replace(/^www\./, '') === here;
   // Count visits on every site that shows the bar, unless the page already has Flisk Analytics. data-domain is the site's own host.
-  if (!document.querySelector('script[src*="flisk.sh/a.js"]')) {
+  // Any Flisk tracker tag counts as "already has it", whatever host serves it (analytics.flisk.si, flisk.sh, a site's own proxy):
+  // a.js has no run-once guard, so a second copy would count every visit twice.
+  if (!document.querySelector('script[data-domain][src$="/a.js"]')) {
     const stat = document.createElement('script');
     stat.defer = true;
     stat.dataset.domain = here;
