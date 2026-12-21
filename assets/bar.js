@@ -39,7 +39,7 @@
   const ACCOUNT = {
     'fleet.flisk.si': { signIn: '/console', signOut: { url: '/auth/signout', method: 'POST' }, login: '[data-flisk-login]' },
     'host.flisk.si': { signIn: '/console', signOut: { url: '/auth/signout', method: 'POST' }, login: '[data-flisk-login]' },
-    'learn.flisk.si': { signIn: '/auth/login', signOut: { url: '/auth/logout', method: 'POST' }, login: '[data-flisk-login]', console: '/practice' },
+    'learn.flisk.si': { signIn: '/auth/login', signOut: { url: '/auth/logout', method: 'POST' }, login: '[data-flisk-login]', console: '/labs' },
     'analytics.flisk.si': { signIn: '/auth/login', signOut: { url: '/logout', method: 'POST' }, login: '[data-flisk-login]', console: '/' },
     'chat.flisk.si': { signIn: '/auth/start', signOut: { url: '/auth/signout', method: 'GET' }, login: '[data-flisk-login]', console: '/reviews' },
     'inference.flisk.si': { signIn: '/auth/github', signOut: { url: '/auth/logout', method: 'GET' }, login: '[data-flisk-login]', console: '/?section=keys' },
