@@ -12,3 +12,9 @@ zone_name = "flisk.si"
 [[routes]]
 pattern = "www.flisk.si/*"
 zone_name = "flisk.si"
+
+# Workers Free allows 100,000 requests a day for the whole account, and this Worker only passes assets through. So the
+# flisk.si zone has two settings that wrangler cannot write; keep them when you change the routes above:
+#   - Workers route `flisk.si/assets/*` with no Worker: images, scripts and icons go straight to GitHub Pages.
+#   - Response header rule "flisk.si bar.js 5 minutes in browsers": the cache time src/index.js used to set.
+#     (A cache rule cannot do it: Cloudflare will not go below the 10 minutes GitHub Pages sends.)

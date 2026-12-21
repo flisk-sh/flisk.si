@@ -8,6 +8,7 @@
 //   4. `Vary: Accept` on every response;
 //   5. a 5-minute browser cache for /assets/bar.js, which every Flisk site
 //      loads from one fixed URL, so a fix reaches browsers in minutes, not 4 hours.
+//      On flisk.si a zone rule does this now: /assets/* skips the Worker (see wrangler.toml).
 // Every other request and every existing header passes through untouched.
 
 import {
