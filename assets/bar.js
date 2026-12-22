@@ -189,15 +189,15 @@
   const mapOn = mapFlag === '1' && window.innerWidth >= 760;
   const mapMenu = !mapOn ? '' : `<div class="menu map-menu">
       <button part="tone" type="button" aria-expanded="false" aria-controls="mmap" aria-label="${esc(t('Product map'))}"${tip(t('Product map'), t('Pick who you are and see what fits'))}><svg class="mp" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="4" r="1.75"/><circle cx="12.5" cy="4" r="1.75"/><circle cx="8" cy="12" r="1.75"/><path d="M5.25 4h5.5M4.3 5.6l2.9 4.8M11.7 5.6l-2.9 4.8"/></svg></button>
-      <div class="panel mapp" part="tone" id="mmap" hidden><p class="mload">${esc(t('Product map'))}</p><a class="every" href="${esc(carry(HOME + '/everything/'))}">${esc(t('Every Flisk product →'))}</a></div></div>`;
+      <div class="panel mapp" part="tone" id="mmap" hidden><p class="mload">${esc(t('Product map'))}</p><a class="every" href="${esc(carry(HOME + '/'))}">${esc(t('Every Flisk product →'))}</a></div></div>`;
   const switcher = !PRODUCT ? '' : `<div class="menu all-menu sw">
       <button part="tone" type="button" aria-expanded="false" aria-controls="msw" aria-label="${esc(t('All Flisk products'))}"${tip(t('All Flisk products'), t('Switch to any Flisk product'))}><svg class="gr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h3.5v3.5H2zM6.25 2h3.5v3.5h-3.5zM10.5 2H14v3.5h-3.5zM2 6.25h3.5v3.5H2zM6.25 6.25h3.5v3.5h-3.5zM10.5 6.25H14v3.5h-3.5zM2 10.5h3.5V14H2zM6.25 10.5h3.5V14h-3.5zM10.5 10.5H14V14h-3.5z"/></svg></button>
       <div class="panel wide mega" part="tone" id="msw" hidden>${keyItem}${finder}<div class="cols">${MENUS.map(([label, items, group]) => `<div class="grp"><p>${esc(group ? t(group) + ' · ' + t(label) : t(label))}</p>${panel(items, true)}</div>`).join('')}</div>
-        <a class="every" href="${esc(carry(HOME + '/everything/'))}">${esc(t('Every Flisk product →'))}</a></div></div>`;
+        <a class="every" href="${esc(carry(HOME + '/'))}">${esc(t('Every Flisk product →'))}</a></div></div>`;
   const all = PRODUCT ? '' : `<div class="menu all-menu always">
       <button part="tone" type="button" aria-expanded="false" aria-controls="mall">${esc(t('Products'))}<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
       <div class="panel wide mega" part="tone" id="mall" hidden>${keyItem}${finder}<div class="cols">${MENUS.map(([label, items, group]) => `<div class="grp"><p>${esc(group ? t(group) + ' · ' + t(label) : t(label))}</p>${panel(items, true)}</div>`).join('')}</div>
-        ${here === 'flisk.si' ? '' : `<a class="every" href="${esc(carry(HOME + '/everything/'))}">${esc(t('Every Flisk product →'))}</a>`}</div></div>`;
+        ${here === 'flisk.si' ? '' : `<a class="every" href="${esc(carry(HOME + '/'))}">${esc(t('Every Flisk product →'))}</a>`}</div></div>`;
   const [firstName, firstUrl] = FIRST;
   // Each line of the AI chat peek card opens the flagship with that question typed: chat.flisk.si reads ?q= on arrival,
   // puts it in the composer and never sends it (the visitor presses Enter). Built with the URL API so spaces and & in the
@@ -446,7 +446,7 @@
       ${ownsBrand || PRODUCT ? '' : `<a class="home" part="tone" href="${esc(carry(HOME + '/'))}"><span class="mark" aria-hidden="true">&gt;_</span>flisk</a>`}
       ${firstUrl ? `<span class="firstw"><a class="first" part="tone" href="${esc(carry(tracked(firstUrl)))}"${isHere(firstUrl) ? ' aria-current="page"' : ''}>${esc(t(firstName))}</a>${PEEK[1] && PEEK[1].length && !isHere(firstUrl) ? `<div class="peek" part="tone"><b>${esc(t(PEEK[0]))}</b><ul>${PEEK[1].map((x) => { const q = t(x); return readsQ ? `<li><a href="${esc(carry(tracked(peekAsk(q))))}">${esc(q)}<span class="exa" aria-hidden="true">→</span></a></li>` : `<li>${esc(q)}</li>`; }).join('')}</ul><a href="${esc(carry(tracked(firstUrl)))}">${esc(t('Try it free'))} →</a></div>` : ''}</span>` : ''}
       ${PRODUCT ? menus : ''}
-      ${here === 'flisk.si' || PRODUCT ? '' : `<a class="every-link" part="tone" href="${esc(carry(HOME + '/everything/'))}">${esc(t('All products'))}</a>`}
+      ${here === 'flisk.si' || PRODUCT ? '' : `<a class="every-link" part="tone" href="${esc(carry(HOME + '/'))}">${esc(t('All products'))}</a>`}
       ${all}
       ${PRODUCT ? '' : mapMenu}
       ${keyUrl ? `<a class="key" part="tone" href="${esc(keyUrl)}" target="_blank" rel="noopener">${keyIcon}<span>${esc(t('Get a free API key'))}</span></a>` : ''}
