@@ -38,7 +38,7 @@ bar:
       items: [Run My Agents, Flisk Bot, Fleet]
     - label: Run
       group: Build
-      items: [Host, Flisk Inference, FliskOS]
+      items: [Platform, Host, Flisk Inference, FliskOS]
     - label: Watch
       group: Build
       items: [Flisk Traces, Flisk Analytics, Cilytics]
@@ -76,6 +76,12 @@ sections:
         icon: flisk-cli
         text: Run your whole app on your laptop with one command. Your AI can start, check and fix it.
         status: active
+      - name: Platform
+        url: https://platform.flisk.si
+        icon: platform
+        text: Connect your website to deploy, AI, analytics and checks from one console.
+        status: active
+        added: 2026-12-22
       - name: FliskOS
         url: https://os.flisk.si
         icon: fliskos
