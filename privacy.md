@@ -6,14 +6,11 @@ permalink: /privacy/
 updated: 2026-12-22
 ---
 
-> **Missing facts (owner to supply before this page goes live).** The legal operator's name, country and postal address, whether customers pay, and the minimum age. They are marked **[owner to provide]** below. Nothing here is guessed.
-
 This page is the shared privacy notice for all Flisk sites. It is an engineering description of what the code does, written from the code, and it is not legal advice. Each Flisk product links here and adds only what is its own on its own privacy page.
 
 ## Who runs Flisk
 
-- **Operator:** **[owner to provide: name of the person or company that runs Flisk]**
-- **Country and postal address:** **[owner to provide]**
+- **Who:** Flisk is an open-source project run by its maintainers on GitHub ([github.com/flisk-sh](https://github.com/flisk-sh)). It is not a company, and this page names no legal entity or postal address.
 - **Contact for everything on this page:** <!--email_off-->[hello@flisk.sh](mailto:hello@flisk.sh)<!--/email_off-->. A person reads it. We have not named a data protection officer; this address is the contact point.
 
 ## What is the same on every Flisk product
@@ -94,15 +91,15 @@ Under the EU and UK GDPR you can ask for access to your data, correction, erasur
 
 ## Complaints
 
-You can complain to a data protection authority. In the EU, use the one in the country where you live or work (the [list is at the EDPB](https://www.edpb.europa.eu/about-edpb/about-edpb/members_en)). In the UK it is the [ICO](https://ico.org.uk). In Brazil it is the [ANPD](https://www.gov.br/anpd). In California it is the [California Privacy Protection Agency](https://cppa.ca.gov). The authority for the operator's own country: **[owner to provide, once the operator is named]**.
+You can complain to a data protection authority. In the EU, use the one in the country where you live or work (the [list is at the EDPB](https://www.edpb.europa.eu/about-edpb/about-edpb/members_en)). In the UK it is the [ICO](https://ico.org.uk). In Brazil it is the [ANPD](https://www.gov.br/anpd). In California it is the [California Privacy Protection Agency](https://cppa.ca.gov). Because Flisk names no legal entity, we cannot say which authority leads; use the one where you live.
 
 ## Children
 
-**[owner to provide: the minimum age for Flisk products]**. Flisk does not knowingly build profiles of children and does not use data for advertising. Products that children are likely to use, such as games, say so on their own page.
+Flisk does not ask for your age and does not use data for advertising. Products that children are likely to use, such as games, say so on their own page.
 
 ## Payments
 
-**[owner to provide: whether customers pay anywhere in Flisk, and who takes the payment]**. flisk.si itself takes no payment.
+flisk.si takes no payment. A Flisk product that takes payment says who takes it, and what that provider keeps, on its own privacy page.
 
 ## Changes
 

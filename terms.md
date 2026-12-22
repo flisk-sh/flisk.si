@@ -6,20 +6,17 @@ permalink: /terms/
 updated: 2026-12-22
 ---
 
-> **Missing facts (owner to supply before this page goes live).** The legal operator's name, country and postal address, whether customers pay, and the minimum age. They are marked **[owner to provide]** below.
-
 flisk.si is a free directory of what the Flisk team builds. By using it, or any Flisk product that links here, you agree to these terms. A product adds its own rules on its own site, and they apply to that product.
 
 ## Who we are
 
-**[owner to provide: legal operator's name, country and postal address]**. Contact: <!--email_off-->[hello@flisk.sh](mailto:hello@flisk.sh)<!--/email_off-->. How we handle your data is in the [privacy notice](/privacy/).
+Flisk is an open-source project run by its maintainers on GitHub ([github.com/flisk-sh](https://github.com/flisk-sh)). It is not a company. Contact: <!--email_off-->[hello@flisk.sh](mailto:hello@flisk.sh)<!--/email_off-->. How we handle your data is in the [privacy notice](/privacy/).
 
 ## Using the site
 
 - You may read, link to and share flisk.si freely.
 - The Flisk bar (`/assets/bar.js`) is free to load on your own site, as the [README](https://github.com/flisk-sh/flisk.si#readme) describes.
 - Don't try to break, overload or misuse the site or the services behind it.
-- Minimum age: **[owner to provide]**.
 
 ## Content you make or upload
 
@@ -52,7 +49,7 @@ The site's code is [MIT licensed](https://github.com/flisk-sh/flisk.si/blob/main
 
 ## Other sites and products
 
-Most links lead to other sites: Flisk products, GitHub repositories and third parties. Each has its own terms. A product that has an account, a key or a payment sets its rules on its own site. **[owner to provide: whether customers pay for any Flisk product]**.
+Most links lead to other sites: Flisk products, GitHub repositories and third parties. Each has its own terms. A product that has an account, a key or a payment sets its rules on its own site.
 
 ## No warranty
 
