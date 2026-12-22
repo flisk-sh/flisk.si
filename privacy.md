@@ -81,7 +81,7 @@ We have not read the web servers' own logs. What GitHub and Cloudflare keep in t
 
 ## Transfers outside your country
 
-Cloudflare and GitHub are US companies and may process data in the United States and in other countries. The safeguard for a transfer from the EU, the UK or Brazil is the one each provider states in its own policy, such as the EU–US Data Privacy Framework or standard contractual clauses. We have not made separate contracts with them and cannot point to a code or document that does.
+Cloudflare and GitHub are US companies and may process data in the United States and in other countries. The safeguard for a transfer from the EU, the UK or Brazil is the one each provider states in its own policy, such as the EU–US Data Privacy Framework or standard contractual clauses.
 
 ## Your rights
 
