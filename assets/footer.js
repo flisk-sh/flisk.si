@@ -105,6 +105,7 @@
       el('a', { href: 'mailto:hello@flisk.sh' }, ['hello@flisk.sh']),
       el('a', { href: SITE + '/privacy/' }, ['Privacy']),
       el('a', { href: SITE + '/terms/' }, ['Terms']),
+      el('a', { href: SITE + '/report/' }, ['Report content']),
     ]),
   ]));
   footer.append(el('p', { class: 'ghost', 'aria-hidden': 'true' }, ['flisk']), card);
