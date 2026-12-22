@@ -1,7 +1,7 @@
 # Everything the Flisk org builds. One entry per link: name, url, text (one plain sentence).
 # bar: the shared top bar (assets/bar.js) that every Flisk site loads. `first` is the flagship, shown first and highlighted;
 #   each menu lists item names from the sections below, most important and most widely usable first.
-# icon: a file in assets/icons, copied from flisk-sh/flisk-emoji (apps/ for products, kinds/ for the generic ones) by scripts/sync-icons.mjs.
+# icon: a file in assets/icons, delivered from flisk-sh/flisk-emoji by a GEL pull request (its docs/adr/0003). Never edit one here: change the drawing there, and add a new name to its consumers.json.
 # status: the phase the product's repo declares in its docs/gel.json, with GEL's words (production, active, experimental,
 #   archived: guards/status-declared in flisk-sh/gel). Experimental and archived show a label on the item.
 # added: the day the item joined this list. The item shows a "New" label for 14 days after it (counted when the site builds).
