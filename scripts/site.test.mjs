@@ -224,6 +224,8 @@ test('Ask AI is the one filled button on the first page, and the one that Enter 
   const buttons = [...form.matchAll(/<button [^>]*>/g)].map((m) => m[0]);
   assert.equal(buttons.length, 2);
   assert.doesNotMatch(buttons[0], /formaction/, 'the first button goes to Chat');
+  assert.match(buttons[0], /name="submit" value="1"/, 'Chat sends the question at once');
+  assert.doesNotMatch(buttons[1], /name=/);
   assert.match(buttons[1], /formaction="https:\/\/search\.flisk\.si\/"/);
   assert.match(css, /\.button\.primary \{[^}]*background: var\(--ink\);[^}]*color: #fff;/);
 });

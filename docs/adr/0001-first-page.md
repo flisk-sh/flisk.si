@@ -10,7 +10,7 @@ The first page of flisk.si listed 81 links for everyone. A person who wants a ma
 
 ## Decision
 
-1. **The big box is Ask AI.** It opens Chat with the words typed in. A second, quieter button searches the web. Enter means Ask AI. The owner chose this over search first.
+1. **The big box is Ask AI.** It opens Chat and asks the question. A second, quieter button searches the web. Enter means Ask AI. The owner chose this over search first.
 2. **Below it are eight everyday apps:** Search, Maps, Translate, Library, Videos, Games, Studio and Chat.
 3. **Then two doors:** "For business" and "For developers". The developer door opens platform.flisk.si. The business door opens Grow until business.flisk.si exists.
 4. **The full list moves to /everything/,** with its filter. Old links to a section, such as flisk.si/#publish, go there.
@@ -24,5 +24,5 @@ The first page of flisk.si listed 81 links for everyone. A person who wants a ma
 ## Consequences
 
 - Pages, Citable, Flisk CLI and Studio lose their large pictures on the first page. They are on /everything/, in the shared bar, and Studio is one of the eight apps.
-- Chat puts the words in its own box and waits. The visitor presses send there, so a link can never spend a visitor's free messages.
+- Ask AI sends the question at once (`submit=1`). Chat accepts that from flisk.si and not from other sites, so a link in an email cannot send a question for someone. The example links only fill in Chat's box, so the visitor can change the words first.
 - When business.flisk.si is live, only the link and the words of the business door change.
