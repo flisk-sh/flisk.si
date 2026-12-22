@@ -11,7 +11,7 @@ Flisk is a small team building tools that let people and AI agents build, run, p
 
 - **Build and run locally.** The [Flisk CLI](https://flisk.sh) starts, checks and fixes a whole app on your own machine. [FliskOS](https://os.flisk.si) puts those projects, coding agents and Flisk apps in one local window, and [Code](https://code.flisk.si) is a lean coding agent that runs on your own machine.
 - **Ask for the work.** [Chat](https://chat.flisk.si) takes a plain request, does the work on a computer and gives you a link. [Build Me an App](https://build.flisk.si/) plans the parts and the commands.
-- **Publish and get found.** [Pages](https://pages.flisk.si) puts a page online, [Grow](https://grow.flisk.si) finds who would want it, and [Citable](https://citable.flisk.si) checks whether AI search can cite it.
+- **Publish and get found.** [Pages](https://pages.flisk.si) puts a page online, [Grow](https://grow.flisk.si) finds who would want it, [Flisk Business](https://business.flisk.si) shows a seller whether people can find them, and [Citable](https://citable.flisk.si) checks whether AI search can cite it.
 - **Everyday tools.** [Maps](https://maps.flisk.si), [Search](https://search.flisk.si), [Translate](https://translate.flisk.si), [Library](https://library.flisk.si) and [Studio](https://studio.flisk.si) are free and need no account.
 - **For agents.** MCP servers, plugins and skills let Claude, Claude Code, Cursor, Codex and Gemini CLI use Flisk directly. The [catalog](/llms.txt) lists them.
 

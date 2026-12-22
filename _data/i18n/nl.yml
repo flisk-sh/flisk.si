@@ -35,8 +35,8 @@ ui:
   apps: {Search: "Het web en de kaart", Maps: "Plaatsen en routes", Translate: "Meer dan 40 talen", Library: "De encyclopedie", Videos: "Gratis en open", Games: "Speel in je browser", Studio: "Foto's en pdf's", Chat: "Vraag wat je wilt"}
   doors_label: "Voor je werk"
   door_business: "Voor bedrijven"
-  door_business_text: "Plak een link naar wat je verkoopt. Zie wie het zou kopen en wat je ze kunt sturen."
-  door_business_go: "Open Grow"
+  door_business_text: "Plak een link naar wat je verkoopt. Zie of mensen je vinden en wie je vandaag kunt schrijven."
+  door_business_go: "Open Flisk Business"
   door_developers: "Voor ontwikkelaars"
   door_developers_text: "Deployen, AI, statistieken en controles voor je app, op één plek."
   door_developers_go: "Open Flisk Platform"
@@ -93,6 +93,7 @@ items:
   "https://library.flisk.si": Zoek en lees de encyclopedie in 36 talen, met bronvermelding op elke pagina.
   "https://gardener.flisk.si": Kweek een afhankelijkhedentoren-meme uit elke GitHub-repo.
   "https://helpdock.flisk.si": Gepauzeerd tot 1 december. Je documentatie als helpcentrum dat antwoordt met bronnen.
+  "https://business.flisk.si": "Zie of mensen en AI je website vinden en wie je vandaag een e-mail kunt sturen."
   "https://platform.flisk.si": "Verbind je website met deploy, AI, statistieken en controles vanuit één platform."
   "https://analytics.flisk.si": Zie wie je site bezoekt. Geen cookies en geen banner.
   "https://tools.flisk.si/": Draai kleine web- en GitHub-tools gratis op je eigen GitHub.
