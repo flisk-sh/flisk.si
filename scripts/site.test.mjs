@@ -49,10 +49,14 @@ test('an explicit language query still skips the redirect', () => {
 });
 
 const home = readFileSync(new URL('../_includes/home.html', import.meta.url), 'utf8');
+const everything = readFileSync(new URL('../_includes/everything.html', import.meta.url), 'utf8');
+const pageHead = readFileSync(new URL('../_includes/page_head.html', import.meta.url), 'utf8');
+const top = readFileSync(new URL('../_includes/page_top.html', import.meta.url), 'utf8');
+const foot = readFileSync(new URL('../_includes/page_foot.html', import.meta.url), 'utf8');
 const css = readFileSync(new URL('../assets/site.css', import.meta.url), 'utf8');
-const header = home.slice(home.indexOf('<header class="top">'), home.indexOf('</header>'));
+const header = top.slice(top.indexOf('<header class="top">'), top.indexOf('</header>'));
 const picker = header.slice(header.indexOf('<details class="lang-pill">'), header.indexOf('</details>'));
-const footerCodes = [...home.slice(home.indexOf('<p class="lang"')).matchAll(/data-lang="(\w+)"/g)].map((m) => m[1]);
+const footerCodes = [...foot.slice(foot.indexOf('<p class="lang"')).matchAll(/data-lang="(\w+)"/g)].map((m) => m[1]);
 
 // A tiny stand-in for the DOM that assets/site.js touches: the header picker, the footer list, the document and the cookie jar.
 function el(extra = {}) {
@@ -207,20 +211,48 @@ test('the header picker never wraps or shrinks, so it cannot push the other head
 // The stylesheet is cached for four hours and the HTML for ten minutes, so an unversioned URL pairs new markup with old styles.
 test('every page loads the stylesheet with the build version', () => {
   const legal = readFileSync(new URL('../_layouts/legal.html', import.meta.url), 'utf8');
-  for (const source of [home, legal]) {
+  for (const source of [pageHead, legal]) {
     assert.ok(source.includes(`href="/assets/site.css?v={{ site.time | date: '%s' }}"`));
   }
 });
 
-test('Chat is the one filled button on the first screen', () => {
-  const hero = home.slice(home.indexOf('<section class="hero">'), home.indexOf('<section class="picks"'));
-  assert.equal([...hero.matchAll(/class="button primary"/g)].length, 1);
-  assert.match(hero, /class="button primary" href="\{\{ chat\.url \}\}"/);
+test('Ask AI is the one filled button on the first page, and the one that Enter presses', () => {
+  assert.equal([...home.matchAll(/class="button primary"/g)].length, 1);
+  const form = home.slice(home.indexOf('<form class="ask"'), home.indexOf('</form>'));
+  assert.match(form, /action="https:\/\/chat\.flisk\.si\/" method="get"/);
+  assert.match(form, /<input id="ask" name="q"/);
+  const buttons = [...form.matchAll(/<button [^>]*>/g)].map((m) => m[0]);
+  assert.equal(buttons.length, 2);
+  assert.doesNotMatch(buttons[0], /formaction/, 'the first button goes to Chat');
+  assert.match(buttons[1], /formaction="https:\/\/search\.flisk\.si\/"/);
   assert.match(css, /\.button\.primary \{[^}]*background: var\(--ink\);[^}]*color: #fff;/);
 });
 
+function movedTo({ pathname = '/', search = '', hash = '', lang = 'en', cookie = '' }) {
+  const redirects = [];
+  runInNewContext(site, {
+    document: {
+      getElementById: () => null,
+      querySelectorAll: () => [],
+      querySelector: () => ({ dataset: { moved: 'catalog chat publish' } }),
+      cookie,
+      documentElement: { lang },
+    },
+    location: { pathname, search, hash, replace: (next) => redirects.push(next) },
+  });
+  return redirects;
+}
+
+test('an old link to a section of the list goes to the Everything page', () => {
+  assert.deepEqual(movedTo({ hash: '#publish', search: '?utm_source=x' }), ['/everything/?utm_source=x#publish']);
+  assert.deepEqual(movedTo({ pathname: '/nl/', lang: 'nl', hash: '#catalog' }), ['/nl/everything/#catalog']);
+  assert.deepEqual(movedTo({ hash: '#publish', cookie: 'flisk_lang=de' }), ['/de/#publish'], 'the language comes first, once');
+  assert.deepEqual(movedTo({ hash: '#ask' }), []);
+  assert.deepEqual(movedTo({}), []);
+});
+
 test('the site never redirects by browser language', () => {
-  for (const source of [site, home, picker]) {
+  for (const source of [site, home, everything, pageHead, picker]) {
     assert.doesNotMatch(source, /navigator\.language|Accept-Language/);
   }
 });

@@ -1,0 +1,75 @@
+{%- comment -%} The <head> of the first page and the Everything page. `path` is the part after the language: empty, or "everything/". page_title, page_desc, og_image and og_alt come from page_vars.html. {%- endcomment -%}
+<!doctype html>
+<html lang="{{ code }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script defer data-domain="flisk.si" src="https://flisk.sh/a.js"></script>
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ page_desc }}" />
+  <link rel="canonical" href="{{ site.url }}{{ prefix }}/{{ include.path }}" />
+  <link rel="alternate" hreflang="en" href="{{ site.url }}/{{ include.path }}" />
+  <link rel="alternate" hreflang="nl" href="{{ site.url }}/nl/{{ include.path }}" />
+  <link rel="alternate" hreflang="de" href="{{ site.url }}/de/{{ include.path }}" />
+  <link rel="alternate" hreflang="hi" href="{{ site.url }}/hi/{{ include.path }}" />
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}/{{ include.path }}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Flisk" />
+  <meta property="og:locale" content="{% case code %}{% when 'nl' %}nl_NL{% when 'de' %}de_DE{% when 'hi' %}hi_IN{% else %}en_US{% endcase %}" />
+  <meta property="og:title" content="{{ page_title }}" />
+  <meta property="og:description" content="{{ page_desc }}" />
+  <meta property="og:url" content="{{ site.url }}{{ prefix }}/{{ include.path }}" />
+  <meta property="og:image" content="{{ site.url }}/{{ og_image }}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="{{ og_alt }}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ page_title }}" />
+  <meta name="twitter:description" content="{{ page_desc }}" />
+  <meta name="twitter:image" content="{{ site.url }}/{{ og_image }}" />
+  <meta name="keywords" content="Flisk, Flisk CLI, AI agent tooling, MCP servers" />
+  <meta name="theme-color" content="#f4faf6" />
+  {%- comment -%} Organization and WebSite structured data, shared by every language of the home page. {%- endcomment %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://flisk.si/#organization",
+        "name": "Flisk",
+        "url": "https://flisk.si",
+        "logo": "https://flisk.si/og.png",
+        "sameAs": ["https://github.com/flisk-sh"],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "hello@flisk.sh",
+          "url": "https://flisk.si/contact/"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "SI"
+        },
+        "knowsAbout": ["Flisk CLI", "AI agent tooling", "MCP servers", "local development environments"],
+        "keywords": ["Flisk", "Flisk CLI", "AI agent tooling", "MCP servers"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://flisk.si/#website",
+        "url": "https://flisk.si",
+        "name": "Flisk",
+        "publisher": { "@id": "https://flisk.si/#organization" },
+        "keywords": ["Flisk", "Flisk CLI", "AI agent tooling", "MCP servers"]
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <link rel="preload" href="/assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin />
+  {%- comment %} data-flisk-bar-font: the bar uses the page's font, so no visitor is sent to Google Fonts. {%- endcomment %}
+  <link rel="stylesheet" href="/assets/site.css?v={{ site.time | date: '%s' }}" data-flisk-bar-font />
+</head>

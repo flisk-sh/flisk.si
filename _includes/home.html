@@ -1,259 +1,69 @@
 {%- comment -%}
-  The home page for one language. Included by index.html (en), nl/index.html, de/index.html and hi/index.html with `lang`.
-  Strings and item texts for nl, de and hi come from _data/i18n/<lang>.yml; anything missing there falls back to the English catalog.
+  The first page for one language (docs/adr/0001-first-page.md): the Ask AI box, the everyday apps, then one door for business
+  and one for developers. Included by index.html (en), nl/index.html, de/index.html and hi/index.html with `lang`.
 {%- endcomment -%}
-{%- assign code = include.lang | default: "en" -%}
-{%- assign tr = site.data.i18n[code] -%}
-{%- assign sections = site.data.catalog.sections -%}
-{%- assign total = 0 -%}
-{%- assign labcount = 0 -%}
-{%- for section in sections %}{% assign total = total | plus: section.items.size %}{% endfor -%}
-{%- for section in sections %}{% for item in section.items %}{% if item.lab %}{% assign labcount = labcount | plus: 1 %}{% endif %}{% endfor %}{% endfor -%}
-{%- assign allcount = total | minus: labcount -%}
-{%- assign empty_all = ui.empty | default: "Nothing matches. Clear the filter to see all %d links." -%}
-{%- assign empty_all = empty_all | replace: "%d", allcount -%}
-{%- assign empty_lab = ui.empty_lab | default: "Nothing matches in the lab. Clear the filter, or switch back to All." %}
-{%- if code == "en" -%}{%- assign prefix = "" -%}{%- else -%}{%- assign prefix = "/" | append: code -%}{%- endif -%}
-{%- assign page_title = tr.title | default: "Flisk: everything we build" -%}
-{%- assign page_desc = tr.description | default: site.description -%}
-{%- assign og_alt = tr.og_alt | default: "Flisk: everything we build. Every product, plugin, template and example, on one page. flisk.si" -%}
-{%- assign ui = tr.ui -%}
-<!doctype html>
-<html lang="{{ code }}">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <script defer data-domain="flisk.si" src="https://flisk.sh/a.js"></script>
-  <title>{{ page_title }}</title>
-  <meta name="description" content="{{ page_desc }}" />
-  <link rel="canonical" href="{{ site.url }}{{ prefix }}/" />
-  <link rel="alternate" hreflang="en" href="{{ site.url }}/" />
-  <link rel="alternate" hreflang="nl" href="{{ site.url }}/nl/" />
-  <link rel="alternate" hreflang="de" href="{{ site.url }}/de/" />
-  <link rel="alternate" hreflang="hi" href="{{ site.url }}/hi/" />
-  <link rel="alternate" hreflang="x-default" href="{{ site.url }}/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Flisk" />
-  <meta property="og:locale" content="{% case code %}{% when 'nl' %}nl_NL{% when 'de' %}de_DE{% when 'hi' %}hi_IN{% else %}en_US{% endcase %}" />
-  <meta property="og:title" content="{{ page_title }}" />
-  <meta property="og:description" content="{{ page_desc }}" />
-  <meta property="og:url" content="{{ site.url }}{{ prefix }}/" />
-  <meta property="og:image" content="{{ site.url }}/og.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="{{ og_alt }}" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="{{ page_title }}" />
-  <meta name="twitter:description" content="{{ page_desc }}" />
-  <meta name="twitter:image" content="{{ site.url }}/og.png" />
-  <meta name="keywords" content="Flisk, Flisk CLI, AI agent tooling, MCP servers" />
-  <meta name="theme-color" content="#f4faf6" />
-  {%- comment -%} Organization and WebSite structured data, shared by every language of the home page. {%- endcomment %}
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://flisk.si/#organization",
-        "name": "Flisk",
-        "url": "https://flisk.si",
-        "logo": "https://flisk.si/og.png",
-        "sameAs": ["https://github.com/flisk-sh"],
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "contactType": "customer support",
-          "email": "hello@flisk.sh",
-          "url": "https://flisk.si/contact/"
-        },
-        "address": {
-          "@type": "PostalAddress",
-          "addressCountry": "SI"
-        },
-        "knowsAbout": ["Flisk CLI", "AI agent tooling", "MCP servers", "local development environments"],
-        "keywords": ["Flisk", "Flisk CLI", "AI agent tooling", "MCP servers"]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://flisk.si/#website",
-        "url": "https://flisk.si",
-        "name": "Flisk",
-        "publisher": { "@id": "https://flisk.si/#organization" },
-        "keywords": ["Flisk", "Flisk CLI", "AI agent tooling", "MCP servers"]
-      }
-    ]
-  }
-  </script>
-  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-  <link rel="preload" href="/assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin />
-  {%- comment %} data-flisk-bar-font: the bar uses the page's font, so no visitor is sent to Google Fonts. {%- endcomment %}
-  <link rel="stylesheet" href="/assets/site.css?v={{ site.time | date: '%s' }}" data-flisk-bar-font />
-</head>
+{% include page_vars.html lang=include.lang %}
+{%- assign page_title = ui.home_title | default: "Flisk: ask for it, get a link" -%}
+{%- assign page_desc = ui.home_desc | default: "Ask in plain words and get a website, a video or an answer. Free everyday apps too, with no sign-up." -%}
+{%- assign og_image = "og-home.png" -%}
+{%- assign og_alt = page_title -%}
+{% include page_head.html path="" %}
 <body>
-  <a class="skip" href="#catalog">{{ ui.skip | default: "Skip to the list" }}</a>
+  <a class="skip" href="#ask">{{ ui.skip_ask | default: "Skip to the Ask box" }}</a>
 
-  <header class="top">
-    <a class="brand" href="{{ prefix }}/" aria-label="{{ ui.home_label | default: 'Flisk home' }}">
-      <span class="brand-mark" aria-hidden="true">&gt;_</span>
-      <span class="brand-word">flisk</span>
-    </a>
-    <nav class="top-links" aria-label="{{ ui.nav_label | default: 'Main' }}">
-      <a href="https://flisk.sh">{{ ui.nav_cli | default: "Flisk CLI" }}</a>
-      <a href="https://flisk.sh/docs/">{{ ui.nav_docs | default: "Docs" }}</a>
-      <a href="https://discord.gg/qMu5Xn8Kaq">Discord</a>
-      <a href="https://github.com/flisk-sh">GitHub</a>
-    </nav>
-    {%- comment %} The language picker: one row per language this site serves (the same four as the footer list). {%- endcomment %}
-    <details class="lang-pill">
-      <summary aria-label="Language">
-        <svg class="lang-globe" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 12h19M12 2.5c2.5 2.7 3.8 5.9 3.8 9.5s-1.3 6.8-3.8 9.5c-2.5-2.7-3.8-5.9-3.8-9.5s1.3-6.8 3.8-9.5z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-        <span>{{ code | upcase }}</span>
-      </summary>
-      <div class="lang-menu">
-        <a href="/" hreflang="en" lang="en" data-lang="en"{% if code == "en" %} aria-current="true"{% endif %}>English</a>
-        <a href="/nl/" hreflang="nl" lang="nl" data-lang="nl"{% if code == "nl" %} aria-current="true"{% endif %}>Nederlands</a>
-        <a href="/de/" hreflang="de" lang="de" data-lang="de"{% if code == "de" %} aria-current="true"{% endif %}>Deutsch</a>
-        <a href="/hi/" hreflang="hi" lang="hi" data-lang="hi"{% if code == "hi" %} aria-current="true"{% endif %}>हिन्दी</a>
-      </div>
-    </details>
-  </header>
-
-  <main>
+{% include page_top.html path="" %}
+  <main data-moved="catalog{% for section in sections %} {{ section.id }}{% endfor %}">
     <section class="hero">
       <h1><span>{{ ui.hero_title | default: "Ask for it." }}</span> <span>{{ ui.hero_title_end | default: "Get a link." }}</span></h1>
       <p class="lede">{{ ui.hero_sub | default: "Flisk makes websites, videos and answers from plain words. Free, no sign-up." }}</p>
-      {%- comment -%} Chat is where to start: the one filled button, and the picture under it. {%- endcomment %}
-      {%- assign chat = sections[0].items[0] %}
-      <p class="actions">
-        <a class="button primary" href="{{ chat.url }}">{{ ui.open_chat | default: "Open Chat" }}</a>
-        <a class="button" href="#catalog">{{ ui.see_all | default: "See everything" }}</a>
-      </p>
-      <a class="window" href="{{ chat.url }}">
-        <picture>
-          <source media="(max-width: 640px)" srcset="/assets/shots/chat-phone.webp" width="780" height="927" />
-          <img src="/assets/shots/chat-1920.webp" srcset="/assets/shots/chat-960.webp 960w, /assets/shots/chat-1920.webp 1920w" sizes="(min-width: 1180px) 1120px, 94vw" width="1920" height="830" fetchpriority="high" alt="{{ ui.shot_chat | default: 'Flisk Chat with a request typed in: a website for my bakery, with opening hours' }}" />
-        </picture>
-      </a>
+      {%- comment -%} A plain form, so it works without JavaScript. Enter presses the first button: Ask AI. Chat types the words in its own box and waits; nothing is sent. {%- endcomment %}
+      <form class="ask" action="https://chat.flisk.si/" method="get">
+        <label class="sr-only" for="ask">{{ ui.ask_label | default: "What do you need?" }}</label>
+        <input id="ask" name="q" type="text" maxlength="2000" autocomplete="off" enterkeyhint="go" placeholder="{{ ui.ask_label | default: 'What do you need?' }}" />
+        <span class="ask-go">
+          <button class="button primary" type="submit">{{ ui.ask_ai | default: "Ask AI" }}</button>
+          <button class="button" type="submit" formaction="https://search.flisk.si/">{{ ui.ask_search | default: "Search" }}</button>
+        </span>
+      </form>
+      {%- assign examples = ui.examples | default: site.data.catalog.bar.first_examples %}
+      <ul class="tries" aria-label="{{ ui.tries_label | default: 'Things to ask for' }}">
+        {%- for example in examples limit: 3 %}
+        <li><a href="https://chat.flisk.si/?q={{ example | url_encode }}">{{ example }}</a></li>
+        {%- endfor %}
+      </ul>
     </section>
 
-    {%- comment -%} Four more products, shown large with a real screenshot (scripts/shots.sh takes them again). Url and sentence come from the catalog. {%- endcomment %}
-    <section class="picks" aria-labelledby="start-here">
-      <h2 id="start-here">{{ ui.start_here | default: "Start here" }}</h2>
-      <ul class="cards">
-        {%- assign picks = "Pages:pages,Citable:citable,Flisk CLI:cli,Studio:studio" | split: "," %}
-        {%- for pick in picks %}{% assign pair = pick | split: ":" %}{% for section in sections %}{% for item in section.items %}{% if item.name == pair[0] %}
-        {%- assign item_text = tr.items[item.url] | default: item.text %}
-        <li>
-          <a href="{{ item.url }}">
-            <span class="shot"><img src="/assets/shots/{{ pair[1] }}-1280.webp" srcset="/assets/shots/{{ pair[1] }}-720.webp 720w, /assets/shots/{{ pair[1] }}-1280.webp 1280w" sizes="(min-width: 900px) 700px, 94vw" width="1280" height="800" alt="" loading="lazy" decoding="async" /></span>
-            <span class="card-name"><img src="/assets/icons/{{ item.icon }}.svg" width="28" height="28" alt="" loading="lazy" />{{ item.name }}</span>
-            <span class="card-text">{{ item_text }}</span>
-          </a>
-        </li>
+    {%- comment -%} Name, then the English line under it. The address and the icon come from the catalog. {%- endcomment %}
+    <section class="apps" aria-labelledby="apps-title">
+      <h2 id="apps-title">{{ ui.apps_title | default: "Free apps for every day" }}</h2>
+      <ul>
+        {%- assign apps = "Search:The web and the map|Maps:Places and directions|Translate:Over 40 languages|Library:The encyclopedia|Videos:Free and open|Games:Play in the browser|Studio:Photos and PDFs|Chat:Ask for anything" | split: "|" %}
+        {%- for app in apps %}{% assign pair = app | split: ":" %}{% for section in sections %}{% for item in section.items %}{% if item.name == pair[0] %}
+        <li><a href="{{ item.url }}"><img src="/assets/icons/{{ item.icon }}.svg" width="56" height="56" alt="" /><span class="app-name">{{ item.name }}</span><span class="app-text">{{ ui.apps[item.name] | default: pair[1] }}</span></a></li>
         {%- endif %}{% endfor %}{% endfor %}{% endfor %}
       </ul>
     </section>
 
-    <section id="catalog" class="all" aria-labelledby="all-title">
-      <div class="all-head">
-        {%- if code == "en" %}
-        <h2 id="all-title">Everything Flisk builds</h2>
-        {%- else %}
-        <h2 id="all-title">{{ ui.hero_before }} Flisk {{ ui.hero_after | remove: "." }}</h2>
-        {%- endif %}
-        <p>{{ page_desc }}</p>
-      </div>
-      <div class="all-body">
-        <div class="tools">
-          <label class="filter">
-            <span class="filter-label">{% if ui %}{{ ui.filter_label | replace: "%d", allcount }}{% else %}Filter {{ allcount }} links{% endif %}</span>
-            <span class="filter-box">
-              <input type="search" id="filter" placeholder="{{ ui.filter_placeholder | default: 'Try pages, mcp, template or vue' }}" autocomplete="off" spellcheck="false" />
-              <kbd aria-hidden="true">/</kbd>
-            </span>
-          </label>
-          <nav class="phases" aria-label="{{ ui.phases_label | default: 'Show every link, or only the lab' }}">
-            <button type="button" data-phase="all" aria-pressed="true">{{ ui.show_all | default: "All" }} <span>{{ allcount }}</span></button>
-            <button type="button" data-phase="lab" aria-pressed="false" title="{{ ui.lab_hint | default: 'Early, niche and paused projects' }}">{{ ui.show_lab | default: "Lab" }} <span>{{ labcount }}</span></button>
-          </nav>
-          <nav class="jump" aria-label="{{ ui.sections_label | default: 'Sections' }}">
-            {%- for section in sections %}
-            {%- assign st = tr.sections[section.id] %}
-            {%- assign shown_here = 0 %}
-            {%- for item in section.items %}{% unless item.lab %}{% assign shown_here = shown_here | plus: 1 %}{% endunless %}{% endfor %}
-            <a href="#{{ section.id }}" data-jump="{{ section.id }}">{{ st.title | default: section.title }} <span>{{ shown_here }}</span></a>
-            {%- endfor %}
-          </nav>
+    {%- comment -%} business.flisk.si is not built yet, so the business door opens Grow (flisk-sh/.github ADR 0003 and 0004). {%- endcomment %}
+    <section class="doors" aria-label="{{ ui.doors_label | default: 'For your work' }}">
+      <a class="door" href="https://grow.flisk.si">
+        <div class="door-words">
+          <h2>{{ ui.door_business | default: "For business" }}</h2>
+          <span class="door-text">{{ ui.door_business_text | default: "Paste a link to what you sell. See who would buy it, and what to send them." }}</span>
+          <span class="door-go">{{ ui.door_business_go | default: "Open Grow" }}</span>
         </div>
-        <div class="list">
-      {%- for section in sections %}
-      {%- assign st = tr.sections[section.id] %}
-      <section class="group" id="{{ section.id }}" data-group>
-        <div class="group-head">
-          <h3>{{ st.title | default: section.title }}</h3>
-          <p>{{ st.text | default: section.text }}</p>
+        <span class="shot"><img src="/assets/shots/grow-1280.webp" srcset="/assets/shots/grow-720.webp 720w, /assets/shots/grow-1280.webp 1280w" sizes="(min-width: 900px) 590px, 94vw" width="1280" height="800" alt="" loading="lazy" decoding="async" /></span>
+      </a>
+      <a class="door" href="https://platform.flisk.si">
+        <div class="door-words">
+          <h2>{{ ui.door_developers | default: "For developers" }}</h2>
+          <span class="door-text">{{ ui.door_developers_text | default: "Deploy, AI, analytics and checks for your app, in one place." }}</span>
+          <span class="door-go">{{ ui.door_developers_go | default: "Open Flisk Platform" }}</span>
         </div>
-        <ul class="links">
-          {%- for item in section.items %}
-          {%- assign host = item.url | remove: "https://" | remove: "www." | split: "/" | first %}
-          {%- assign item_text = tr.items[item.url] | default: item.text %}
-          <li data-row{% if item.lab %} data-lab="1"{% endif %} data-text="{{ item.name | downcase | escape }} {{ item_text | downcase | escape }} {{ host }} {{ st.title | default: section.title | downcase }}">
-            <a href="{{ item.url }}">
-              <img class="link-icon" src="/assets/icons/{{ item.icon }}.svg" width="36" height="36" alt="" loading="lazy" decoding="async" />
-              {%- capture tags %}{% include item_tags.html item=item %}{% endcapture %}
-              <span class="link-name">{{ item.name }}{% assign tag_keys = tags | strip | split: " " %}{% for k in tag_keys %}{% assign tag_ui = "tag_" | append: k %}<em class="tag {{ k }}">{{ ui[tag_ui] | default: k | capitalize }}</em>{% endfor %}</span>
-              <span class="link-text">{{ item_text }}</span>
-              <span class="link-host">{% if host == "github.com" %}github{% else %}{{ host }}{% endif %} <span aria-hidden="true">↗</span></span>
-            </a>
-          </li>
-          {%- endfor %}
-        </ul>
-      </section>
-      {%- endfor %}
-      <p class="empty" id="empty" data-all="{{ empty_all }}" data-lab="{{ empty_lab }}" hidden>{{ empty_all }}</p>
-      <p class="sr-only" id="found" role="status" data-label="{{ ui.found | default: 'Links shown' }}"></p>
-        </div>
-      </div>
+        <span class="shot"><img src="/assets/shots/platform-1280.webp" srcset="/assets/shots/platform-720.webp 720w, /assets/shots/platform-1280.webp 1280w" sizes="(min-width: 900px) 590px, 94vw" width="1280" height="800" alt="" loading="lazy" decoding="async" /></span>
+      </a>
+      <p class="every"><a href="{{ prefix }}/everything/">{{ ui.see_all | default: "See everything Flisk builds" }}</a></p>
     </section>
   </main>
 
-  <footer class="foot">
-    {%- comment -%} The same categories as the bar, from the same bar.menus, so the footer and the bar never drift. {%- endcomment %}
-    <nav class="foot-cats" aria-label="{{ ui.foot_cats | default: 'Explore Flisk' }}">
-      {%- assign last_group = "" %}
-      {%- for menu in site.data.catalog.bar.menus %}
-      {%- if menu.group %}
-        {%- if menu.group != last_group %}
-      <div class="foot-col foot-build"><h2>{{ ui.bar[menu.group] | default: menu.group }}</h2><div class="foot-subs">
-        {%- endif %}
-        <div class="foot-sub"><h3>{{ ui.bar[menu.label] | default: menu.label }}</h3>
-      {%- else %}
-      <div class="foot-col"><h2>{{ ui.bar[menu.label] | default: menu.label }}</h2>
-      {%- endif %}
-        <ul>
-          {%- for name in menu.items limit: 3 %}{% for section in sections %}{% for item in section.items %}{% if item.name == name %}
-          <li><a href="{{ item.url }}">{{ item.name }}</a></li>
-          {%- endif %}{% endfor %}{% endfor %}{% endfor %}
-        </ul>
-      {%- assign next_menu = site.data.catalog.bar.menus[forloop.index] %}
-      {%- if menu.group %}</div>{% if next_menu.group != menu.group %}</div></div>{% endif %}{% else %}</div>{% endif %}
-      {%- assign last_group = menu.group | default: "" %}
-      {%- endfor %}
-    </nav>
-    <p>{{ ui.foot_text | default: "Flisk is open source. Most of what is listed here is MIT licensed and runs on your own machine." }}</p>
-    {% include legal_footer.html ui=ui %}
-    <p class="lang" aria-label="{{ ui.language | default: 'Language' }}">
-      <a href="/" hreflang="en" lang="en" data-lang="en"{% if code == "en" %} aria-current="true"{% endif %}>English</a>
-      <a href="/nl/" hreflang="nl" lang="nl" data-lang="nl"{% if code == "nl" %} aria-current="true"{% endif %}>Nederlands</a>
-      <a href="/de/" hreflang="de" lang="de" data-lang="de"{% if code == "de" %} aria-current="true"{% endif %}>Deutsch</a>
-      <a href="/hi/" hreflang="hi" lang="hi" data-lang="hi"{% if code == "hi" %} aria-current="true"{% endif %}>हिन्दी</a>
-    </p>
-  </footer>
-
-  <script src="/assets/bar.js?v={{ site.time | date: '%s' }}" data-product="Flisk" data-icon="flisk-cli" data-accent="#22c55e" data-text="Everything Flisk builds, in one place." defer></script>
-  <script src="/assets/site.js?v={{ site.time | date: '%s' }}" defer></script>
-</body>
-</html>
+{% include page_foot.html path="" %}

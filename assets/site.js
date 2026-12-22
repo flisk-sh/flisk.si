@@ -103,5 +103,11 @@
   const isHome = location.pathname === '/' || location.pathname === '/index.html';
   if (isHome && !location.search.includes('lang=') && LANGS.includes(wanted) && wanted !== 'en' && here === 'en') {
     location.replace(`/${wanted}/${location.search}${location.hash}`);
+    return;
+  }
+  // The list moved from the first page to /everything/. Old links to a section (flisk.si/#publish) follow it there.
+  const main = document.querySelector && document.querySelector('main[data-moved]');
+  if (main && main.dataset.moved.split(' ').includes(location.hash.slice(1))) {
+    location.replace(`${here === 'en' ? '' : `/${here}`}/everything/${location.search}${location.hash}`);
   }
 })();

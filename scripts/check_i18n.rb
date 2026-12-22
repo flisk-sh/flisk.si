@@ -10,7 +10,7 @@ require "date"
 
 root = File.expand_path("..", __dir__)
 LANGS = %w[nl de hi].freeze
-UI_KEYS = %w[skip home_label nav_label nav_cli nav_docs hero_before hero_after hero_title hero_title_end hero_sub open_chat see_all shot_chat start_here filter_label filter_placeholder found sections_label empty foot_text foot_edit language].freeze
+UI_KEYS = %w[skip home_label nav_label nav_cli nav_docs hero_before hero_after hero_title hero_title_end hero_sub home_title home_desc skip_ask ask_label ask_ai ask_search tries_label apps_title doors_label door_business door_business_text door_business_go door_developers door_developers_text door_developers_go see_all filter_label filter_placeholder found sections_label empty foot_text foot_edit language].freeze
 errors = []
 
 catalog = YAML.safe_load(File.read(File.join(root, "_data/catalog.yml")), permitted_classes: [Date]) # `added:` is a date
@@ -23,6 +23,8 @@ LANGS.each do |lang|
   %w[name title description og_alt].each { |k| errors << "#{lang}: missing #{k}" unless t[k].is_a?(String) && !t[k].strip.empty? }
   UI_KEYS.each { |k| errors << "#{lang}: ui.#{k} missing" unless t.dig("ui", k).is_a?(String) && !t["ui"][k].strip.empty? }
   %w[filter_label empty].each { |k| errors << "#{lang}: ui.#{k} needs %d" unless t.dig("ui", k).to_s.include?("%d") }
+  errors << "#{lang}: ui.examples needs three sentences" unless t.dig("ui", "examples").is_a?(Array) && t["ui"]["examples"].size == 3
+  %w[Search Maps Translate Library Videos Games Studio Chat].each { |a| errors << "#{lang}: ui.apps.#{a} missing" if t.dig("ui", "apps", a).to_s.strip.empty? }
   sections.each do |s|
     st = t.dig("sections", s["id"])
     errors << "#{lang}: section #{s["id"]} needs title and text" unless st.is_a?(Hash) && st["title"].to_s.strip != "" && st["text"].to_s.strip != ""
@@ -39,7 +41,8 @@ end
 
 if ARGV.include?("--built")
   site = File.join(root, "_site")
-  { "en" => "index.html", "nl" => "nl/index.html", "de" => "de/index.html", "hi" => "hi/index.html" }.each do |lang, path|
+  ["", "everything/"].product(["en", *LANGS]).each do |page, lang|
+    path = "#{"#{lang}/" unless lang == "en"}#{page}index.html"
     file = File.join(site, path)
     unless File.file?(file)
       errors << "built: #{path} is missing"
@@ -50,14 +53,14 @@ if ARGV.include?("--built")
     errors << "built #{path}: og:locale should be hi_IN" if lang == "hi" && !html.include?('property="og:locale" content="hi_IN"')
     errors << "built #{path}: no redirect by browser language allowed" if html.include?("navigator.language")
     %w[en nl de hi x-default].each { |h| errors << "built #{path}: hreflang #{h} missing" unless html.include?("hreflang=\"#{h}\"") }
-    canon = lang == "en" ? "https://flisk.si/" : "https://flisk.si/#{lang}/"
+    canon = "https://flisk.si/#{path.delete_suffix("index.html")}"
     errors << "built #{path}: canonical should be #{canon}" unless html.include?("rel=\"canonical\" href=\"#{canon}\"")
     errors << "built #{path}: language switcher missing" unless html.scan('data-lang="').size == 8
     errors << "built #{path}: header language picker missing" unless html.include?('<details class="lang-pill">')
     errors << "built #{path}: unrendered Liquid or %d left over" if html.include?("{{") || html.include?("%d")
   end
   map = File.read(File.join(site, "sitemap.xml"))
-  %w[https://flisk.si/ https://flisk.si/nl/ https://flisk.si/de/ https://flisk.si/hi/].each { |u| errors << "built sitemap.xml: #{u} missing" unless map.include?("<loc>#{u}</loc>") }
+  %w[https://flisk.si/ https://flisk.si/nl/ https://flisk.si/de/ https://flisk.si/hi/ https://flisk.si/everything/ https://flisk.si/nl/everything/ https://flisk.si/de/everything/ https://flisk.si/hi/everything/].each { |u| errors << "built sitemap.xml: #{u} missing" unless map.include?("<loc>#{u}</loc>") }
   errors << "built sitemap.xml: hi alternate missing" unless map.scan('hreflang="hi" href="https://flisk.si/hi/"').size >= 4
   robots = File.read(File.join(site, "robots.txt"))
   errors << "built robots.txt: /hi/ must not be disallowed" if robots.match?(%r{^Disallow:\s*/(hi/?)?\s*$})

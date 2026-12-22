@@ -78,40 +78,61 @@ main > section,
 .lang-menu a[aria-current] { color: var(--green); font-weight: 600; }
 .lang-menu a[aria-current]::after { content: " \2713"; }
 
-/* The first screen: one line, one sentence, one filled button, then Chat itself. */
-.hero { padding-top: clamp(2.25rem, 5vw, 3.5rem); padding-bottom: clamp(4rem, 8vw, 7rem); text-align: center; background: linear-gradient(var(--page) 35%, #d6ecdf 78%, var(--page)); }
+/* The first screen: one line, one sentence, then the Ask AI box. */
+.hero { padding-top: clamp(2.25rem, 5vw, 3.5rem); padding-bottom: clamp(3rem, 6vw, 5rem); text-align: center; background: linear-gradient(var(--page) 20%, #d6ecdf 72%, var(--page)); }
 h1 { font-size: clamp(3rem, 6.4vw, 5.5rem); line-height: 1; }
 h1 span { display: inline-block; }
+/* Hindi letters have marks above and below the line. */
+:lang(hi) h1, :lang(hi) h2 { line-height: 1.3; letter-spacing: 0; }
 .lede { max-width: 34rem; margin: 1.25rem auto 0; color: var(--soft); font-size: clamp(1.0625rem, 1.5vw, 1.25rem); line-height: 1.5; text-wrap: balance; }
-.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 1.75rem; }
 .button { display: inline-flex; align-items: center; min-height: 3.1rem; padding: 0 1.6rem; border-radius: 99px; box-shadow: inset 0 0 0 1px rgb(16 37 31 / 0.16); background: rgb(255 255 255 / 0.82); font-weight: 580; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; transition: transform 0.2s var(--ease), background 0.2s; }
 .button:hover { background: #fff; }
 .button.primary { background: var(--ink); box-shadow: none; color: #fff; }
 .button.primary:hover { background: #1c3c33; }
 .button:active { transform: scale(0.97); }
 
-.window { display: block; max-width: 70rem; margin: clamp(2.5rem, 4vw, 3rem) auto 0; overflow: hidden; border-radius: clamp(14px, 1.6vw, 22px); background: #000; box-shadow: 0 2px 6px rgb(3 40 32 / 0.14), 0 50px 100px -24px rgb(3 40 32 / 0.55); }
-.window img { width: 100%; height: auto; }
+/* The Ask AI box: one field and two buttons in one frame. The filled button is Ask AI, and Enter presses it. */
+.ask { display: flex; align-items: center; gap: 0.5rem; max-width: 46rem; margin: clamp(1.75rem, 3.5vw, 2.5rem) auto 0; padding: 0.5rem; border-radius: 1.4rem; background: var(--card); box-shadow: inset 0 0 0 1px #6b8379, 0 30px 60px -28px rgb(3 40 32 / 0.4); }
+.ask:focus-within { box-shadow: inset 0 0 0 2px var(--green), 0 30px 60px -28px rgb(3 40 32 / 0.4); }
+.ask input { flex: 1; min-width: 0; padding: 0.9rem 0.5rem 0.9rem 1rem; border: 0; background: none; color: var(--ink); font: inherit; font-size: 1.125rem; outline: none; }
+.ask input::placeholder { color: var(--soft); opacity: 1; }
+.ask-go { display: flex; flex: none; gap: 0.4rem; }
+.ask .button { border: 0; border-radius: 1rem; color: var(--ink); font-family: inherit; font-size: 1rem; white-space: nowrap; cursor: pointer; }
+.ask .button.primary { color: #fff; }
+.ask .button:not(.primary) { background: var(--tint); box-shadow: none; }
+.ask .button:not(.primary):hover { background: var(--line); }
 
-/* Four more products, two rows of unequal widths. */
-.picks { padding-bottom: clamp(5rem, 9vw, 8rem); }
-.picks h2 { margin-bottom: 2rem; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.05; }
-.cards { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3rem 1.5rem; margin: 0; padding: 0; list-style: none; }
-.cards li { grid-column: span 5; min-width: 0; }
-.cards li:nth-child(2), .cards li:nth-child(3) { grid-column: span 7; }
-.cards a { display: block; text-decoration: none; }
-.shot { display: block; height: clamp(15rem, 27vw, 24rem); overflow: hidden; border-radius: 20px; background: #101113; box-shadow: 0 0 0 1px rgb(16 37 31 / 0.08), 0 30px 60px -30px rgb(3 40 32 / 0.45); }
-.shot img { width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: transform 0.6s var(--ease); }
-.cards a:hover .shot img { transform: scale(1.025); }
-.card-name { display: flex; align-items: center; gap: 0.6rem; margin-top: 1.25rem; font-size: 1.375rem; font-weight: 620; letter-spacing: -0.025em; }
-.card-name img { width: 1.75rem; height: 1.75rem; border-radius: 0.5rem; }
-.card-name::after { content: "\2192"; color: var(--green); font-weight: 400; transition: transform 0.2s var(--ease); }
-.cards a:hover .card-name::after { transform: translateX(4px); }
-.card-text { display: block; max-width: 34em; margin-top: 0.35rem; color: var(--soft); text-wrap: pretty; }
+.tries { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 1.1rem 0 0; padding: 0; list-style: none; font-size: 0.9375rem; }
+.tries a { display: inline-block; padding: 0.45rem 0.95rem; border-radius: 99px; background: rgb(255 255 255 / 0.7); box-shadow: inset 0 0 0 1px var(--line); text-decoration: none; }
+.tries a:hover { background: var(--card); }
+
+/* Eight everyday apps, like a phone's home screen. */
+.apps { padding-block: clamp(3rem, 6vw, 5rem); text-align: center; }
+.apps h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.1; }
+.apps ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; max-width: 56rem; margin: 2rem auto 0; padding: 0; list-style: none; }
+.apps a { display: flex; flex-direction: column; align-items: center; height: 100%; padding: 1.25rem 0.5rem; border-radius: 1.25rem; text-decoration: none; transition: background 0.15s; }
+.apps a:hover { background: var(--card); }
+.apps img { width: 3.5rem; height: 3.5rem; border-radius: 1rem; transition: transform 0.25s var(--ease); }
+.apps a:hover img { transform: translateY(-3px); }
+.app-name { margin-top: 0.8rem; font-size: 1.0625rem; font-weight: 620; letter-spacing: -0.015em; }
+.app-text { color: var(--soft); font-size: 0.875rem; line-height: 1.35; text-wrap: balance; }
+
+/* Two doors: business and developers. */
+.doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; padding-bottom: clamp(4rem, 7vw, 6rem); }
+.door { display: flex; flex-direction: column; overflow: hidden; border-radius: 1.75rem; background: var(--card); box-shadow: 0 0 0 1px var(--line); text-decoration: none; }
+.door-words { display: flex; flex-direction: column; flex: 1; align-items: flex-start; padding: clamp(1.5rem, 3vw, 2.25rem); }
+.door h2 { font-size: clamp(1.75rem, 2.8vw, 2.25rem); line-height: 1.1; }
+.door-text { margin: 0.6rem 0 1rem; color: var(--soft); font-size: 1.0625rem; text-wrap: pretty; }
+.door-go { margin-top: auto; color: var(--green); font-weight: 600; }
+.door-go::after { content: "\2192"; display: inline-block; margin-left: 0.4rem; transition: transform 0.2s var(--ease); }
+.door:hover .door-go::after { transform: translateX(4px); }
+.shot { display: block; aspect-ratio: 16 / 9; margin-left: clamp(1.5rem, 3vw, 2.25rem); overflow: hidden; border-top-left-radius: 1rem; box-shadow: 0 0 0 1px rgb(16 37 31 / 0.1); }
+.shot img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.every { grid-column: 1 / -1; margin-top: 1rem; text-align: center; font-size: 1.0625rem; font-weight: 560; }
 
 /* The whole catalogue: the filter and the sections on the left, a plain list on the right. */
-.all { padding-block: clamp(4rem, 7vw, 6rem); border-top: 1px solid var(--line); background: var(--card); }
-.all-head h2 { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.05; }
+.all { padding-block: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--line); background: var(--card); }
+.all-head h1 { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.05; }
 .all-head p { margin-top: 0.75rem; color: var(--soft); font-size: 1.125rem; }
 .all-body { display: grid; grid-template-columns: 18rem minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; margin-top: 3rem; }
 
@@ -141,7 +162,7 @@ h1 span { display: inline-block; }
 .group:not([hidden]) ~ .group { margin-top: 3.5rem; }
 .list { scroll-margin-top: 1rem; }
 .group-head { padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); }
-.group-head h3 { font-size: 1.5rem; font-weight: 620; line-height: 1.25; letter-spacing: -0.025em; }
+.group-head h2 { font-size: 1.5rem; font-weight: 620; line-height: 1.25; letter-spacing: -0.025em; }
 .group-head p { color: var(--soft); }
 
 .links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.25rem 1.5rem; margin: 0.75rem -0.75rem 0; padding: 0; list-style: none; }
@@ -198,8 +219,7 @@ h1 span { display: inline-block; }
 .legal table { display: block; overflow-x: auto; }
 
 @media (max-width: 900px) {
-  .cards li, .cards li:nth-child(n) { grid-column: 1 / -1; }
-  .shot { height: auto; aspect-ratio: 16 / 11; }
+  .doors { grid-template-columns: minmax(0, 1fr); }
   .all-body { grid-template-columns: minmax(0, 1fr); margin-top: 2rem; }
   .tools { position: static; max-height: none; overflow: visible; }
   .jump { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 0.5rem; }
@@ -211,7 +231,13 @@ h1 span { display: inline-block; }
 
 @media (max-width: 640px) {
   h1 span { display: block; }
-  .window { max-width: 24rem; }
+  .ask { display: block; }
+  .ask input { width: 100%; padding: 0.8rem 0.75rem; }
+  .ask-go .button { flex: 1; justify-content: center; padding: 0 0.75rem; }
+  .apps ul { gap: 0.25rem; }
+  .apps a { padding: 0.9rem 0.15rem; }
+  .app-text { display: none; }
+  .app-name { margin-top: 0.55rem; font-size: 0.875rem; }
   .top-links a:nth-child(-n + 2) { display: none; }
   .filter kbd { display: none; }
 }
@@ -230,12 +256,12 @@ h1 span { display: inline-block; }
   h1 { font-size: 2.375rem; }
 }
 
-/* A phone on its side: the button stays on the first screen. */
+/* A phone on its side: the Ask box stays on the first screen. */
 @media (max-height: 500px) and (min-width: 641px) {
   .hero { padding-top: 1.25rem; }
   h1 { font-size: 3rem; }
   .lede { margin-top: 0.75rem; }
-  .actions { margin-top: 1rem; }
+  .ask { margin-top: 1rem; }
 }
 
 /* Without JavaScript the filter and the switch cannot work, so they are not shown. Every link is on the page. */
@@ -246,6 +272,6 @@ h1 span { display: inline-block; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .button, .shot img, .card-name::after, .links a { transition: none; }
-  .cards a:hover .shot img { transform: none; }
+  .button, .apps a, .apps img, .door-go::after, .links a { transition: none; }
+  .apps a:hover img, .door:hover .door-go::after { transform: none; }
 }

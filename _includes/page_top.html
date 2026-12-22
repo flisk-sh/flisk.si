@@ -1,0 +1,26 @@
+{%- comment -%} The header of the first page and the Everything page. `path` keeps the language picker on the same page. {%- endcomment -%}
+  <header class="top">
+    <a class="brand" href="{{ prefix }}/" aria-label="{{ ui.home_label | default: 'Flisk home' }}">
+      <span class="brand-mark" aria-hidden="true">&gt;_</span>
+      <span class="brand-word">flisk</span>
+    </a>
+    <nav class="top-links" aria-label="{{ ui.nav_label | default: 'Main' }}">
+      <a href="https://flisk.sh">{{ ui.nav_cli | default: "Flisk CLI" }}</a>
+      <a href="https://flisk.sh/docs/">{{ ui.nav_docs | default: "Docs" }}</a>
+      <a href="https://discord.gg/qMu5Xn8Kaq">Discord</a>
+      <a href="https://github.com/flisk-sh">GitHub</a>
+    </nav>
+    {%- comment %} The language picker: one row per language this site serves (the same four as the footer list). {%- endcomment %}
+    <details class="lang-pill">
+      <summary aria-label="Language">
+        <svg class="lang-globe" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 12h19M12 2.5c2.5 2.7 3.8 5.9 3.8 9.5s-1.3 6.8-3.8 9.5c-2.5-2.7-3.8-5.9-3.8-9.5s1.3-6.8 3.8-9.5z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>{{ code | upcase }}</span>
+      </summary>
+      <div class="lang-menu">
+        <a href="/{{ include.path }}" hreflang="en" lang="en" data-lang="en"{% if code == "en" %} aria-current="true"{% endif %}>English</a>
+        <a href="/nl/{{ include.path }}" hreflang="nl" lang="nl" data-lang="nl"{% if code == "nl" %} aria-current="true"{% endif %}>Nederlands</a>
+        <a href="/de/{{ include.path }}" hreflang="de" lang="de" data-lang="de"{% if code == "de" %} aria-current="true"{% endif %}>Deutsch</a>
+        <a href="/hi/{{ include.path }}" hreflang="hi" lang="hi" data-lang="hi"{% if code == "hi" %} aria-current="true"{% endif %}>हिन्दी</a>
+      </div>
+    </details>
+  </header>
