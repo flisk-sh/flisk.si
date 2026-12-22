@@ -19,23 +19,11 @@ shoot() { # name width height scale url
 }
 web() { cwebp -quiet -q 80 -m 6 "$@"; }
 
-# ?q= only types the sentence into Chat. Nothing is sent.
-chat="https://chat.flisk.si/?q=A%20website%20for%20my%20bakery%2C%20with%20opening%20hours"
-shoot chat 1280 800 2 "$chat"
-shoot chat-phone 390 620 3 "$chat"
-shoot pages 1280 800 2 "https://pages.flisk.si/"
-shoot citable 1280 800 2 "https://citable.flisk.si/"
-shoot cli 1100 800 2 "https://flisk.sh/"
-shoot studio 900 712 2 "https://studio.flisk.si/"
+shoot grow 1280 800 2 "https://grow.flisk.si/"
+shoot platform 1280 800 2 "https://platform.flisk.si/"
 
-# The crops cut Chat to its headline and message box without the side list, and flisk.sh to its headline, above its logo row.
-web -crop 522 420 2038 880 -resize 1920 0 "$tmp/chat.png" -o "$out/chat-1920.webp"
-web -crop 522 420 2038 880 -resize 960 0 "$tmp/chat.png" -o "$out/chat-960.webp"
-web -crop 0 330 1170 1390 -resize 780 0 "$tmp/chat-phone.png" -o "$out/chat-phone.webp"
-for name in pages citable studio; do
+for name in grow platform; do
   web -resize 1280 0 "$tmp/$name.png" -o "$out/$name-1280.webp"
   web -resize 720 0 "$tmp/$name.png" -o "$out/$name-720.webp"
 done
-web -crop 0 0 1330 1010 -resize 1280 0 "$tmp/cli.png" -o "$out/cli-1280.webp"
-web -crop 0 0 1330 1010 -resize 720 0 "$tmp/cli.png" -o "$out/cli-720.webp"
 echo "Done. Look at every picture in $out before you commit."

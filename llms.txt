@@ -36,6 +36,7 @@ How to navigate: start with the catalog on this page; follow a product's `/llms.
 
 ## This site
 
+- [Everything]({{ site.url }}/everything/): every product on one page, with a filter
 - [Home as Markdown]({{ site.url }}/index.md): every product on one page
 - [Dutch]({{ site.url }}/nl/index.md): the same page in Dutch
 - [German]({{ site.url }}/de/index.md): the same page in German

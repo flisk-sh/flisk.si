@@ -1,6 +1,6 @@
 # flisk.si
 
-One page that links to everything the [Flisk](https://flisk.sh) org builds: products, MCP servers, plugins, templates and examples.
+The front page of Flisk, and one page that links to everything the [Flisk](https://flisk.sh) org builds: products, MCP servers, plugins, templates and examples.
 
 ## Change the list
 
@@ -8,9 +8,9 @@ Every link is one entry in [`_data/catalog.yml`](_data/catalog.yml): `name`, `ur
 
 The bar's pills come from `bar.menus` in the same file: **Everyday** (Search, Maps, Translate, Library), **Desk** (Studio, Pages), **Play** (Videos), **Learn**, and one **Build** pill. A menu with no `group` is a pill of its own; menus that share a `group` (Cloud, Growth, Local and Tools share `Build`) sit under one pill, each label a heading in its panel. The home page footer is built from the same list, so the two never drift. Menu labels are translated in `assets/bar.js` and `_data/i18n/*.yml`.
 
-## The home page pictures
+## The first page
 
-The top of the home page shows Chat and four more products as real screenshots (`assets/shots/`). When one of them changes its look, take them again with `bash scripts/shots.sh`, look at each file, and commit.
+The first page (`_includes/home.html`) has the Ask AI box, eight everyday apps and two doors: business and developers. The full list is on [`/everything/`](https://flisk.si/everything/) (`_includes/everything.html`). Why: [ADR 0001](docs/adr/0001-first-page.md). The pictures in the doors are real screenshots (`assets/shots/`). When Grow or Platform changes its look, take them again with `bash scripts/shots.sh`, look at each file, and commit.
 
 ## Checks
 
@@ -20,7 +20,7 @@ A pull request that changes the bar, the map, the footer or their data also runs
 
 ## Languages
 
-The home page is in English (`/`), Dutch (`/nl/`), German (`/de/`) and Hindi (`/hi/`). All four come from one template, `_includes/home.html`; the Dutch, German and Hindi words live in `_data/i18n/nl.yml`, `de.yml` and `hi.yml` (interface strings, section titles and texts, and each item's sentence keyed by its url). An item with no translation falls back to the English text from `catalog.yml`. When you add a catalog item, add its sentence to all three files. Each page has `hreflang` links, a canonical URL and a sitemap entry, and the footer switcher remembers the choice in a `flisk_lang` cookie so the English home page forwards to it next time (there is no redirect from the browser language: the site is static). `ruby scripts/check_i18n.rb` checks the data files, and `--built` checks the built pages after `jekyll build`. The shared bar (`assets/bar.js`) translates its own labels from the `<html lang>` of the page it sits on; product names and the sentences under them stay English.
+The first page and `/everything/` are in English (`/`), Dutch (`/nl/`), German (`/de/`) and Hindi (`/hi/`). Each page comes from one template for all four (`_includes/home.html`, `_includes/everything.html`); the Dutch, German and Hindi words live in `_data/i18n/nl.yml`, `de.yml` and `hi.yml` (interface strings, section titles and texts, and each item's sentence keyed by its url). An item with no translation falls back to the English text from `catalog.yml`. When you add a catalog item, add its sentence to all three files. Each page has `hreflang` links, a canonical URL and a sitemap entry, and the footer switcher remembers the choice in a `flisk_lang` cookie so the English home page forwards to it next time (there is no redirect from the browser language: the site is static). `ruby scripts/check_i18n.rb` checks the data files, and `--built` checks the built pages after `jekyll build`. The shared bar (`assets/bar.js`) translates its own labels from the `<html lang>` of the page it sits on; product names and the sentences under them stay English.
 
 ## For agents: llms.txt and Markdown
 
@@ -76,4 +76,4 @@ bundle install
 bundle exec jekyll serve
 ```
 
-Plain Jekyll, one page, no plugins. MIT licensed.
+Plain Jekyll, no plugins. MIT licensed.

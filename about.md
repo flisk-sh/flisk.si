@@ -5,7 +5,7 @@ description: What Flisk builds, why most of it is open source, and where to star
 permalink: /about/
 ---
 
-Flisk is a small team building tools that let people and AI agents build, run, publish and grow software. Everything we ship is listed on [the home page](/), and most of it is open source on [GitHub](https://github.com/flisk-sh).
+Flisk is a small team building tools that let people and AI agents build, run, publish and grow software. Everything we ship is listed on [the Everything page](/everything/), and most of it is open source on [GitHub](https://github.com/flisk-sh).
 
 ## What we build
 
