@@ -29,7 +29,7 @@ bar:
     - label: Play
       items: [Videos, Games]
     - label: Learn
-      items: [Practice & Learn AI, DevEx Roadmap, Command Comparer, Websites, Personal Demos]
+      items: [Flisk Learn, DevEx Roadmap, Command Comparer, Websites, Personal Demos]
     - label: Start
       group: Build
       items: [Chat, Flisk CLI, Code]
@@ -415,16 +415,10 @@ sections:
         icon: personal-demos
         text: A demo stack generated just for you.
         status: active
-      - name: Practice & Learn AI
-        url: https://practice.flisk.si/
-        icon: learn-ai
-        text: A free course of 26 hands-on labs, from a first model call to a shipped assistant.
-        status: active
-        added: 2026-11-15
       - name: Flisk Learn
         url: https://learn.flisk.si
         icon: learn-ai
-        text: Learn, practice and take an exam on AI engineering, with hands-on labs.
+        text: Short courses, hands-on labs that check your work, and a practice exam on Flisk and AI engineering.
         status: active
         added: 2026-11-16
       - name: Demo animation

@@ -105,8 +105,7 @@ items:
   "https://cmd.flisk.si": Flisk-commando's naast Terraform, Compose, Tilt en meer.
   "https://websites.flisk.si": Live sites gemaakt met AI-modellen, naast elkaar. Filter op model en vergelijk.
   "https://demo.flisk.si": Een demostack die speciaal voor jou is gegenereerd.
-  "https://practice.flisk.si/": Een gratis cursus met 26 praktijklabs, van een eerste modelaanroep tot een opgeleverde assistent.
-  "https://learn.flisk.si": Leer, oefen en doe een examen over AI-engineering, met praktijklabs.
+  "https://learn.flisk.si": Korte cursussen, praktijklabs die je werk controleren, en een oefenexamen over Flisk en AI-engineering.
   "https://flisk-sh.github.io/flisk-demo-animation/": Een opgenomen rondleiding van installatie tot een gezonde service.
   "https://flisk-sh.github.io/comparer/": Een sjabloon voor een doorzoekbare vergelijking van toolcommando's naast elkaar.
   "https://github.com/flisk-sh/awesome-flisk-framework": Zorgvuldig gekozen links naar voorbeelden en documentatie van de Flisk CLI.

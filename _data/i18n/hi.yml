@@ -105,8 +105,7 @@ items:
   "https://cmd.flisk.si": Flisk कमांड, Terraform, Compose, Tilt और अन्य के साथ आमने-सामने।
   "https://websites.flisk.si": AI मॉडल से बनी लाइव साइटें, आमने-सामने। मॉडल से छाँटें और तुलना करें।
   "https://demo.flisk.si": सिर्फ़ आपके लिए बनाया गया डेमो स्टैक।
-  "https://practice.flisk.si/": 26 व्यावहारिक लैब वाला मुफ़्त कोर्स, पहली मॉडल कॉल से तैयार सहायक तक।
-  "https://learn.flisk.si": व्यावहारिक लैब के साथ AI इंजीनियरिंग सीखें, अभ्यास करें और परीक्षा दें।
+  "https://learn.flisk.si": Flisk और AI इंजीनियरिंग पर छोटे कोर्स, आपके काम की जाँच करने वाली व्यावहारिक लैब, और एक अभ्यास परीक्षा।
   "https://flisk-sh.github.io/flisk-demo-animation/": इंस्टॉल से लेकर स्वस्थ सर्विस तक की रिकॉर्ड की हुई गाइड।
   "https://flisk-sh.github.io/comparer/": टूल कमांड की खोजने योग्य, आमने-सामने तुलना बनाने का टेम्पलेट।
   "https://github.com/flisk-sh/awesome-flisk-framework": Flisk CLI के उदाहरणों और दस्तावेज़ों के चुने हुए लिंक।

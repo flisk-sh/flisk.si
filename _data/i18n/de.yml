@@ -105,8 +105,7 @@ items:
   "https://cmd.flisk.si": Flisk-Befehle neben Terraform, Compose, Tilt und mehr.
   "https://websites.flisk.si": Live-Websites, gebaut mit KI-Modellen, nebeneinander. Nach Modell filtern und vergleichen.
   "https://demo.flisk.si": Ein Demo-Stack, der extra für dich erzeugt wird.
-  "https://practice.flisk.si/": Ein kostenloser Kurs mit 26 praktischen Labs, vom ersten Modellaufruf bis zum fertigen Assistenten.
-  "https://learn.flisk.si": Lerne, übe und lege eine Prüfung in KI-Engineering ab, mit praktischen Labs.
+  "https://learn.flisk.si": Kurze Kurse, praktische Labs, die deine Arbeit prüfen, und eine Übungsprüfung zu Flisk und KI-Engineering.
   "https://flisk-sh.github.io/flisk-demo-animation/": Eine aufgezeichnete Anleitung von der Installation bis zum gesunden Service.
   "https://flisk-sh.github.io/comparer/": Eine Vorlage für einen durchsuchbaren Vergleich von Tool-Befehlen nebeneinander.
   "https://github.com/flisk-sh/awesome-flisk-framework": Ausgewählte Links zu Beispielen und Doku der Flisk CLI.
