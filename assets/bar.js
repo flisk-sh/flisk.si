@@ -119,11 +119,24 @@
   const ownsBrand = here === 'flisk.si' || here === 'flisk.sh';
   const host = document.createElement('flisk-bar');
   host.style.cssText = 'display:block;position:relative;z-index:2147483000';
-  /* Inter ExtraLight, the same face as the Ranker headline. Web fonts load from the page, not the shadow root. */
-  if (!document.querySelector('link[data-flisk-bar-font]')) {
-    const f = document.createElement('link');
-    f.rel = 'stylesheet'; f.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=Space+Grotesk:wght@700&display=swap'; f.setAttribute('data-flisk-bar-font', '');
-    document.head.appendChild(f);
+  /* Inter ExtraLight, the same face as the Ranker headline. Web fonts load from the page, not the shadow root.
+     The files come from flisk.si itself (SIL OFL, licences beside them), never from Google. They load through the FontFace
+     API, so only the page's font-src decides: a page whose CSP does not allow https://flisk.si keeps the bar's system-font
+     fallback and nothing else changes. A page that marks its own font link with data-flisk-bar-font is left alone. */
+  if (!document.querySelector('link[data-flisk-bar-font]') && window.FontFace && document.fonts && !document.fonts.__fliskBar) {
+    document.fonts.__fliskBar = true;
+    const FB = 'https://flisk.si/assets/fonts/bar/';
+    const LATIN = 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD';
+    const EXT = 'U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF';
+    [['Inter', 'Inter', '200 600'], ['Space Grotesk', 'Space-Grotesk', '700']].forEach(([fam, file, weight]) => {
+      [['latin', LATIN], ['latin-ext', EXT]].forEach(([sub, range]) => {
+        try {
+          const face = new FontFace(fam, 'url(' + FB + file + '-' + sub + '.woff2) format("woff2")', { style: 'normal', weight, display: 'swap', unicodeRange: range });
+          document.fonts.add(face);
+          face.load().catch(() => {});
+        } catch (e) { /* no font: the bar keeps its system-font fallback */ }
+      });
+    });
   }
   const root = host.attachShadow({ mode: 'open' });
   // Product mode: the site's own logo card, its sibling products, and tooltips on the small controls.
