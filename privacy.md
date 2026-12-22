@@ -26,7 +26,7 @@ This page is the shared privacy notice for all Flisk sites. It is an engineering
 
 - **What:** On sites that turn them on: place of a click, page, device kind and what was clicked. No visitor code, no tab id, no IP address, nothing typed into a field. Not recorded when your browser sends Do Not Track or Global Privacy Control.
 - **Why, and our legal basis:** To see where a page confuses people. Legitimate interests.
-- **Kept for:** No end date is coded for these tables yet. Ask us to delete them.
+- **Kept for:** 90 days. Older records are deleted when the first click or scroll of a day is stored.
 - **Where this comes from:** Same notes
 
 ### Sign-in with GitHub
