@@ -410,3 +410,10 @@ test('the focused skip link is drawn above the shared bar', () => {
   const z = Number(css.match(/\.skip:focus \{[^}]*z-index: (\d+)/)[1]);
   assert.ok(z > 2147483000, `the bar is at 2147483000, the link at ${z}`);
 });
+
+test('the shared bar opens the full list on the Everything page', () => {
+  const bar = readFileSync(new URL('../assets/bar.js', import.meta.url), 'utf8');
+  const links = [...bar.matchAll(/class="every(?:-link)?"[^>]*?carry\(HOME \+ '([^']*)'\)/g)].map((m) => m[1]);
+  assert.equal(links.length, 4);
+  assert.ok(links.every((path) => path === '/everything/'), links.join(', '));
+});
