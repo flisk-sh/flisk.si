@@ -31,6 +31,14 @@ jobs:
           bundler-cache: true
       - name: Check the catalog (YAML, fields, icon files)
         run: ruby scripts/check_catalog.rb
+      - name: Get the official icons
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: flisk-sh/flisk-emoji
+          path: _emoji
+          persist-credentials: false
+      - name: Check that the icons are the ones in flisk-emoji
+        run: node scripts/sync-icons.mjs _emoji --check && rm -rf _emoji
       - name: Check the Dutch, German and Hindi strings
         run: ruby scripts/check_i18n.rb
       - name: Build the site
