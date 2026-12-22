@@ -31,17 +31,17 @@ This page is the shared privacy notice for all Flisk sites. It is an engineering
 
 ### Sign-in with GitHub
 
-- **What:** At `login.flisk.si`, for Flisk products that have accounts. We get your GitHub login name and number. The GitHub token is thrown away at once; Flisk Login stores nothing. The proof that you signed in is a signed token that lasts **60 seconds** and is valid for one site only.
-- **Why, and our legal basis:** To let you use your account. Performing what you asked for (GDPR Article 6(1)(b), LGPD Article 7 V).
-- **Kept for:** A product that signs you in keeps its own session; see its page. If you also connect GitHub for reading, the sealed grant lasts **8 hours**, is never stored by Flisk Login, and is limited to read-only requests.
-- **Where this comes from:** [Flisk Login README](https://github.com/flisk-sh/login#readme)
+- **What:** At `login.flisk.si`, for Flisk products that have accounts. Flisk Login keeps one user for you: a random user id, your GitHub login name and number, when the user was made, and the day you last signed in. No email address. The GitHub token is thrown away at once. The proof that you signed in is a signed token that lasts **60 seconds** and is valid for one site only.
+- **Why, and our legal basis:** To know that it is you when you come back, and to let you use your account. Performing what you asked for (GDPR Article 6(1)(b), LGPD Article 7 V).
+- **Kept for:** Until you delete your data, or until you have not signed in for **24 months**. We cannot warn you before that, because we have no email address of yours. A product that signs you in keeps its own session; see its page.
+- **Where this comes from:** [Flisk Login privacy notes](https://github.com/flisk-sh/login/blob/main/PRIVACY.md)
 
 ### Sign-in cookies of Flisk Login
 
-- **What:** `login_state` (lasts 600 seconds, protects the sign-in) and `login_thor` (600 seconds, for connecting a Thor store).
+- **What:** `login_state` (protects the sign-in)
 - **Why, and our legal basis:** Needed to complete the sign-in you started.
 - **Kept for:** 600 seconds
-- **Where this comes from:** Same README and `src/index.js`
+- **Where this comes from:** Same notes
 
 ### Preference cookies
 
@@ -59,7 +59,7 @@ This page is the shared privacy notice for all Flisk sites. It is an engineering
 
 ### Analytics sign-in
 
-- **What:** For owners of tracked sites only: `fa_sess` (7 days), `fa_state` and `fa_next` (600 seconds), `fa_fresh` (120 seconds), plus the site list, API key hashes and GitHub login of the owner.
+- **What:** For owners of tracked sites only: `__Host-flisk_analytics` (7 days), `__Host-flisk_analytics_state` (600 seconds), `fa_fresh` (120 seconds), plus the site list, API key hashes and GitHub login of the owner.
 - **Why, and our legal basis:** To show owners their numbers.
 - **Kept for:** 7 days for the cookie. Rows stay until the owner removes the site or key.
 - **Where this comes from:** Same notes
