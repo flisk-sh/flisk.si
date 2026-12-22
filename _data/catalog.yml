@@ -47,7 +47,7 @@ bar:
       items: [Grow, Ranker, Voto]
     - label: Business
       group: Build
-      items: [Founder, Flisk Jobs]
+      items: [Flisk Business, Founder, Flisk Jobs]
     - label: Check
       group: Build
       items: [GEL, README Score, Citable]
@@ -194,6 +194,12 @@ sections:
         text: Products ranked by stars gained on GitHub, each with a live README badge.
         status: active
         added: 2026-11-16
+      - name: Flisk Business
+        url: https://business.flisk.si
+        icon: business
+        text: Paste a link to what you sell. See whether people and AI can find you, and who to write to today.
+        status: active
+        added: 2026-12-22
       - name: Founder
         url: https://founder.flisk.si
         icon: founder

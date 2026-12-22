@@ -35,8 +35,8 @@ ui:
   apps: {Search: "वेब और नक्शा", Maps: "जगहें और रास्ते", Translate: "40 से ज़्यादा भाषाएँ", Library: "विश्वकोश", Videos: "मुफ़्त और ओपन", Games: "ब्राउज़र में खेलें", Studio: "फ़ोटो और PDF", Chat: "कुछ भी पूछिए"}
   doors_label: "आपके काम के लिए"
   door_business: "बिज़नेस के लिए"
-  door_business_text: "जो आप बेचते हैं उसका लिंक डालें। देखें कि उसे कौन खरीदेगा और उन्हें क्या भेजना है।"
-  door_business_go: "Grow खोलें"
+  door_business_text: "जो आप बेचते हैं उसका लिंक डालें। देखें कि लोग आपको ढूँढ पाते हैं या नहीं, और आज किसे लिखना है।"
+  door_business_go: "Flisk Business खोलें"
   door_developers: "डेवलपर्स के लिए"
   door_developers_text: "आपके ऐप के लिए डिप्लॉय, AI, एनालिटिक्स और जाँच, एक ही जगह।"
   door_developers_go: "Flisk Platform खोलें"
@@ -93,6 +93,7 @@ items:
   "https://library.flisk.si": 36 भाषाओं में विश्वकोश खोजें और पढ़ें, हर पेज पर स्रोत के साथ।
   "https://gardener.flisk.si": किसी भी GitHub रेपो से निर्भरता-टावर मीम उगाएँ।
   "https://helpdock.flisk.si": 1 दिसंबर तक रुका हुआ। आपके दस्तावेज़ों से बना हेल्प सेंटर जो स्रोतों के साथ जवाब देता है।
+  "https://business.flisk.si": "देखें कि लोग और AI आपकी वेबसाइट ढूँढ पाते हैं या नहीं, और आज किसे ईमेल भेजना है।"
   "https://platform.flisk.si": "अपनी वेबसाइट को एक ही प्लेटफ़ॉर्म से डिप्लॉय, AI, एनालिटिक्स और जाँच से जोड़ें।"
   "https://analytics.flisk.si": देखें कि आपकी वेबसाइट पर कौन आता है। न कुकी, न बैनर।
   "https://tools.flisk.si/": छोटे वेब और GitHub टूल अपने ही GitHub पर मुफ़्त चलाएँ।

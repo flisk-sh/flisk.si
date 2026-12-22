@@ -35,8 +35,8 @@ ui:
   apps: {Search: "Das Web und die Karte", Maps: "Orte und Routen", Translate: "Über 40 Sprachen", Library: "Die Enzyklopädie", Videos: "Frei und offen", Games: "Im Browser spielen", Studio: "Fotos und PDFs", Chat: "Frag, was du willst"}
   doors_label: "Für deine Arbeit"
   door_business: "Für Unternehmen"
-  door_business_text: "Füge einen Link zu deinem Angebot ein. Sieh, wer es kaufen würde und was du ihnen schicken kannst."
-  door_business_go: "Grow öffnen"
+  door_business_text: "Füge einen Link zu deinem Angebot ein. Sieh, ob man dich findet und wem du heute schreiben kannst."
+  door_business_go: "Flisk Business öffnen"
   door_developers: "Für Entwickler"
   door_developers_text: "Deployment, KI, Statistiken und Prüfungen für deine App, an einem Ort."
   door_developers_go: "Flisk Platform öffnen"
@@ -93,6 +93,7 @@ items:
   "https://library.flisk.si": Suche und lies die Enzyklopädie in 36 Sprachen, mit Quellenangabe auf jeder Seite.
   "https://gardener.flisk.si": Züchte aus jedem GitHub-Repo ein Abhängigkeitsturm-Meme.
   "https://helpdock.flisk.si": Pausiert bis zum 1. Dezember. Deine Doku als Hilfecenter, das mit Quellen antwortet.
+  "https://business.flisk.si": "Sieh, ob Menschen und KI deine Website finden und wem du heute eine E-Mail schreiben kannst."
   "https://platform.flisk.si": "Verbinde deine Website mit Deploy, KI, Statistik und Prüfungen, alles auf einer Plattform."
   "https://analytics.flisk.si": Sieh, wer deine Website besucht. Keine Cookies und kein Banner.
   "https://tools.flisk.si/": Führe kleine Web- und GitHub-Tools kostenlos auf deinem eigenen GitHub aus.
