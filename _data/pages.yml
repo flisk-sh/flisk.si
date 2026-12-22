@@ -2490,257 +2490,262 @@ demo.flisk.si:
     text: Grok only triggers it. A plain program turns the link into service.json
       files, a repo built in CI and a stack that runs live. Here is every step, and
       where it stops.
-practice.flisk.si:
-  name: Practice & Learn AI
-  pages:
-  - title: Survive a restart, wait for a person | Practice & Learn AI
-    url: https://practice.flisk.si/labs/43-durable/
-    text: Build a claim flow that saves its place after every step, pauses for a human
-      on large amounts, and pays exactly once.
-  - title: Is Flisk installed? | Practice & Learn AI
-    url: https://practice.flisk.si/labs/01-installed/
-    text: Check that the Flisk CLI is on your PATH and that your machine can run a
-      local stack.
-  - title: A model plus a harness | Practice & Learn AI
-    url: https://practice.flisk.si/labs/30-harness/
-    text: 'Wrap your tool loop in the parts that make it usable: instructions in a
-      file, a permission question, a budget and a log.'
-  - title: Call a hosted model and read the bill | Practice & Learn AI
-    url: https://practice.flisk.si/labs/11-chat-api/
-    text: Send a chat request to a hosted model from your own script, keep a conversation
-      going, and print what each call costs.
-  - title: Memory that outlives the conversation | Practice & Learn AI
-    url: https://practice.flisk.si/labs/42-memory/
-    text: Let your assistant store facts and find them in a later session, without
-      one customer seeing another’s.
-  - title: Scaffold a project | Practice & Learn AI
-    url: https://practice.flisk.si/labs/02-scaffold/
-    text: Create a new Flisk project in an empty folder.
-  - title: Build a tool server any assistant can use | Practice & Learn AI
-    url: https://practice.flisk.si/labs/32-mcp-server/
-    text: Publish your tools over the Model Context Protocol so any assistant that
-      speaks it can call them.
-  - title: Get data back, not prose | Practice & Learn AI
-    url: https://practice.flisk.si/labs/14-structured-output/
-    text: Turn messy customer emails into validated records your code can trust.
-  - title: Many workers, one dispatcher | Practice & Learn AI
-    url: https://practice.flisk.si/labs/44-fan-out/
-    text: Process a batch of claims in parallel with a cap on how many run at once,
-      retries for the ones that fail, and no claim lost.
-  - title: Answer from your documents, with sources | Practice & Learn AI
-    url: https://practice.flisk.si/labs/21-rag/
-    text: Build a question answerer that reads your own documents, names the file
-      each answer came from, and says so when the answer is not there.
-  - title: Make AI-written code safe to merge | Practice & Learn AI
-    url: https://practice.flisk.si/labs/33-hardening/
-    text: 'Set up the checks that catch a coding agent’s mistakes before a person
-      has to: lint, types, tests with a coverage floor, and a commit hook.'
-  - title: Build a dataset and a baseline to beat | Practice & Learn AI
-    url: https://practice.flisk.si/labs/23-dataset-baseline/
-    text: Make a small labelled dataset and score two cheap baselines on it, so later
-      work has a number to beat.
-  - title: One door for every tool, with rules | Practice & Learn AI
-    url: https://practice.flisk.si/labs/52-gateway-policy/
-    text: Put every tool call through one checkpoint that decides allow, deny or ask
-      a person, from rules kept in a file.
-  - title: Search by meaning | Practice & Learn AI
-    url: https://practice.flisk.si/labs/20-embeddings/
-    text: Turn text into vectors and find the closest sentences, first in memory and
-      then in a database.
-  - title: Attack your own assistant | Practice & Learn AI
-    url: https://practice.flisk.si/labs/51-security/
-    text: Break your assistant with instructions hidden in the content it reads, then
-      close the hole in the design rather than in the prompt.
-  - title: Pick a model with numbers | Practice & Learn AI
-    url: https://practice.flisk.si/labs/12-compare-models/
-    text: Run the same five tasks on three models and choose one from a table of speed,
-      cost and quality.
-  - title: Put a coding agent on rails | Practice & Learn AI
-    url: https://practice.flisk.si/labs/31-coding-agent-rules/
-    text: Write the instruction file a coding agent reads, and use permission modes
-      so it plans before it edits.
-  - title: Grade with a judge you have checked | Practice & Learn AI
-    url: https://practice.flisk.si/labs/40-evals-judge/
-    text: Use a model to grade answers, and prove first that it grades the way you
-      do.
-  - title: 'Capstone: the claims desk | Practice & Learn AI'
-    url: https://practice.flisk.si/labs/54-capstone/
-    text: Put the course together into one assistant for Parcel Desk and hand it to
-      someone else to run.
-  - title: Choose and run open models | Practice & Learn AI
-    url: https://practice.flisk.si/labs/34-open-weights/
-    text: Measure what a smaller, more compressed copy of a model costs you in quality
-      and gives you in speed and memory.
-  - title: Fine-tune a small open model | Practice & Learn AI
-    url: https://practice.flisk.si/labs/24-fine-tune/
-    text: Train a small adapter (LoRA) on your dataset and prove with the test rows
-      whether it beat the baselines.
-  - title: 'See every step: traces | Practice & Learn AI'
-    url: https://practice.flisk.si/labs/41-tracing/
-    text: Record every model call and tool call of a run so you can see where the
-      time and money went.
-  - title: 'Give a model tools: the loop from scratch | Practice & Learn AI'
-    url: https://practice.flisk.si/labs/13-tool-loop/
-    text: Write the loop that lets a model call your functions, with no framework,
-      so you know what every framework is doing for you.
-  - title: Ship it and know the bill | Practice & Learn AI
-    url: https://practice.flisk.si/labs/53-deploy/
-    text: Package your assistant so it runs the same anywhere, keep secrets out of
-      the package, and work out what a request costs.
-  - title: Let it improve itself, and prove it | Practice & Learn AI
-    url: https://practice.flisk.si/labs/45-self-improve/
-    text: Have a model propose changes to your prompt from its own failures, and accept
-      a change only when held-back data says it helped.
-  - title: Measure retrieval before you tune it | Practice & Learn AI
-    url: https://practice.flisk.si/labs/22-rag-evals/
-    text: Put a number on how often the right page is found, then change one thing
-      and see if the number moves.
-  - title: Run a model on your laptop | Practice & Learn AI
-    url: https://practice.flisk.si/labs/10-local-model/
-    text: 'Run a small open model on your own machine and call it two ways: from the
-      terminal and over HTTP.'
-  - title: Add a backend resource | Practice & Learn AI
-    url: https://practice.flisk.si/labs/03-backend/
-    text: Add your first backend service to the project and see Flisk pick it up.
-  - title: Find the use case worth building | Practice & Learn AI
-    url: https://practice.flisk.si/labs/50-discovery/
-    text: Turn a customer’s vague wish for AI into one use case with a number that
-      says when it worked.
-  - title: Awesome Flisk catalog | Practice & Learn AI
-    url: https://practice.flisk.si/catalog/
-    text: Browse official, community, and archived Flisk learning resources.
-  - title: Practice & Learn AI — hands-on labs, from a first model call to a shipped
-      assistant | Practice & Learn AI
-    url: https://practice.flisk.si/
-    text: Free hands-on labs for building with AI. Run a model, give it tools, measure
-      it, make it survive a restart, and ship it to a customer. Each lab ends with
-      a check you run yourself.
 learn.flisk.si:
   name: Flisk Learn
   pages:
-  - title: Learn
-    url: https://learn.flisk.si/
-    text: ''
-  - title: Practice
-    url: https://learn.flisk.si/practice
-    text: ''
-  - title: Exam · Flisk Learn
+  - title: Run your app with Flisk
+    url: https://learn.flisk.si/courses/run
+    text: Start a whole app on your own computer with one command, then find and fix
+      what breaks.
+  - title: Agents, computers and models
+    url: https://learn.flisk.si/courses/agents
+    text: Give an agent a computer, a model and work to do, and know who pays for
+      what.
+  - title: Publish and get found
+    url: https://learn.flisk.si/courses/publish
+    text: Get your work from your computer to other people, and check that AI answers
+      can read it.
+  - title: Change things safely
+    url: https://learn.flisk.si/courses/change
+    text: What runs before a merge, what a merge starts, and where to look when it
+      goes wrong.
+  - title: Sign-in and connections
+    url: https://learn.flisk.si/courses/identity
+    text: How every Flisk site knows who you are, and why a model needs your yes.
+  - title: Talk to a model
+    url: https://learn.flisk.si/courses/models
+    text: Run a model, call it from code, compare models with numbers, and give one
+      tools.
+  - title: Give it knowledge
+    url: https://learn.flisk.si/courses/knowledge
+    text: Search by meaning, answer from your own documents, measure it, and fine-tune
+      a small model.
+  - title: Build the harness
+    url: https://learn.flisk.si/courses/harness
+    text: 'The parts around the model: permissions, budgets, tool servers, and checks
+      on generated code.'
+  - title: Make it reliable
+    url: https://learn.flisk.si/courses/reliable
+    text: Grading, traces, memory, flows that survive a restart, parallel work, and
+      safe self-improvement.
+  - title: Deliver to a customer
+    url: https://learn.flisk.si/courses/deliver
+    text: Choose the right problem, attack your own work, control every tool call,
+      ship it, and hand it over.
+  - title: Labs
+    url: https://learn.flisk.si/labs
+    text: hands-on work, checked by a command
+  - title: Practice exam
     url: https://learn.flisk.si/exam
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
-  - title: Is Flisk installed? · Flisk Learn
-    url: https://learn.flisk.si/practice/01-installed
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
-  - title: Scaffold a project · Flisk Learn
-    url: https://learn.flisk.si/practice/02-scaffold
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
-  - title: Add a backend resource · Flisk Learn
-    url: https://learn.flisk.si/practice/03-backend
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
-  - title: Run a model on your laptop · Flisk Learn
-    url: https://learn.flisk.si/practice/10-local-model
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
-  - title: Call a hosted model and read the bill · Flisk Learn
-    url: https://learn.flisk.si/practice/11-chat-api
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
-  - title: Pick a model with numbers · Flisk Learn
-    url: https://learn.flisk.si/practice/12-compare-models
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
-  - title: 'Give a model tools: the loop from scratch · Flisk Learn'
-    url: https://learn.flisk.si/practice/13-tool-loop
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
-  - title: Get data back, not prose · Flisk Learn
-    url: https://learn.flisk.si/practice/14-structured-output
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
-  - title: Search by meaning · Flisk Learn
-    url: https://learn.flisk.si/practice/20-embeddings
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
-  - title: Answer from your documents, with sources · Flisk Learn
-    url: https://learn.flisk.si/practice/21-rag
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
-  - title: Measure retrieval before you tune it · Flisk Learn
-    url: https://learn.flisk.si/practice/22-rag-evals
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
-  - title: Build a dataset and a baseline to beat · Flisk Learn
-    url: https://learn.flisk.si/practice/23-dataset-baseline
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
-  - title: Fine-tune a small open model · Flisk Learn
-    url: https://learn.flisk.si/practice/24-fine-tune
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
-  - title: A model plus a harness · Flisk Learn
-    url: https://learn.flisk.si/practice/30-harness
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
-  - title: Put a coding agent on rails · Flisk Learn
-    url: https://learn.flisk.si/practice/31-coding-agent-rules
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
-  - title: Build a tool server any assistant can use · Flisk Learn
-    url: https://learn.flisk.si/practice/32-mcp-server
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
-  - title: Make AI-written code safe to merge · Flisk Learn
-    url: https://learn.flisk.si/practice/33-hardening
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
-  - title: Choose and run open models · Flisk Learn
-    url: https://learn.flisk.si/practice/34-open-weights
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
-  - title: Grade with a judge you have checked · Flisk Learn
-    url: https://learn.flisk.si/practice/40-evals-judge
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
-  - title: 'See every step: traces · Flisk Learn'
-    url: https://learn.flisk.si/practice/41-tracing
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
-  - title: Memory that outlives the conversation · Flisk Learn
-    url: https://learn.flisk.si/practice/42-memory
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
-  - title: Survive a restart, wait for a person · Flisk Learn
-    url: https://learn.flisk.si/practice/43-durable
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
-  - title: Many workers, one dispatcher · Flisk Learn
-    url: https://learn.flisk.si/practice/44-fan-out
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
-  - title: Let it improve itself, and prove it · Flisk Learn
-    url: https://learn.flisk.si/practice/45-self-improve
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
-  - title: Find the use case worth building · Flisk Learn
-    url: https://learn.flisk.si/practice/50-discovery
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
-  - title: Attack your own assistant · Flisk Learn
-    url: https://learn.flisk.si/practice/51-security
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
-  - title: One door for every tool, with rules · Flisk Learn
-    url: https://learn.flisk.si/practice/52-gateway-policy
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
-  - title: Ship it and know the bill · Flisk Learn
-    url: https://learn.flisk.si/practice/53-deploy
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
-  - title: 'Capstone: the claims desk · Flisk Learn'
-    url: https://learn.flisk.si/practice/54-capstone
-    text: 'Learn Flisk and AI engineering: answers from the docs, labs on your own
-      computer, and an exam scored on real work.'
+    text: every answer is explained
+  - title: Flisk Foundations
+    url: https://learn.flisk.si/certification
+    text: what the exam covers. The real exam is not open yet.
+  - title: Ask the docs
+    url: https://learn.flisk.si/ask
+    text: ''
+  - title: 'Flisk Learn: courses, labs and a free exam'
+    url: https://learn.flisk.si/
+    text: 'Learn the Flisk ecosystem and AI engineering: short courses to read, labs
+      that check your work, and a practice exam. Free.'
+  - title: Check your machine | Flisk Learn
+    url: https://learn.flisk.si/courses/run/01-check-your-machine
+    text: Know that Docker, Tilt, and your ports are ready before you build anything.
+  - title: Create a project | Flisk Learn
+    url: https://learn.flisk.si/courses/run/02-create-a-project
+    text: Turn an empty folder into a Flisk project.
+  - title: Is Flisk installed? | Flisk Learn
+    url: https://learn.flisk.si/labs/01-installed
+    text: Check that the Flisk CLI is on your PATH and that your machine can run a
+      local stack.
+  - title: Scaffold a project | Flisk Learn
+    url: https://learn.flisk.si/labs/02-scaffold
+    text: Create a new Flisk project in an empty folder.
+  - title: Add an API | Flisk Learn
+    url: https://learn.flisk.si/courses/run/03-add-an-api
+    text: Create a backend service with one command and read the one file you own.
+  - title: Add a website | Flisk Learn
+    url: https://learn.flisk.si/courses/run/04-add-a-website
+    text: Add a frontend to the same stack and list what you have.
+  - title: Add a backend resource | Flisk Learn
+    url: https://learn.flisk.si/labs/03-backend
+    text: Add your first backend service to the project and see Flisk pick it up.
+  - title: Preview, then start | Flisk Learn
+    url: https://learn.flisk.si/courses/run/05-preview-then-start
+    text: See what Flisk will run, then run it.
+  - title: See it run | Flisk Learn
+    url: https://learn.flisk.si/courses/run/06-see-it-run
+    text: Find your URLs and check that both services answer.
+  - title: Change code, see it live | Flisk Learn
+    url: https://learn.flisk.si/courses/run/07-change-code-see-it-live
+    text: Add an endpoint to your API and see it appear without rebuilding anything.
+  - title: Logs, restart, and the dashboard | Flisk Learn
+    url: https://learn.flisk.si/courses/run/08-logs-restart-dashboard
+    text: 'Look inside a running stack: read logs, restart one service, and use the
+      terminal dashboard.'
+  - title: What Flisk wrote, and drift | Flisk Learn
+    url: https://learn.flisk.si/courses/run/09-generated-files-and-drift
+    text: See the files Flisk generated for you, and learn why editing them by hand
+      is blocked.
+  - title: Change a service.json | Flisk Learn
+    url: https://learn.flisk.si/courses/run/10-change-a-service-json
+    text: Change how a service runs by editing the one file you own, and watch Flisk
+      update everything else.
+  - title: More kinds of service | Flisk Learn
+    url: https://learn.flisk.si/courses/run/11-more-kinds-of-service
+    text: Add a background worker, an MCP tools server, and an AI agent to the same
+      stack.
+  - title: Work with an AI agent | Flisk Learn
+    url: https://learn.flisk.si/courses/run/12-work-with-an-ai-agent
+    text: Let your coding agent drive Flisk, and know what to give it so it does not
+      guess.
+  - title: Stop, clean up, and what next | Flisk Learn
+    url: https://learn.flisk.si/courses/run/13-stop-clean-up-next
+    text: Shut everything down, keep Flisk current, know what you would keep if you
+      stopped using it, and choose your next step.
+  - title: Pick where the work runs | Flisk Learn
+    url: https://learn.flisk.si/courses/agents/pick-where-it-runs
+    text: An agent needs a place to work. Flisk gives you three, and the right one
+      depends on what the task needs.
+  - title: Get a computer from Fleet | Flisk Learn
+    url: https://learn.flisk.si/courses/agents/a-computer-from-fleet
+    text: A pod is a Linux machine your agent can run commands in. Fleet is one API
+      in front of many pod providers.
+  - title: Give it a model, and work to do | Flisk Learn
+    url: https://learn.flisk.si/courses/agents/models-and-jobs
+    text: 'It is a small model with limits: 30 requests a minute for each key, and
+      answers of up to 1,024 tokens. Use it for Flisk setup work. For hard reasoning,
+      use a larger model.'
+  - title: Pages or Ship? | Flisk Learn
+    url: https://learn.flisk.si/courses/publish/pages-or-ship
+    text: 'Ask one question: does something have to keep running?'
+  - title: Share something private | Flisk Learn
+    url: https://learn.flisk.si/courses/publish/share-privately
+    text: A published page is public. A name that is hard to guess does not make it
+      private, and removing it later does not take back a copy somebody already made.
+  - title: Can AI answers cite your site? | Flisk Learn
+    url: https://learn.flisk.si/courses/publish/can-ai-cite-you
+    text: People now ask an assistant before they open a search page. Citable tells
+      you if your page can appear in those answers.
+  - title: Checks before a merge | Flisk Learn
+    url: https://learn.flisk.si/courses/change/checks-before-a-merge
+    text: 'Every guard has a level:'
+  - title: Merging is releasing | Flisk Learn
+    url: https://learn.flisk.si/courses/change/merging-is-releasing
+    text: 'Many Flisk sites are Cloudflare Workers that share one deploy workflow.
+      There, a merge to main goes live by itself:'
+  - title: When something breaks | Flisk Learn
+    url: https://learn.flisk.si/courses/change/when-something-breaks
+    text: Three products look at what happens after a change. Each answers a different
+      question.
+  - title: One login for every site | Flisk Learn
+    url: https://learn.flisk.si/courses/identity/one-login
+    text: A Flisk site has no GitHub app and no password list of its own. It sends
+      the visitor to login.flisk.si.
+  - title: Let an app act for you | Flisk Learn
+    url: https://learn.flisk.si/courses/identity/connectors
+    text: Login says who you are. Connectors lets a Flisk app do something for you
+      in another service, such as reading a pull request.
+  - title: Run a model on your laptop | Flisk Learn
+    url: https://learn.flisk.si/labs/10-local-model
+    text: 'Run a small open model on your own machine and call it two ways: from the
+      terminal and over HTTP.'
+  - title: Call a hosted model and read the bill | Flisk Learn
+    url: https://learn.flisk.si/labs/11-chat-api
+    text: Send a chat request to a hosted model from your own script, keep a conversation
+      going, and print what each call costs.
+  - title: Pick a model with numbers | Flisk Learn
+    url: https://learn.flisk.si/labs/12-compare-models
+    text: Run the same five tasks on three models and choose one from a table of speed,
+      cost and quality.
+  - title: 'Give a model tools: the loop from scratch | Flisk Learn'
+    url: https://learn.flisk.si/labs/13-tool-loop
+    text: Write the loop that lets a model call your functions, with no framework,
+      so you know what every framework is doing for you.
+  - title: Get data back, not prose | Flisk Learn
+    url: https://learn.flisk.si/labs/14-structured-output
+    text: Turn messy customer emails into validated records your code can trust.
+  - title: Search by meaning | Flisk Learn
+    url: https://learn.flisk.si/labs/20-embeddings
+    text: Turn text into vectors and find the closest sentences, first in memory and
+      then in a database.
+  - title: Answer from your documents, with sources | Flisk Learn
+    url: https://learn.flisk.si/labs/21-rag
+    text: Build a question answerer that reads your own documents, names the file
+      each answer came from, and says so when the answer is not there.
+  - title: Measure retrieval before you tune it | Flisk Learn
+    url: https://learn.flisk.si/labs/22-rag-evals
+    text: Put a number on how often the right page is found, then change one thing
+      and see if the number moves.
+  - title: Build a dataset and a baseline to beat | Flisk Learn
+    url: https://learn.flisk.si/labs/23-dataset-baseline
+    text: Make a small labelled dataset and score two cheap baselines on it, so later
+      work has a number to beat.
+  - title: Fine-tune a small open model | Flisk Learn
+    url: https://learn.flisk.si/labs/24-fine-tune
+    text: Train a small adapter (LoRA) on your dataset and prove with the test rows
+      whether it beat the baselines.
+  - title: A model plus a harness | Flisk Learn
+    url: https://learn.flisk.si/labs/30-harness
+    text: 'Wrap your tool loop in the parts that make it usable: instructions in a
+      file, a permission question, a budget and a log.'
+  - title: Put a coding agent on rails | Flisk Learn
+    url: https://learn.flisk.si/labs/31-coding-agent-rules
+    text: Write the instruction file a coding agent reads, and use permission modes
+      so it plans before it edits.
+  - title: Build a tool server any assistant can use | Flisk Learn
+    url: https://learn.flisk.si/labs/32-mcp-server
+    text: Publish your tools over the Model Context Protocol so any assistant that
+      speaks it can call them.
+  - title: Make AI-written code safe to merge | Flisk Learn
+    url: https://learn.flisk.si/labs/33-hardening
+    text: 'Set up the checks that catch a coding agent''s mistakes before a person
+      has to: lint, types, tests with a coverage floor, and a commit hook.'
+  - title: Choose and run open models | Flisk Learn
+    url: https://learn.flisk.si/labs/34-open-weights
+    text: Measure what a smaller, more compressed copy of a model costs you in quality
+      and gives you in speed and memory.
+  - title: Grade with a judge you have checked | Flisk Learn
+    url: https://learn.flisk.si/labs/40-evals-judge
+    text: Use a model to grade answers, and prove first that it grades the way you
+      do.
+  - title: 'See every step: traces | Flisk Learn'
+    url: https://learn.flisk.si/labs/41-tracing
+    text: Record every model call and tool call of a run so you can see where the
+      time and money went.
+  - title: Memory that outlives the conversation | Flisk Learn
+    url: https://learn.flisk.si/labs/42-memory
+    text: Let your assistant store facts and find them in a later session, without
+      one customer seeing another's.
+  - title: Survive a restart, wait for a person | Flisk Learn
+    url: https://learn.flisk.si/labs/43-durable
+    text: Build a claim flow that saves its place after every step, pauses for a human
+      on large amounts, and pays exactly once.
+  - title: Many workers, one dispatcher | Flisk Learn
+    url: https://learn.flisk.si/labs/44-fan-out
+    text: Process a batch of claims in parallel with a cap on how many run at once,
+      retries for the ones that fail, and no claim lost.
+  - title: Let it improve itself, and prove it | Flisk Learn
+    url: https://learn.flisk.si/labs/45-self-improve
+    text: Have a model propose changes to your prompt from its own failures, and accept
+      a change only when held-back data says it helped.
+  - title: Find the use case worth building | Flisk Learn
+    url: https://learn.flisk.si/labs/50-discovery
+    text: Turn a customer's vague wish for AI into one use case with a number that
+      says when it worked.
+  - title: Attack your own assistant | Flisk Learn
+    url: https://learn.flisk.si/labs/51-security
+    text: Break your assistant with instructions hidden in the content it reads, then
+      close the hole in the design rather than in the prompt.
+  - title: One door for every tool, with rules | Flisk Learn
+    url: https://learn.flisk.si/labs/52-gateway-policy
+    text: Put every tool call through one checkpoint that decides allow, deny or ask
+      a person, from rules kept in a file.
+  - title: Ship it and know the bill | Flisk Learn
+    url: https://learn.flisk.si/labs/53-deploy
+    text: Package your assistant so it runs the same anywhere, keep secrets out of
+      the package, and work out what a request costs.
+  - title: 'Capstone: the claims desk | Flisk Learn'
+    url: https://learn.flisk.si/labs/54-capstone
+    text: Put the course together into one assistant for Parcel Desk and hand it to
+      someone else to run.
