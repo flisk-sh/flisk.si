@@ -54,6 +54,29 @@ bar:
     - label: Small tools
       group: Build
       items: [Flisk Tools, Gardener]
+  # Flisk sites that are in no list below but load the bar. The bar shows each one's name and icon on its own pages (docs/adr/0003).
+  # A site listed below needs no entry here.
+  sites:
+    - name: Flisk Account
+      url: https://account.flisk.si
+      icon: login
+      text: Who you are on every Flisk site, in one place.
+    - name: Flisk Login
+      url: https://login.flisk.si
+      icon: login
+      text: Signs you in to every Flisk site with GitHub, and sends you back.
+    - name: Flisk Connectors
+      url: https://connectors.flisk.si
+      icon: connectors
+      text: Where Flisk sites and AI agents reach other services. Every write waits for your yes.
+    - name: Flisk Badges
+      url: https://badges.flisk.si
+      icon: awesome
+      text: A page and README badges for everyone who contributed to Flisk.
+    - name: Flisk CLI
+      url: https://flisk-sh.github.io
+      icon: flisk-cli
+      text: Run your whole app on your laptop with one command.
 
 sections:
   - id: chat
