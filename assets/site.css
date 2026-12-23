@@ -50,7 +50,7 @@ main > section,
 }
 
 .brand { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; }
-.brand-mark { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 0.55rem; background: var(--ink); color: #fff; font: 700 0.8rem ui-monospace, "SF Mono", Menlo, monospace; }
+.brand-mark { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 0.55rem; background: var(--ink); color: #fff; font: 700 0.8rem "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace; }
 .brand-word { font-size: 1.3rem; font-weight: 650; letter-spacing: -0.035em; }
 
 .top-links { display: flex; gap: clamp(1rem, 2.5vw, 2rem); margin-left: auto; font-size: 0.9375rem; font-weight: 540; }
@@ -137,7 +137,7 @@ h1 span { display: inline-block; }
 .filter input::placeholder { color: var(--soft); }
 /* Smaller only where the column is narrow: under 16px a phone zooms into the field. */
 @media (min-width: 901px) { .filter input { font-size: 0.875rem; } }
-.filter kbd { flex: none; padding: 0.05rem 0.45rem; border-radius: 0.3rem; box-shadow: inset 0 0 0 1px var(--line); color: var(--soft); font: 500 0.75rem ui-monospace, "SF Mono", Menlo, monospace; }
+.filter kbd { flex: none; padding: 0.05rem 0.45rem; border-radius: 0.3rem; box-shadow: inset 0 0 0 1px var(--line); color: var(--soft); font: 500 0.75rem "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace; }
 
 .phases { display: flex; gap: 0.25rem; margin-top: 0.75rem; }
 .phases button { flex: 1; min-height: 2.25rem; border: 0; border-radius: 99px; background: none; color: var(--soft); font: inherit; font-size: 0.875rem; font-weight: 560; cursor: pointer; }
@@ -206,7 +206,7 @@ h1 span { display: inline-block; }
 .legal a { color: var(--green); }
 .legal ul { padding-left: 1.25rem; }
 .legal li { margin: 0.35rem 0; }
-.legal code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.9em; overflow-wrap: anywhere; }
+.legal code { font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.9em; overflow-wrap: anywhere; }
 .legal pre { overflow-x: auto; }
 .legal table { display: block; overflow-x: auto; }
 
