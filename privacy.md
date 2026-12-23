@@ -3,7 +3,7 @@ layout: legal
 title: Privacy
 description: Who runs Flisk, what flisk.si and the Flisk products store about you, why, for how long, who receives it, and your rights.
 permalink: /privacy/
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 This page is the shared privacy notice for all Flisk sites. It is an engineering description of what the code does, written from the code, and it is not legal advice. Each Flisk product links here and adds only what is its own on its own privacy page.
@@ -73,7 +73,7 @@ A Flisk product with its own data, such as chat history, uploads or games, lists
 
 The services below receive your IP address and browser details when they deliver a page or run a feature. Their own policies apply, and we do not control them.
 
-- [GitHub Pages](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) hosts flisk.si, and [GitHub](https://github.com) signs you in.
+- [GitHub Pages](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) hosts flisk.si, and [GitHub](https://github.com) signs you in. GitHub also serves the typeface, Flisk Sans: its files load from raw.githubusercontent.com (the stylesheet comes from flisk.si), so GitHub receives your IP address when a page loads.
 - [Cloudflare](https://www.cloudflare.com/privacypolicy/) sits in front of the sites, runs the analytics and Flisk Login, and stores the visit counts.
 - [Google Fonts](https://policies.google.com/privacy) serves fonts for the Flisk bar today, so Google sees your IP address when the bar loads. Flisk intends to serve fonts itself ([gel ADR 0020](https://github.com/flisk-sh/gel/blob/main/docs/adr/0020-every-site-meets-one-legal-baseline.md)); this line changes when that is done.
 
