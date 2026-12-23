@@ -5,12 +5,13 @@
    It sits in the page flow (it never covers content), keeps its styles to itself, and is built from the `bar:` block of
    _data/catalog.yml: the flagship first, then a few menus, each item with its icon and one plain sentence.
    The page it is on is marked as current.
-   A site can also show its own logo card in the bar, with a "from Flisk" line, its sibling products and tooltips:
+   Every Flisk site shows its own logo card in the bar, with a "from Flisk" line, its sibling products and tooltips. The name, icon and
+   sentence come from the catalog by the page's address (docs/adr/0003). A site can set its own instead:
    <script src="https://flisk.si/assets/bar.js" data-product="GEL" data-icon="gel" data-accent="#b49cff" data-text="One plain sentence about the site" defer></script> */
 /* A page can restyle every part of the bar except the sponsor button with flisk-bar::part(tone), for example
    flisk-bar::part(tone) { filter: grayscale(1) } for a colourless look that still keeps the button pink. */
 (function () {
-  const OPT = (document.currentScript && document.currentScript.dataset) || {};
+  const OPT = { ...(document.currentScript && document.currentScript.dataset) };
   if (window.top !== window.self || document.querySelector('flisk-bar')) return;
   const HOME = {{ site.url | jsonify }};
   {%- assign bar = site.data.catalog.bar %}
@@ -31,6 +32,19 @@
     {%- endfor %}
   ];
   const THEMES = {{ site.data.bar_themes | jsonify }};
+  // Every Flisk site, as [name, address, icon, sentence]: the catalog items on our own hosts, then the sites that are in no list (bar.sites).
+  const SITES = [
+    {%- for section in site.data.catalog.sections %}{% for item in section.items %}{% if item.url contains '.flisk.si' or item.url contains '//flisk.sh' or item.url contains '//flisk-sh.github.io' %}
+    [{{ item.name | jsonify }}, {{ item.url | jsonify }}, {{ item.icon | jsonify }}, {{ item.text | jsonify }}],
+    {%- endif %}{% endfor %}{% endfor %}
+    {%- for item in bar.sites %}
+    [{{ item.name | jsonify }}, {{ item.url | jsonify }}, {{ item.icon | jsonify }}, {{ item.text | jsonify }}],
+    {%- endfor %}
+  ];
+  // The site a page belongs to: same host, and the longest address the page's path starts with (flisk-sh.github.io holds several sites).
+  const siteAt = (sites, host, path) => sites.map((s) => [s, new URL(s[1])])
+    .filter(([, u]) => u.hostname === host && `${path}/`.startsWith(u.pathname.replace(/\/*$/, '/')))
+    .sort((a, b) => b[1].pathname.length - a[1].pathname.length).map(([s]) => s)[0];
   // The profile icon at the far right shows only on a site listed here, so it can roll out one site at a time. The bar never touches a
   // site's sign-in: signIn is the site's own sign-in link, signOut replays its own sign-out (a same-origin form POST, or a plain GET),
   // login is a CSS selector of an element the site already renders with the login name (without it the menu offers Sign in), and
@@ -131,7 +145,11 @@
   }
   const root = host.attachShadow({ mode: 'open' });
   // Product mode: the site's own logo card, its sibling products, and tooltips on the small controls.
+  // A page that names no product gets its card from the catalog, so a site cannot end up with a bar that does not say where you are.
+  const site = OPT.product ? null : siteAt(SITES, here, location.pathname);
+  if (site) [OPT.product, , OPT.icon, OPT.text] = site;
   const PRODUCT = OPT.product || '';
+  const productHome = site ? site[1] : location.origin + '/';
   const find = (name) => MENUS.flatMap(([, items]) => items).find(([n]) => n === name);
   const iconSrc = (i) => /^(https?:|\/|data:)/.test(i) ? i : `${HOME}/assets/icons/${i}.svg`;
   const tip = (title, text) => ` data-tip="${esc(text ? title + '\n' + text : title)}"`;
@@ -147,8 +165,8 @@
   };
   const siblings = !PRODUCT ? [] : (neighbours() || []);
   const card = !PRODUCT ? '' : `<div class="card" part="tone">
-      <a class="pil" href="${esc(location.origin + '/')}" tabindex="-1" aria-hidden="true"><img class="pi" src="${esc(iconSrc(OPT.icon || 'flisk-cli'))}" alt="" width="40" height="40"></a>
-      <a class="pn"${tip(PRODUCT, OPT.text)} href="${esc(location.origin + '/')}">${esc(PRODUCT)}</a>
+      <a class="pil" href="${esc(productHome)}" tabindex="-1" aria-hidden="true"><img class="pi" src="${esc(iconSrc(OPT.icon || 'flisk-cli'))}" alt="" width="40" height="40"></a>
+      <a class="pn"${tip(PRODUCT, OPT.text)} href="${esc(productHome)}">${esc(PRODUCT)}</a>
       <a class="fl"${tip('All Flisk products', 'AI chat, everyday, desk, play, learn and build')} href="${esc(carry(HOME + '/'))}">from <img src="${HOME}/assets/icons/flisk-cli.svg" alt="" width="14" height="14"><strong translate="no">Flisk</strong></a></div>
     <span class="sibs">${siblings.map(([n, u, i, t]) => `<a class="sib" part="tone"${tip(n, t)} href="${esc(carry(u))}"><img src="${HOME}/assets/icons/${esc(i)}.svg" alt="" width="26" height="26"><span class="sr">${esc(n)}</span></a>`).join('')}</span>`;
 

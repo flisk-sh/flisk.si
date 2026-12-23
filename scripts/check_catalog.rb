@@ -60,6 +60,13 @@ else
     count = names.count(name)
     errors << "bar: #{name.inspect} matches #{count} catalog items, needs exactly 1" unless count == 1
   end
+  # Sites in no list still show their own card (docs/adr/0003), and an address in two places would make the card a coin toss.
+  urls = sections.flat_map { |s| Array(s["items"]).map { |i| i["url"].to_s.chomp("/") if i.is_a?(Hash) } }
+  Array(bar["sites"]).each do |site|
+    %w[name url icon text].each { |key| errors << "bar.sites: #{site["name"].inspect} is missing #{key}" if site[key].to_s.strip.empty? }
+    errors << "bar.sites: assets/icons/#{site["icon"]}.svg does not exist" unless File.file?(File.join(root, "assets/icons", "#{site["icon"]}.svg"))
+    errors << "bar.sites: #{site["url"]} is already a catalog item, remove it here" if urls.include?(site["url"].to_s.chomp("/"))
+  end
   bar["menus"].each { |m| errors << "bar: a menu has no label" unless m["label"].is_a?(String) && !m["label"].empty? }
   # The AI chat peek card: every idea becomes a ?q= link, so each must be a one-line sentence that reads well as a question.
   [["first_title", bar["first_title"]], ["first_examples", bar["first_examples"]]].each do |key, value|

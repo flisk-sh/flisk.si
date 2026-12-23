@@ -14,7 +14,9 @@ const { chromium } = require('playwright-core');
 mkdirSync(OUT, { recursive: true });
 
 const ONLY = arg('--only', '');
-const ALL = ['https://control.flisk.si/', 'https://pages.flisk.si/', 'https://chat.flisk.si/', 'https://founder.flisk.si/', 'https://grow.flisk.si/', 'https://flisk.sh/', 'https://flisk.si/'];
+const ALL = ['https://control.flisk.si/', 'https://pages.flisk.si/', 'https://chat.flisk.si/', 'https://founder.flisk.si/', 'https://grow.flisk.si/', 'https://flisk.sh/', 'https://flisk.si/',
+  // Sites that name no product in their tag, so their card comes from the catalog (docs/adr/0003).
+  'https://platform.flisk.si/', 'https://account.flisk.si/', 'https://connectors.flisk.si/', 'https://mail-score.flisk.si/'];
 const SITES = ALL.filter((u) => !ONLY || u.includes(ONLY));
 const SIZES = [[1440, 900, 'light'], [1440, 900, 'dark'], [1024, 768, 'dark'], [768, 1024, 'light'], [375, 812, 'light'], [375, 812, 'dark']];
 const FILES = ['bar.js', 'bar-map.js', 'footer.js'];
@@ -63,10 +65,11 @@ async function site(url) {
         const bar = document.querySelector('flisk-bar'), nav = bar && bar.shadowRoot.querySelector('nav'), de = document.documentElement;
         const edge = nav ? nav.getBoundingClientRect().right : 0;
         const over = nav ? [...nav.querySelectorAll('a, button')].filter((e) => !e.closest('.panel, .peek, [hidden]') && e.getBoundingClientRect().width && e.getBoundingClientRect().right > edge + 0.5).length : 0;
-        return { bars: document.querySelectorAll('flisk-bar').length, feet: document.querySelectorAll('flisk-footer').length, barH: bar ? Math.round(bar.getBoundingClientRect().height) : 0, sw: de.scrollWidth, vw: de.clientWidth, over };
+        return { bars: document.querySelectorAll('flisk-bar').length, feet: document.querySelectorAll('flisk-footer').length, card: (nav && nav.querySelector('.card .pn') || {}).textContent || '', barH: bar ? Math.round(bar.getBoundingClientRect().height) : 0, sw: de.scrollWidth, vw: de.clientWidth, over };
       });
       const row = { name, ...info, checks: [] };
       if (info.bars !== 1) fail(name, `${info.bars} header bars`);
+      if (!info.card) fail(name, 'the bar does not show the product name');
       if (![41, 65].includes(info.barH)) fail(name, `bar is ${info.barH}px high`);
       if (info.sw > info.vw) fail(name, `page scrolls sideways (${info.sw}px in a ${info.vw}px window)`);
       if (info.over) fail(name, `${info.over} bar controls run past the right edge`);
