@@ -60,17 +60,17 @@
       --band: color-mix(in srgb, var(--ink) 4%, var(--bg));
       position: relative; overflow: hidden; margin-top: 3rem; padding: 8.5rem clamp(0.75rem, 5.5vw, 5rem) 3rem;
       background: var(--band); color: var(--dim); border-top: 1px solid var(--line);
-      font: 400 14px/20px Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: -0.005em; text-align: left; }
+      font: 400 14px/20px "Flisk Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: -0.005em; text-align: left; }
     /* The name once more, very large and very faint, half hidden behind the card. Decoration only. */
     .ghost { position: absolute; top: 2rem; left: 0; right: 0; margin: 0; text-align: center; white-space: nowrap; pointer-events: none; user-select: none;
-      font: 700 clamp(5.5rem, 15vw, 11rem)/1 "Space Grotesk", Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.05em;
+      font: 450 clamp(5.5rem, 15vw, 11rem)/1 "Flisk Sans", ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.016em;
       color: color-mix(in srgb, var(--ink) 7%, transparent);
       -webkit-mask-image: linear-gradient(#000 10%, transparent 75%); mask-image: linear-gradient(#000 10%, transparent 75%); }
     .card { position: relative; max-width: 1280px; margin: 0 auto; padding: 3rem; box-sizing: border-box;
       background: var(--bg); border: 1px solid var(--line); border-radius: 20px; }
     .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 3rem; align-items: start; }
     .brand p { margin: 0.6rem 0 0; max-width: 18rem; }
-    .name { display: inline-flex; align-items: center; gap: 0.55rem; color: var(--ink); font-size: 18px; font-weight: 700; line-height: 28px; letter-spacing: -0.01em; }
+    .name { display: inline-flex; align-items: center; gap: 0.55rem; color: var(--ink); font-size: 18px; font-weight: 450; line-height: 28px; letter-spacing: -0.016em; }
     .sq { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 0.4rem; background: var(--ink); color: var(--bg);
       font: 700 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0; }
     .cta { display: inline-flex; align-items: center; min-height: 42px; margin-top: 1.25rem; padding: 0 1.25rem; box-sizing: border-box; border-radius: 8px;
