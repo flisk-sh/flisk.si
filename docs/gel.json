@@ -78,5 +78,13 @@
     "vite-client-types": "report",
     "shared-files": "report",
     "third-party-hosts": "report"
+  },
+  "third_party_hosts": {
+    "allow": [
+      {
+        "host": "raw.githubusercontent.com",
+        "reason": "Flisk Sans: the font files stay in flisk-sh/flisk-themes and load from there at a pinned commit; no copy in any repo (flisk-themes ADR 0001). GitHub receives the visitor's IP address, which the privacy page says."
+      }
+    ]
   }
 }
