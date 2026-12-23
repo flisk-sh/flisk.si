@@ -150,6 +150,13 @@ You are talking to an AI; its answers can be wrong.
 
 - The site sets no cookies and runs no analytics. The GitHub Action and command line tool run on your machine or your repository's runners.
 
+### Games (games.flisk.si)
+
+- Games lists browser games that other people host. An opened game runs in a frame on its author's site, under its author's rules: Flisk does not control what it shows, stores or sends, and the list does not check for ads or tracking. To report one, press "Report this game" on its page.
+- Your browser keeps `theme` (light or dark) and `saved:<your login>` (the games you press Save on) until you clear it. Neither is sent anywhere.
+- Only when you sign in with GitHub: the cookie `__Host-games_state` for 10 minutes, and the cookie `__Host-games_session` with a record of your GitHub login in Cloudflare KV for 30 days or until you sign out. Your picture loads from github.com.
+- A game's picture may load from its own site, which then sees your IP address.
+
 ### Other products
 
 We have not yet written down what the other Flisk products keep. Ask us and we will answer for the one you used.
