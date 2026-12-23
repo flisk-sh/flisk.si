@@ -98,6 +98,8 @@ You are talking to an AI; its answers can be wrong.
 
 - In your browser: lessons and labs you finished.
 - For the exam: your GitHub name, date and score by area, and which questions you had, until you press "Delete my results". Sign-in cookie 7 days.
+- A badge for a passed exam is private until you press "Make public". Then anyone can see your GitHub name and number, the badge name, the date you passed, the date it is valid until, the version of the questions and the badge code, on badges.flisk.si and in Learn's public list. Never your score or answers. "Make private" or "Delete my results" removes it from the list at once. The page then says "withdrawn" when someone opens it, and its old copy can stay for a few hours, sometimes longer. LinkedIn keeps its own copy of a preview you shared there.
+- Opening a public badge page asks Learn whether the badge is still valid, so Learn receives your IP address and the badge code.
 - Lab commands and files go to your computer at Fleet; a question on the Ask page goes to a model at inference.flisk.si.
 
 ### Grow (grow.flisk.si)
