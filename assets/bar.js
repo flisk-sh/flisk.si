@@ -119,24 +119,15 @@
   const ownsBrand = here === 'flisk.si' || here === 'flisk.sh';
   const host = document.createElement('flisk-bar');
   host.style.cssText = 'display:block;position:relative;z-index:2147483000';
-  /* Inter ExtraLight, the same face as the Ranker headline. Web fonts load from the page, not the shadow root.
-     The files come from flisk.si itself (SIL OFL, licences beside them), never from Google. They load through the FontFace
-     API, so only the page's font-src decides: a page whose CSP does not allow https://flisk.si keeps the bar's system-font
-     fallback and nothing else changes. A page that marks its own font link with data-flisk-bar-font is left alone. */
-  if (!document.querySelector('link[data-flisk-bar-font]') && window.FontFace && document.fonts && !document.fonts.__fliskBar) {
-    document.fonts.__fliskBar = true;
-    const FB = 'https://flisk.si/assets/fonts/bar/';
-    const LATIN = 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD';
-    const EXT = 'U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF';
-    [['Inter', 'Inter', '200 600'], ['Space Grotesk', 'Space-Grotesk', '700']].forEach(([fam, file, weight]) => {
-      [['latin', LATIN], ['latin-ext', EXT]].forEach(([sub, range]) => {
-        try {
-          const face = new FontFace(fam, 'url(' + FB + file + '-' + sub + '.woff2) format("woff2")', { style: 'normal', weight, display: 'swap', unicodeRange: range });
-          document.fonts.add(face);
-          face.load().catch(() => {});
-        } catch (e) { /* no font: the bar keeps its system-font fallback */ }
-      });
-    });
+  /* The bar is set in Flisk Sans. Web fonts load from the page, not the shadow root, so the bar adds the shared stylesheet to the
+     page once (https://flisk.si/assets/fonts/flisk-sans.css, whose files load from flisk-themes on GitHub; no JavaScript font code).
+     A page whose CSP does not allow style-src https://flisk.si and font-src https://raw.githubusercontent.com keeps the bar's
+     system-font fallback and nothing else changes. A page that already links the stylesheet is left alone. */
+  if (!document.querySelector('link[href*="/assets/fonts/flisk-sans.css"]')) {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'https://flisk.si/assets/fonts/flisk-sans.css?v=1';
+    document.head.appendChild(link);
   }
   const root = host.attachShadow({ mode: 'open' });
   // Product mode: the site's own logo card, its sibling products, and tooltips on the small controls.
@@ -231,7 +222,7 @@
             --lift: inset 0 1px 0 color-mix(in srgb, var(--ink) 9%, transparent), 0 28px 64px -16px rgba(0,0,0,0.5), 0 3px 10px rgba(0,0,0,0.14);
             display: flex; align-items: center; gap: 0.35rem; padding: 0 1rem; height: 2.5rem;
             background: var(--bg); border-bottom: 1px solid var(--line); color: var(--dim);
-            font: 400 14px/1 Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: -0.02em; white-space: nowrap; }
+            font: 400 14px/1 'Flisk Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: -0.02em; white-space: nowrap; }
       /* Corners: panels 14px, rows and fields 10px, bar buttons 8px, pills fully round. */
       a { color: inherit; text-decoration: none; }
       a:focus-visible, button:focus-visible { outline: 2px solid #4dd0ff; outline-offset: 2px; }
@@ -318,8 +309,8 @@
       .card .pil { grid-row: span 2; display: block; line-height: 0; }
       .card .pi { width: 2.5rem; height: 2.5rem; border-radius: 0.7rem; transition: transform .25s; }
       .card:hover .pi { transform: rotate(-6deg) scale(1.06); }
-      .pn { color: var(--ink); font: 700 1.35rem/1 'Space Grotesk', Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.03em; align-self: end; }
-      .fl { display: inline-flex; align-items: center; gap: 0.3rem; align-self: start; margin-top: 0.3rem; color: var(--faint); font: 500 0.78rem/1 Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: 0; }
+      .pn { color: var(--ink); font: 700 1.35rem/1 'Flisk Sans', ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.03em; align-self: end; }
+      .fl { display: inline-flex; align-items: center; gap: 0.3rem; align-self: start; margin-top: 0.3rem; color: var(--faint); font: 500 0.78rem/1 'Flisk Sans', ui-sans-serif, system-ui, sans-serif; letter-spacing: 0; }
       .fl img { width: 14px; height: 14px; border-radius: 4px; }
       .fl strong { font-weight: 600; background: linear-gradient(100deg, var(--faint) 20%, var(--pa) 42%, var(--ink) 50%, var(--pa) 58%, var(--faint) 80%) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 4s linear infinite; }
       @keyframes shimmer { to { background-position: -300% 0; } }
@@ -395,7 +386,7 @@
       /* The profile icon: a round button like .help, always the last item of the bar. Signed out it is a person outline; signed in it is
          the GitHub avatar over the login's initials (the initials stay when the image cannot load). Its panel hangs from the right edge. */
       .menu.acct { margin-left: 0.4rem; }
-      .me { position: relative; width: 1.9rem; height: 1.9rem; padding: 0; justify-content: center; border-radius: 50%; color: var(--dim); font: 600 11px/1 Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: 0; text-transform: uppercase; }
+      .me { position: relative; width: 1.9rem; height: 1.9rem; padding: 0; justify-content: center; border-radius: 50%; color: var(--dim); font: 600 11px/1 'Flisk Sans', ui-sans-serif, system-ui, sans-serif; letter-spacing: 0; text-transform: uppercase; }
       .me svg, .me[aria-expanded="true"] svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; transform: none; }
       .me .av { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
       .me[data-in] { box-shadow: 0 0 0 1px var(--line); color: var(--ink); background: var(--wash); }
