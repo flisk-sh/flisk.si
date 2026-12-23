@@ -142,6 +142,14 @@ You are talking to an AI; its answers can be wrong.
 
 - Brain keeps sessions, and Gardener keeps data in a key store, until you ask. README Diagram sets a cookie `rd_nonce` for 10 minutes during GitHub sign-in.
 
+### Flisk website and command line (flisk.sh)
+
+- The site has no accounts and no cookies, only the visit counts above; it loads icons and scripts from jsDelivr and cdnjs and badges from Product Hunt, Toolradar and DevHunt, which see your IP address. The command line installer and npm packages are separate downloads from GitHub and npm.
+
+### GEL (gel.flisk.si)
+
+- The site sets no cookies and runs no analytics. The GitHub Action and command line tool run on your machine or your repository's runners.
+
 ### Other products
 
 We have not yet written down what the other Flisk products keep. Ask us and we will answer for the one you used.
