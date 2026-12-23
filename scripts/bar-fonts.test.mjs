@@ -13,7 +13,7 @@ test('bar.js does not mention Google Fonts', () => {
 
 test('bar.js links the shared Flisk Sans stylesheet unless the page has one, and registers no font itself', () => {
   assert.match(bar, /link\[href\*="flisk-sans\.css"\]/);
-  assert.match(bar, /https:\/\/flisk\.si\/assets\/fonts\/flisk-sans\.css\?v=1/);
+  assert.match(bar, /https:\/\/flisk\.si\/assets\/fonts\/flisk-sans\.css\?v=2/);
   assert.doesNotMatch(bar, /FontFace\(|fonts\/bar\//);
 });
 

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
-const link = '<link rel="stylesheet" href="/assets/fonts/flisk-sans.css?v=1"';
+const link = '<link rel="stylesheet" href="/assets/fonts/flisk-sans.css?v=2"';
 
 test('every page kind links the Flisk Sans stylesheet before the site stylesheet', () => {
   for (const f of ['_includes/page_head.html', '_layouts/legal.html']) {
@@ -13,7 +13,7 @@ test('every page kind links the Flisk Sans stylesheet before the site stylesheet
     assert.ok(html.includes(link), f);
     assert.ok(html.indexOf(link) < html.indexOf('/assets/site.css'), `${f}: font link comes first`);
   }
-  assert.ok(read('sitemap.xsl').includes('<link rel="stylesheet" href="/assets/fonts/flisk-sans.css?v=1"/>'));
+  assert.ok(read('sitemap.xsl').includes('<link rel="stylesheet" href="/assets/fonts/flisk-sans.css?v=2"/>'));
 });
 
 test('the site stylesheet names Flisk Sans, sets headlines to 450 and has no Mona Sans', () => {

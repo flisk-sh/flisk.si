@@ -2,7 +2,7 @@
    JetBrains Mono for code, and the signs they lack from Noto. All SIL Open Font License 1.1.
    No font file is copied into any repo: each @font-face points at the file in flisk-themes at one pinned commit, so a font only
    changes when this file changes. The browser fetches the files from raw.githubusercontent.com, so GitHub receives the visitor's
-   IP address. A site links this file (<link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=1">) and allows
+   IP address. A site links this file (<link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=2">) and allows
    style-src https://flisk.si and font-src https://raw.githubusercontent.com. Bump ?v= when this file changes. */
 @font-face {
   font-family: 'Flisk Sans';

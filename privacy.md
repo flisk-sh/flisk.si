@@ -200,7 +200,7 @@ We have not yet written down what the other Flisk products keep. Ask us and we w
 
 The services below receive your IP address and browser details when they deliver a page or run a feature. Their own policies apply, and we do not control them.
 
-- [GitHub Pages](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) hosts flisk.si, and [GitHub](https://github.com) signs you in. GitHub also serves the typeface, Flisk Sans: its files load from raw.githubusercontent.com (the stylesheet comes from flisk.si), so GitHub receives your IP address when a page loads.
+- [GitHub Pages](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) hosts flisk.si, and [GitHub](https://github.com) signs you in. GitHub also serves the typeface, Flisk Sans: its files load from raw.githubusercontent.com (the stylesheet comes from flisk.si), so GitHub receives your IP address when a page loads. The code font, JetBrains Mono, loads the same way.
 - [Cloudflare](https://www.cloudflare.com/privacypolicy/) sits in front of the sites, runs the analytics and Flisk Login, and stores the visit counts.
 
 We have not read the web servers' own logs. What GitHub and Cloudflare keep in them, and for how long, is in their policies. We never sell your data and never share it for advertising.
