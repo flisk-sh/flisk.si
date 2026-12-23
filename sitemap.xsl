@@ -10,9 +10,10 @@
         <meta charset="utf-8"/>
         <meta name="robots" content="noindex"/>
         <title>Sitemap · flisk.si</title>
+        <link rel="stylesheet" href="/assets/fonts/flisk-sans.css?v=1"/>
         <style>
-          body { font: 14px/1.5 system-ui, sans-serif; margin: 2rem; color: #222; }
-          h1 { font-size: 1.25rem; }
+          body { font: 400 14px/1.5 "Flisk Sans", system-ui, sans-serif; margin: 2rem; color: #222; }
+          h1 { font-size: 1.25rem; font-weight: 450; letter-spacing: -0.016em; }
           table { border-collapse: collapse; width: 100%; }
           th, td { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid #ddd; vertical-align: top; }
           th { background: #f5f5f5; }

@@ -1,12 +1,4 @@
-/* flisk.si. One calm light theme, the same family as control.flisk.si: soft green paper, dark ink, Mona Sans, real screenshots. */
-@font-face {
-  font-family: "Mona Sans";
-  src: url("/assets/fonts/Mona-Sans.woff2") format("woff2");
-  font-weight: 200 900;
-  font-stretch: 75% 125%;
-  font-display: swap;
-}
-
+/* flisk.si. One calm light theme, the same family as control.flisk.si: soft green paper, dark ink, Flisk Sans (linked from assets/fonts/flisk-sans.css in the page head), real screenshots. */
 :root {
   color-scheme: light;
   --page: #f4faf6;
@@ -28,13 +20,13 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--ink);
-  font: 450 1rem/1.55 "Mona Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 400 1rem/1.55 "Flisk Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
 
 h1, h2, h3, p { margin: 0; }
-h1, h2 { font-weight: 600; letter-spacing: -0.04em; text-wrap: balance; }
+h1, h2, h3 { font-weight: 450; letter-spacing: -0.016em; text-wrap: balance; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 img, picture { display: block; max-width: 100%; }
 :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
@@ -114,7 +106,7 @@ h1 span { display: inline-block; }
 .apps a:hover { background: var(--card); }
 .apps img { width: 3.5rem; height: 3.5rem; border-radius: 1rem; transition: transform 0.25s var(--ease); }
 .apps a:hover img { transform: translateY(-3px); }
-.app-name { margin-top: 0.8rem; font-size: 1.0625rem; font-weight: 620; letter-spacing: -0.015em; }
+.app-name { margin-top: 0.8rem; font-size: 1.0625rem; font-weight: 450; letter-spacing: -0.016em; }
 .app-text { color: var(--soft); font-size: 0.875rem; line-height: 1.35; text-wrap: balance; }
 
 /* Two doors: business and developers. */
@@ -162,7 +154,7 @@ h1 span { display: inline-block; }
 .group:not([hidden]) ~ .group { margin-top: 3.5rem; }
 .list { scroll-margin-top: 1rem; }
 .group-head { padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); }
-.group-head h2 { font-size: 1.5rem; font-weight: 620; line-height: 1.25; letter-spacing: -0.025em; }
+.group-head h2 { font-size: 1.5rem; font-weight: 450; line-height: 1.25; letter-spacing: -0.016em; }
 .group-head p { color: var(--soft); }
 
 .links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.25rem 1.5rem; margin: 0.75rem -0.75rem 0; padding: 0; list-style: none; }
@@ -208,7 +200,7 @@ h1 span { display: inline-block; }
 .legal h1 + .updated { margin-top: -0.5rem; }
 /* The footer of a text page starts where its column does. */
 .legal + .foot { padding-inline: max(1.25rem, calc(50% - 20.75rem)); }
-.legal h2 { margin: 2rem 0 0.5rem; font-size: 1.25rem; letter-spacing: -0.02em; }
+.legal h2 { margin: 2rem 0 0.5rem; font-size: 1.25rem; letter-spacing: -0.016em; }
 .legal p { margin: 0 0 1rem; }
 .legal .updated { color: var(--soft); }
 .legal a { color: var(--green); }
