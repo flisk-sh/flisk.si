@@ -10,7 +10,7 @@
         <meta charset="utf-8"/>
         <meta name="robots" content="noindex"/>
         <title>Sitemap · flisk.si</title>
-        <link rel="stylesheet" href="/assets/fonts/flisk-sans.css?v=1"/>
+        <link rel="stylesheet" href="/assets/fonts/flisk-sans.css?v=2"/>
         <style>
           body { font: 400 14px/1.5 "Flisk Sans", system-ui, sans-serif; margin: 2rem; color: #222; }
           h1 { font-size: 1.25rem; font-weight: 450; letter-spacing: -0.016em; }

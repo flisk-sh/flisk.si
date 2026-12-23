@@ -126,7 +126,7 @@
   if (!document.querySelector('link[href*="flisk-sans.css"]')) {
     const css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = 'https://flisk.si/assets/fonts/flisk-sans.css?v=1';
+    css.href = 'https://flisk.si/assets/fonts/flisk-sans.css?v=2';
     document.head.appendChild(css);
   }
   const root = host.attachShadow({ mode: 'open' });
