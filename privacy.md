@@ -157,6 +157,39 @@ You are talking to an AI; its answers can be wrong.
 - Only when you sign in with GitHub: the cookie `__Host-games_state` for 10 minutes, and the cookie `__Host-games_session` with a record of your GitHub login in Cloudflare KV for 30 days or until you sign out. Your picture loads from github.com.
 - A game's picture may load from its own site, which then sees your IP address.
 
+### Fleet (fleet.flisk.si)
+
+- You sign in with GitHub. Fleet keeps a signed session cookie in your browser (the session is not stored on a server), and your GitHub login and numeric id.
+- Fleet keys: only a SHA-256 hash, the name, your login, and when the key was created and last used. Revoking a key deletes it.
+- Provider keys you connect are encrypted (AES-GCM); only the last four characters stay readable, and disconnecting deletes the key. Provider keys sent in request headers are used for that call and never stored.
+- Pods and usage, in Cloudflare D1: provider, size, price, start and stop times, failed providers, and one row per pod call with time, status, duration and, for a run, the first 200 characters of the command and its exit code, or for a file call the path. What looks like a secret in a command is hidden first, but that cannot catch every one. Environment variables are not recorded. MCP tool calls are only counted, per tool.
+- On account.flisk.si you can download or delete what Fleet keeps about you. A deletion first stops the pods Fleet has a key for; if one cannot be stopped, nothing is deleted.
+
+### Still Supported and Actions Pin Check
+
+- You send a repository address, a product name, or file names and contents. The page puts the repository in its own address, so it can stay in your browser history.
+- For a repository check, files are read from GitHub. Still Supported also sends product names to endoflife.date; Actions Pin Check reads the public ref list of each action on github.com. Your files are not sent to them, and the server does not add your IP address.
+- Repository reports are cached up to 1 hour (Still Supported) or 10 minutes (Actions Pin Check), and lookups up to 48 hours and 20 minutes; another person asking for the same repository can get the same report. Pasted files and their reports are not cached or stored.
+- To limit abuse, requests are counted per hour by IP address (IPv6: the /64 block), in server memory only. Only unexpected errors are logged; such a message can include part of what you sent.
+
+### Email Domain Score
+
+- You send a domain and optionally a DKIM selector. Enter a domain, not an email address: the whole text reaches the server and, on the web page, your browser history. No account, database, AI model or cookies; no mail is sent or read.
+- Cloudflare's DNS resolver gets the names to look up, and a domain that publishes MTA-STS gets one request for its policy file, without your IP address.
+- A result is cached up to 10 minutes and can be shown to anyone checking the same domain. Uncached checks are counted per hour by IP address, in memory only. Only unexpected errors are logged.
+
+### Link Preview Check
+
+- You send a page address. Do not check addresses that contain passwords or tokens. The address is in the request URL and can stay in your browser history.
+- The service requests that page and its preview image; those hosts see the address and that the request comes from LinkPreviewCheck. Host names are looked up with Cloudflare's resolver. The preview image loads in your browser only if you click for it.
+- A report is cached for 10 minutes by address and can be shown to others. MCP tool calls are only counted, per tool. Uncached checks are counted per hour by IP address, in memory only. Only unexpected errors are logged, and can include the address.
+
+### Real Package
+
+- You send a registry name and package names. They are part of the request address on the website and API. Do not send names you need to keep private.
+- For an uncached check the server asks registry.npmjs.org, api.npmjs.org, pypi.org or pypistats.org, without your IP address.
+- Results are cached up to 10 minutes and shared between people. Uncached checks are counted per hour by IP address, in memory only. No cookies, browser storage or analytics. Only unexpected errors are logged.
+
 ### Other products
 
 We have not yet written down what the other Flisk products keep. Ask us and we will answer for the one you used.
