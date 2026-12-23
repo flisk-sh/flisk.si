@@ -119,24 +119,15 @@
   const ownsBrand = here === 'flisk.si' || here === 'flisk.sh';
   const host = document.createElement('flisk-bar');
   host.style.cssText = 'display:block;position:relative;z-index:2147483000';
-  /* Inter ExtraLight, the same face as the Ranker headline. Web fonts load from the page, not the shadow root.
-     The files come from flisk.si itself (SIL OFL, licences beside them), never from Google. They load through the FontFace
-     API, so only the page's font-src decides: a page whose CSP does not allow https://flisk.si keeps the bar's system-font
-     fallback and nothing else changes. A page that marks its own font link with data-flisk-bar-font is left alone. */
-  if (!document.querySelector('link[data-flisk-bar-font]') && window.FontFace && document.fonts && !document.fonts.__fliskBar) {
-    document.fonts.__fliskBar = true;
-    const FB = 'https://flisk.si/assets/fonts/bar/';
-    const LATIN = 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD';
-    const EXT = 'U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF';
-    [['Inter', 'Inter', '200 600'], ['Space Grotesk', 'Space-Grotesk', '700']].forEach(([fam, file, weight]) => {
-      [['latin', LATIN], ['latin-ext', EXT]].forEach(([sub, range]) => {
-        try {
-          const face = new FontFace(fam, 'url(' + FB + file + '-' + sub + '.woff2) format("woff2")', { style: 'normal', weight, display: 'swap', unicodeRange: range });
-          document.fonts.add(face);
-          face.load().catch(() => {});
-        } catch (e) { /* no font: the bar keeps its system-font fallback */ }
-      });
-    });
+  /* Flisk Sans, the one typeface of every Flisk site. Web fonts load from the page, not the shadow root, so the bar adds a link to
+     the shared stylesheet unless the page already has one. The stylesheet (woff2 from raw.githubusercontent.com) is the only place
+     the faces are registered: no font is registered here and no copy is kept. A page whose CSP does not allow style-src
+     https://flisk.si or font-src https://raw.githubusercontent.com keeps the bar's system-font fallback. */
+  if (!document.querySelector('link[href*="flisk-sans.css"]')) {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = 'https://flisk.si/assets/fonts/flisk-sans.css?v=1';
+    document.head.appendChild(css);
   }
   const root = host.attachShadow({ mode: 'open' });
   // Product mode: the site's own logo card, its sibling products, and tooltips on the small controls.
@@ -231,7 +222,7 @@
             --lift: inset 0 1px 0 color-mix(in srgb, var(--ink) 9%, transparent), 0 28px 64px -16px rgba(0,0,0,0.5), 0 3px 10px rgba(0,0,0,0.14);
             display: flex; align-items: center; gap: 0.35rem; padding: 0 1rem; height: 2.5rem;
             background: var(--bg); border-bottom: 1px solid var(--line); color: var(--dim);
-            font: 400 14px/1 Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: -0.02em; white-space: nowrap; }
+            font: 400 14px/1 'Flisk Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: -0.02em; white-space: nowrap; }
       /* Corners: panels 14px, rows and fields 10px, bar buttons 8px, pills fully round. */
       a { color: inherit; text-decoration: none; }
       a:focus-visible, button:focus-visible { outline: 2px solid #4dd0ff; outline-offset: 2px; }
@@ -242,7 +233,7 @@
       .first::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 25%, transparent); }
       .firstw { position: relative; display: inline-flex; }
       .peek { position: absolute; top: calc(100% + 0.45rem); left: 0; z-index: 6; width: 17rem; box-sizing: border-box; padding: 0.8rem 0.9rem; border-radius: 0.875rem; background: var(--glass); border: 1px solid var(--line);
-              -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: var(--lift); color: var(--ink); white-space: normal; font: 400 13px/1.4 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+              -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: var(--lift); color: var(--ink); white-space: normal; font: 400 13px/1.4 'Flisk Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
               opacity: 0; visibility: hidden; transform: translate(0, 4px); transition: opacity .14s .12s, transform .14s .12s, visibility 0s .26s; }
       .peek::before { content: ''; position: absolute; left: 0; right: 0; top: -0.6rem; height: 0.6rem; }
       .firstw:hover .peek, .firstw:focus-within .peek { opacity: 1; visibility: visible; transform: translate(0, 0); transition-delay: .12s, .12s, 0s; }
@@ -308,7 +299,7 @@
       .help svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
       .help:hover, .help:focus-visible { color: var(--ink); background: var(--wash); }
       .help::after { content: attr(data-tip); content: attr(data-tip) / ""; position: absolute; top: calc(100% + 0.45rem); right: 0; padding: 0.45rem 0.7rem; border-radius: 0.4rem;
-                     background: var(--panel); border: 1px solid var(--line); color: var(--ink); font: 400 12px/1.2 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+                     background: var(--panel); border: 1px solid var(--line); color: var(--ink); font: 400 12px/1.2 'Flisk Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
                      letter-spacing: 0; box-shadow: 0 10px 24px rgba(0,0,0,0.25); opacity: 0; pointer-events: none; transition: opacity .12s; }
       .help:hover::after, .help:focus-visible::after { opacity: 1; }
       /* Product mode (data-product): the site's logo card with "from Flisk", its sibling products, and one tooltip style for the small controls. */
@@ -318,8 +309,8 @@
       .card .pil { grid-row: span 2; display: block; line-height: 0; }
       .card .pi { width: 2.5rem; height: 2.5rem; border-radius: 0.7rem; transition: transform .25s; }
       .card:hover .pi { transform: rotate(-6deg) scale(1.06); }
-      .pn { color: var(--ink); font: 700 1.35rem/1 'Space Grotesk', Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.03em; align-self: end; }
-      .fl { display: inline-flex; align-items: center; gap: 0.3rem; align-self: start; margin-top: 0.3rem; color: var(--faint); font: 500 0.78rem/1 Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: 0; }
+      .pn { color: var(--ink); font: 450 1.35rem/1 'Flisk Sans', ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.016em; align-self: end; }
+      .fl { display: inline-flex; align-items: center; gap: 0.3rem; align-self: start; margin-top: 0.3rem; color: var(--faint); font: 500 0.78rem/1 'Flisk Sans', ui-sans-serif, system-ui, sans-serif; letter-spacing: 0; }
       .fl img { width: 14px; height: 14px; border-radius: 4px; }
       .fl strong { font-weight: 600; background: linear-gradient(100deg, var(--faint) 20%, var(--pa) 42%, var(--ink) 50%, var(--pa) 58%, var(--faint) 80%) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 4s linear infinite; }
       @keyframes shimmer { to { background-position: -300% 0; } }
@@ -336,7 +327,7 @@
       /* A tooltip is for the eye: the empty alt text after the slash keeps screen readers from reading it into the link name. */
       [data-tip]::after { content: attr(data-tip); content: attr(data-tip) / ""; position: absolute; top: calc(100% + 0.5rem); left: 50%; transform: translate(-50%, 4px); z-index: 5; width: max-content; max-width: 16rem; padding: 0.5rem 0.75rem;
                           border-radius: 0.5rem; background: var(--panel); border: 1px solid var(--line); color: var(--dim); white-space: pre-line; text-align: left;
-                          font: 400 12px/1.4 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: 0; box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+                          font: 400 12px/1.4 'Flisk Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: 0; box-shadow: 0 12px 28px rgba(0,0,0,0.35);
                           opacity: 0; pointer-events: none; transition: opacity .14s .15s, transform .14s .15s; }
       [data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
       .pn[data-tip]::after, .fl[data-tip]::after { left: 0; transform: translate(0, 4px); }
@@ -362,24 +353,24 @@
       .item b { color: var(--ink); font-weight: 500; }
       /* A label says only what is not the usual: New, Experimental, Production, Archived. Active is the usual phase, so it is not shown.
          The colours come from the theme, so they read on light and dark pages alike. */
-      .item .tag { display: inline-block; margin-left: 0.45rem; padding: 0 0.4rem; border-radius: 999px; font: 600 10px/1.7 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; font-style: normal; vertical-align: 1px; letter-spacing: 0.01em; }
+      .item .tag { display: inline-block; margin-left: 0.45rem; padding: 0 0.4rem; border-radius: 999px; font: 600 10px/1.7 'Flisk Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; font-style: normal; vertical-align: 1px; letter-spacing: 0.01em; }
       .item .tag.new { background: color-mix(in srgb, var(--acc) 20%, transparent); color: var(--hi); }
       .item .tag.production { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--acc) 50%, transparent); color: var(--hi); }
       .item .tag.active { display: none; }
       .item .tag.experimental, .item .tag.archived { background: var(--wash); color: var(--dim); }
-      .item small { color: var(--dim); font: 400 12.5px/1.45 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: 0; }
+      .item small { color: var(--dim); font: 400 12.5px/1.45 'Flisk Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: 0; }
       .item:hover { background: var(--wash); }
       .item[aria-current] b { color: var(--hi); }
       .panel p { margin: 0.7rem 0.65rem 0.25rem; color: var(--dim); font-size: 11px; font-weight: 600; letter-spacing: 0.01em; }
       .grp[hidden], .it[hidden], .mine[hidden], .none[hidden], .mine .hint[hidden] { display: none; }
       .find { display: flex; align-items: center; gap: 0.5rem; margin: 0.2rem 0.2rem 0.5rem; padding: 0 0.8rem; border: 1px solid var(--line); border-radius: 0.625rem; background: var(--wash); }
       .find:focus-within { border-color: var(--acc); }
-      .find input { flex: 1; min-width: 0; min-height: 2.5rem; padding: 0; border: 0; background: transparent; color: var(--ink); font: 400 13px/1.2 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: 0; outline: none; }
+      .find input { flex: 1; min-width: 0; min-height: 2.5rem; padding: 0; border: 0; background: transparent; color: var(--ink); font: 400 13px/1.2 'Flisk Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: 0; outline: none; }
       .find input::placeholder { color: var(--faint); }
-      .cnt { color: var(--dim); font: 400 12px/1 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: 0; }
+      .cnt { color: var(--dim); font: 400 12px/1 'Flisk Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: 0; }
       .mine { margin: 0 0.2rem 0.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--line); }
       .mine p { margin: 0.2rem 0.4rem 0.3rem; color: var(--hi); }
-      .mine .hint { margin: 0.1rem 0.4rem; color: var(--dim); font: 400 12px/1.4 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; text-transform: none; letter-spacing: 0; }
+      .mine .hint { margin: 0.1rem 0.4rem; color: var(--dim); font: 400 12px/1.4 'Flisk Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; text-transform: none; letter-spacing: 0; }
       .none { margin: 0.4rem 0.6rem; color: var(--dim); font-size: 12px; text-transform: none; letter-spacing: 0; }
       .mineList { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0.2rem; }
       .mineList a { display: flex; align-items: center; gap: 0.45rem; min-height: 2.2rem; padding: 0 0.8rem 0 0.5rem; border: 1px solid var(--line); border-radius: 0.625rem; color: var(--ink); }
@@ -395,14 +386,14 @@
       /* The profile icon: a round button like .help, always the last item of the bar. Signed out it is a person outline; signed in it is
          the GitHub avatar over the login's initials (the initials stay when the image cannot load). Its panel hangs from the right edge. */
       .menu.acct { margin-left: 0.4rem; }
-      .me { position: relative; width: 1.9rem; height: 1.9rem; padding: 0; justify-content: center; border-radius: 50%; color: var(--dim); font: 600 11px/1 Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: 0; text-transform: uppercase; }
+      .me { position: relative; width: 1.9rem; height: 1.9rem; padding: 0; justify-content: center; border-radius: 50%; color: var(--dim); font: 600 11px/1 'Flisk Sans', ui-sans-serif, system-ui, sans-serif; letter-spacing: 0; text-transform: uppercase; }
       .me svg, .me[aria-expanded="true"] svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; transform: none; }
       .me .av { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
       .me[data-in] { box-shadow: 0 0 0 1px var(--line); color: var(--ink); background: var(--wash); }
       .acct .panel { left: auto; right: 0; width: 15rem; }
       .acct .item { width: 100%; box-sizing: border-box; align-items: center; }
       .acct .item b { font-weight: 400; }
-      .acct .panel p.who { margin: 0.4rem 0.6rem 0.3rem; text-transform: none; letter-spacing: 0; font: 400 12px/1.4 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; overflow-wrap: anywhere; }
+      .acct .panel p.who { margin: 0.4rem 0.6rem 0.3rem; text-transform: none; letter-spacing: 0; font: 400 12px/1.4 'Flisk Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; overflow-wrap: anywhere; }
       .acct .who b { color: var(--ink); font-weight: 600; }
       .every { display: block; margin-top: 0.3rem; padding: 0.7rem 0.6rem; border-top: 1px solid var(--line); color: var(--ink); }
       /* The compact bar: one Products menu and a heart-only sponsor button. Phones get it from the media query;
