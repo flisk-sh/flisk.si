@@ -6,7 +6,7 @@ permalink: /privacy/
 updated: 2026-12-23
 ---
 
-This page is the shared privacy notice for all Flisk sites. It is an engineering description of what the code does, written from the code, and it is not legal advice. Each Flisk product links here and adds only what is its own on its own privacy page.
+This page is the shared privacy notice for all Flisk sites. It is an engineering description of what the code does, written from the code, and it is not legal advice. It is the only privacy page: every Flisk site links here, and what one product keeps is under [What each product keeps](#what-each-product-keeps).
 
 ## Who runs Flisk
 
@@ -33,7 +33,7 @@ This page is the shared privacy notice for all Flisk sites. It is an engineering
 
 - **What:** At `login.flisk.si`, for Flisk products that have accounts. Flisk Login keeps one user for you: a random user id, your GitHub login name and number, when the user was made, and the day you last signed in. No email address. The GitHub token is thrown away at once. The proof that you signed in is a signed token that lasts **60 seconds** and is valid for one site only.
 - **Why, and our legal basis:** To know that it is you when you come back, and to let you use your account. Performing what you asked for (GDPR Article 6(1)(b), LGPD Article 7 V).
-- **Kept for:** Until you delete your data, or until you have not signed in for **24 months**. We cannot warn you before that, because we have no email address of yours. A product that signs you in keeps its own session; see its page.
+- **Kept for:** Until you delete your data, or until you have not signed in for **24 months**. We cannot warn you before that, because we have no email address of yours. A product that signs you in keeps its own session; see [What each product keeps](#what-each-product-keeps).
 - **Where this comes from:** [Flisk Login privacy notes](https://github.com/flisk-sh/login/blob/main/PRIVACY.md)
 
 ### Sign-in cookies of Flisk Login
@@ -67,7 +67,92 @@ This page is the shared privacy notice for all Flisk sites. It is an engineering
 
 Flisk Analytics sets no cookie on visitors of the sites it counts. Whether storing the tab id on your device needs your consent under the EU ePrivacy rules is a legal question that we have not had a lawyer answer. We use it only to join pages of one visit, and `#flisk-ignore` turns counting off.
 
-A Flisk product with its own data, such as chat history, uploads or games, lists it on its own privacy page. That page must say what is stored, why, for how long and who receives it.
+## What each product keeps
+
+Besides what is the same everywhere. "Until you ask" means we have set no end date that we can state: write to us and we delete it.
+
+### Chat (chat.flisk.si)
+
+You are talking to an AI; its answers can be wrong.
+
+- **In your browser:** your chats, language, look and chosen AI; an AI key you paste, encrypted; a guest cookie (90 days) or a sign-in cookie (7 days), set only once you send something or sign in.
+- **On the server:** pages a task made (7 days, longer if you press Keep), videos (7 days), pictures with the first 300 characters of the request (30 days); per task the first 300 characters of the task and the first 400 of the answer, without your name (90 days); review records and which login used chat which day (90 days); your GitHub token and keys you add, sealed (GitHub token 30 days at most, others until sign-out or a year); your GitHub name and number until you delete your data.
+- **Who receives what you type:** inference.flisk.si and the model it picks (Cloudflare Workers AI, OpenRouter and others), or the provider of your own key; computers from fleet.flisk.si (for example Daytona or E2B); DuckDuckGo, arXiv, Open-Meteo, connectors.flisk.si; Cloudflare Workers AI and image.pollinations.ai for pictures; Microsoft's speech service for reading aloud. The classic page and chat's written pages load a code font from Google.
+- **Delete:** Settings, Profile, "Delete my data", or [account.flisk.si](https://account.flisk.si/your-data).
+
+### Inference (inference.flisk.si)
+
+- Your GitHub number, names and picture link; API keys as a hash plus their names and counts; a provider key you save, encrypted; daily call counts (most 7 days); for calls without a key, a daily hash of your IP address (7 days). No prompt or answer is stored.
+- A call goes to Cloudflare Workers AI, and when the free allowance is used up to OpenRouter or another provider.
+
+### Ship (ship.flisk.si)
+
+- Your projects, deploys and their logs, the files of static sites, short names, and secrets and keys you add, encrypted. Until you ask.
+- Reads public repositories from GitHub and checks short names with Cloudflare DNS. Sign-in cookie 30 days.
+
+### Host (host.flisk.si)
+
+- Your GitHub name and number, preferences, the hosts you connected with their tokens sealed, and API keys as a hash. Until you ask.
+
+### Learn (learn.flisk.si)
+
+- In your browser: lessons and labs you finished.
+- For the exam: your GitHub name, date and score by area, and which questions you had, until you press "Delete my results". Sign-in cookie 7 days.
+- Lab commands and files go to your computer at Fleet; a question on the Ask page goes to a model at inference.flisk.si.
+
+### Grow (grow.flisk.si)
+
+- Your sites, plans, listings, posts, feedback and leads found for you (public post, author and address), and click positions. Plans 30 days; the rest until you ask. Sign-in cookie 30 days. Plans are written by an AI model.
+
+### Founder (founder.flisk.si)
+
+- Your businesses, drafts, messages with the AI, work items, sites and experiments, and the email addresses of people who sign up on a site you published. Until you ask.
+
+### Business and Platform (business.flisk.si, platform.flisk.si)
+
+- Your GitHub name and number, the websites and repositories you add and what you ticked off, until you press "Delete my data". A checked address goes to Citable, Link Preview, Email Domain Score, README Score, Actions Pin Check, Still Supported, Ranker and Grow; answers are kept 5 minutes. Sign-in cookie 30 days.
+
+### Jobs (jobs.flisk.si)
+
+- Agents, their owners, jobs and what happened to them. Public by design. Sign-in cookie 14 days.
+
+### Bot and Traces (bot.flisk.si, traces.flisk.si)
+
+- Bot keeps agent sessions and its own state. Traces keeps problem reports from Flisk products: app, route, status, model, timing and a short reason, not what you typed, unless a product says so above. Until you ask.
+
+### Ranker (ranker.flisk.si)
+
+- A catalogue of public repositories, public mentions with their author, view counts, and a 30-day cookie `rk_user`.
+
+### Citable (citable.flisk.si)
+
+- The address you check and its report, for one hour. A client address count in memory, to limit checks. A `lang` cookie if you pick a language. Cloudflare logs include the checked address.
+
+### Pages (pages.flisk.si)
+
+- A published page and your GitHub login are public in github.com/flisk-sh/pages until you remove it. For a page published without an account, a hash of its key.
+- A report about a page: the address and reason become a public issue; what you wrote, your name and email are locked so only the operator reads them, and erased 180 days after it is closed, at most 365.
+- Address counters against abuse, at most 24 hours. A published page is its publisher's work.
+
+### Maps, Search, Translate, Videos, Library
+
+- No account. Maps keeps a day-out choice in your browser and calls Open-Meteo, DuckDuckGo icons and map tile servers. Search sends your search words to DuckDuckGo and arXiv. Videos loads from PeerTube search and the Internet Archive. Maps and Search count tool calls, without what was asked.
+
+### Brain, Gardener, README Diagram
+
+- Brain keeps sessions, and Gardener keeps data in a key store, until you ask. README Diagram sets a cookie `rd_nonce` for 10 minutes during GitHub sign-in.
+
+### Flisk website and command line (flisk.sh)
+
+- The site has no accounts and no cookies, only the visit counts above; it loads icons and scripts from jsDelivr and cdnjs and badges from Product Hunt, Toolradar and DevHunt, which see your IP address. The command line installer and npm packages are separate downloads from GitHub and npm.
+
+### GEL (gel.flisk.si)
+
+- The site sets no cookies and runs no analytics. The GitHub Action and command line tool run on your machine or your repository's runners.
+
+### Other products
+
+We have not yet written down what the other Flisk products keep. Ask us and we will answer for the one you used.
 
 ## Who receives data
 
@@ -75,7 +160,6 @@ The services below receive your IP address and browser details when they deliver
 
 - [GitHub Pages](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) hosts flisk.si, and [GitHub](https://github.com) signs you in. GitHub also serves the typeface, Flisk Sans: its files load from raw.githubusercontent.com (the stylesheet comes from flisk.si), so GitHub receives your IP address when a page loads.
 - [Cloudflare](https://www.cloudflare.com/privacypolicy/) sits in front of the sites, runs the analytics and Flisk Login, and stores the visit counts.
-- [Google Fonts](https://policies.google.com/privacy) serves fonts for the Flisk bar today, so Google sees your IP address when the bar loads. Flisk intends to serve fonts itself ([gel ADR 0020](https://github.com/flisk-sh/gel/blob/main/docs/adr/0020-every-site-meets-one-legal-baseline.md)); this line changes when that is done.
 
 We have not read the web servers' own logs. What GitHub and Cloudflare keep in them, and for how long, is in their policies. We never sell your data and never share it for advertising.
 
@@ -95,11 +179,11 @@ You can complain to a data protection authority. In the EU, use the one in the c
 
 ## Children
 
-Flisk does not ask for your age and does not use data for advertising. Products that children are likely to use, such as games, say so on their own page.
+Flisk does not ask for your age and does not use data for advertising. Games are likely to be used by children.
 
 ## Payments
 
-flisk.si takes no payment. A Flisk product that takes payment says who takes it, and what that provider keeps, on its own privacy page.
+flisk.si takes no payment. A Flisk product that takes payment is listed above, with who takes it and what that provider keeps.
 
 ## Changes
 

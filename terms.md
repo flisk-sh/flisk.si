@@ -3,7 +3,7 @@ layout: legal
 title: Terms
 description: The terms for using flisk.si, the Flisk bar and the Flisk products, including content rules, appeals and AI output.
 permalink: /terms/
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 flisk.si is a free directory of what the Flisk team builds. By using it, or any Flisk product that links here, you agree to these terms. A product adds its own rules on its own site, and they apply to that product.
@@ -41,7 +41,7 @@ Anyone can [report content](/report/). We may hide, remove or limit content, or 
 
 ## AI output can be wrong
 
-Some Flisk products use AI models to answer or to make text, pictures or other media. We say so where it happens. AI output can be wrong, out of date, incomplete or unsuitable. Check it before you rely on it, and do not use it as legal, medical or financial advice. You are responsible for what you do with it. Do not enter what you do not want sent to the model's provider; each product's privacy page says who that is.
+Some Flisk products use AI models to answer or to make text, pictures or other media. We say so where it happens. AI output can be wrong, out of date, incomplete or unsuitable. Check it before you rely on it, and do not use it as legal, medical or financial advice. You are responsible for what you do with it. Do not enter what you do not want sent to the model's provider; the [privacy notice](/privacy/#what-each-product-keeps) says who that is.
 
 ## Open source
 
