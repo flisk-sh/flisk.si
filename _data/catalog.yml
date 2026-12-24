@@ -86,6 +86,10 @@ bar:
       url: https://flisk-sh.github.io
       icon: flisk-cli
       text: Run your whole app on your laptop with one command.
+    - name: skill-news
+      url: https://skills.flisk.si
+      icon: skills
+      text: A weekly popup in Claude Code with new skills, to install the ones you pick.
 
 sections:
   - id: chat
