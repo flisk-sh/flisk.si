@@ -24,6 +24,8 @@ for (const [url, name] of Object.entries({
   'https://pin-check.flisk.si/': 'Actions Pin Check',
   'https://eol-check.flisk.si/': 'Still Supported',
   'https://real-package.flisk.si/': 'Real Package',
+  'https://backtogreen.flisk.si/': 'backtogreen',
+  'https://mcp.flisk.sh/': 'Build Me an App',
   'https://flisk-sh.github.io/': 'Flisk CLI',
   'https://flisk-sh.github.io/comparer/': 'Comparer',
   'https://flisk-sh.github.io/create-flisk/': 'Create Flisk',
