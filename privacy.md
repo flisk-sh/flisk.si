@@ -102,7 +102,7 @@ You are talking to an AI; its answers can be wrong.
 - Opening a public badge page asks Learn whether the badge is still valid, so Learn receives your IP address and the badge code.
 - Lab commands and files go to your computer at Fleet; a question on the Ask page goes to a model at inference.flisk.si.
 - When a lab step that uses a Flisk product does not work, or you press "It did not work" or "Skip this step", Learn sends Traces the product, the lab, the step, the exit code or the button you pressed, and the version of Learn. Never your name, your files, the output or anything you typed. 14 days.
-- When Learn itself breaks, is very slow or refuses a request because of a limit, it sends Traces which part broke, the place in our code, the status, the time it took and a short error message, with text in double quotes, addresses, emails and keys taken out. 14 days.
+- When Learn itself breaks, is very slow or refuses a request because of a limit, it sends Traces which part broke, the place in our code, the version of Learn, the status, the time it took and a short error message, with text in double quotes, addresses, emails and keys taken out. 14 days.
 - To limit questions and these buttons per visitor, Learn keeps a counter under your IP address for about a day.
 - When your badge is public, the exam page asks badges.flisk.si (GitHub Pages) whether its page is live, so GitHub receives your IP address and the badge code.
 
