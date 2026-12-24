@@ -73,6 +73,15 @@ bar:
       url: https://badges.flisk.si
       icon: awesome
       text: A page and README badges for everyone who contributed to Flisk.
+    - name: backtogreen
+      url: https://backtogreen.flisk.si
+      icon: checks
+      text: Tells your Claude Code session when CI fails, so it fixes the pull request.
+    # The same page as build.flisk.si, on the address MCP clients use.
+    - name: Build Me an App
+      url: https://mcp.flisk.sh
+      icon: build-me-an-app
+      text: Say what you want. Get the parts and the commands to run it.
     - name: Flisk CLI
       url: https://flisk-sh.github.io
       icon: flisk-cli
