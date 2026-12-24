@@ -3,7 +3,7 @@ layout: legal
 title: Privacy
 description: Who runs Flisk, what flisk.si and the Flisk products store about you, why, for how long, who receives it, and your rights.
 permalink: /privacy/
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 This page is the shared privacy notice for all Flisk sites. It is an engineering description of what the code does, written from the code, and it is not legal advice. It is the only privacy page: every Flisk site links here, and what one product keeps is under [What each product keeps](#what-each-product-keeps).
@@ -101,6 +101,10 @@ You are talking to an AI; its answers can be wrong.
 - A badge for a passed exam is private until you press "Make public". Then anyone can see your GitHub name and number, the badge name, the date you passed, the date it is valid until, the version of the questions and the badge code, on badges.flisk.si and in Learn's public list. Never your score or answers. "Make private" or "Delete my results" removes it from the list at once. The page then says "withdrawn" when someone opens it, and its old copy can stay for a few hours, sometimes longer. LinkedIn keeps its own copy of a preview you shared there.
 - Opening a public badge page asks Learn whether the badge is still valid, so Learn receives your IP address and the badge code.
 - Lab commands and files go to your computer at Fleet; a question on the Ask page goes to a model at inference.flisk.si.
+- When a lab step that uses a Flisk product does not work, or you press "It did not work" or "Skip this step", Learn sends Traces the product, the lab, the step, the exit code or the button you pressed, and the version of Learn. Never your name, your files, the output or anything you typed. 14 days.
+- When Learn itself breaks, is very slow or refuses a request because of a limit, it sends Traces which part broke, the place in our code, the status, the time it took and a short error message, with text in double quotes, addresses, emails and keys taken out. 14 days.
+- To limit questions and these buttons per visitor, Learn keeps a counter under your IP address for about a day.
+- When your badge is public, the exam page asks badges.flisk.si (GitHub Pages) whether its page is live, so GitHub receives your IP address and the badge code.
 
 ### Grow (grow.flisk.si)
 
@@ -120,7 +124,7 @@ You are talking to an AI; its answers can be wrong.
 
 ### Bot and Traces (bot.flisk.si, traces.flisk.si)
 
-- Bot keeps agent sessions and its own state. Traces keeps problem reports from Flisk products: app, route, status, model, timing and a short reason, not what you typed, unless a product says so above. Until you ask.
+- Bot keeps agent sessions and its own state. Traces keeps problem reports from Flisk products: app, route, status, model, timing and a short reason, not what you typed, unless a product says so above. It also copies error messages from the logs that Cloudflare keeps for our products, without addresses and emails. Reports are deleted after 14 days. Bot's data: until you ask.
 
 ### Ranker (ranker.flisk.si)
 
