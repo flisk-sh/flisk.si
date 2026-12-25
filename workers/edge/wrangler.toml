@@ -22,6 +22,9 @@ zone_name = "flisk.si"
 #     and `/docker-compose.yml`: scanners ask for these about 2,300 times a day and none exists. GitHub Pages answers 404.
 #     If flisk.si ever serves one of these paths through this Worker, delete its route first.
 
+# The routes above fail open: past the daily limit visitors reach GitHub Pages directly. A deploy resets that, so deploy.yml runs
+# fail-open.mjs after each one. After a deploy by hand, run it too.
+
 # Stored logs: errors and console lines, not a record of every request (invocation_logs).
 [observability.logs]
 enabled = true
