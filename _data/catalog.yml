@@ -330,6 +330,7 @@ sections:
         text: See who visits your site. No cookies and no banner.
         status: active
         added: 2026-11-14
+        platform: visitors
       - name: Flisk Tools
         url: https://tools.flisk.si/
         icon: flisk-tools
@@ -362,12 +363,14 @@ sections:
         icon: flisk-inference
         text: A free AI model for your apps. Get a key in one minute, no card.
         status: active
+        platform: keys
       - name: Fleet
         url: https://fleet.flisk.si
         icon: fleet
         text: Safe, cheap places to run AI agents, with one key and one balance.
         status: active
         added: 2026-11-12
+        platform: computers
       - name: Host
         url: https://host.flisk.si
         icon: host
