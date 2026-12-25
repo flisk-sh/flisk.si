@@ -9,6 +9,7 @@ on:
   pull_request:
     paths:
       - assets/bar.js
+      - assets/bar-map.js
       - assets/footer.js
       - _data/catalog.yml
       - _data/bar_themes.json

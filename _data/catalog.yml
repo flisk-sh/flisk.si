@@ -1,8 +1,6 @@
 # Everything the Flisk org builds. One entry per link: name, url, text (one plain sentence).
-# bar: `jobs` are the six lines of "All services" in the shared top bar (assets/bar.js), which every Flisk site loads. `first` is the
-#   flagship and `menus` the full list, both for the footer and the home page: item names from the sections below, most widely usable first.
-# platform: on an item, the screen of Flisk Platform that shows the product (platform.flisk.si/<screen>). The bar opens that screen in
-#   place of the product's own site. Add it only when the screen is live (src/app-screens.ts in flisk-sh/platform).
+# bar: the shared top bar (assets/bar.js) that every Flisk site loads. `first` is the flagship, shown first and highlighted;
+#   each menu lists item names from the sections below, most important and most widely usable first.
 # icon: a file in assets/icons, delivered from flisk-sh/flisk-emoji by a GEL pull request (its docs/adr/0003). Never edit one here: change the drawing there, and add a new name to its consumers.json.
 # status: the phase the product's repo declares in its docs/gel.json, with GEL's words (production, active, experimental,
 #   archived: guards/status-declared in flisk-sh/gel). Experimental and archived show a label on the item.
@@ -11,23 +9,18 @@
 bar:
   first: Chat
   first_label: AI chat
-  # What the flagship does, in the footer, and a few things to ask it for, on the home page. English; the other languages are in _data/i18n.
+  # The card that opens when the pointer rests on the flagship pill: a heading, a few things to ask for, and a link. English; the bar falls back to it.
+  # Each example is a link that opens the flagship with that sentence typed in the composer (?q=...), never sent; it shows only when the
+  # flagship is Chat (the one product that reads ?q=) and is left out on Chat itself.
   first_title: Ask in plain words. Flisk builds it.
   first_examples:
     - A website for my bakery, live in a minute
     - A short video that explains my product
     - A small game I can send to a friend
     - Compare two tools and tell me which to pick
-  # "All services" in the shared bar: what a person wants to do, and the product that does it (docs/adr/0004).
-  jobs:
-    - { label: Chat, item: Chat }
-    - { label: Deploy, item: Ship }
-    - { label: AI and keys, item: Flisk Inference }
-    - { label: Visitors, item: Flisk Analytics }
-    - { label: Checks, item: Citable }
-    - { label: Computers, item: Fleet }
-  # The full list, in the footer. Each menu lists its items most stable first (production, active, experimental), then in the order given.
-  # Menus with no `group` are for everyone: what you do every day, at your desk, for fun, to learn. The rest share the group Build.
+  # Each menu lists its items most stable first (production, active, experimental), then in the order given.
+  # Menus with no `group` are pills of their own, for everyone: what you do every day, at your desk, for fun, to learn.
+  # Menus that share a `group` sit under one pill of that name (Build), with each menu's label as a heading in its panel.
   menus:
     - label: Everyday
       items: [Search, Maps, Translate, Library]
@@ -131,7 +124,6 @@ sections:
         text: Paste a GitHub repository and get a live link.
         status: active
         added: 2026-12-22
-        platform: deploy
       - name: FliskOS
         url: https://os.flisk.si
         icon: fliskos
@@ -191,7 +183,6 @@ sections:
         icon: citable
         text: Find out if AI answers can cite your site.
         status: active
-        platform: checks
       - name: GEL
         url: https://gel.flisk.si
         icon: gel
@@ -330,7 +321,6 @@ sections:
         text: See who visits your site. No cookies and no banner.
         status: active
         added: 2026-11-14
-        platform: visitors
       - name: Flisk Tools
         url: https://tools.flisk.si/
         icon: flisk-tools
@@ -363,14 +353,12 @@ sections:
         icon: flisk-inference
         text: A free AI model for your apps. Get a key in one minute, no card.
         status: active
-        platform: keys
       - name: Fleet
         url: https://fleet.flisk.si
         icon: fleet
         text: Safe, cheap places to run AI agents, with one key and one balance.
         status: active
         added: 2026-11-12
-        platform: computers
       - name: Host
         url: https://host.flisk.si
         icon: host

@@ -1,6 +1,6 @@
 # ADR-0003: Every site shows its own card in the bar
 
-- Status: Accepted. Its menus are replaced by [0004](0004-the-bar-is-short-and-leads-to-platform.md); the card stays
+- Status: Accepted
 - Date: 2026-12-24
 - Builds on [flisk-sh/gel ADR 0030](https://github.com/flisk-sh/gel/blob/main/docs/adr/0030-every-flisk-page-carries-the-shared-header.md), which makes every page load the bar
 
