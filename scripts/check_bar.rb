@@ -36,7 +36,7 @@ end
 if path.start_with?('_site')
   built = src[/const JOBS = \[(.*?)\n  \];/m, 1].to_s
   check.(built.scan(/^    \["/).size == jobs.size, "the built bar must have #{jobs.size} jobs")
-  check.(built.include?('"https://platform.flisk.si/deploy"'), 'Deploy must open its screen in Platform')
+  %w[deploy keys visitors checks computers].each { |s| check.(built.include?(%("https://platform.flisk.si/#{s}")), "the job for #{s} must open its screen in Platform") }
 end
 
 if errors.empty?
