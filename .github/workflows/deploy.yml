@@ -18,6 +18,8 @@ jobs:
     with:
       url: https://flisk.si
       directory: workers/edge
+      # past the free plan's daily limit the site stays readable without its Worker
+      after_deploy: node workers/edge/fail-open.mjs flisk.si flisk-si-edge
     secrets:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
