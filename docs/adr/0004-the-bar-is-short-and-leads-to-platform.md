@@ -1,6 +1,6 @@
 # ADR-0004: The bar is short and leads to Platform
 
-- Status: Accepted by the owner, 2026-12-25, with a clickable mock
+- Status: Superseded by [0005](0005-the-full-bar-comes-back.md), 2026-12-25
 - Date: 2026-12-25
 - Follows [flisk-sh/platform ADR 0017](https://github.com/flisk-sh/platform/blob/main/docs/adr/0017-one-menu-the-screens-move-in-the-services-stay.md). Changes [0003](0003-every-site-shows-its-own-card-in-the-bar.md): the sibling products leave the bar, the card stays
 

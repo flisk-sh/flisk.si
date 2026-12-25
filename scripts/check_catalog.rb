@@ -36,7 +36,6 @@ sections.each do |section|
     end
     errors << "#{label}: url must start with https://" if item["url"].is_a?(String) && !item["url"].start_with?("https://")
     errors << "#{label}: lab must be true or false" if item.key?("lab") && ![true, false].include?(item["lab"])
-    errors << "#{label}: platform must be a screen of Flisk Platform, like deploy" if item.key?("platform") && !item["platform"].to_s.match?(/\A[a-z-]+\z/)
     icon = item["icon"]
     if icon.nil?
       errors << "#{label}: missing icon"
@@ -57,9 +56,7 @@ bar = catalog["bar"]
 if !bar.is_a?(Hash) || !bar["first"].is_a?(String) || !bar["menus"].is_a?(Array) || bar["menus"].empty?
   errors << "bar: needs `first` (an item name) and a non-empty `menus` list"
 else
-  jobs = Array(bar["jobs"])
-  errors << "bar: jobs must be a non-empty list of { label, item }" unless !jobs.empty? && jobs.all? { |j| j.is_a?(Hash) && j["label"].is_a?(String) }
-  ([bar["first"]] + jobs.map { |j| j["item"] if j.is_a?(Hash) } + bar["menus"].flat_map { |m| Array(m["items"]) }).each do |name|
+  ([bar["first"]] + bar["menus"].flat_map { |m| Array(m["items"]) }).each do |name|
     count = names.count(name)
     errors << "bar: #{name.inspect} matches #{count} catalog items, needs exactly 1" unless count == 1
   end
@@ -71,7 +68,7 @@ else
     errors << "bar.sites: #{site["url"]} is already a catalog item, remove it here" if urls.include?(site["url"].to_s.chomp("/"))
   end
   bar["menus"].each { |m| errors << "bar: a menu has no label" unless m["label"].is_a?(String) && !m["label"].empty? }
-  # The ideas of the home page: every one becomes a ?q= link to Chat, so each must be a one-line sentence that reads well as a question.
+  # The AI chat peek card: every idea becomes a ?q= link, so each must be a one-line sentence that reads well as a question.
   [["first_title", bar["first_title"]], ["first_examples", bar["first_examples"]]].each do |key, value|
     if key == "first_title" && !(value.is_a?(String) && !value.strip.empty?)
       errors << "bar: first_title must be a one-line sentence"

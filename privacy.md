@@ -45,7 +45,7 @@ This page is the shared privacy notice for all Flisk sites. It is an engineering
 
 ### Preference cookies
 
-- **What:** Set only when you use the feature, one year each, none for tracking or ads: `flisk_lang` (language), `flisk_theme` (bar look). Until 25 December 2026 the bar also set `flisk_pins`, `flisk_recent` and `flisk_map`; nothing reads them now, and they expire a year after they were set. The bar's cookie is shared by every `*.flisk.si` site.
+- **What:** Set only when you use the feature, one year each, none for tracking or ads: `flisk_lang` (language), `flisk_theme` (bar look), `flisk_pins` and `flisk_recent` (tools you pinned or opened in the bar), `flisk_map` (hides the map on flisk.si, set only if you hide it). The bar's cookies are shared by every `*.flisk.si` site.
 - **Why, and our legal basis:** To remember your choice. They are stored only because you asked for the feature.
 - **Kept for:** One year
 - **Where this comes from:** `assets/site.js` and `assets/bar.js` in [flisk.si](https://github.com/flisk-sh/flisk.si)
