@@ -74,6 +74,8 @@ if ARGV.include?("--built")
     u = "https://flisk.si/#{f.delete_suffix("index.html")}"
     errors << "built sitemap.xml: #{u} is missing" unless locs.include?(u)
   end
+  # Chrome 155 and later show an XSL-styled file as one run-on line
+  errors << "built sitemap.xml: style it with /sitemap.css, not XSL" unless map.include?('<?xml-stylesheet type="text/css" href="/sitemap.css"?>') && File.file?(File.join(site, "sitemap.css"))
   errors << "built sitemap.xml: lastmod must not be the build time" if map.include?("<lastmod>")
   robots = File.read(File.join(site, "robots.txt"))
   maps = robots.scan(/^Sitemap: (\S+)$/).flatten
