@@ -65,7 +65,7 @@ if ARGV.include?("--built")
   # The sitemap lists every live Flisk site: the pages of this one, the front page of each other one, then their other pages. GEL
   # writes the part of the other sites (GEL ADR 0066). Google takes other hosts here because Search Console holds flisk.si and flisk.sh.
   own = locs.select { |u| u.start_with?("https://flisk.si/") }
-  others = (locs - own).group_by { |u| u[%r{\Ahttps://([a-z0-9-]+\.flisk\.si|flisk\.sh)/}, 1] }
+  others = (locs - own).group_by { |u| u[%r{\Ahttps://((?:[a-z0-9-]+\.)?flisk\.sh|[a-z0-9-]+\.flisk\.si)/}, 1] }
   (others.delete(nil) || []).first(3).each { |u| errors << "built sitemap.xml: #{u} is not a Flisk site" }
   others.each { |host, us| errors << "built sitemap.xml: the front page of #{host} is missing" unless us.include?("https://#{host}/") }
   errors << "built sitemap.xml: only #{others.size} other sites, it should list every live one" if others.size < 40
