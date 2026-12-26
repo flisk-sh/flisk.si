@@ -61,7 +61,6 @@ if ARGV.include?("--built")
   end
   map = File.read(File.join(site, "sitemap.xml"))
   %w[https://flisk.si/ https://flisk.si/nl/ https://flisk.si/de/ https://flisk.si/hi/ https://flisk.si/everything/ https://flisk.si/nl/everything/ https://flisk.si/de/everything/ https://flisk.si/hi/everything/].each { |u| errors << "built sitemap.xml: #{u} missing" unless map.include?("<loc>#{u}</loc>") }
-  errors << "built sitemap.xml: hi alternate missing" unless map.scan('hreflang="hi" href="https://flisk.si/hi/"').size >= 4
   locs = map.scan(%r{<loc>([^<]*)</loc>}).flatten
   # A sitemap speaks for its own host; another host's pages belong in that host's sitemap, which robots.txt names (GEL ADR 0066).
   locs.reject { |u| u.start_with?("https://flisk.si/") }.first(3).each { |u| errors << "built sitemap.xml: #{u} is on another host" }
@@ -74,8 +73,10 @@ if ARGV.include?("--built")
     u = "https://flisk.si/#{f.delete_suffix("index.html")}"
     errors << "built sitemap.xml: #{u} is missing" unless locs.include?(u)
   end
-  # Chrome 155 and later show an XSL-styled file as one run-on line
-  errors << "built sitemap.xml: style it with /sitemap.css, not XSL" unless map.include?('<?xml-stylesheet type="text/css" href="/sitemap.css"?>') && File.file?(File.join(site, "sitemap.css"))
+  # Chrome shows the XML tree only for a file with no stylesheet and no XHTML element in it, else one run-on line. The language
+  # links are in the <head> of each page (checked above), which says the same to a search engine.
+  errors << "built sitemap.xml: keep it plain XML, with no stylesheet and no xhtml:link" if map.match?(/xml-stylesheet|xhtml/)
+  errors << "built sitemap.xml: must start with <?xml" unless map.start_with?("<?xml ")
   errors << "built sitemap.xml: lastmod must not be the build time" if map.include?("<lastmod>")
   robots = File.read(File.join(site, "robots.txt"))
   maps = robots.scan(/^Sitemap: (\S+)$/).flatten
