@@ -62,11 +62,17 @@ if ARGV.include?("--built")
   map = File.read(File.join(site, "sitemap.xml"))
   %w[https://flisk.si/ https://flisk.si/nl/ https://flisk.si/de/ https://flisk.si/hi/ https://flisk.si/everything/ https://flisk.si/nl/everything/ https://flisk.si/de/everything/ https://flisk.si/hi/everything/].each { |u| errors << "built sitemap.xml: #{u} missing" unless map.include?("<loc>#{u}</loc>") }
   locs = map.scan(%r{<loc>([^<]*)</loc>}).flatten
-  # A sitemap speaks for its own host; another host's pages belong in that host's sitemap, which robots.txt names (GEL ADR 0066).
-  locs.reject { |u| u.start_with?("https://flisk.si/") }.first(3).each { |u| errors << "built sitemap.xml: #{u} is on another host" }
-  locs.grep(/\.(md|txt|xml|json|sh)\z/).each { |u| errors << "built sitemap.xml: #{u} is a file, not a page" }
+  # The sitemap lists every live Flisk site: the pages of this one, the front page of each other one, then their other pages. GEL
+  # writes the part of the other sites (GEL ADR 0067). Google takes other hosts here because Search Console holds flisk.si and flisk.sh.
+  own = locs.select { |u| u.start_with?("https://flisk.si/") }
+  others = (locs - own).group_by { |u| u[%r{\Ahttps://([a-z0-9-]+\.flisk\.si|flisk\.sh)/}, 1] }
+  (others.delete(nil) || []).first(3).each { |u| errors << "built sitemap.xml: #{u} is not a Flisk site" }
+  others.each { |host, us| errors << "built sitemap.xml: the front page of #{host} is missing" unless us.include?("https://#{host}/") }
+  errors << "built sitemap.xml: only #{others.size} other sites, it should list every live one" if others.size < 40
+  errors << "built sitemap.xml: #{locs.size} addresses, a sitemap may hold 50,000" if locs.size > 50_000
+  own.grep(/\.(md|txt|xml|json|sh)\z/).each { |u| errors << "built sitemap.xml: #{u} is a file, not a page" }
   locs.tally.each { |u, n| errors << "built sitemap.xml: #{u} is listed #{n} times" if n > 1 }
-  locs.each { |u| rel = u.delete_prefix("https://flisk.si/"); errors << "built sitemap.xml: #{u} is not a page of this site" unless File.file?(File.join(site, rel, "index.html")) }
+  own.each { |u| rel = u.delete_prefix("https://flisk.si/"); errors << "built sitemap.xml: #{u} is not a page of this site" unless File.file?(File.join(site, rel, "index.html")) }
   Dir.glob("**/index.html", base: site).each do |f|
     html = File.read(File.join(site, f))
     next if html.match?(/<meta[^>]+robots[^>]+noindex/i) || html.match?(/http-equiv="refresh"/i)
