@@ -1,5 +1,16 @@
+---
+layout: null
+---
+# Every product keeps its own sitemap; this list is how crawlers find them. It is made from _data/catalog.yml.
 User-agent: *
 Allow: /
 Allow: /hi/
 
 Sitemap: https://flisk.si/sitemap.xml
+{% assign seen = "|code.flisk.si|" -%}
+{% for section in site.data.catalog.sections %}{% for item in section.items -%}
+{% assign host = item.url | remove_first: "https://" | split: "/" | first -%}
+{% assign key = "|" | append: host | append: "|" -%}
+{% if host contains ".flisk.si" or host == "flisk.sh" %}{% unless seen contains key %}{% assign seen = seen | append: key -%}
+Sitemap: https://{{ host }}/sitemap.xml
+{% endunless %}{% endif %}{% endfor %}{% endfor %}
