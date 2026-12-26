@@ -90,7 +90,7 @@ function loadSite({ pathname = '/', search = '', cookie = '', lang = 'en' } = {}
     set cookie(value) { writes.push(value); },
     get cookie() { return cookie; },
   };
-  const location = { pathname, search, hash: '', protocol: 'https:', replace: (next) => redirects.push(next) };
+  const location = { pathname, search, hash: '', protocol: 'https:', hostname: 'flisk.si', replace: (next) => redirects.push(next) };
   runInNewContext(site, { document, location });
   const fire = (listeners, event) => (listeners ?? []).forEach((fn) => fn(event));
   return {
@@ -143,6 +143,14 @@ test('English can be picked from the header while a Hindi cookie exists', () => 
   // The browser now loads / with the new cookie: it must stay on English.
   const next = loadSite({ pathname: '/', cookie });
   assert.deepEqual(next.redirects, []);
+});
+
+test('a choice counts on every flisk.si site, and the older cookie of this site alone goes', () => {
+  const page = loadSite({ cookie: 'flisk_lang=nl' });
+  page.clickRow(page.headerLinks[2]);
+  assert.deepEqual(page.writes, ['flisk_lang=; Path=/; Max-Age=0', 'flisk_lang=de; Path=/; Max-Age=31536000; SameSite=Lax; Domain=.flisk.si; Secure']);
+  assert.deepEqual(loadSite({ cookie: 'flisk_lang=nl; a=b; flisk_lang=de' }).redirects, ['/de/'], 'the shared one comes last');
+  assert.deepEqual(loadSite({ cookie: 'flisk_lang=uk' }).redirects, [], 'a language flisk.si does not have');
 });
 
 test('the footer list still writes the cookie', () => {

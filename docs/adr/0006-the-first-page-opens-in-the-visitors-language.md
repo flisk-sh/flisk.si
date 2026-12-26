@@ -19,4 +19,4 @@ The first page and `/everything/` exist in English, Dutch, German and Hindi, but
 - Google's crawler sends no `Accept-Language`, so it keeps getting English at `/`. The canonical and `hreflang` links are unchanged and name each language's own address.
 - Past the Worker's daily limit visitors reach the static pages. Then `/` is English again, and the script on the page still forwards a visitor who chose a language before.
 - `/` and `/everything/` are fetched again on every visit instead of being kept for ten minutes.
-- The choice still counts for one site only. One choice for every flisk.si site needs the cookie to move on all of them together.
+- The choice counts on every flisk.si site that reads the cookie ([ADR-0017](https://github.com/flisk-sh/.github/blob/main/docs/adr/0017-one-language-choice-for-every-flisk-si-site.md)).
