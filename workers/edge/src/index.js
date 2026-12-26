@@ -9,6 +9,7 @@
 //   5. a 5-minute browser cache for /assets/bar.js, which every Flisk site
 //      loads from one fixed URL, so a fix reaches browsers in minutes, not 4 hours.
 //      On flisk.si a zone rule does this now: /assets/* skips the Worker (see wrangler.toml).
+//   6. the first page and /everything/ in the visitor's language, at the same address (language.js).
 // Every other request and every existing header passes through untouched.
 
 import {
@@ -19,6 +20,7 @@ import {
   markdownNotFound,
   jsonNotFound,
 } from './negotiate.js';
+import { asPicked, languageFor, pageRequest, picksLanguage } from './language.js';
 
 export default {
   async fetch(request) {
@@ -29,6 +31,12 @@ export default {
     // exist, so answer without bothering the origin.
     if (url.pathname.startsWith('/api/') && !KNOWN_API_ROUTES.has(url.pathname)) {
       return withVary(jsonNotFound(url.pathname, url.host));
+    }
+
+    if (!wantsMarkdown && picksLanguage(request, url)) {
+      const page = await globalThis.fetch(pageRequest(request, url, languageFor(request, url)));
+      // Anything but the page itself falls through to the plain address below.
+      if (page.status === 200) return withVary(asPicked(page));
     }
 
     const origin = await globalThis.fetch(request);

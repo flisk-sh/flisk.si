@@ -86,8 +86,8 @@
 })();
 
 /* Language: picking one in the header or the footer is remembered in a cookie, so the next visit to the English home page goes to it.
-   The pages are static, so there is no redirect from the browser language: search engines and first-time visitors always
-   get the page they asked for (hreflang tells search engines about the other languages). */
+   The edge Worker already answers in that language, or the browser's, without a redirect (docs/adr/0006). The forward below is for
+   when the Worker is skipped: past its daily limit visitors reach the static pages directly. */
 (function () {
   const LANGS = ['en', 'nl', 'de', 'hi'];
   const read = () => (document.cookie.match(/(?:^|;\s*)flisk_lang=(en|nl|de|hi)/) || [])[1];
