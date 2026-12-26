@@ -410,6 +410,12 @@ sections:
     title: MCP servers, plugins and skills
     text: Add Flisk to Claude, Claude Code, Cursor, Codex or Gemini CLI.
     items:
+      - name: Awesome MCP Servers
+        url: https://github.com/flisk-sh/awesome-mcp-servers
+        icon: flisk-mcp
+        text: Every Flisk MCP server with one line to add it, then the best official ones.
+        status: active
+        added: 2026-12-26
       - name: Build Me an App MCP
         url: https://build.flisk.si/mcp
         icon: build-me-an-app
