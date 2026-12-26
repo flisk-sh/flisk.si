@@ -110,6 +110,7 @@ items:
   "https://github.com/flisk-sh/flisk-model": Kann ein kleines Modell korrekte Flisk-Konfiguration schreiben? Ein Test mit 62 Fragen samt Ergebnissen.
   "https://github.com/flisk-sh/awesome-model-training": Kostenlose, offene Tools zum Trainieren kleiner Spezialmodelle.
   "https://github.com/flisk-sh/flisk-agent-stack": "Ein fertiger Starter: ein KI-Helfer mit Tools, einer Datenbank und Nachrichten."
+  "https://github.com/flisk-sh/awesome-mcp-servers": "Jeder MCP-Server von Flisk mit einer Zeile zum Hinzufügen, danach die besten offiziellen."
   "https://build.flisk.si/mcp": Plant eine App aus einer einfachen Beschreibung. Remote, schreibgeschützt, ohne Schlüssel.
   "https://pages.flisk.si/mcp": Prüft eine Seite und nennt die Schritte zum Veröffentlichen.
   "https://citable.flisk.si/mcp": Prüft, ob die KI-Suche eine Website finden, lesen und zitieren kann.

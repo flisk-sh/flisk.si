@@ -110,6 +110,7 @@ items:
   "https://github.com/flisk-sh/flisk-model": क्या कोई छोटा मॉडल सही Flisk कॉन्फ़िग लिख सकता है? 62 सवालों की परीक्षा, नतीजों के साथ।
   "https://github.com/flisk-sh/awesome-model-training": छोटे, खास मॉडल को ट्रेन करने के लिए मुफ़्त, खुले टूल।
   "https://github.com/flisk-sh/flisk-agent-stack": "तैयार स्टार्टर: टूल, डेटाबेस और संदेशों वाला एक AI सहायक।"
+  "https://github.com/flisk-sh/awesome-mcp-servers": "Flisk का हर MCP सर्वर, जोड़ने की एक पंक्ति के साथ, फिर सबसे अच्छे आधिकारिक सर्वर।"
   "https://build.flisk.si/mcp": सरल विवरण से ऐप की योजना बनाता है। रिमोट, केवल पढ़ने के लिए, बिना कुंजी।
   "https://pages.flisk.si/mcp": किसी पेज की जाँच करता है और प्रकाशित करने के चरण बताता है।
   "https://citable.flisk.si/mcp": जाँचता है कि AI खोज किसी वेबसाइट को ढूँढ, पढ़ और उसका हवाला दे सकती है या नहीं।

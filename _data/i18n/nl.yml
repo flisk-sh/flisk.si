@@ -110,6 +110,7 @@ items:
   "https://github.com/flisk-sh/flisk-model": Kan een klein model correcte Flisk-configuratie schrijven? Een test van 62 vragen, met resultaten.
   "https://github.com/flisk-sh/awesome-model-training": Gratis, open tools om kleine gespecialiseerde modellen te trainen.
   "https://github.com/flisk-sh/flisk-agent-stack": "Een kant-en-klare starter: een AI-helper met tools, een database en berichten."
+  "https://github.com/flisk-sh/awesome-mcp-servers": "Elke MCP-server van Flisk met één regel om hem toe te voegen, daarna de beste officiële."
   "https://build.flisk.si/mcp": Maakt een plan voor een app op basis van een gewone beschrijving. Op afstand, alleen-lezen, geen sleutel.
   "https://pages.flisk.si/mcp": Controleert een pagina en geeft de stappen om hem te publiceren.
   "https://citable.flisk.si/mcp": Controleert of AI-zoekmachines een site kunnen vinden, lezen en citeren.
