@@ -62,7 +62,23 @@ if ARGV.include?("--built")
   map = File.read(File.join(site, "sitemap.xml"))
   %w[https://flisk.si/ https://flisk.si/nl/ https://flisk.si/de/ https://flisk.si/hi/ https://flisk.si/everything/ https://flisk.si/nl/everything/ https://flisk.si/de/everything/ https://flisk.si/hi/everything/].each { |u| errors << "built sitemap.xml: #{u} missing" unless map.include?("<loc>#{u}</loc>") }
   errors << "built sitemap.xml: hi alternate missing" unless map.scan('hreflang="hi" href="https://flisk.si/hi/"').size >= 4
+  locs = map.scan(%r{<loc>([^<]*)</loc>}).flatten
+  # A sitemap speaks for its own host; another host's pages belong in that host's sitemap, which robots.txt names (GEL ADR 0066).
+  locs.reject { |u| u.start_with?("https://flisk.si/") }.first(3).each { |u| errors << "built sitemap.xml: #{u} is on another host" }
+  locs.grep(/\.(md|txt|xml|json|sh)\z/).each { |u| errors << "built sitemap.xml: #{u} is a file, not a page" }
+  locs.tally.each { |u, n| errors << "built sitemap.xml: #{u} is listed #{n} times" if n > 1 }
+  locs.each { |u| rel = u.delete_prefix("https://flisk.si/"); errors << "built sitemap.xml: #{u} is not a page of this site" unless File.file?(File.join(site, rel, "index.html")) }
+  Dir.glob("**/index.html", base: site).each do |f|
+    html = File.read(File.join(site, f))
+    next if html.match?(/<meta[^>]+robots[^>]+noindex/i) || html.match?(/http-equiv="refresh"/i)
+    u = "https://flisk.si/#{f.delete_suffix("index.html")}"
+    errors << "built sitemap.xml: #{u} is missing" unless locs.include?(u)
+  end
+  errors << "built sitemap.xml: lastmod must not be the build time" if map.include?("<lastmod>")
   robots = File.read(File.join(site, "robots.txt"))
+  maps = robots.scan(/^Sitemap: (\S+)$/).flatten
+  errors << "built robots.txt: one Sitemap line per product expected, found #{maps.size}" if maps.size < 20 || maps.uniq.size != maps.size
+  errors << "built robots.txt: a Sitemap line is malformed" unless maps.all? { |u| u.match?(%r{\Ahttps://[a-z0-9.-]+/sitemap\.xml\z}) }
   errors << "built robots.txt: /hi/ must not be disallowed" if robots.match?(%r{^Disallow:\s*/(hi/?)?\s*$})
 end
 
