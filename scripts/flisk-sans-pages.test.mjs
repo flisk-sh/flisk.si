@@ -13,7 +13,6 @@ test('every page kind links the Flisk Sans stylesheet before the site stylesheet
     assert.ok(html.includes(link), f);
     assert.ok(html.indexOf(link) < html.indexOf('/assets/site.css'), `${f}: font link comes first`);
   }
-  assert.ok(read('sitemap.css').includes('@import "/assets/fonts/flisk-sans.css?v=2";'));
 });
 
 test('the site stylesheet names Flisk Sans, sets headlines to 450 and has no Mona Sans', () => {

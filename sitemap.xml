@@ -1,17 +1,13 @@
----
-layout: null
----
 <?xml version="1.0" encoding="UTF-8"?>
-<?xml-stylesheet type="text/css" href="/sitemap.css"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://flisk.si/</loc><xhtml:link rel="alternate" hreflang="en" href="https://flisk.si/"/><xhtml:link rel="alternate" hreflang="nl" href="https://flisk.si/nl/"/><xhtml:link rel="alternate" hreflang="de" href="https://flisk.si/de/"/><xhtml:link rel="alternate" hreflang="hi" href="https://flisk.si/hi/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://flisk.si/"/></url>
-  <url><loc>https://flisk.si/nl/</loc><xhtml:link rel="alternate" hreflang="en" href="https://flisk.si/"/><xhtml:link rel="alternate" hreflang="nl" href="https://flisk.si/nl/"/><xhtml:link rel="alternate" hreflang="de" href="https://flisk.si/de/"/><xhtml:link rel="alternate" hreflang="hi" href="https://flisk.si/hi/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://flisk.si/"/></url>
-  <url><loc>https://flisk.si/de/</loc><xhtml:link rel="alternate" hreflang="en" href="https://flisk.si/"/><xhtml:link rel="alternate" hreflang="nl" href="https://flisk.si/nl/"/><xhtml:link rel="alternate" hreflang="de" href="https://flisk.si/de/"/><xhtml:link rel="alternate" hreflang="hi" href="https://flisk.si/hi/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://flisk.si/"/></url>
-  <url><loc>https://flisk.si/hi/</loc><xhtml:link rel="alternate" hreflang="en" href="https://flisk.si/"/><xhtml:link rel="alternate" hreflang="nl" href="https://flisk.si/nl/"/><xhtml:link rel="alternate" hreflang="de" href="https://flisk.si/de/"/><xhtml:link rel="alternate" hreflang="hi" href="https://flisk.si/hi/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://flisk.si/"/></url>
-  <url><loc>https://flisk.si/everything/</loc><xhtml:link rel="alternate" hreflang="en" href="https://flisk.si/everything/"/><xhtml:link rel="alternate" hreflang="nl" href="https://flisk.si/nl/everything/"/><xhtml:link rel="alternate" hreflang="de" href="https://flisk.si/de/everything/"/><xhtml:link rel="alternate" hreflang="hi" href="https://flisk.si/hi/everything/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://flisk.si/everything/"/></url>
-  <url><loc>https://flisk.si/nl/everything/</loc><xhtml:link rel="alternate" hreflang="en" href="https://flisk.si/everything/"/><xhtml:link rel="alternate" hreflang="nl" href="https://flisk.si/nl/everything/"/><xhtml:link rel="alternate" hreflang="de" href="https://flisk.si/de/everything/"/><xhtml:link rel="alternate" hreflang="hi" href="https://flisk.si/hi/everything/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://flisk.si/everything/"/></url>
-  <url><loc>https://flisk.si/de/everything/</loc><xhtml:link rel="alternate" hreflang="en" href="https://flisk.si/everything/"/><xhtml:link rel="alternate" hreflang="nl" href="https://flisk.si/nl/everything/"/><xhtml:link rel="alternate" hreflang="de" href="https://flisk.si/de/everything/"/><xhtml:link rel="alternate" hreflang="hi" href="https://flisk.si/hi/everything/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://flisk.si/everything/"/></url>
-  <url><loc>https://flisk.si/hi/everything/</loc><xhtml:link rel="alternate" hreflang="en" href="https://flisk.si/everything/"/><xhtml:link rel="alternate" hreflang="nl" href="https://flisk.si/nl/everything/"/><xhtml:link rel="alternate" hreflang="de" href="https://flisk.si/de/everything/"/><xhtml:link rel="alternate" hreflang="hi" href="https://flisk.si/hi/everything/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://flisk.si/everything/"/></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://flisk.si/</loc></url>
+  <url><loc>https://flisk.si/nl/</loc></url>
+  <url><loc>https://flisk.si/de/</loc></url>
+  <url><loc>https://flisk.si/hi/</loc></url>
+  <url><loc>https://flisk.si/everything/</loc></url>
+  <url><loc>https://flisk.si/nl/everything/</loc></url>
+  <url><loc>https://flisk.si/de/everything/</loc></url>
+  <url><loc>https://flisk.si/hi/everything/</loc></url>
   <url><loc>https://flisk.si/about/</loc></url>
   <url><loc>https://flisk.si/contact/</loc></url>
   <url><loc>https://flisk.si/developers/</loc></url>
