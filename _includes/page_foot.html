@@ -25,7 +25,7 @@
     <p>{{ ui.foot_text | default: "Flisk is open source. Most of what is listed here is MIT licensed and runs on your own machine." }}</p>
     {% include legal_footer.html ui=ui %}
     <p class="lang" aria-label="{{ ui.language | default: 'Language' }}">
-      <a href="/{{ include.path }}" hreflang="en" lang="en" data-lang="en"{% if code == "en" %} aria-current="true"{% endif %}>English</a>
+      <a href="/{{ include.path }}?lang=en" hreflang="en" lang="en" data-lang="en"{% if code == "en" %} aria-current="true"{% endif %}>English</a>
       <a href="/nl/{{ include.path }}" hreflang="nl" lang="nl" data-lang="nl"{% if code == "nl" %} aria-current="true"{% endif %}>Nederlands</a>
       <a href="/de/{{ include.path }}" hreflang="de" lang="de" data-lang="de"{% if code == "de" %} aria-current="true"{% endif %}>Deutsch</a>
       <a href="/hi/{{ include.path }}" hreflang="hi" lang="hi" data-lang="hi"{% if code == "hi" %} aria-current="true"{% endif %}>हिन्दी</a>
