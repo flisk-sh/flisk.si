@@ -23,7 +23,7 @@ bar:
   # Menus that share a `group` sit under one pill of that name (Build), with each menu's label as a heading in its panel.
   menus:
     - label: Everyday
-      items: [Search, Maps, Translate, Library]
+      items: [Search, Maps, Translate, Library, Flisk Trends]
     - label: Desk
       items: [Studio, Pages, README Diagram, Build Me an App, Flisk Control, Flisk Browser]
     - label: Play
@@ -256,6 +256,12 @@ sections:
         text: See which CI runs are red, slow or flaky across every repo of a GitHub org.
         status: active
         added: 2026-11-16
+      - name: Flisk Trends
+        url: https://trends.flisk.si
+        icon: trends
+        text: See what people play, watch and build on Flisk. A map that never ends, and charts over time.
+        status: active
+        added: 2026-12-26
       - name: README Diagram
         url: https://diagram.flisk.si
         icon: readme-diagram

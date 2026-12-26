@@ -26,6 +26,7 @@ for (const [url, name] of Object.entries({
   'https://real-package.flisk.si/': 'Real Package',
   'https://backtogreen.flisk.si/': 'backtogreen',
   'https://skills.flisk.si/': 'skill-news',
+  'https://trends.flisk.si/on/play': 'Flisk Trends',
   'https://mcp.flisk.sh/': 'Build Me an App',
   'https://flisk-sh.github.io/': 'Flisk CLI',
   'https://flisk-sh.github.io/comparer/': 'Comparer',
