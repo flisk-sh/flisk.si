@@ -52,6 +52,11 @@ test('an earlier choice wins over the browser, and ?lang= over both', async (t) 
   assert.equal((await visit(t, '/?lang=en', { cookie: 'flisk_lang=nl' })).body, '/');
 });
 
+test('the shared cookie wins over an older one of flisk.si alone, and a language it lacks leaves the browser to decide', async (t) => {
+  assert.equal((await visit(t, '/', { cookie: 'flisk_lang=nl; a=b; flisk_lang=hi' })).body, '/hi/');
+  assert.equal((await visit(t, '/', { cookie: 'flisk_lang=uk', 'accept-language': 'de' })).body, '/de/');
+});
+
 test('an address with a language, and every other page, is left alone', async (t) => {
   for (const path of ['/hi/', '/terms/', '/llms.txt']) {
     const { response, body } = await visit(t, path, { 'accept-language': 'nl' });

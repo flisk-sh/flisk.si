@@ -85,14 +85,20 @@
   });
 })();
 
-/* Language: picking one in the header or the footer is remembered in a cookie, so the next visit to the English home page goes to it.
+/* Language: picking one in the header or the footer is remembered in a cookie, one for every
+   flisk.si site (flisk-sh/.github ADR 0017), so the next visit to the English home page goes to it.
    The edge Worker already answers in that language, or the browser's, without a redirect (docs/adr/0006). The forward below is for
    when the Worker is skipped: past its daily limit visitors reach the static pages directly. */
 (function () {
   const LANGS = ['en', 'nl', 'de', 'hi'];
-  const read = () => (document.cookie.match(/(?:^|;\s*)flisk_lang=(en|nl|de|hi)/) || [])[1];
+  // An old cookie of flisk.si alone and the shared one can both be there: the newer, shared one comes last.
+  const read = () => ([...document.cookie.matchAll(/(?:^|;\s*)flisk_lang=([a-z]{2})/g)].pop() || [])[1];
+  const shared = /(^|\.)flisk\.si$/.test(location.hostname);
   const write = (lang) => {
-    try { document.cookie = `flisk_lang=${lang}; Path=/; Max-Age=31536000; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`; } catch (e) { /* cookies blocked: the choice is just not remembered */ }
+    try {
+      if (shared) document.cookie = 'flisk_lang=; Path=/; Max-Age=0'; // the old one
+      document.cookie = `flisk_lang=${lang}; Path=/; Max-Age=31536000; SameSite=Lax${shared ? '; Domain=.flisk.si' : ''}${location.protocol === 'https:' ? '; Secure' : ''}`;
+    } catch (e) { /* cookies blocked: the choice is just not remembered */ }
   };
   // Picking a language in the header or the footer remembers it, so the English home page does not send the visitor back.
   document.querySelectorAll('.foot .lang a[data-lang], .lang-pill .lang-menu a[data-lang]').forEach((a) => {
