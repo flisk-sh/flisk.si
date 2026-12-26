@@ -179,7 +179,7 @@ test('an HTML request passes through and merges Vary', async (t) => {
 
       assert.equal(response.status, 200);
       assert.match(response.headers.get('content-type'), /^text\/html/);
-      assert.equal(response.headers.get('vary'), 'Accept-Encoding, Accept');
+      assert.equal(response.headers.get('vary'), 'Accept-Encoding, Accept-Language, Cookie, Accept');
       assert.match(await response.text(), /hello/);
       assert.deepEqual(calls, ['/'], 'no /index.md fetch for an HTML request');
     },

@@ -124,6 +124,10 @@ test('an explicit language query still skips the redirect', () => {
   assert.deepEqual(loadSite({ search: '?lang=en', cookie: 'flisk_lang=nl' }).redirects, []);
 });
 
+test('English is picked by address, so it works with scripts or cookies off', () => {
+  for (const list of [picker, foot]) assert.match(list, /href="\/{{ include\.path }}\?lang=en" hreflang="en"/);
+});
+
 test('picking a language in the header remembers it, as the footer does', () => {
   const page = loadSite({ cookie: '' });
   page.clickRow(page.headerLinks[2]);
