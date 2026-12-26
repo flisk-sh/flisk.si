@@ -63,7 +63,7 @@ if ARGV.include?("--built")
   %w[https://flisk.si/ https://flisk.si/nl/ https://flisk.si/de/ https://flisk.si/hi/ https://flisk.si/everything/ https://flisk.si/nl/everything/ https://flisk.si/de/everything/ https://flisk.si/hi/everything/].each { |u| errors << "built sitemap.xml: #{u} missing" unless map.include?("<loc>#{u}</loc>") }
   errors << "built sitemap.xml: hi alternate missing" unless map.scan('hreflang="hi" href="https://flisk.si/hi/"').size >= 4
   locs = map.scan(%r{<loc>([^<]*)</loc>}).flatten
-  # A sitemap speaks for its own host; another host's pages belong in that host's sitemap, which robots.txt names (GEL ADR 0065).
+  # A sitemap speaks for its own host; another host's pages belong in that host's sitemap, which robots.txt names (GEL ADR 0066).
   locs.reject { |u| u.start_with?("https://flisk.si/") }.first(3).each { |u| errors << "built sitemap.xml: #{u} is on another host" }
   locs.grep(/\.(md|txt|xml|json|sh)\z/).each { |u| errors << "built sitemap.xml: #{u} is a file, not a page" }
   locs.tally.each { |u, n| errors << "built sitemap.xml: #{u} is listed #{n} times" if n > 1 }
