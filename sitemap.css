@@ -1,0 +1,13 @@
+/* How /sitemap.xml looks when a person opens it. Chrome no longer runs XSL stylesheets (it showed one run-on line of
+   addresses), and every browser styles XML with CSS. Search engines ignore this file. */
+@import "/assets/fonts/flisk-sans.css?v=2";
+
+urlset { display: block; max-width: 60rem; margin: 2rem auto; padding: 0 1.25rem; font: 400 16px/1.5 "Flisk Sans", system-ui, sans-serif; color: #222; background: #fff; }
+urlset::before { content: "Sitemap of flisk.si"; display: block; font-size: 1.5rem; font-weight: 450; letter-spacing: -0.016em; }
+urlset::after { content: "Search engines read this list. Flisk products have sitemaps of their own, named in flisk.si/robots.txt."; display: block; margin-top: 1rem; color: #666; font-size: 14px; }
+url { display: block; padding: .5rem 0; border-bottom: 1px solid #ddd; }
+url:first-of-type { margin-top: 1rem; border-top: 1px solid #ddd; }
+loc { display: block; overflow-wrap: anywhere; }
+link { display: inline; margin-right: .5rem; color: #666; font-size: 13px; }
+link::before { content: attr(hreflang); }
+link[hreflang="x-default"] { display: none; }
