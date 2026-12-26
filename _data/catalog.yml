@@ -412,7 +412,7 @@ sections:
     items:
       - name: Awesome MCP Servers
         url: https://github.com/flisk-sh/awesome-mcp-servers
-        icon: flisk-mcp
+        icon: awesome
         text: Every Flisk MCP server with one line to add it, then the best official ones.
         status: active
         added: 2026-12-26
