@@ -85,6 +85,7 @@ items:
   "https://readme.flisk.si": Je README beoordeeld met een cijfer uit 100, met een oplossing voor elke misser.
   "https://ranker.flisk.si": Producten gerangschikt op gewonnen GitHub-sterren, elk met een live README-badge.
   "https://cilytics.flisk.si": Zie welke CI-runs rood, traag of wisselvallig zijn in alle repo's van een GitHub-organisatie.
+  "https://trends.flisk.si": Zie wat mensen op Flisk spelen, kijken en bouwen. Een kaart zonder einde en grafieken door de tijd.
   "https://diagram.flisk.si": Maak van elke README een geanimeerd SVG-diagram.
   "https://maps.flisk.si": Een gratis kaart op open data. Zoek plekken, plan een route met de auto, fiets of te voet, en vind ideeën voor een dagje uit met het gezin.
   "https://videos.flisk.si": Zoek vrije, open video's van PeerTube en het Internet Archive en bekijk ze op één pagina.
