@@ -39,7 +39,6 @@
   <url><loc>https://games.flisk.si/</loc></url>
   <url><loc>https://gardener.flisk.si/</loc></url>
   <url><loc>https://gel.flisk.si/</loc></url>
-  <url><loc>https://getcode.flisk.si/</loc></url>
   <url><loc>https://grow.flisk.si/</loc></url>
   <url><loc>https://host.flisk.si/</loc></url>
   <url><loc>https://inference.flisk.si/</loc></url>
@@ -49,12 +48,11 @@
   <url><loc>https://link-preview.flisk.si/</loc></url>
   <url><loc>https://mail-score.flisk.si/</loc></url>
   <url><loc>https://maps.flisk.si/</loc></url>
+  <url><loc>https://mcp.flisk.sh/</loc></url>
   <url><loc>https://os.flisk.si/</loc></url>
   <url><loc>https://pages.flisk.si/</loc></url>
   <url><loc>https://pin-check.flisk.si/</loc></url>
   <url><loc>https://platform.flisk.si/</loc></url>
-  <url><loc>https://practice.flisk.si/</loc></url>
-  <url><loc>https://publish.flisk.si/</loc></url>
   <url><loc>https://ranker.flisk.si/</loc></url>
   <url><loc>https://readme.flisk.si/</loc></url>
   <url><loc>https://real-package.flisk.si/</loc></url>
@@ -64,14 +62,214 @@
   <url><loc>https://ship.flisk.si/</loc></url>
   <url><loc>https://skills.flisk.si/</loc></url>
   <url><loc>https://studio.flisk.si/</loc></url>
-  <url><loc>https://template-launch.flisk.si/</loc></url>
   <url><loc>https://tools.flisk.si/</loc></url>
   <url><loc>https://traces.flisk.si/</loc></url>
   <url><loc>https://translate.flisk.si/</loc></url>
+  <url><loc>https://trends.flisk.si/</loc></url>
   <url><loc>https://videos.flisk.si/</loc></url>
   <url><loc>https://voto.flisk.si/</loc></url>
   <url><loc>https://websites.flisk.si/</loc></url>
+  <url><loc>https://ads.flisk.si/rules</loc></url>
   <url><loc>https://analytics.flisk.si/hi/</loc></url>
+  <url><loc>https://badges.flisk.si/ak-lmn-179229555/</loc></url>
+  <url><loc>https://badges.flisk.si/draarivpatel-ui-287273626/</loc></url>
+  <url><loc>https://badges.flisk.si/joshuaallgaier2-cmd-285511128/</loc></url>
+  <url><loc>https://badges.flisk.si/sunny-kavixo-73680894/</loc></url>
+  <url><loc>https://badges.flisk.si/dannyward630-71604164/</loc></url>
+  <url><loc>https://badges.flisk.si/jay23606-4602056/</loc></url>
+  <url><loc>https://badges.flisk.si/zabeeh-ullah-dev-300009069/</loc></url>
+  <url><loc>https://badges.flisk.si/sb123sb123-152394158/</loc></url>
+  <url><loc>https://badges.flisk.si/yinbowen-dc-65101280/</loc></url>
+  <url><loc>https://badges.flisk.si/sarah-26-bit-292487297/</loc></url>
+  <url><loc>https://badges.flisk.si/minutechreview-141821420/</loc></url>
+  <url><loc>https://badges.flisk.si/yoreva-01-195282707/</loc></url>
+  <url><loc>https://badges.flisk.si/sanketpatel32-77952740/</loc></url>
+  <url><loc>https://badges.flisk.si/dbdefault-246079841/</loc></url>
+  <url><loc>https://badges.flisk.si/codedstars-hub-263659101/</loc></url>
+  <url><loc>https://badges.flisk.si/amritkang165-209233348/</loc></url>
+  <url><loc>https://badges.flisk.si/rajgahoi-191273099/</loc></url>
+  <url><loc>https://badges.flisk.si/bfs2021-101915083/</loc></url>
+  <url><loc>https://badges.flisk.si/delfi2007-190155483/</loc></url>
+  <url><loc>https://badges.flisk.si/beehtrix-26940511/</loc></url>
+  <url><loc>https://badges.flisk.si/ghifariezra-127650295/</loc></url>
+  <url><loc>https://badges.flisk.si/aazminu-203570326/</loc></url>
+  <url><loc>https://badges.flisk.si/daocuong11-29220969/</loc></url>
+  <url><loc>https://badges.flisk.si/jdotc1-138259519/</loc></url>
+  <url><loc>https://badges.flisk.si/golden007-prog-140976895/</loc></url>
+  <url><loc>https://badges.flisk.si/sarankumar1325-120080287/</loc></url>
+  <url><loc>https://badges.flisk.si/bycorekci-18033711/</loc></url>
+  <url><loc>https://badges.flisk.si/cg-5228-199360118/</loc></url>
+  <url><loc>https://badges.flisk.si/shahadattest-179203101/</loc></url>
+  <url><loc>https://badges.flisk.si/huang-404-q-129407632/</loc></url>
+  <url><loc>https://badges.flisk.si/veereshovelab-211399672/</loc></url>
+  <url><loc>https://badges.flisk.si/invincible1228-151120944/</loc></url>
+  <url><loc>https://badges.flisk.si/rohith-saran-241495633/</loc></url>
+  <url><loc>https://badges.flisk.si/aaqibhafeezkhan-292322256/</loc></url>
+  <url><loc>https://badges.flisk.si/shounakjoshi88-a11y-226379714/</loc></url>
+  <url><loc>https://badges.flisk.si/fate-lab-208021491/</loc></url>
+  <url><loc>https://badges.flisk.si/crowaleksito-254756030/</loc></url>
+  <url><loc>https://badges.flisk.si/idi01-git-187092821/</loc></url>
+  <url><loc>https://badges.flisk.si/nococn-292372965/</loc></url>
+  <url><loc>https://badges.flisk.si/shabari-k-s-95925800/</loc></url>
+  <url><loc>https://badges.flisk.si/aadharbindal-181559666/</loc></url>
+  <url><loc>https://badges.flisk.si/mentalofcrow-145018989/</loc></url>
+  <url><loc>https://badges.flisk.si/tnalbant-182372382/</loc></url>
+  <url><loc>https://badges.flisk.si/tamnguyen08-115795399/</loc></url>
+  <url><loc>https://badges.flisk.si/megh-shah-08-189580464/</loc></url>
+  <url><loc>https://badges.flisk.si/agenticsymphony-tech-326739730/</loc></url>
+  <url><loc>https://badges.flisk.si/tharunsridhar-33812199/</loc></url>
+  <url><loc>https://badges.flisk.si/austinchennn-250637881/</loc></url>
+  <url><loc>https://badges.flisk.si/chenxiaokeng666-prog-285746894/</loc></url>
+  <url><loc>https://badges.flisk.si/xiehuanyi-74809554/</loc></url>
+  <url><loc>https://badges.flisk.si/nimocao-47976653/</loc></url>
+  <url><loc>https://badges.flisk.si/keuqs-50778230/</loc></url>
+  <url><loc>https://badges.flisk.si/ayushbuilds-code-296805129/</loc></url>
+  <url><loc>https://badges.flisk.si/arxh80-292943897/</loc></url>
+  <url><loc>https://badges.flisk.si/arxigen-341682957/</loc></url>
+  <url><loc>https://badges.flisk.si/vaibhavkumar955584-hub-243175491/</loc></url>
+  <url><loc>https://badges.flisk.si/tylrcc-247895347/</loc></url>
+  <url><loc>https://badges.flisk.si/shivraj-g-91483082/</loc></url>
+  <url><loc>https://badges.flisk.si/enidchen0125-196524738/</loc></url>
+  <url><loc>https://badges.flisk.si/harshit-3355-208593221/</loc></url>
+  <url><loc>https://badges.flisk.si/harsh-vdn25-223641124/</loc></url>
+  <url><loc>https://badges.flisk.si/arpanjot-coding-50767931/</loc></url>
+  <url><loc>https://badges.flisk.si/dev-burnern-200775118/</loc></url>
+  <url><loc>https://badges.flisk.si/arhamsaghir-221351607/</loc></url>
+  <url><loc>https://badges.flisk.si/prakhar1ojha-214598832/</loc></url>
+  <url><loc>https://badges.flisk.si/jeetsghosh09-335298515/</loc></url>
+  <url><loc>https://badges.flisk.si/saisiddarth01-297084364/</loc></url>
+  <url><loc>https://badges.flisk.si/omarelshamy25x-154748714/</loc></url>
+  <url><loc>https://badges.flisk.si/baocqu-25607892/</loc></url>
+  <url><loc>https://badges.flisk.si/furox-art-177975472/</loc></url>
+  <url><loc>https://badges.flisk.si/yuugr1337-241930202/</loc></url>
+  <url><loc>https://badges.flisk.si/aflahafi-136905660/</loc></url>
+  <url><loc>https://badges.flisk.si/sricharanreddycheruku-185475071/</loc></url>
+  <url><loc>https://badges.flisk.si/krishna2707-104905235/</loc></url>
+  <url><loc>https://badges.flisk.si/rahul05ranjan-11793455/</loc></url>
+  <url><loc>https://badges.flisk.si/sohammkk-192421992/</loc></url>
+  <url><loc>https://badges.flisk.si/code-redz-98934035/</loc></url>
+  <url><loc>https://badges.flisk.si/nabikita3974-148695293/</loc></url>
+  <url><loc>https://badges.flisk.si/jeffrey-graham-270676668/</loc></url>
+  <url><loc>https://badges.flisk.si/maritim29-336919583/</loc></url>
+  <url><loc>https://badges.flisk.si/miteshanshu-110464539/</loc></url>
+  <url><loc>https://badges.flisk.si/mangomac-333602023/</loc></url>
+  <url><loc>https://badges.flisk.si/chiragjangiir-184008125/</loc></url>
+  <url><loc>https://badges.flisk.si/apoorvtyagi-39600765/</loc></url>
+  <url><loc>https://badges.flisk.si/benyoussefzinelabidin-star-319604429/</loc></url>
+  <url><loc>https://badges.flisk.si/trvorth-209536500/</loc></url>
+  <url><loc>https://badges.flisk.si/techkayacodes-74741855/</loc></url>
+  <url><loc>https://badges.flisk.si/p-r-e-m-i-u-m-233445760/</loc></url>
+  <url><loc>https://badges.flisk.si/prascli-11029197/</loc></url>
+  <url><loc>https://badges.flisk.si/pratham2511-145864145/</loc></url>
+  <url><loc>https://badges.flisk.si/maxont-173550318/</loc></url>
+  <url><loc>https://badges.flisk.si/kragent66-glitch-314170412/</loc></url>
+  <url><loc>https://badges.flisk.si/metz-live-107038142/</loc></url>
+  <url><loc>https://badges.flisk.si/gyanbiswal-86673371/</loc></url>
+  <url><loc>https://badges.flisk.si/maitrey30-120926023/</loc></url>
+  <url><loc>https://badges.flisk.si/yurii201811-45154988/</loc></url>
+  <url><loc>https://badges.flisk.si/kartikbhai23-178131891/</loc></url>
+  <url><loc>https://badges.flisk.si/aaditya1305-165294799/</loc></url>
+  <url><loc>https://badges.flisk.si/flaviomartil-60192455/</loc></url>
+  <url><loc>https://badges.flisk.si/floatyserve-134004489/</loc></url>
+  <url><loc>https://badges.flisk.si/denisvmedia-5462781/</loc></url>
+  <url><loc>https://badges.flisk.si/eddyflores100-lang-259931436/</loc></url>
+  <url><loc>https://badges.flisk.si/geoceff-235697264/</loc></url>
+  <url><loc>https://badges.flisk.si/samueldavidddsc-192652925/</loc></url>
+  <url><loc>https://badges.flisk.si/adity982-59918965/</loc></url>
+  <url><loc>https://badges.flisk.si/yesheng-oss-229726014/</loc></url>
+  <url><loc>https://badges.flisk.si/krish-tech-builds-327078345/</loc></url>
+  <url><loc>https://badges.flisk.si/murphyvon-93479247/</loc></url>
+  <url><loc>https://badges.flisk.si/dharamdan01-188893946/</loc></url>
+  <url><loc>https://badges.flisk.si/vignesh2662006-205786106/</loc></url>
+  <url><loc>https://badges.flisk.si/wilsonsoetomo-10220239/</loc></url>
+  <url><loc>https://badges.flisk.si/enard52-223665159/</loc></url>
+  <url><loc>https://badges.flisk.si/airdropia-223073086/</loc></url>
+  <url><loc>https://badges.flisk.si/sinhaananya812-star-322573199/</loc></url>
+  <url><loc>https://badges.flisk.si/busibuhuo-236169924/</loc></url>
+  <url><loc>https://badges.flisk.si/muhtasim-munif-fahim-204097607/</loc></url>
+  <url><loc>https://badges.flisk.si/harshitagrawal01-225249363/</loc></url>
+  <url><loc>https://badges.flisk.si/akshatxd-hash-212196783/</loc></url>
+  <url><loc>https://badges.flisk.si/ankitjha1405-76553358/</loc></url>
+  <url><loc>https://badges.flisk.si/nicoyang1984-103879136/</loc></url>
+  <url><loc>https://badges.flisk.si/chirag-gupta7-153428492/</loc></url>
+  <url><loc>https://badges.flisk.si/ibrahim2709-raaz-211779953/</loc></url>
+  <url><loc>https://badges.flisk.si/aarohi-sinha-193777673/</loc></url>
+  <url><loc>https://badges.flisk.si/chen-xiao-yuan-291446398/</loc></url>
+  <url><loc>https://badges.flisk.si/teotiabhumik-ship-it-317973664/</loc></url>
+  <url><loc>https://badges.flisk.si/darshmahadevia-160497999/</loc></url>
+  <url><loc>https://badges.flisk.si/omarinho12345-161320094/</loc></url>
+  <url><loc>https://badges.flisk.si/vivanraj81-141013692/</loc></url>
+  <url><loc>https://badges.flisk.si/yashh1323-183808659/</loc></url>
+  <url><loc>https://badges.flisk.si/ixaflix-148813959/</loc></url>
+  <url><loc>https://badges.flisk.si/anubhabx-84611567/</loc></url>
+  <url><loc>https://badges.flisk.si/mrcabez-110625817/</loc></url>
+  <url><loc>https://badges.flisk.si/shubhampatel001-66129660/</loc></url>
+  <url><loc>https://badges.flisk.si/say-5-240962040/</loc></url>
+  <url><loc>https://badges.flisk.si/gabm0932-108531412/</loc></url>
+  <url><loc>https://badges.flisk.si/tanqdev-218605218/</loc></url>
+  <url><loc>https://badges.flisk.si/prince-dany-233447939/</loc></url>
+  <url><loc>https://badges.flisk.si/mohdmunis161-187093505/</loc></url>
+  <url><loc>https://badges.flisk.si/isabbir-131774907/</loc></url>
+  <url><loc>https://badges.flisk.si/o1sumitkumar-109774891/</loc></url>
+  <url><loc>https://badges.flisk.si/suyshx31-122336945/</loc></url>
+  <url><loc>https://badges.flisk.si/mr45401-185895283/</loc></url>
+  <url><loc>https://badges.flisk.si/rishankgupta08-183070723/</loc></url>
+  <url><loc>https://badges.flisk.si/mikemikimike-186855910/</loc></url>
+  <url><loc>https://badges.flisk.si/adir-html-225074692/</loc></url>
+  <url><loc>https://badges.flisk.si/mafujahmedridoy22-commits-314548970/</loc></url>
+  <url><loc>https://badges.flisk.si/satyamsingh-16-229050942/</loc></url>
+  <url><loc>https://badges.flisk.si/iyuzhang-17938626/</loc></url>
+  <url><loc>https://badges.flisk.si/notyuvraj-121291294/</loc></url>
+  <url><loc>https://badges.flisk.si/shivamjuyal24-120201456/</loc></url>
+  <url><loc>https://badges.flisk.si/visnuxx-260659922/</loc></url>
+  <url><loc>https://badges.flisk.si/harshit3355-96806109/</loc></url>
+  <url><loc>https://badges.flisk.si/yunusarda-sudo-64425746/</loc></url>
+  <url><loc>https://badges.flisk.si/rakewangsa-116138780/</loc></url>
+  <url><loc>https://badges.flisk.si/iishigaami-357278212/</loc></url>
+  <url><loc>https://badges.flisk.si/sravan1011-81159574/</loc></url>
+  <url><loc>https://badges.flisk.si/hizhenyu-18166898/</loc></url>
+  <url><loc>https://badges.flisk.si/edward-ren-132810020/</loc></url>
+  <url><loc>https://badges.flisk.si/vidhua7-228157239/</loc></url>
+  <url><loc>https://badges.flisk.si/ashenthefox-302695896/</loc></url>
+  <url><loc>https://badges.flisk.si/archanachaurasiya30-184891604/</loc></url>
+  <url><loc>https://badges.flisk.si/swpswpswp-92917377/</loc></url>
+  <url><loc>https://badges.flisk.si/hashemsharaf90-195555517/</loc></url>
+  <url><loc>https://badges.flisk.si/kashvisoni01-196319910/</loc></url>
+  <url><loc>https://badges.flisk.si/arpitgoswami-71710858/</loc></url>
+  <url><loc>https://badges.flisk.si/jnrahme-11262696/</loc></url>
+  <url><loc>https://badges.flisk.si/omkar31official-stack-233003730/</loc></url>
+  <url><loc>https://badges.flisk.si/og-response-301901286/</loc></url>
+  <url><loc>https://badges.flisk.si/mujahidmn131-283705618/</loc></url>
+  <url><loc>https://badges.flisk.si/prashil0056-294255252/</loc></url>
+  <url><loc>https://badges.flisk.si/pratik-dubey-158038025/</loc></url>
+  <url><loc>https://badges.flisk.si/darshanhalesh-134250738/</loc></url>
+  <url><loc>https://badges.flisk.si/shubhambhar007-32607282/</loc></url>
+  <url><loc>https://badges.flisk.si/pavan-charan-144811045/</loc></url>
+  <url><loc>https://badges.flisk.si/varshapulikanti-205815405/</loc></url>
+  <url><loc>https://badges.flisk.si/nikhillvl58-59019614/</loc></url>
+  <url><loc>https://badges.flisk.si/rishav-raj-genx-258543216/</loc></url>
+  <url><loc>https://badges.flisk.si/krishnahasinivarmas-art-329917231/</loc></url>
+  <url><loc>https://badges.flisk.si/sumitksr-183075603/</loc></url>
+  <url><loc>https://badges.flisk.si/hwanys2-72615190/</loc></url>
+  <url><loc>https://badges.flisk.si/sonakshi2407-175942123/</loc></url>
+  <url><loc>https://badges.flisk.si/mugunth007-81457130/</loc></url>
+  <url><loc>https://badges.flisk.si/ameer-ads-360861724/</loc></url>
+  <url><loc>https://badges.flisk.si/helmipradita-50313181/</loc></url>
+  <url><loc>https://badges.flisk.si/lb1192176991-lab-244153020/</loc></url>
+  <url><loc>https://badges.flisk.si/divyanshgupta2580-223312605/</loc></url>
+  <url><loc>https://badges.flisk.si/dyykare-137253234/</loc></url>
+  <url><loc>https://badges.flisk.si/soubhagya-behera-228096594/</loc></url>
+  <url><loc>https://badges.flisk.si/nextammy-211279635/</loc></url>
+  <url><loc>https://badges.flisk.si/ayushdwivedi-stack-230009748/</loc></url>
+  <url><loc>https://badges.flisk.si/blueskyid666-280636370/</loc></url>
+  <url><loc>https://badges.flisk.si/crimsonunicorn-96168390/</loc></url>
+  <url><loc>https://badges.flisk.si/francis-r-code-325368313/</loc></url>
+  <url><loc>https://badges.flisk.si/ryeblablabla-59259786/</loc></url>
+  <url><loc>https://badges.flisk.si/poisongame0719-368199800/</loc></url>
+  <url><loc>https://badges.flisk.si/liuzhen264-99340884/</loc></url>
+  <url><loc>https://badges.flisk.si/newblockorg-41543664/</loc></url>
+  <url><loc>https://badges.flisk.si/lz020316-62791515/</loc></url>
+  <url><loc>https://badges.flisk.si/orxanmammadov-47361133/</loc></url>
   <url><loc>https://bot.flisk.si/computers</loc></url>
   <url><loc>https://chat.flisk.si/ja/</loc></url>
   <url><loc>https://chat.flisk.si/zh/</loc></url>
@@ -95,6 +293,24 @@
   <url><loc>https://citable.flisk.si/ko/vercel.com</loc></url>
   <url><loc>https://citable.flisk.si/ko/nytimes.com</loc></url>
   <url><loc>https://citable.flisk.si/ko/flisk.sh</loc></url>
+  <url><loc>https://cmd.flisk.si/about/</loc></url>
+  <url><loc>https://cmd.flisk.si/pick/</loc></url>
+  <url><loc>https://cmd.flisk.si/iac/</loc></url>
+  <url><loc>https://cmd.flisk.si/compose-tilt/</loc></url>
+  <url><loc>https://cmd.flisk.si/process-runners/</loc></url>
+  <url><loc>https://cmd.flisk.si/kubernetes-dev/</loc></url>
+  <url><loc>https://cmd.flisk.si/local-kubernetes/</loc></url>
+  <url><loc>https://cmd.flisk.si/cluster-bridges/</loc></url>
+  <url><loc>https://cmd.flisk.si/dev-environments/</loc></url>
+  <url><loc>https://cmd.flisk.si/cloud-workspaces/</loc></url>
+  <url><loc>https://cmd.flisk.si/monorepo-tools/</loc></url>
+  <url><loc>https://cmd.flisk.si/app-frameworks/</loc></url>
+  <url><loc>https://cmd.flisk.si/local-services/</loc></url>
+  <url><loc>https://cmd.flisk.si/databases/</loc></url>
+  <url><loc>https://cmd.flisk.si/ai-agents/</loc></url>
+  <url><loc>https://cmd.flisk.si/agent-tools/</loc></url>
+  <url><loc>https://cmd.flisk.si/coding-agents/</loc></url>
+  <url><loc>https://demo.flisk.si/how-it-works</loc></url>
   <url><loc>https://fleet.flisk.si/nl</loc></url>
   <url><loc>https://fleet.flisk.si/hi/</loc></url>
   <url><loc>https://fleet.flisk.si/docs</loc></url>
@@ -104,146 +320,147 @@
   <url><loc>https://fleet.flisk.si/developers</loc></url>
   <url><loc>https://flisk.sh/about/</loc></url>
   <url><loc>https://flisk.sh/contact/</loc></url>
-  <url><loc>https://flisk.sh/fr/docs/quickstart/</loc></url>
-  <url><loc>https://flisk.sh/fr/</loc></url>
-  <url><loc>https://flisk.sh/fit/</loc></url>
-  <url><loc>https://flisk.sh/waiting/</loc></url>
-  <url><loc>https://flisk.sh/zh/docs/quickstart/</loc></url>
-  <url><loc>https://flisk.sh/zh/</loc></url>
-  <url><loc>https://flisk.sh/no-lock-in/</loc></url>
-  <url><loc>https://flisk.sh/why/</loc></url>
   <url><loc>https://flisk.sh/layers/</loc></url>
-  <url><loc>https://flisk.sh/benchmarks/</loc></url>
-  <url><loc>https://flisk.sh/agents/</loc></url>
-  <url><loc>https://flisk.sh/de/docs/quickstart/</loc></url>
-  <url><loc>https://flisk.sh/de/</loc></url>
-  <url><loc>https://flisk.sh/sandbox/</loc></url>
-  <url><loc>https://flisk.sh/migrate/</loc></url>
-  <url><loc>https://flisk.sh/docs/how-it-works/</loc></url>
-  <url><loc>https://flisk.sh/docs/quickstart/</loc></url>
-  <url><loc>https://flisk.sh/docs/with-helm/</loc></url>
-  <url><loc>https://flisk.sh/docs/scripts/</loc></url>
-  <url><loc>https://flisk.sh/docs/whats-new/</loc></url>
-  <url><loc>https://flisk.sh/docs/examples/</loc></url>
-  <url><loc>https://flisk.sh/docs/troubleshooting/</loc></url>
-  <url><loc>https://flisk.sh/docs/cli/</loc></url>
-  <url><loc>https://flisk.sh/docs/agents/</loc></url>
-  <url><loc>https://flisk.sh/docs/faq/</loc></url>
-  <url><loc>https://flisk.sh/docs/configuration/</loc></url>
-  <url><loc>https://flisk.sh/docs/architecture/</loc></url>
-  <url><loc>https://flisk.sh/docs/features/</loc></url>
-  <url><loc>https://flisk.sh/docs/</loc></url>
-  <url><loc>https://flisk.sh/features/</loc></url>
-  <url><loc>https://flisk.sh/compare/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/acceptance-criteria-that-can-fail-on-your-laptop/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/a-better-first-week-for-founding-engineers/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/why-one-manifest-matters/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/plain-docker-is-still-a-feature/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/why-generated-docs-beat-forgotten-docs/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/the-problem-with-perfect-templates/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/prisma-in-a-generated-stack/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/migrations-are-not-a-start-script/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/secrets-are-not-onboarding-steps/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/queues-belong-in-the-local-story/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/local-first-does-not-mean-local-only/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/code-generation-that-stays-inspectable/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/service-definitions-as-team-contracts/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/counting-the-cost-of-waiting/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/the-devops-case-for-flisk/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/the-real-meaning-of-reproducible/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/when-cloud-development-makes-sense/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/the-spec-is-the-map-not-the-terrain/</loc></url>
   <url><loc>https://flisk.sh/blog/articles/the-brownfield-rescue-path/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/the-local-system-is-a-contract/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/generated-does-not-mean-disposable/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/tilt-without-the-cluster-tax/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/give-your-assistant-questions-not-guesses/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/why-local-feedback-still-wins/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/from-product-intent-to-runnable-services/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/stop-asking-ai-to-guess-your-architecture/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/the-ai-code-review-context-problem/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/documentation-for-humans-and-assistants/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/microservice-sprawl-needs-a-workbench/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/selective-startup-for-big-repos/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/rules-go-in-agents-md-facts-come-from-the-stack/</loc></url>
   <url><loc>https://flisk.sh/blog/articles/the-quiet-roi-of-fewer-interruptions/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/when-specs-lie-quietly/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/traefik-without-mystery/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/ports-should-not-be-folklore/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/why-flisk-does-not-hide-the-stack/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/why-big-repos-need-small-rituals/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/what-belongs-in-ci-after-flisk/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/the-practical-beauty-of-one-command/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/the-escape-hatch-is-the-product/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/flisk-doctor-as-team-memory/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/the-problem-with-works-on-my-machine/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/new-hire-confidence-is-a-feature/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/the-local-stack-as-a-product-surface/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/the-agents-md-advantage/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/ai-assistants-need-topology/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/no-kubernetes-before-lunch/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/from-empty-repo-to-working-landscape/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/why-flisk-matters-after-the-spec/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/no-docker-is-a-valid-answer/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/databases-are-part-of-the-app/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/the-product-engineer-case-for-flisk/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/the-first-manifest-to-write/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/the-difference-between-simple-and-simplistic/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/why-flisk-is-not-a-cloud-ide/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/what-sdd-gets-right/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/when-cloud-development-makes-sense/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/the-devops-case-for-flisk/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/the-ai-code-review-context-problem/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/the-case-for-verdaccio/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/the-fast-path-to-a-useful-demo/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/why-local-feedback-still-wins/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/hot-reload-is-a-trust-feature/</loc></url>
   <url><loc>https://flisk.sh/blog/articles/a-smaller-surface-for-mistakes/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/a-local-registry-for-real-teams/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/new-hire-confidence-is-a-feature/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/generated-clients-without-guesswork/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/when-specs-lie-quietly/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/prisma-in-a-generated-stack/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/the-escape-hatch-is-the-product/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/the-devops-case-for-two-different-health-checks/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/stop-asking-ai-to-guess-your-architecture/</loc></url>
   <url><loc>https://flisk.sh/blog/articles/microservices-without-local-theater/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/why-ai-needs-guardrails-not-theater/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/observability-starts-on-the-laptop/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/the-real-meaning-of-reproducible/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/the-agents-md-advantage/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/microservice-sprawl-needs-a-workbench/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/100-services-and-tools-we-built-at-flisk/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/documentation-for-humans-and-assistants/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/the-cost-of-setup-rituals/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/no-docker-is-a-valid-answer/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/bun-node-and-practical-defaults/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/ports-should-not-be-folklore/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/vite-everywhere-it-helps/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/counting-the-cost-of-waiting/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/making-brownfield-code-legible/</loc></url>
   <url><loc>https://flisk.sh/blog/articles/playwright-belongs-near-the-stack/</loc></url>
   <url><loc>https://flisk.sh/blog/articles/local-tooling-and-team-morale/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/queues-belong-in-the-local-story/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/rules-go-in-agents-md-facts-come-from-the-stack/</loc></url>
   <url><loc>https://flisk.sh/blog/articles/the-discipline-of-boring-defaults/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/standard-files-beat-platform-lock-in/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/the-cost-of-setup-rituals/</loc></url>
   <url><loc>https://flisk.sh/blog/articles/mit-license-as-product-philosophy/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/the-cli-as-a-calm-interface/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/why-local-dev-needs-product-design/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/a-better-default-for-service-teams/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/do-not-rewrite-before-you-understand/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/the-platform-engineer-case-for-flisk/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/day-one-onboarding-for-microservices/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/the-local-stack-as-a-product-surface/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/the-local-gateway-pattern/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/how-to-review-generated-infrastructure/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/gradual-adoption-without-drama/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/configuration-that-explains-itself/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/the-spec-is-the-map-not-the-terrain/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/the-problem-with-perfect-templates/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/a-better-first-week-for-founding-engineers/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/migrations-are-not-a-start-script/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/the-founder-case-for-flisk/</loc></url>
   <url><loc>https://flisk.sh/blog/articles/when-the-stack-should-say-no/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/making-brownfield-code-legible/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/the-service-registry-as-shared-memory/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/nats-in-the-development-loop/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/no-kubernetes-before-lunch/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/the-first-manifest-to-write/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/why-ai-needs-guardrails-not-theater/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/the-best-docs-are-rebuilt/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/give-your-assistant-questions-not-guesses/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/the-difference-between-demo-and-daily-driver/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/golden-layers-for-boring-builds/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/frontend-and-backend-in-one-loop/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/secrets-are-not-onboarding-steps/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/from-ticket-to-topology/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/ai-assistants-need-topology/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/from-product-intent-to-runnable-services/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/generated-does-not-mean-disposable/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/acceptance-criteria-that-can-fail-on-your-laptop/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/owning-the-output/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/traefik-without-mystery/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/selective-startup-for-big-repos/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/the-practical-beauty-of-one-command/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/local-credentials-without-spreadsheets/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/the-laptop-should-tell-the-truth/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/the-local-system-is-a-contract/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/the-product-engineer-case-for-flisk/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/service-definitions-as-team-contracts/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/why-one-manifest-matters/</loc></url>
   <url><loc>https://flisk.sh/blog/articles/the-hidden-price-of-cloud-workspaces/</loc></url>
   <url><loc>https://flisk.sh/blog/articles/the-end-of-setup-archaeology/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/how-to-review-generated-infrastructure/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/generated-clients-without-guesswork/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/what-sdd-gets-right/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/starlark-for-repeatable-local-rules/</loc></url>
   <url><loc>https://flisk.sh/blog/articles/what-sdd-cannot-do/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/from-ticket-to-topology/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/owning-the-output/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/frontend-and-backend-in-one-loop/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/plain-docker-is-still-a-feature/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/local-first-does-not-mean-local-only/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/the-service-registry-as-shared-memory/</loc></url>
   <url><loc>https://flisk.sh/blog/articles/mvp-speed-without-throwaway-tooling/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/the-fast-path-to-a-useful-demo/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/golden-layers-for-boring-builds/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/the-case-for-verdaccio/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/c4-diagrams-that-do-not-rot/</loc></url>
   <url><loc>https://flisk.sh/blog/articles/testing-the-system-you-actually-run/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/the-devops-case-for-two-different-health-checks/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/gradual-adoption-without-drama/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/the-platform-engineer-case-for-flisk/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/a-local-registry-for-real-teams/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/configuration-that-explains-itself/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/vite-everywhere-it-helps/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/bun-node-and-practical-defaults/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/observability-starts-on-the-laptop/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/the-best-docs-are-rebuilt/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/the-founder-case-for-flisk/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/local-credentials-without-spreadsheets/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/the-local-gateway-pattern/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/postgres-as-a-first-class-neighbor/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/hot-reload-is-a-trust-feature/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/the-conversation-that-survives-a-restart/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/c4-diagrams-that-do-not-rot/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/why-flisk-does-not-hide-the-stack/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/the-difference-between-simple-and-simplistic/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/what-belongs-in-ci-after-flisk/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/nats-in-the-development-loop/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/tilt-without-the-cluster-tax/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/from-empty-repo-to-working-landscape/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/why-generated-docs-beat-forgotten-docs/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/do-not-rewrite-before-you-understand/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/the-cli-as-a-calm-interface/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/databases-are-part-of-the-app/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/code-generation-that-stays-inspectable/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/why-big-repos-need-small-rituals/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/why-local-dev-needs-product-design/</loc></url>
   <url><loc>https://flisk.sh/blog/articles/terminal-ui-for-real-work/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/the-difference-between-demo-and-daily-driver/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/the-laptop-should-tell-the-truth/</loc></url>
-  <url><loc>https://flisk.sh/blog/articles/day-one-onboarding-for-microservices/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/postgres-as-a-first-class-neighbor/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/a-better-default-for-service-teams/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/starlark-for-repeatable-local-rules/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/why-flisk-matters-after-the-spec/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/why-flisk-is-not-a-cloud-ide/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/the-conversation-that-survives-a-restart/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/the-problem-with-works-on-my-machine/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/flisk-doctor-as-team-memory/</loc></url>
+  <url><loc>https://flisk.sh/blog/articles/standard-files-beat-platform-lock-in/</loc></url>
   <url><loc>https://flisk.sh/blog/</loc></url>
+  <url><loc>https://flisk.sh/compare/</loc></url>
+  <url><loc>https://flisk.sh/why/</loc></url>
+  <url><loc>https://flisk.sh/benchmarks/</loc></url>
+  <url><loc>https://flisk.sh/features/</loc></url>
+  <url><loc>https://flisk.sh/de/docs/quickstart/</loc></url>
+  <url><loc>https://flisk.sh/de/</loc></url>
+  <url><loc>https://flisk.sh/no-lock-in/</loc></url>
+  <url><loc>https://flisk.sh/sandbox/</loc></url>
+  <url><loc>https://flisk.sh/agents/</loc></url>
+  <url><loc>https://flisk.sh/fit/</loc></url>
+  <url><loc>https://flisk.sh/waiting/</loc></url>
+  <url><loc>https://flisk.sh/fr/docs/quickstart/</loc></url>
+  <url><loc>https://flisk.sh/fr/</loc></url>
+  <url><loc>https://flisk.sh/migrate/</loc></url>
   <url><loc>https://flisk.sh/mcp/</loc></url>
+  <url><loc>https://flisk.sh/zh/docs/quickstart/</loc></url>
+  <url><loc>https://flisk.sh/zh/</loc></url>
+  <url><loc>https://flisk.sh/docs/features/</loc></url>
+  <url><loc>https://flisk.sh/docs/agents/</loc></url>
+  <url><loc>https://flisk.sh/docs/with-helm/</loc></url>
+  <url><loc>https://flisk.sh/docs/troubleshooting/</loc></url>
+  <url><loc>https://flisk.sh/docs/scripts/</loc></url>
+  <url><loc>https://flisk.sh/docs/cli/</loc></url>
+  <url><loc>https://flisk.sh/docs/how-it-works/</loc></url>
+  <url><loc>https://flisk.sh/docs/faq/</loc></url>
+  <url><loc>https://flisk.sh/docs/examples/</loc></url>
+  <url><loc>https://flisk.sh/docs/quickstart/</loc></url>
+  <url><loc>https://flisk.sh/docs/configuration/</loc></url>
+  <url><loc>https://flisk.sh/docs/architecture/</loc></url>
+  <url><loc>https://flisk.sh/docs/whats-new/</loc></url>
+  <url><loc>https://flisk.sh/docs/</loc></url>
   <url><loc>https://flisk.sh/docs/claims/</loc></url>
   <url><loc>https://flisk.sh/privacy/</loc></url>
   <url><loc>https://flisk.sh/AGENTS.html</loc></url>
@@ -1382,6 +1599,71 @@
   <url><loc>https://readme.flisk.si/honojs/hono</loc></url>
   <url><loc>https://readme.flisk.si/BurntSushi/ripgrep</loc></url>
   <url><loc>https://readme.flisk.si/fastapi/fastapi</loc></url>
+  <url><loc>https://roadmap.flisk.si/about/</loc></url>
+  <url><loc>https://roadmap.flisk.si/badges/</loc></url>
+  <url><loc>https://roadmap.flisk.si/findings/</loc></url>
+  <url><loc>https://roadmap.flisk.si/radar/</loc></url>
+  <url><loc>https://roadmap.flisk.si/radar/foundations/</loc></url>
+  <url><loc>https://roadmap.flisk.si/radar/containers/</loc></url>
+  <url><loc>https://roadmap.flisk.si/radar/inner-loop/</loc></url>
+  <url><loc>https://roadmap.flisk.si/radar/environments/</loc></url>
+  <url><loc>https://roadmap.flisk.si/radar/frameworks/</loc></url>
+  <url><loc>https://roadmap.flisk.si/radar/services/</loc></url>
+  <url><loc>https://roadmap.flisk.si/radar/agents/</loc></url>
+  <url><loc>https://roadmap.flisk.si/radar/platform/</loc></url>
+  <url><loc>https://roadmap.flisk.si/compass/</loc></url>
+  <url><loc>https://roadmap.flisk.si/compass/foundations/</loc></url>
+  <url><loc>https://roadmap.flisk.si/compass/containers/</loc></url>
+  <url><loc>https://roadmap.flisk.si/compass/inner-loop/</loc></url>
+  <url><loc>https://roadmap.flisk.si/compass/environments/</loc></url>
+  <url><loc>https://roadmap.flisk.si/compass/frameworks/</loc></url>
+  <url><loc>https://roadmap.flisk.si/compass/services/</loc></url>
+  <url><loc>https://roadmap.flisk.si/compass/agents/</loc></url>
+  <url><loc>https://roadmap.flisk.si/compass/platform/</loc></url>
+  <url><loc>https://roadmap.flisk.si/lab/</loc></url>
+  <url><loc>https://roadmap.flisk.si/lab/foundations/</loc></url>
+  <url><loc>https://roadmap.flisk.si/lab/containers/</loc></url>
+  <url><loc>https://roadmap.flisk.si/lab/inner-loop/</loc></url>
+  <url><loc>https://roadmap.flisk.si/lab/environments/</loc></url>
+  <url><loc>https://roadmap.flisk.si/lab/frameworks/</loc></url>
+  <url><loc>https://roadmap.flisk.si/lab/services/</loc></url>
+  <url><loc>https://roadmap.flisk.si/lab/agents/</loc></url>
+  <url><loc>https://roadmap.flisk.si/lab/platform/</loc></url>
+  <url><loc>https://roadmap.flisk.si/journeys/</loc></url>
+  <url><loc>https://roadmap.flisk.si/journeys/backend/</loc></url>
+  <url><loc>https://roadmap.flisk.si/journeys/ai-agents/</loc></url>
+  <url><loc>https://roadmap.flisk.si/journeys/platform/</loc></url>
+  <url><loc>https://roadmap.flisk.si/journeys/ai-native/</loc></url>
+  <url><loc>https://roadmap.flisk.si/roles/</loc></url>
+  <url><loc>https://roadmap.flisk.si/roles/build/</loc></url>
+  <url><loc>https://roadmap.flisk.si/roles/run/</loc></url>
+  <url><loc>https://roadmap.flisk.si/roles/data-ai/</loc></url>
+  <url><loc>https://roadmap.flisk.si/roles/quality/</loc></url>
+  <url><loc>https://roadmap.flisk.si/roles/field/</loc></url>
+  <url><loc>https://roadmap.flisk.si/roles/lead/</loc></url>
+  <url><loc>https://roadmap.flisk.si/skills/</loc></url>
+  <url><loc>https://roadmap.flisk.si/skills/plan/</loc></url>
+  <url><loc>https://roadmap.flisk.si/skills/code/</loc></url>
+  <url><loc>https://roadmap.flisk.si/skills/test/</loc></url>
+  <url><loc>https://roadmap.flisk.si/skills/debug/</loc></url>
+  <url><loc>https://roadmap.flisk.si/skills/review/</loc></url>
+  <url><loc>https://roadmap.flisk.si/skills/git/</loc></url>
+  <url><loc>https://roadmap.flisk.si/skills/frontend/</loc></url>
+  <url><loc>https://roadmap.flisk.si/skills/ops/</loc></url>
+  <url><loc>https://roadmap.flisk.si/skills/security/</loc></url>
+  <url><loc>https://roadmap.flisk.si/skills/docs/</loc></url>
+  <url><loc>https://roadmap.flisk.si/skills/data/</loc></url>
+  <url><loc>https://roadmap.flisk.si/skills/meta/</loc></url>
+  <url><loc>https://roadmap.flisk.si/portfolio/</loc></url>
+  <url><loc>https://roadmap.flisk.si/portfolio/foundations/</loc></url>
+  <url><loc>https://roadmap.flisk.si/portfolio/containers/</loc></url>
+  <url><loc>https://roadmap.flisk.si/portfolio/inner-loop/</loc></url>
+  <url><loc>https://roadmap.flisk.si/portfolio/environments/</loc></url>
+  <url><loc>https://roadmap.flisk.si/portfolio/frameworks/</loc></url>
+  <url><loc>https://roadmap.flisk.si/portfolio/services/</loc></url>
+  <url><loc>https://roadmap.flisk.si/portfolio/agents/</loc></url>
+  <url><loc>https://roadmap.flisk.si/portfolio/platform/</loc></url>
+  <url><loc>https://roadmap.flisk.si/ask/</loc></url>
   <url><loc>https://run-my-agents.flisk.si/zh/</loc></url>
   <url><loc>https://run-my-agents.flisk.si/about</loc></url>
   <url><loc>https://run-my-agents.flisk.si/zh/about</loc></url>
