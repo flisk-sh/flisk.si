@@ -54,6 +54,20 @@ bar:
     - label: Small tools
       group: Build
       items: [Flisk Tools, Gardener]
+  # The sites that the sidebar of a Flisk portal leads to (flisk-sh/portal-template, kit/family.ts): the portals in the switch under its
+  # name, and more of Flisk as pictures at its foot. The bar hands them over as window.fliskFamily. `icon` is a file of assets/icons.
+  family:
+    portals:
+      - { name: Flisk, url: "https://flisk.si/", icon: flisk-cli, about: For everyone }
+      - { name: Flisk Business, url: "https://business.flisk.si/", icon: business, about: For people who sell something }
+      - { name: Flisk Platform, url: "https://platform.flisk.si/", icon: platform, about: For developers }
+      - { name: Grow, url: "https://grow.flisk.si/", icon: grow, about: Find your buyers }
+    more:
+      - { name: Chat, url: "https://chat.flisk.si/", icon: chat, about: Ask for anything }
+      - { name: Search, url: "https://search.flisk.si/", icon: search, about: The web and the map }
+      - { name: Maps, url: "https://maps.flisk.si/", icon: maps, about: Places and directions }
+      - { name: Studio, url: "https://studio.flisk.si/", icon: studio, about: Photos and PDFs }
+      - { name: See everything, url: "https://flisk.si/everything/", icon: flisk-tools, about: Every Flisk site }
   # Flisk sites that are in no list below but load the bar. The bar shows each one's name and icon on its own pages (docs/adr/0003).
   # A site listed below needs no entry here.
   sites:

@@ -41,6 +41,18 @@
     [{{ item.name | jsonify }}, {{ item.url | jsonify }}, {{ item.icon | jsonify }}, {{ item.text | jsonify }}],
     {%- endfor %}
   ];
+  // For the sidebar of a Flisk portal (the `family` of the bar block): its menu draws these, and listens for the event.
+  const member = (name, href, picture, about) => ({ name, href, picture, about });
+  window.fliskFamily = {
+    {%- for part in bar.family %}
+    {{ part[0] | jsonify }}: [
+      {%- for item in part[1] %}
+      member({{ item.name | jsonify }}, {{ item.url | jsonify }}, {{ item.icon | jsonify }}, {{ item.about | jsonify }}),
+      {%- endfor %}
+    ],
+    {%- endfor %}
+  };
+  window.dispatchEvent(new Event('flisk:family'));
   // The site a page belongs to: same host, and the longest address the page's path starts with (flisk-sh.github.io holds several sites).
   const siteAt = (sites, host, path) => sites.map((s) => [s, new URL(s[1])])
     .filter(([, u]) => u.hostname === host && `${path}/`.startsWith(u.pathname.replace(/\/*$/, '/')))
