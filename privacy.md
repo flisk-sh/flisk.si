@@ -80,6 +80,16 @@ You are talking to an AI; its answers can be wrong.
 - **Who receives what you type:** inference.flisk.si and the model it picks (Cloudflare Workers AI, OpenRouter and others), or the provider of your own key; computers from fleet.flisk.si (for example Daytona or E2B); DuckDuckGo, arXiv, Open-Meteo, connectors.flisk.si; Cloudflare Workers AI and image.pollinations.ai for pictures; Microsoft's speech service for reading aloud. The classic page and chat's written pages load a code font from Google.
 - **Delete:** Settings, Profile, "Delete my data", or [account.flisk.si](https://account.flisk.si/your-data).
 
+#### The code of your project
+
+When you ask about the code of a project in Platform, Chat reads the list of files and the files it needs from the GitHub repository of that project. It reads and changes only repositories you chose at GitHub, public or private.
+
+- **Who gets it:** the AI that answers you, the same one that answers your other messages. It gets your message, up to 6 earlier messages of the same chat, the names of files and the text of the files it reads.
+- **What Chat keeps:** no copy of your files on its server. The answer stays in your chat, like every answer.
+- **What connectors.flisk.si keeps:** your GitHub sign-in, encrypted, for 30 days at most. The new text of a change, until you save it, refuse it, or about 75 minutes have passed. One line about each change: repository, branch, title, file names and time.
+- **Nothing is saved to GitHub before you press "Save to GitHub".** After that the change is on GitHub under your name, and deleting your data at Flisk does not remove it there.
+- **Signing out of Chat** ends the GitHub connection for Chat. If an outside agent that you connected also reads GitHub, it goes on until you disconnect it on account.flisk.si.
+
 ### Inference (inference.flisk.si)
 
 - Your GitHub number, names and picture link; API keys as a hash plus their names and counts; a provider key you save, encrypted; daily call counts (most 7 days); for calls without a key, a daily hash of your IP address (7 days). No prompt or answer is stored.
