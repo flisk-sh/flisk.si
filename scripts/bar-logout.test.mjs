@@ -20,8 +20,9 @@ function press(host, { text = 'ada', as } = {}) {
   return went.sent;
 }
 
-test('Fleet and Host get the account id that their page carries', () => {
-  for (const host of ['fleet.flisk.si', 'host.flisk.si']) assert.equal(press(host, { as: '7' }).url, `https://${host}/auth/signout?as=7`);
+test('a site whose page carries the account id gets it back', () => {
+  for (const host of ['fleet.flisk.si', 'host.flisk.si', 'traces.flisk.si']) assert.equal(press(host, { as: '7' }).url, `https://${host}/auth/signout?as=7`);
+  for (const [host, path] of [['analytics', '/logout'], ['ranker', '/logout'], ['voto', '/sign-out']]) assert.equal(press(`${host}.flisk.si`, { as: '7' }).url, `https://${host}.flisk.si${path}?as=7`);
 });
 
 test('Learn reads the name from the form, Chat from the address', () => {
@@ -37,7 +38,7 @@ test('a site that does not say which account a page is for signs out as before',
 test('Switch account shows only on a site that can tell an old tab from a new one, and is translated', () => {
   const list = new Function(`${part('const ACCOUNT = {', '  const esc = ')} return ACCOUNT;`)();
   const switching = Object.entries(list).filter(([, site]) => site.switchTo);
-  assert.deepEqual(switching.map(([host]) => host).sort(), ['chat', 'fleet', 'grow', 'host', 'learn'].map((s) => `${s}.flisk.si`));
+  assert.deepEqual(switching.map(([host]) => host).sort(), ['analytics', 'chat', 'fleet', 'grow', 'host', 'learn', 'ranker', 'traces', 'voto'].map((s) => `${s}.flisk.si`));
   for (const [host, site] of switching) assert.equal(new URL(site.switchTo, `https://${host}`).searchParams.get('switch'), '1');
   assert.equal(bar.match(/'Switch account': '/g).length, 4); // nl, de, hi, uk
 });

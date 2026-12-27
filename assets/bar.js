@@ -58,14 +58,14 @@
     'fleet.flisk.si': { signIn: '/console', switchTo: '/auth/start?switch=1&next=/console', signOut: { url: '/auth/signout', method: 'POST' }, login: '[data-flisk-login]' },
     'host.flisk.si': { signIn: '/console', switchTo: '/auth/start?switch=1&next=/console', signOut: { url: '/auth/signout', method: 'POST' }, login: '[data-flisk-login]' },
     'learn.flisk.si': { signIn: '/auth/login', switchTo: '/auth/login?switch=1', signOut: { url: '/auth/logout', method: 'POST' }, login: '[data-flisk-login]', as: 'login', console: '/labs' },
-    'analytics.flisk.si': { signIn: '/auth/login', signOut: { url: '/logout', method: 'POST' }, login: '[data-flisk-login]', console: '/' },
+    'analytics.flisk.si': { signIn: '/auth/login', switchTo: '/auth/login?switch=1', signOut: { url: '/logout', method: 'POST' }, login: '[data-flisk-login]', console: '/' },
     'chat.flisk.si': { signIn: '/auth/start', switchTo: '/auth/start?switch=1', signOut: { url: '/auth/signout', method: 'GET' }, login: '[data-flisk-login]', as: 'login', console: '/reviews' },
     'inference.flisk.si': { signIn: '/auth/github', signOut: { url: '/auth/logout', method: 'GET' }, login: '[data-flisk-login]', console: '/?section=keys' },
     'grow.flisk.si': { signIn: '/auth/start', switchTo: '/auth/start?switch=1', signOut: { url: '/auth/out', method: 'GET' }, login: '[data-flisk-login]', console: '/me' },
-    'traces.flisk.si': { signIn: '/auth/start', signOut: { url: '/auth/signout', method: 'GET' }, login: '[data-flisk-login]', console: '/' },
+    'traces.flisk.si': { signIn: '/auth/start', switchTo: '/auth/start?switch=1', signOut: { url: '/auth/signout', method: 'GET' }, login: '[data-flisk-login]', console: '/' },
     'roadmap.flisk.si': { signIn: 'https://publish.flisk.si/auth/github?return=https%3A%2F%2Froadmap.flisk.si%2F', signOut: { event: 'flisk:signout' }, login: '[data-flisk-login]', console: '/portfolio/' },
-    'ranker.flisk.si': { signIn: '/login', signOut: { url: '/logout', method: 'GET' }, login: '[data-flisk-login]', console: '/submit' },
-    'voto.flisk.si': { signIn: '/sign-in', signOut: { url: '/sign-out', method: 'POST' }, login: '[data-flisk-login]', console: '/me/launches' },
+    'ranker.flisk.si': { signIn: '/login', switchTo: '/login?switch=1', signOut: { url: '/logout', method: 'GET' }, login: '[data-flisk-login]', console: '/submit' },
+    'voto.flisk.si': { signIn: '/sign-in', switchTo: '/auth/start?switch=1', signOut: { url: '/sign-out', method: 'POST' }, login: '[data-flisk-login]', console: '/me/launches' },
   };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   // The bar's own words follow the language of the page it sits on (<html lang>). Product names and the sentences under them stay English.
