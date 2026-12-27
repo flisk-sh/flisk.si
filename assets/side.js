@@ -87,8 +87,7 @@
     if (folded === null && !root.querySelector('nav')) isFolded = !!window.fliskMenu.folded;
     const { here: listed } = lists();
     // A site that is in no list is named as its own bar names it, never by the title of the page that is open.
-    const tag = document.querySelector('script[src*="/assets/bar.js"]');
-    const here = listed || (tag && tag.dataset.product ? { name: tag.dataset.product, picture: tag.dataset.icon } : null);
+    const here = listed || window.fliskHere;
     const isSmall = isFolded && !narrow.matches;
     const name = here ? here.name : document.title.split(/\s+[|—–-]\s+|\s*[:·|]\s*/)[0].trim();
     const title = isSmall ? '' : `<a class="name" href="/">${here && here.picture ? `<img src="${icon(here.picture)}" alt="">` : ''}${esc(name)}</a><input type="search" placeholder="Search  (Ctrl K)" aria-label="Search Flisk" value="${esc(query)}">`;

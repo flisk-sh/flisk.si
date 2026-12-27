@@ -183,6 +183,8 @@
   const site = OPT.product ? null : siteAt(SITES, here, location.pathname);
   if (site) [OPT.product, , OPT.icon, OPT.text] = site;
   const PRODUCT = OPT.product || '';
+  // What this bar calls the site, for the side menu (assets/side.js) on a site that is in none of its lists.
+  window.fliskHere = PRODUCT ? { name: PRODUCT, picture: OPT.icon } : null;
   const productHome = site ? site[1] : location.origin + '/';
   const find = (name) => MENUS.flatMap(([, items]) => items).find(([n]) => n === name);
   const iconSrc = (i) => /^(https?:|\/|data:)/.test(i) ? i : `${HOME}/assets/icons/${i}.svg`;

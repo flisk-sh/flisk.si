@@ -27,3 +27,8 @@ test('the menu is for a page that asks for it, so a public page never loads it',
   load({ fliskMenu: { rows: [] } });
   assert.equal(added[0].src, 'https://flisk.si/assets/side.js');
 });
+test('a site in none of the lists is named as its bar names it, not by the open page', () => {
+  const bar = readFileSync(new URL('../assets/bar.js', import.meta.url), 'utf8');
+  assert.match(bar, /window\.fliskHere = PRODUCT \? \{ name: PRODUCT, picture: OPT\.icon \} : null;/);
+  assert.match(source, /const here = listed \|\| window\.fliskHere;/);
+});
