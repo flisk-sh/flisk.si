@@ -243,6 +243,8 @@ test('Ask AI is the one filled button on the first page, and the one that Enter 
   assert.match(buttons[0], /name="submit" value="1"/, 'Chat sends the question at once');
   assert.doesNotMatch(buttons[1], /name=/);
   assert.match(buttons[1], /formaction="https:\/\/search\.flisk\.si\/"/);
+  // A form is no link, so Analytics sees the two buttons only by their name (docs/adr/0007).
+  assert.deepEqual(buttons.map((b) => b.match(/data-flisk-event="([^"]+)"/)?.[1]), ['ask_ai', 'ask_search']);
   assert.match(css, /\.button\.primary \{[^}]*background: var\(--ink\);[^}]*color: #fff;/);
 });
 

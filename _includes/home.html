@@ -21,8 +21,8 @@
         <label class="sr-only" for="ask">{{ ui.ask_label | default: "What do you need?" }}</label>
         <input id="ask" name="q" type="text" maxlength="2000" autocomplete="off" enterkeyhint="go" placeholder="{{ ui.ask_label | default: 'What do you need?' }}" />
         <span class="ask-go">
-          <button class="button primary" type="submit" name="submit" value="1">{{ ui.ask_ai | default: "Ask AI" }}</button>
-          <button class="button" type="submit" formaction="https://search.flisk.si/">{{ ui.ask_search | default: "Search" }}</button>
+          <button class="button primary" type="submit" name="submit" value="1" data-flisk-event="ask_ai">{{ ui.ask_ai | default: "Ask AI" }}</button>
+          <button class="button" type="submit" formaction="https://search.flisk.si/" data-flisk-event="ask_search">{{ ui.ask_search | default: "Search" }}</button>
         </span>
       </form>
       {%- assign examples = ui.examples | default: site.data.catalog.bar.first_examples %}
