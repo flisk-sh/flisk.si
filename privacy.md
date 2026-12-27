@@ -3,7 +3,7 @@ layout: legal
 title: Privacy
 description: Who runs Flisk, what flisk.si and the Flisk products store about you, why, for how long, who receives it, and your rights.
 permalink: /privacy/
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 This page is the shared privacy notice for all Flisk sites. It is an engineering description of what the code does, written from the code, and it is not legal advice. It is the only privacy page: every Flisk site links here, and what one product keeps is under [What each product keeps](#what-each-product-keeps).
