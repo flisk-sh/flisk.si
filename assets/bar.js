@@ -49,13 +49,16 @@
   // site's sign-in: signIn is the site's own sign-in link, signOut replays its own sign-out (a same-origin form POST, or a plain GET),
   // login is a CSS selector of an element the site already renders with the login name (without it the menu offers Sign in), and
   // console is where the Console item goes (default: the fleet console).
+  // A tab from before a switch must not sign out the account that was switched to (flisk-sh/connectors ADR 0133, rule 3). So Log out says
+  // which account the page was opened as, in `as`: the login element's data-flisk-as, or the login itself on a site with as: 'login'.
+  // The site compares it with its session and refuses another account.
   //   'chat.flisk.si': { signIn: '/auth/start', signOut: { url: '/auth/signout', method: 'GET' }, login: '#who' },
   const ACCOUNT = {
     'fleet.flisk.si': { signIn: '/console', signOut: { url: '/auth/signout', method: 'POST' }, login: '[data-flisk-login]' },
     'host.flisk.si': { signIn: '/console', signOut: { url: '/auth/signout', method: 'POST' }, login: '[data-flisk-login]' },
-    'learn.flisk.si': { signIn: '/auth/login', signOut: { url: '/auth/logout', method: 'POST' }, login: '[data-flisk-login]', console: '/labs' },
+    'learn.flisk.si': { signIn: '/auth/login', signOut: { url: '/auth/logout', method: 'POST' }, login: '[data-flisk-login]', as: 'login', console: '/labs' },
     'analytics.flisk.si': { signIn: '/auth/login', signOut: { url: '/logout', method: 'POST' }, login: '[data-flisk-login]', console: '/' },
-    'chat.flisk.si': { signIn: '/auth/start', signOut: { url: '/auth/signout', method: 'GET' }, login: '[data-flisk-login]', console: '/reviews' },
+    'chat.flisk.si': { signIn: '/auth/start', signOut: { url: '/auth/signout', method: 'GET' }, login: '[data-flisk-login]', as: 'login', console: '/reviews' },
     'inference.flisk.si': { signIn: '/auth/github', signOut: { url: '/auth/logout', method: 'GET' }, login: '[data-flisk-login]', console: '/?section=keys' },
     'grow.flisk.si': { signIn: '/auth/start', signOut: { url: '/auth/out', method: 'GET' }, login: '[data-flisk-login]', console: '/me' },
     'traces.flisk.si': { signIn: '/auth/start', signOut: { url: '/auth/signout', method: 'GET' }, login: '[data-flisk-login]', console: '/' },
@@ -621,10 +624,13 @@
       // A site that keeps its session in the page (no sign-out URL) listens for this event and clears it itself.
       if (so.event) { document.dispatchEvent(new CustomEvent(so.event)); return; }
       const url = new URL(so.url, location.origin);
+      const as = ((document.querySelector(acct.login) || {}).dataset || {}).fliskAs || (acct.as === 'login' ? readLogin() : '');
+      if (as) url.searchParams.set('as', as);
       if (so.method !== 'POST') { location.assign(url.href); return; }
       if (url.origin !== location.origin) return;
       const f = document.createElement('form');
       f.method = 'POST'; f.action = url.href; f.hidden = true;
+      if (as) { const i = document.createElement('input'); i.type = 'hidden'; i.name = 'as'; i.value = as; f.appendChild(i); } // Learn reads it from the form
       document.body.appendChild(f); f.submit();
     } catch (e) { /* no sign-out to replay: the menu stays as it is */ }
   };
