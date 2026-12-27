@@ -75,8 +75,8 @@ function loadSite({ pathname = '/', search = '', cookie = '', lang = 'en' } = {}
   const pill = el();
   const summary = el();
   pill.querySelector = (sel) => (sel === 'summary' ? summary : null);
-  const headerLinks = ['en', 'nl', 'de', 'hi'].map((code) => el({ dataset: { lang: code } }));
-  const footerLinks = ['en', 'nl', 'de', 'hi'].map((code) => el({ dataset: { lang: code } }));
+  const headerLinks = ['en', 'nl', 'de', 'uk', 'hi'].map((code) => el({ dataset: { lang: code } }));
+  const footerLinks = ['en', 'nl', 'de', 'uk', 'hi'].map((code) => el({ dataset: { lang: code } }));
   pill.contains = (node) => node === pill || node === summary || headerLinks.includes(node);
   const document = {
     getElementById: () => null,
@@ -115,6 +115,10 @@ test('a Hindi cookie sends the English home page to /hi/', () => {
   assert.deepEqual(loadSite({ cookie: 'flisk_lang=hi' }).redirects, ['/hi/']);
 });
 
+test('a Ukrainian cookie sends the English home page to /uk/', () => {
+  assert.deepEqual(loadSite({ cookie: 'flisk_lang=uk' }).redirects, ['/uk/']);
+});
+
 test('the Hindi page itself is never redirected', () => {
   const page = loadSite({ pathname: '/hi/', cookie: 'flisk_lang=nl', lang: 'hi' });
   assert.deepEqual(page.redirects, []);
@@ -150,12 +154,12 @@ test('a choice counts on every flisk.si site, and the older cookie of this site 
   page.clickRow(page.headerLinks[2]);
   assert.deepEqual(page.writes, ['flisk_lang=; Path=/; Max-Age=0', 'flisk_lang=de; Path=/; Max-Age=31536000; SameSite=Lax; Domain=.flisk.si; Secure']);
   assert.deepEqual(loadSite({ cookie: 'flisk_lang=nl; a=b; flisk_lang=de' }).redirects, ['/de/'], 'the shared one comes last');
-  assert.deepEqual(loadSite({ cookie: 'flisk_lang=uk' }).redirects, [], 'a language flisk.si does not have');
+  assert.deepEqual(loadSite({ cookie: 'flisk_lang=fr' }).redirects, [], 'a language flisk.si does not have');
 });
 
 test('the footer list still writes the cookie', () => {
   const page = loadSite({ cookie: '' });
-  page.clickRow(page.footerLinks[3]);
+  page.clickRow(page.footerLinks[4]);
   assert.equal(page.cookieAfterWrites(), 'flisk_lang=hi');
 });
 
@@ -192,7 +196,7 @@ test('a click inside the picker keeps it open', () => {
 test('the header picker sits in the header and lists exactly the served languages, English first', () => {
   assert.notEqual(picker, '', 'the picker is inside the header');
   const codes = [...picker.matchAll(/hreflang="(\w+)"/g)].map((m) => m[1]);
-  assert.deepEqual(codes, ['en', 'nl', 'de', 'hi']);
+  assert.deepEqual(codes, ['en', 'nl', 'de', 'uk', 'hi']);
   assert.deepEqual(codes, footerCodes);
   for (const code of codes) {
     const row = picker.split('\n').find((line) => line.includes(`hreflang="${code}"`));

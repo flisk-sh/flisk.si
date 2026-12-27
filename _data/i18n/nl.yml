@@ -61,15 +61,15 @@ ui:
   foot_cats: Ontdek Flisk
   bar: {Everyday: Dagelijks, Desk: Werk, Play: Spelen, Learn: Leren, Build: Bouwen, Cloud: Cloud, Growth: Groei, Local: Lokaal, Tools: Tools}
 sections:
-  chat: {title: Chat, text: Vraag het in gewone woorden. Flisk doet het werk op een computer en geeft je een link.}
-  run: {title: Draai je app, text: Start, controleer en repareer een hele app op je eigen computer.}
-  publish: {title: Publiceren en gevonden worden, text: Zet een pagina online en kijk hoe mensen en AI hem vinden.}
-  ai: {title: AI en modellen, text: "Gratis AI-modellen, plekken om AI-helpers te draaien en een klussenbord voor ze."}
-  agents: {title: MCP-servers, plugins en skills, text: "Voeg Flisk toe aan Claude, Claude Code, Cursor, Codex of Gemini CLI."}
-  learn: {title: Vergelijken en leren, text: "Kaarten, vergelijkingen, lessen en demo's."}
-  templates: {title: Sjablonen en starters, text: Begin een nieuw project met iets dat al draait.}
-  examples: {title: Voorbeelden, text: Complete systemen die je kunt klonen en lokaal kunt starten.}
-  install: {title: Installeren en extra's, text: "Manieren om de CLI te krijgen en kleine dingen die we onderweg maakten."}
+  chat: {title: "Chat", text: "Vraag het in gewone woorden. Flisk doet het werk op een computer en geeft je een link."}
+  run: {title: "Draai je app", text: "Start, controleer en repareer een hele app op je eigen computer."}
+  publish: {title: "Publiceren en gevonden worden", text: "Zet een pagina online en kijk hoe mensen en AI hem vinden."}
+  ai: {title: "AI en modellen", text: "Gratis AI-modellen, plekken om AI-helpers te draaien en een klussenbord voor ze."}
+  agents: {title: "MCP-servers, plugins en skills", text: "Voeg Flisk toe aan Claude, Claude Code, Cursor, Codex of Gemini CLI."}
+  learn: {title: "Vergelijken en leren", text: "Kaarten, vergelijkingen, lessen en demo's."}
+  templates: {title: "Sjablonen en starters", text: "Begin een nieuw project met iets dat al draait."}
+  examples: {title: "Voorbeelden", text: "Complete systemen die je kunt klonen en lokaal kunt starten."}
+  install: {title: "Installeren en extra's", text: "Manieren om de CLI te krijgen en kleine dingen die we onderweg maakten."}
 items:
   "https://chat.flisk.si": Vraag om een website, een video of een antwoord. Gratis, zonder aanmelden; inloggen met GitHub is optioneel.
   "https://flisk.sh": Draai je hele app op je laptop met één commando. Je AI kan hem starten, controleren en repareren.
@@ -93,7 +93,7 @@ items:
   "https://translate.flisk.si": Vertaal tekst naar meer dan 40 talen. Typ het in de adresbalk, zonder inloggen.
   "https://library.flisk.si": Zoek en lees de encyclopedie in 36 talen, met bronvermelding op elke pagina.
   "https://gardener.flisk.si": Kweek een afhankelijkhedentoren-meme uit elke GitHub-repo.
-  "https://helpdock.flisk.si": Gepauzeerd tot 1 december. Je documentatie als helpcentrum dat antwoordt met bronnen.
+  "https://helpdock.flisk.si": Gepauzeerd tot 1 januari 2027. Je documentatie als helpcentrum dat antwoordt met bronnen.
   "https://business.flisk.si": "Zie of mensen en AI je website vinden en wie je vandaag een e-mail kunt sturen."
   "https://platform.flisk.si": "Verbind je website met deploy, AI, statistieken en controles vanuit één platform."
   "https://analytics.flisk.si": Zie wie je site bezoekt. Geen cookies en geen banner.
@@ -115,7 +115,7 @@ items:
   "https://pages.flisk.si/mcp": Controleert een pagina en geeft de stappen om hem te publiceren.
   "https://citable.flisk.si/mcp": Controleert of AI-zoekmachines een site kunnen vinden, lezen en citeren.
   "https://readme.flisk.si/mcp": Beoordeelt een README en noemt een oplossing voor elke misser.
-  "https://helpdock.flisk.si/mcp": Gepauzeerd tot 1 december. Doorzoekt de Flisk-documentatie en antwoordt met bronnen.
+  "https://helpdock.flisk.si/mcp": Gepauzeerd tot 1 januari 2027. Doorzoekt de Flisk-documentatie en antwoordt met bronnen.
   "https://github.com/flisk-sh/flisk-cli/tree/main/plugins/flisk-claude": Gebruik Flisk vanuit Claude Code.
   "https://github.com/flisk-sh/pages/tree/main/plugins/put-my-page-online": Publiceer een pagina vanuit Claude met één skill.
   "https://github.com/flisk-sh/citable/tree/main/plugins/ai-search-checker": Controleer vanuit Claude of een site vindbaar is voor AI-zoekmachines.

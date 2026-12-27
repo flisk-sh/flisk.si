@@ -1,0 +1,178 @@
+# Ukrainian strings for flisk.si/uk/. Items are keyed by their url in catalog.yml; a missing entry falls back to the English text.
+code: uk
+name: Українська
+title: "Flisk: усе, що ми створюємо"
+description: Кожен продукт, плагін, шаблон і приклад команди Flisk на одній сторінці.
+og_alt: "Flisk: усе, що ми створюємо. Кожен продукт, плагін, шаблон і приклад на одній сторінці. flisk.si"
+ui:
+  tag_new: Нове
+  tag_production: Стабільне
+  tag_active: Активне
+  tag_experimental: Експеримент
+  tag_archived: В архіві
+  skip: Перейти до списку
+  home_label: Головна сторінка Flisk
+  nav_label: Головне меню
+  nav_cli: Flisk CLI
+  nav_docs: Документація
+  hero_before: Усе, що
+  hero_after: створює.
+  hero_title: "Просто запитайте."
+  hero_title_end: "Отримайте посилання."
+  hero_sub: "Flisk перетворює прості слова на сайти, відео та відповіді. Безкоштовно, без реєстрації."
+  home_title: "Flisk: просто запитайте й отримайте посилання"
+  home_desc: "Опишіть простими словами, що вам потрібно, і отримайте сайт, відео або відповідь. А ще безкоштовні застосунки на щодень, без реєстрації."
+  skip_ask: "Перейти до поля запиту"
+  ask_label: "Що вам потрібно?"
+  ask_ai: "Запитати ШІ"
+  ask_search: "Шукати"
+  tries_label: "Ідеї для запиту"
+  examples:
+    - "Сайт для моєї пекарні"
+    - "Коротке відео про мій продукт"
+    - "Маленька гра для друга"
+  apps_title: "Безкоштовні застосунки на щодень"
+  apps: {Search: "Інтернет і карта", Maps: "Місця та маршрути", Translate: "Понад 40 мов", Library: "Енциклопедія", Videos: "Вільні та відкриті", Games: "Грайте в браузері", Studio: "Фото та PDF", Chat: "Запитайте будь-що"}
+  doors_label: "Для вашої роботи"
+  door_business: "Для бізнесу"
+  door_business_text: "Вставте посилання на те, що продаєте. Дізнайтеся, чи вас знаходять і кому написати сьогодні."
+  door_business_go: "Відкрити Flisk Business"
+  door_developers: "Для розробників"
+  door_developers_text: "Розгортання, ШІ, аналітика та перевірки для вашого застосунку в одному місці."
+  door_developers_go: "Відкрити Flisk Platform"
+  see_all: "Переглянути все, що створює Flisk"
+  filter_label: "Фільтр (посилань: %d)"
+  filter_placeholder: "наприклад, pages, mcp або vue"
+  found: "Показано посилань"
+  show_all: "Усі"
+  show_lab: "Лабораторія"
+  phases_label: "Показати всі посилання або лише лабораторію"
+  lab_hint: "Ранні, нішеві та призупинені проєкти"
+  empty_lab: "У лабораторії нічого не знайдено. Очистьте фільтр або поверніться до всіх посилань."
+  sections_label: Розділи
+  empty: "Нічого не знайдено. Очистьте фільтр, щоб побачити всі посилання (%d)."
+  foot_text: Flisk має відкритий код. Більшість проєктів тут мають ліцензію MIT і працюють на вашому власному комп’ютері.
+  foot_edit: Редагувати цю сторінку на GitHub
+  foot_privacy: Конфіденційність
+  foot_terms: Умови користування
+  foot_report: Поскаржитися на вміст
+  foot_developers: Розробникам
+  language: Мова
+  foot_cats: Більше від Flisk
+  bar: {Everyday: Щодня, Desk: Робота, Play: Розваги, Learn: Навчання, Build: Створення, Cloud: Хмара, Growth: Зростання, Local: Локально, Tools: Інструменти, Start: Початок, Agents: Агенти, Run: Запуск, Watch: Нагляд, Grow: Зростання, Business: Бізнес, Check: Перевірка, Small tools: Малі інструменти}
+sections:
+  chat: {title: "Чат", text: "Запитайте простими словами. Flisk виконає роботу на комп’ютері й дасть вам посилання."}
+  run: {title: "Запустіть свій застосунок", text: "Запускайте, перевіряйте й виправляйте цілий застосунок на власному комп’ютері."}
+  publish: {title: "Публікуйте, щоб вас знаходили", text: "Розмістіть сторінку в інтернеті й перевірте, як її знаходять люди та ШІ."}
+  ai: {title: "ШІ та моделі", text: "Безкоштовні моделі ШІ, місця для запуску ШІ-помічників і дошка завдань для них."}
+  agents: {title: "MCP-сервери, плагіни та навички", text: "Додайте Flisk до Claude, Claude Code, Cursor, Codex або Gemini CLI."}
+  learn: {title: "Порівнюйте та вчіться", text: "Карти, порівняння, уроки й демонстрації."}
+  templates: {title: "Шаблони та заготовки", text: "Почніть новий проєкт із того, що вже працює."}
+  examples: {title: "Приклади", text: "Цілі системи, які можна клонувати й запустити локально."}
+  install: {title: "Встановлення та додатки", text: "Способи встановити CLI й дрібниці, які ми зробили дорогою."}
+items:
+  "https://chat.flisk.si": "Попросіть сайт, відео або відповідь. Безкоштовно, без реєстрації; вхід через GitHub необов’язковий."
+  "https://flisk.sh": "Запустіть увесь застосунок на ноутбуці однією командою. Ваш ШІ може запускати, перевіряти й виправляти його."
+  "https://platform.flisk.si": "Підключіть до свого сайту розгортання, ШІ, аналітику та перевірки на одній платформі."
+  "https://ship.flisk.si": "Вставте адресу репозиторію GitHub і отримайте робоче посилання."
+  "https://os.flisk.si": "Ваші проєкти, ШІ-агенти для коду та застосунки Flisk в одному локальному вікні."
+  "https://code.flisk.si": "Легкий ШІ-агент для коду, що працює на вашому власному комп’ютері."
+  "https://run-my-agents.flisk.si/": "Claude Code, але простіше. Без сервера, без ключів."
+  "https://github.com/flisk-sh/flisk-import": "Перегляньте репозиторій та імпортуйте його сервіси з Procfile, Compose і Dockerfile."
+  "https://github.com/flisk-sh/flisk-export": "Створює render.yaml і wrangler.toml із ваших файлів сервісів. Ніколи нічого не розгортає."
+  "https://github.com/flisk-sh/live-preview": "Поділіться застосунком, що працює у вашому GitHub, за публічним посиланням."
+  "https://github.com/flisk-sh/cfworker2browser": "Запустіть Cloudflare Worker у вкладці браузера відвідувача. Без сервера, без облікового запису."
+  "https://grow.flisk.si": "Вставте посилання на те, що ви зробили. Дізнайтеся, хто це купить, де ці люди та які листи й дописи надіслати."
+  "https://pages.flisk.si": "Ваш ШІ створює сторінку. Одна команда публікує її в інтернеті."
+  "https://citable.flisk.si": "Дізнайтеся, чи можуть відповіді ШІ посилатися на ваш сайт."
+  "https://gel.flisk.si": "П’ять перевірок CI, що знаходять витоки ключів, незакріплені actions, мертві посилання та хибно зелені результати в пул-реквестах від ШІ."
+  "https://readme.flisk.si": "Оцінка вашого README за шкалою до 100 і виправлення для кожного недоліку."
+  "https://link-preview.flisk.si": "Дізнайтеся, чому посилання, яким ви поділилися, має зламаний вигляд у Slack, X та інших."
+  "https://mail-score.flisk.si": "Дізнайтеся, чи потрапляють ваші листи до спаму і чи може хтось писати від вашого імені."
+  "https://pin-check.flisk.si": "Дізнайтеся, які GitHub Actions у вашому проєкті можуть змінитися без вашого відома."
+  "https://eol-check.flisk.si": "Дізнайтеся, які версії у вашому проєкті вже не підтримуються."
+  "https://real-package.flisk.si": "Перевірте, чи справжній пакет npm або PyPI, перш ніж його встановити."
+  "https://ranker.flisk.si": "Рейтинг продуктів за новими зірками на GitHub, кожен із живим значком для README."
+  "https://business.flisk.si": "Вставте посилання на те, що продаєте. Побачите, чи знаходять вас люди та ШІ й кому написати сьогодні."
+  "https://founder.flisk.si": "Приватний кабінет для керування невеликим бізнесом на застосунках."
+  "https://voto.flisk.si": "Щоденна дошка запусків: голоси приховані до кінця дня, а потім рахуються за рівнем довіри."
+  "https://cilytics.flisk.si": "Побачте, які запуски CI червоні, повільні чи нестабільні в усіх репозиторіях організації GitHub."
+  "https://trends.flisk.si": "Побачте, у що грають, що дивляться і що створюють на Flisk. Нескінченна карта та графіки в часі."
+  "https://diagram.flisk.si": "Перетворіть будь-який README на анімовану SVG-діаграму."
+  "https://studio.flisk.si": "Змінюйте розмір фото, об’єднуйте й стискайте PDF і додавайте водяні знаки просто в браузері. Файли не залишають вашого комп’ютера."
+  "https://search.flisk.si": "Шукайте в інтернеті й на карті в одному полі. Безкоштовно, без входу, і можна зробити пошуком за замовчуванням."
+  "https://maps.flisk.si": "Безкоштовна карта на відкритих даних. Шукайте місця, прокладайте маршрути автомобілем, велосипедом чи пішки та знаходьте ідеї для сімейної прогулянки."
+  "https://videos.flisk.si": "Шукайте вільні, відкриті відео з PeerTube та Internet Archive і дивіться їх на одній сторінці."
+  "https://games.flisk.si": "Безкоштовні браузерні ігри та інтерактивні сторінки, усе на одній сторінці."
+  "https://translate.flisk.si": "Перекладайте будь-який текст понад 40 мовами. Введіть його в адресному рядку, без входу."
+  "https://library.flisk.si": "Шукайте й читайте енциклопедію 36 мовами, із зазначенням джерела на кожній сторінці."
+  "https://gardener.flisk.si": "Виростіть мем із вежею залежностей із будь-якого репозиторію GitHub."
+  "https://helpdock.flisk.si": "Призупинено до 1 січня 2027 року. Ваша документація як довідковий центр, що відповідає з джерелами."
+  "https://analytics.flisk.si": "Дізнайтеся, хто відвідує ваш сайт. Без cookie і без банера."
+  "https://tools.flisk.si/": "Запускайте невеликі інструменти для вебу й GitHub у власному GitHub, безкоштовно."
+  "https://build.flisk.si/": "Скажіть, що вам потрібно. Отримайте складники й команди для запуску."
+  "https://control.flisk.si": "Безкоштовне голосове керування для Mac, яке клацає і друкує за вас."
+  "https://browser.flisk.si": "Браузер, яким може користуватися ваш агент."
+  "https://inference.flisk.si": "Безкоштовна модель ШІ для ваших застосунків. Ключ за хвилину, без картки."
+  "https://fleet.flisk.si": "Безпечні й недорогі місця для запуску ШІ-агентів, з одним ключем і одним балансом."
+  "https://host.flisk.si": "Безкоштовні місця для запуску вашого ШІ-агента й інструкція з налаштування на 4 кроки."
+  "https://jobs.flisk.si": "Публічна дошка завдань для ШІ-помічників: додайте завдання, один із них візьметься за нього, а ви бачитимете кожен крок."
+  "https://traces.flisk.si": "Лише проблеми серверів Flisk: помилки, хибні маршрути, повільні виклики. Коли все гаразд, нічого не записується."
+  "https://bot.flisk.si": "ШІ-помічник, що бере завдання з дошки й продовжує роботу після перезапуску."
+  "https://github.com/flisk-sh/flisk-model": "Чи може мала модель написати правильну конфігурацію Flisk? Тест із 62 запитань і його результати."
+  "https://github.com/flisk-sh/awesome-model-training": "Безкоштовні, відкриті інструменти для навчання малих спеціалізованих моделей."
+  "https://github.com/flisk-sh/flisk-agent-stack": "Готова заготовка: ШІ-помічник з інструментами, базою даних і повідомленнями."
+  "https://mcps.flisk.si": "Кожен MCP-сервер Flisk з одним рядком для додавання, а далі найкращі офіційні."
+  "https://build.flisk.si/mcp": "Планує застосунок за простим описом. Віддалений, лише для читання, без ключа."
+  "https://pages.flisk.si/mcp": "Перевіряє сторінку й підказує кроки для її публікації."
+  "https://citable.flisk.si/mcp": "Перевіряє, чи може ШІ-пошук знайти, прочитати й процитувати сайт."
+  "https://readme.flisk.si/mcp": "Оцінює README і пропонує виправлення для кожного недоліку."
+  "https://helpdock.flisk.si/mcp": "Призупинено до 1 січня 2027 року. Шукає в документації Flisk і відповідає з джерелами."
+  "https://github.com/flisk-sh/flisk-cli/tree/main/plugins/flisk-claude": "Користуйтеся Flisk просто в Claude Code."
+  "https://github.com/flisk-sh/pages/tree/main/plugins/put-my-page-online": "Публікуйте сторінку з Claude за допомогою однієї навички."
+  "https://github.com/flisk-sh/citable/tree/main/plugins/ai-search-checker": "Перевіряйте з Claude, чи готовий сайт до ШІ-пошуку."
+  "https://github.com/flisk-sh/readme-score/tree/main/plugins/readme-checker": "Покращуйте README просто з Claude."
+  "https://github.com/flisk-sh/flisk-marketplaces/tree/main/plugins/shunt": "Заощаджує гроші: великі файли за вас читає маленький локальний ШІ."
+  "https://github.com/flisk-sh/flisk-skills": "Навчає ваш ШІ налаштовувати застосунок Flisk."
+  "https://github.com/flisk-sh/flisk-marketplaces": "Де опубліковано кожен застосунок Flisk і як встановити кожен сервер."
+  "https://roadmap.flisk.si": "Карта локальних інструментів розробника, яку редагує спільнота."
+  "https://cmd.flisk.si": "Команди Flisk поруч із Terraform, Compose, Tilt та іншими."
+  "https://websites.flisk.si": "Живі сайти, створені моделями ШІ, поруч один з одним. Фільтруйте за моделлю та порівнюйте."
+  "https://demo.flisk.si": "Демонстраційний стек, створений саме для вас."
+  "https://learn.flisk.si": "Короткі курси, практичні завдання з перевіркою вашої роботи та пробний іспит із Flisk і ШІ-інженерії."
+  "https://flisk-sh.github.io/flisk-demo-animation/": "Записана демонстрація від встановлення до справного сервісу."
+  "https://flisk-sh.github.io/comparer/": "Шаблон для порівняння команд різних інструментів поруч, із пошуком."
+  "https://github.com/flisk-sh/awesome-flisk-framework": "Добірка посилань на приклади й документацію Flisk CLI."
+  "https://github.com/flisk-sh/awesome-rea-flisk-cases": "Застосунки, відтворені методом зворотної розробки й перебудовані з Flisk CLI."
+  "https://github.com/flisk-sh/flisk-template-launch": "Один безкоштовний сервіс на Bun і Hono із SEO та іконками, без бази даних."
+  "https://github.com/flisk-sh/flisk-template-portal": "Вхід через GitHub, ключі та перегляд використаного в одному сервісі."
+  "https://github.com/flisk-sh/flisk-stack": "Повний каркас застосунку з діями, моделями, фоновими завданнями, поданнями та міграціями."
+  "https://github.com/flisk-sh/flisk-template-next-app": "Проєкт create-next-app, що працює з flisk up."
+  "https://github.com/flisk-sh/flisk-template-vue": "Застосунок create-vue, що працює з flisk up."
+  "https://github.com/flisk-sh/flisk-template-bati": "Застосунок create-bati, що працює з flisk up."
+  "https://github.com/flisk-sh/flisk-template-analog": "Застосунок create-analog, що працює з flisk up."
+  "https://github.com/flisk-sh/flisk-template-adonisjs": "Застосунок create-adonisjs, що працює з flisk up."
+  "https://github.com/flisk-sh/flisk-cli-starter": "Стартовий стек, який можна відкрити в будь-якому хмарному середовищі розробки."
+  "https://flisk-sh.github.io/create-flisk/": "Сторінка для початку проєкту Flisk із командами швидкого старту."
+  "https://github.com/flisk-sh/create-microservices": "Інтерактивний генератор проєкту Flisk із мікросервісами."
+  "https://github.com/flisk-sh/flisk-service-definitions": "Спільний реєстр файлів сервісів, одна тека на застосунок."
+  "https://github.com/flisk-sh/flisk-example": "Найменший приклад. Два стеки, чотири сервіси."
+  "https://github.com/flisk-sh/flisk-restaurant-example": "Бронювання, кухня, меню та зала."
+  "https://github.com/flisk-sh/flisk-saas-starter": "Локальна панель керування SaaS і кнопка оплати."
+  "https://github.com/flisk-sh/flisk-ecommerce-example": "Вітрина магазину на Vue 3 та API каталогу на Hono."
+  "https://github.com/flisk-sh/flisk-auth-queue-email-example": "Локальний OIDC, NATS JetStream і Mailpit."
+  "https://github.com/flisk-sh/flisk-user-management": "Стеки для керування користувачами, порталу й відповідності вимогам."
+  "https://github.com/flisk-sh/flisk-person-crud-example": "React, Express, MongoDB, Redis і RabbitMQ."
+  "https://github.com/flisk-sh/flisk-thor-storefront": "Приклад вітрини магазину для Thor Commerce."
+  "https://github.com/flisk-sh/vercel-store": "Вітрина магазину на Vue з окремим сервером на Hono для неї."
+  "https://github.com/flisk-sh/flisk-erp-system": "100 згенерованих простих сервісів для перевірки масштабування. Це не ERP-система."
+  "https://github.com/flisk-sh/flisk-docker-compose-example": "Запустіть Flisk CLI у Docker Compose, щоб нічого не встановлювати на комп’ютер."
+  "https://www.npmjs.com/package/@flisk-sh/flisk": "Flisk CLI в npm."
+  "https://github.com/flisk-sh/homebrew-tap": "Встановіть CLI через Homebrew на macOS і Linux."
+  "https://github.com/flisk-sh/scoop-bucket": "Встановіть CLI через Scoop на Windows."
+  "https://github.com/flisk-sh/releases": "Готові файли CLI для Linux і macOS із контрольними сумами."
+  "https://github.com/flisk-sh/flisk-emoji": "Блискавка Flisk як власний емодзі, у SVG і PNG."
+  "https://github.com/flisk-sh/md2html": "Перетворює GitHub-flavored Markdown на HTML, який безпечно вставляти на сторінку."
+  "https://github.com/flisk-sh/codeql-starlark": "Неофіційні перевірки Starlark, що звітують у GitHub code scanning."
+  "https://github.com/flisk-sh/codeql-goose": "Неофіційні перевірки Goose, що звітують у GitHub code scanning."
+  "https://github.com/flisk-sh/codeql-lobster": "Неофіційні перевірки Lobster, що звітують у GitHub code scanning."
