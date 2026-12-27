@@ -2,14 +2,15 @@
    <script src="https://flisk.si/assets/bar.js" defer></script><script src="https://flisk.si/assets/side.js" defer></script>
    The list of Flisk sites is the bar's (window.fliskFamily), so this needs bar.js. A site may set its own rows before or after:
    window.fliskMenu = { rows: [{ label, href, picture, signal }] }  then  dispatchEvent(new Event('flisk:menu'))
-   It takes the left edge of the page (it moves the page over, it does not cover it). Folded, it is a narrow strip of pictures. */
+   It takes the left edge of the page by widening the body's left padding. A site's own fixed or 100vw parts are not moved by that:
+   they can use var(--flisk-side). So look at a site before its host goes into bar.js. Folded, it is a narrow strip of pictures. */
 (function () {
   if (window.top !== window.self || document.querySelector('flisk-side')) return;
   const icon = (name) => `https://flisk.si/assets/icons/${encodeURIComponent(name)}.svg`;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const webLink = (href) => { try { return ['https:', 'http:'].includes(new URL(href, location.href).protocol); } catch (e) { return false; } };
   const found = (rows, query) => rows.filter((r) => `${r.label} ${r.about || ''}`.toLowerCase().includes(query.trim().toLowerCase()));
-  const hostOf = (href) => new URL(href, location.href).hostname;
+  const hostOf = (href) => new URL(href, location.href).hostname.replace(/^www\./, '');
   const KEY = 'flisk_side_folded';
   let folded = null;
   try { folded = localStorage.getItem(KEY); } catch (e) { /* storage blocked: it starts open */ }
@@ -21,9 +22,14 @@
   const root = host.attachShadow({ mode: 'open' });
   document.body.appendChild(host);
   const narrow = matchMedia('(max-width: 900px)');
-  // The menu follows the colour of the page it is on.
-  const rgb = (getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g) || [255, 255, 255, 0]).map(Number);
-  const isDark = rgb[3] === 0 ? matchMedia('(prefers-color-scheme: dark)').matches && getComputedStyle(document.documentElement).colorScheme.includes('dark') : rgb[0] * 299 + rgb[1] * 587 + rgb[2] * 114 < 128000;
+  // The menu follows the colour of the page it is on: its body, else its root. Any CSS colour is read by painting one dot of it.
+  const ink = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const paint = (colour) => { ink.clearRect(0, 0, 1, 1); ink.fillStyle = 'rgba(0,0,0,0)'; ink.fillStyle = colour; ink.fillRect(0, 0, 1, 1); return ink.getImageData(0, 0, 1, 1).data; };
+  const rgb = [document.body, document.documentElement].map((el) => paint(getComputedStyle(el).backgroundColor)).find((c) => c[3] > 0);
+  const isDark = rgb ? rgb[0] * 299 + rgb[1] * 587 + rgb[2] * 114 < 128000 : matchMedia('(prefers-color-scheme: dark)').matches && getComputedStyle(document.documentElement).colorScheme.includes('dark');
+  // The page keeps its own left padding, and gets the menu's width on top of it.
+  const ownPadding = document.body.style.paddingLeft;
+  const sitePadding = parseFloat(getComputedStyle(document.body).paddingLeft) || 0;
 
   const style = `
     :host { --bg: ${isDark ? '#1c1c1c' : '#f1f1f1'}; --ink: ${isDark ? '#f4f4f4' : '#111'}; --dim: ${isDark ? '#a0a0a0' : '#5c5c5c'}; --wash: ${isDark ? '#2e2e2e' : '#e3e3e3'}; --line: ${isDark ? '#3a3a3a' : '#d9d9d9'};
@@ -35,6 +41,8 @@
     a[aria-current] { font-weight: 600; }
     img { width: 20px; height: 20px; flex: none; }
     .name { font-size: 17px; font-weight: 700; }
+    .rows { display: flex; flex-direction: column; gap: 4px; }
+    nav.folded .rows { align-items: center; }
     input { min-height: 36px; box-sizing: border-box; width: 100%; padding: 0 12px; border: 0; border-radius: 10px; background: var(--wash); color: inherit; font: inherit; }
     h2 { margin: 12px 10px 2px; font-size: 12px; color: var(--dim); }
     .signal { margin-left: auto; font-size: 12px; color: var(--dim); }
@@ -42,25 +50,44 @@
     .open { position: fixed; left: 12px; bottom: 12px; z-index: 2147482000; width: 44px; height: 44px; justify-content: center; border-radius: 50%; background: var(--bg); box-shadow: 0 2px 10px rgb(0 0 0 / 0.3); }
     :focus-visible { outline: 2px solid #3b82f6; outline-offset: 1px; }`;
 
-  const row = (r, small) => `<a href="${esc(webLink(r.href) ? r.href : '#')}"${r.current ? ' aria-current="page"' : ''} title="${esc(r.label)}">${r.picture ? `<img src="${icon(r.picture)}" alt="">` : ''}${small ? '' : `<span>${esc(r.label)}</span>${r.signal ? `<span class="signal">${esc(r.signal)}</span>` : ''}`}</a>`;
+  const row = (r, small) => {
+    const picture = r.picture ? `<img src="${icon(r.picture)}" alt="">` : small ? `<b aria-hidden="true">${esc(String(r.label).slice(0, 1))}</b>` : '';
+    const words = small ? '' : `<span>${esc(r.label)}</span>${r.signal ? `<span class="signal">${esc(r.signal)}</span>` : ''}`;
+    return `<a href="${esc(r.href)}"${r.current ? ' aria-current="page"' : ''} title="${esc(r.label)}" aria-label="${esc(r.label)}">${picture}${words}</a>`;
+  };
 
-  function draw() {
+  const lists = () => {
     const family = window.fliskFamily || { portals: [], more: [] };
     const all = [...family.portals, ...family.more];
-    const here = all.find((s) => hostOf(s.href) === location.hostname);
-    const own = ((window.fliskMenu || {}).rows || []).map((r) => ({ ...r, current: new URL(r.href, location.href).href === location.href }));
+    const here = all.filter((s) => hostOf(s.href) === hostOf(location.href) && location.pathname.startsWith(new URL(s.href).pathname))
+      .sort((a, b) => new URL(b.href).pathname.length - new URL(a.href).pathname.length)[0];
+    const own = ((window.fliskMenu || {}).rows || []).filter((r) => r && r.label && webLink(r.href)).map((r) => ({ ...r, current: new URL(r.href, location.href).href === location.href }));
     const asRow = (s) => ({ label: s.name, href: s.href, picture: s.picture, about: s.about, current: s === here });
+    return { family, all, here, own, asRow };
+  };
+
+  // Only the rows are drawn again while the menu is used, so the search field keeps its focus, its caret and an input method's word.
+  function fill() {
+    const list = root.querySelector('.rows');
+    if (!list) return;
+    const { family, all, own, asRow } = lists();
     const isSmall = isFolded && !narrow.matches;
-    const shown = query ? found([...own, ...all.map(asRow)], query) : null;
-    const name = here ? here.name : document.title.split(/[:·|—-]/)[0].trim();
-    const body = shown ? shown.map((r) => row(r)).join('') || '<h2>Nothing found</h2>'
-      : `${own.map((r) => row(r, isSmall)).join('')}${isSmall ? '' : '<h2>Flisk</h2>'}${family.portals.map((s) => row(asRow(s), isSmall)).join('')}${isSmall ? '' : '<h2>More from Flisk</h2>'}${family.more.map((s) => row(asRow(s), isSmall)).join('')}`;
-    const panel = `<nav class="${isSmall ? 'folded' : ''}" aria-label="Flisk menu">
-      ${isSmall ? '' : `<a class="name" href="/">${here ? `<img src="${icon(here.picture)}" alt="">` : ''}${esc(name)}</a><input type="search" placeholder="Search  (Ctrl K)" aria-label="Search Flisk" value="${esc(query)}">`}
-      ${body}
-      <button class="foot" type="button" aria-label="${narrow.matches ? 'Close menu' : isSmall ? 'Open menu' : 'Fold menu'}">${narrow.matches ? '✕' : isSmall ? '›' : '‹ Fold'}</button></nav>`;
+    if (query) { list.innerHTML = found([...own, ...all.map(asRow)], query).map((r) => row(r)).join('') || '<h2>Nothing found</h2>'; return; }
+    const part = (title, sites) => `${isSmall ? '' : `<h2>${title}</h2>`}${sites.map((s) => row(asRow(s), isSmall)).join('')}`;
+    list.innerHTML = own.map((r) => row(r, isSmall)).join('') + part('Flisk', family.portals) + part('More from Flisk', family.more);
+  }
+
+  function draw() {
+    const { here } = lists();
+    const isSmall = isFolded && !narrow.matches;
+    const name = here ? here.name : document.title.split(/\s+[|—–-]\s+|\s*[:·|]\s*/)[0].trim();
+    const title = isSmall ? '' : `<a class="name" href="/">${here ? `<img src="${icon(here.picture)}" alt="">` : ''}${esc(name)}</a><input type="search" placeholder="Search  (Ctrl K)" aria-label="Search Flisk" value="${esc(query)}">`;
+    const word = narrow.matches ? '✕' : isSmall ? '›' : '‹ Fold';
+    const label = narrow.matches ? 'Close menu' : isSmall ? 'Open menu' : 'Fold menu';
+    const panel = `<nav class="${isSmall ? 'folded' : ''}" aria-label="Flisk menu">${title}<div class="rows"></div><button class="foot" type="button" aria-label="${label}">${word}</button></nav>`;
     const isShown = !narrow.matches || isDrawer;
     root.innerHTML = `<style>${style}</style>${isShown ? panel : '<button class="open" type="button" aria-label="Open menu">☰</button>'}`;
+    fill();
     place();
   }
 
@@ -70,28 +97,25 @@
     const bar = document.querySelector('flisk-bar');
     if (nav) nav.style.top = `${Math.max(0, bar ? bar.getBoundingClientRect().bottom : 0)}px`;
     const width = narrow.matches ? 0 : isFolded ? 56 : 272;
-    document.body.style.paddingLeft = width ? `${width}px` : '';
+    document.body.style.paddingLeft = width ? `${width + sitePadding}px` : ownPadding;
+    // For a site's own fixed or full-width parts, which padding does not move.
+    document.documentElement.style.setProperty('--flisk-side', `${width}px`);
     // The bar stays across the whole top, as on a portal: the menu starts under it.
-    if (bar) bar.style.marginLeft = width ? `-${width}px` : '';
+    if (bar) bar.style.marginLeft = width ? `-${width + sitePadding}px` : '';
   }
 
-  root.addEventListener('click', (e) => {
-    const button = e.target.closest('button');
-    if (!button) return;
+  const toggle = () => {
     if (narrow.matches) isDrawer = !isDrawer;
     else { isFolded = !isFolded; try { localStorage.setItem(KEY, isFolded ? '1' : '0'); } catch (err) { /* not kept */ } }
     query = '';
     draw();
-  });
-  root.addEventListener('input', (e) => {
-    query = e.target.value;
-    draw();
-    const input = root.querySelector('input');
-    input.focus();
-    input.setSelectionRange(query.length, query.length);
-  });
+    root.querySelector('button.foot, button.open').focus();
+  };
+  root.addEventListener('click', (e) => { if (e.target.closest('button')) toggle(); });
+  root.addEventListener('input', (e) => { query = e.target.value; fill(); });
+  root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && narrow.matches && isDrawer) toggle(); });
   addEventListener('keydown', (e) => {
-    if (e.defaultPrevented || e.key.toLowerCase() !== 'k' || !(e.metaKey || e.ctrlKey)) return;
+    if (e.defaultPrevented || e.altKey || e.shiftKey || e.key?.toLowerCase() !== 'k' || !(e.metaKey || e.ctrlKey)) return;
     e.preventDefault();
     if (narrow.matches) isDrawer = true; else isFolded = false;
     draw();
@@ -101,6 +125,10 @@
   addEventListener('resize', place);
   narrow.addEventListener('change', draw);
   addEventListener('flisk:family', draw);
-  addEventListener('flisk:menu', draw);
+  addEventListener('flisk:menu', fill);
   draw();
+  // The bar may arrive after this script, and grows with its own fonts and pictures.
+  const bar = document.querySelector('flisk-bar');
+  if (bar) new ResizeObserver(place).observe(bar);
+  else addEventListener('load', () => { const late = document.querySelector('flisk-bar'); if (late) new ResizeObserver(place).observe(late); place(); });
 })();
