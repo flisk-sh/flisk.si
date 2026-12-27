@@ -50,6 +50,18 @@ sections.each do |section|
   end
 end
 
+# The sidebar of a portal draws these, and leaves out a whole list with one bad entry.
+family = catalog.dig("bar", "family")
+%w[portals more].each do |part|
+  list = family.is_a?(Hash) ? family[part] : nil
+  errors << "bar.family.#{part}: needs a non-empty list" unless list.is_a?(Array) && !list.empty?
+  Array(list).each do |item|
+    label = "bar.family.#{part}/#{item["name"]}"
+    errors << "#{label}: needs name, about and an https url" unless item["name"].is_a?(String) && item["about"].is_a?(String) && item["url"].to_s.start_with?("https://")
+    errors << "#{label}: assets/icons/#{item["icon"]}.svg does not exist" unless File.file?(File.join(root, "assets/icons", "#{item["icon"]}.svg"))
+  end
+end
+
 # The shared bar names its flagship and menu items by name, so each name must match exactly one catalog item.
 names = sections.flat_map { |s| Array(s["items"]).map { |i| i.is_a?(Hash) ? i["name"] : nil } }.compact
 bar = catalog["bar"]
