@@ -115,15 +115,17 @@
   const t = (text) => words[text] || text;
   const here = window.location.hostname.replace(/^www\./, '');
   const isHere = (url) => new URL(url).hostname.replace(/^www\./, '') === here;
-  // The side menu for sites that are not made from the portal template (assets/side.js). One host in this list and that site has it,
-  // with no change in the site itself. Empty: no site has it yet.
-  const SIDE = [];
-  if (SIDE.includes(here) && !document.querySelector('script[src$="/assets/side.js"]')) {
+  // The side menu for the signed-in cabinet of a site that is not made from the portal template (assets/side.js). The cabinet asks
+  // for it by setting window.fliskMenu and dispatching 'flisk:menu'. A public page never asks, so it stays as it is.
+  const loadSide = () => {
+    if (!window.fliskMenu || document.querySelector('script[src$="/assets/side.js"]')) return;
     const side = document.createElement('script');
     side.defer = true;
     side.src = 'https://flisk.si/assets/side.js';
     document.head.appendChild(side);
-  }
+  };
+  addEventListener('flisk:menu', loadSide);
+  loadSide();
   // Count visits on every site that shows the bar, unless the page already has Flisk Analytics. data-domain is the site's own host.
   // Any Flisk tracker tag counts as "already has it", whatever host serves it (analytics.flisk.si, flisk.sh, a site's own proxy):
   // a.js has no run-once guard, so a second copy would count every visit twice.

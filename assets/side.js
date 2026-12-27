@@ -1,9 +1,10 @@
 /* The Flisk side menu for sites that are not made from the portal template: one script, the same look as the menu of a portal.
-   <script src="https://flisk.si/assets/bar.js" defer></script><script src="https://flisk.si/assets/side.js" defer></script>
-   The list of Flisk sites is the bar's (window.fliskFamily), so this needs bar.js. A site may set its own rows before or after:
-   window.fliskMenu = { rows: [{ label, href, picture, signal }] }  then  dispatchEvent(new Event('flisk:menu'))
+   It is for a site's signed-in cabinet only. A page with bar.js asks for it there, and only there:
+   window.fliskMenu = { rows: [{ label, href, picture, signal }], folded: false }; dispatchEvent(new Event('flisk:menu'))
+   and takes it away on sign-out with window.fliskMenu = null and the same event. A page that never asks does not load this.
+   `folded` is for a cabinet with a column of its own: the menu starts as the narrow strip.
    It takes the left edge of the page by widening the body's left padding. A site's own fixed or 100vw parts are not moved by that:
-   they can use var(--flisk-side). So look at a site before its host goes into bar.js. Folded, it is a narrow strip of pictures. */
+   they can use var(--flisk-side). So look at a cabinet before it asks. Folded, it is a narrow strip of pictures. */
 (function () {
   if (window.top !== window.self || document.querySelector('flisk-side')) return;
   const icon = (name) => `https://flisk.si/assets/icons/${encodeURIComponent(name)}.svg`;
@@ -14,7 +15,9 @@
   const KEY = 'flisk_side_folded';
   let folded = null;
   try { folded = localStorage.getItem(KEY); } catch (e) { /* storage blocked: it starts open */ }
-  let isFolded = folded === '1';
+  const isOn = () => !!window.fliskMenu && typeof window.fliskMenu === 'object';
+  // The person's own choice wins over the cabinet's wish to start folded.
+  let isFolded = folded === null ? !!(isOn() && window.fliskMenu.folded) : folded === '1';
   let isDrawer = false;
   let query = '';
 
@@ -78,6 +81,8 @@
   }
 
   function draw() {
+    if (!isOn()) { root.innerHTML = ''; isDrawer = false; place(); return; }
+    if (folded === null && !root.querySelector('nav')) isFolded = !!window.fliskMenu.folded;
     const { here } = lists();
     const isSmall = isFolded && !narrow.matches;
     const name = here ? here.name : document.title.split(/\s+[|—–-]\s+|\s*[:·|]\s*/)[0].trim();
@@ -96,7 +101,7 @@
     const nav = root.querySelector('nav');
     const bar = document.querySelector('flisk-bar');
     if (nav) nav.style.top = `${Math.max(0, bar ? bar.getBoundingClientRect().bottom : 0)}px`;
-    const width = narrow.matches ? 0 : isFolded ? 56 : 272;
+    const width = !isOn() || narrow.matches ? 0 : isFolded ? 56 : 272;
     document.body.style.paddingLeft = width ? `${width + sitePadding}px` : ownPadding;
     // For a site's own fixed or full-width parts, which padding does not move.
     document.documentElement.style.setProperty('--flisk-side', `${width}px`);
@@ -106,7 +111,7 @@
 
   const toggle = () => {
     if (narrow.matches) isDrawer = !isDrawer;
-    else { isFolded = !isFolded; try { localStorage.setItem(KEY, isFolded ? '1' : '0'); } catch (err) { /* not kept */ } }
+    else { isFolded = !isFolded; folded = isFolded ? '1' : '0'; try { localStorage.setItem(KEY, folded); } catch (err) { /* not kept */ } }
     query = '';
     draw();
     root.querySelector('button.foot, button.open').focus();
@@ -115,7 +120,7 @@
   root.addEventListener('input', (e) => { query = e.target.value; fill(); });
   root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && narrow.matches && isDrawer) toggle(); });
   addEventListener('keydown', (e) => {
-    if (e.defaultPrevented || e.altKey || e.shiftKey || e.key?.toLowerCase() !== 'k' || !(e.metaKey || e.ctrlKey)) return;
+    if (!isOn() || e.defaultPrevented || e.altKey || e.shiftKey || e.key?.toLowerCase() !== 'k' || !(e.metaKey || e.ctrlKey)) return;
     e.preventDefault();
     if (narrow.matches) isDrawer = true; else isFolded = false;
     draw();
@@ -125,7 +130,8 @@
   addEventListener('resize', place);
   narrow.addEventListener('change', draw);
   addEventListener('flisk:family', draw);
-  addEventListener('flisk:menu', fill);
+  // Rows that change are drawn in place; a menu that appears or goes is drawn whole.
+  addEventListener('flisk:menu', () => (isOn() && root.querySelector('.rows') ? fill() : draw()));
   draw();
   // The bar may arrive after this script, and grows with its own fonts and pictures.
   const bar = document.querySelector('flisk-bar');

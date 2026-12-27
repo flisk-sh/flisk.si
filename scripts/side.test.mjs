@@ -15,3 +15,15 @@ test('a row may lead to a web address only', () => {
   assert.equal(rule('webLink')('/keys'), true);
   assert.equal(rule('webLink')('javascript:alert(1)'), false);
 });
+test('the menu is for a page that asks for it, so a public page never loads it', () => {
+  const bar = readFileSync(new URL('../assets/bar.js', import.meta.url), 'utf8');
+  const body = bar.match(/const loadSide = \(\) => \{([\s\S]*?)\n {2}\};/)[1];
+  const added = [];
+  const document = { querySelector: () => null, createElement: () => ({}), head: { appendChild: (s) => added.push(s) } };
+  const load = (window) => new Function('window', 'document', body)(window, document);
+  load({});
+  load({ fliskMenu: null });
+  assert.equal(added.length, 0);
+  load({ fliskMenu: { rows: [] } });
+  assert.equal(added[0].src, 'https://flisk.si/assets/side.js');
+});
