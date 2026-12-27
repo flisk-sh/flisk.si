@@ -52,6 +52,7 @@
     .signal { margin-left: auto; font-size: 12px; color: var(--dim); }
     .foot { margin-top: auto; }
     .open { position: fixed; left: 12px; bottom: var(--flisk-side-bottom, 12px); z-index: 2147482000; width: 44px; height: 44px; justify-content: center; border-radius: 50%; background: var(--bg); box-shadow: 0 2px 10px rgb(0 0 0 / 0.3); }
+    @media (max-width: 900px) { a, button, input { min-height: 44px; } }
     :focus-visible { outline: 2px solid #3b82f6; outline-offset: 1px; }`;
 
   const row = (r, small) => {
@@ -84,10 +85,13 @@
   function draw() {
     if (!isOn()) { root.innerHTML = ''; isDrawer = false; place(); return; }
     if (folded === null && !root.querySelector('nav')) isFolded = !!window.fliskMenu.folded;
-    const { here } = lists();
+    const { here: listed } = lists();
+    // A site that is in no list is named as its own bar names it, never by the title of the page that is open.
+    const tag = document.querySelector('script[src*="/assets/bar.js"]');
+    const here = listed || (tag && tag.dataset.product ? { name: tag.dataset.product, picture: tag.dataset.icon } : null);
     const isSmall = isFolded && !narrow.matches;
     const name = here ? here.name : document.title.split(/\s+[|—–-]\s+|\s*[:·|]\s*/)[0].trim();
-    const title = isSmall ? '' : `<a class="name" href="/">${here ? `<img src="${icon(here.picture)}" alt="">` : ''}${esc(name)}</a><input type="search" placeholder="Search  (Ctrl K)" aria-label="Search Flisk" value="${esc(query)}">`;
+    const title = isSmall ? '' : `<a class="name" href="/">${here && here.picture ? `<img src="${icon(here.picture)}" alt="">` : ''}${esc(name)}</a><input type="search" placeholder="Search  (Ctrl K)" aria-label="Search Flisk" value="${esc(query)}">`;
     const word = narrow.matches ? '✕' : isSmall ? '›' : '‹ Fold';
     const label = narrow.matches ? 'Close menu' : isSmall ? 'Open menu' : 'Fold menu';
     const panel = `<nav class="${isSmall ? 'folded' : ''}" aria-label="Flisk menu">${title}<div class="rows"></div><button class="foot" type="button" aria-label="${label}">${word}</button></nav>`;
