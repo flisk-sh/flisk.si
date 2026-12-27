@@ -67,6 +67,10 @@ bar:
       - { name: Search, url: "https://search.flisk.si/", icon: search, about: The web and the map }
       - { name: Maps, url: "https://maps.flisk.si/", icon: maps, about: Places and directions }
       - { name: Studio, url: "https://studio.flisk.si/", icon: studio, about: Photos and PDFs }
+      - { name: Ship, url: "https://ship.flisk.si/", icon: ship, about: Put a repo online }
+      - { name: Fleet, url: "https://fleet.flisk.si/", icon: fleet, about: Computers for your agents }
+      - { name: Host, url: "https://host.flisk.si/", icon: host, about: Your own free hosts }
+      - { name: Inference, url: "https://inference.flisk.si/", icon: flisk-inference, about: One key for every model }
       - { name: See everything, url: "https://flisk.si/everything/", icon: flisk-tools, about: Every Flisk site }
   # Flisk sites that are in no list below but load the bar. The bar shows each one's name and icon on its own pages (docs/adr/0003).
   # A site listed below needs no entry here.
