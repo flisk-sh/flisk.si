@@ -51,16 +51,17 @@
   // console is where the Console item goes (default: the fleet console).
   // A tab from before a switch must not sign out the account that was switched to (flisk-sh/connectors ADR 0133, rule 3). So Log out says
   // which account the page was opened as, in `as`: the login element's data-flisk-as, or the login itself on a site with as: 'login'.
-  // The site compares it with its session and refuses another account.
+  // The site compares it with its session and refuses another account. switchTo is the site's sign-in with GitHub's account picker. Only a
+  // site where an old tab changes nothing after a switch has it, the ones with "switching" on login.flisk.si/sites.
   //   'chat.flisk.si': { signIn: '/auth/start', signOut: { url: '/auth/signout', method: 'GET' }, login: '#who' },
   const ACCOUNT = {
-    'fleet.flisk.si': { signIn: '/console', signOut: { url: '/auth/signout', method: 'POST' }, login: '[data-flisk-login]' },
-    'host.flisk.si': { signIn: '/console', signOut: { url: '/auth/signout', method: 'POST' }, login: '[data-flisk-login]' },
-    'learn.flisk.si': { signIn: '/auth/login', signOut: { url: '/auth/logout', method: 'POST' }, login: '[data-flisk-login]', as: 'login', console: '/labs' },
+    'fleet.flisk.si': { signIn: '/console', switchTo: '/auth/start?switch=1&next=/console', signOut: { url: '/auth/signout', method: 'POST' }, login: '[data-flisk-login]' },
+    'host.flisk.si': { signIn: '/console', switchTo: '/auth/start?switch=1&next=/console', signOut: { url: '/auth/signout', method: 'POST' }, login: '[data-flisk-login]' },
+    'learn.flisk.si': { signIn: '/auth/login', switchTo: '/auth/login?switch=1', signOut: { url: '/auth/logout', method: 'POST' }, login: '[data-flisk-login]', as: 'login', console: '/labs' },
     'analytics.flisk.si': { signIn: '/auth/login', signOut: { url: '/logout', method: 'POST' }, login: '[data-flisk-login]', console: '/' },
-    'chat.flisk.si': { signIn: '/auth/start', signOut: { url: '/auth/signout', method: 'GET' }, login: '[data-flisk-login]', as: 'login', console: '/reviews' },
+    'chat.flisk.si': { signIn: '/auth/start', switchTo: '/auth/start?switch=1', signOut: { url: '/auth/signout', method: 'GET' }, login: '[data-flisk-login]', as: 'login', console: '/reviews' },
     'inference.flisk.si': { signIn: '/auth/github', signOut: { url: '/auth/logout', method: 'GET' }, login: '[data-flisk-login]', console: '/?section=keys' },
-    'grow.flisk.si': { signIn: '/auth/start', signOut: { url: '/auth/out', method: 'GET' }, login: '[data-flisk-login]', console: '/me' },
+    'grow.flisk.si': { signIn: '/auth/start', switchTo: '/auth/start?switch=1', signOut: { url: '/auth/out', method: 'GET' }, login: '[data-flisk-login]', console: '/me' },
     'traces.flisk.si': { signIn: '/auth/start', signOut: { url: '/auth/signout', method: 'GET' }, login: '[data-flisk-login]', console: '/' },
     'roadmap.flisk.si': { signIn: 'https://publish.flisk.si/auth/github?return=https%3A%2F%2Froadmap.flisk.si%2F', signOut: { event: 'flisk:signout' }, login: '[data-flisk-login]', console: '/portfolio/' },
     'ranker.flisk.si': { signIn: '/login', signOut: { url: '/logout', method: 'GET' }, login: '[data-flisk-login]', console: '/submit' },
@@ -75,28 +76,28 @@
           'Get a free API key': 'Haal een gratis API-sleutel', 'Help us explore more': 'Help ons verder verkennen', 'Help us explore more: sponsor Flisk on GitHub': 'Help ons verder verkennen: sponsor Flisk op GitHub', 'Sponsor Flisk on GitHub': 'Sponsor Flisk op GitHub',
           'Find a tool': 'Zoek een tool', 'Your tools': 'Jouw tools', 'Pin': 'Maak vast', 'Unpin': 'Maak los', 'No tool matches that.': 'Geen tool gevonden.', 'New': 'Nieuw', 'Production': 'Productie', 'Active': 'Actief', 'Experimental': 'Experimenteel', 'Archived': 'Gearchiveerd',
           'Star a tool to pin it. The last tools you opened show up here too.': 'Geef een tool een ster om hem vast te maken. Je laatst geopende tools staan hier ook.',
-          'Account': 'Account', 'Sign in': 'Inloggen', 'Signed in as': 'Ingelogd als', 'Console': 'Console', 'Log out': 'Uitloggen', 'Product map': 'Productkaart' },
+          'Account': 'Account', 'Sign in': 'Inloggen', 'Signed in as': 'Ingelogd als', 'Console': 'Console', 'Switch account': 'Van account wisselen', 'Log out': 'Uitloggen', 'Product map': 'Productkaart' },
     de: { 'AI chat': 'KI-Chat', 'Everyday': 'Alltag', 'Desk': 'Arbeit', 'Play': 'Spielen', 'Learn': 'Lernen', 'Build': 'Bauen', 'Cloud': 'Cloud', 'Growth': 'Wachstum', 'Local': 'Lokal', 'Tools': 'Tools',
           'Products': 'Produkte', 'All products': 'Alle Produkte', 'Every Flisk product →': 'Jedes Flisk-Produkt →', 'Flisk products': 'Flisk-Produkte',
           'Talk to a human engineer': 'Sprich mit einem echten Engineer', 'Talk to a human engineer on Discord': 'Sprich auf Discord mit einem Engineer',
           'Get a free API key': 'Hol dir einen kostenlosen API-Key', 'Help us explore more': 'Hilf uns, mehr zu entdecken', 'Help us explore more: sponsor Flisk on GitHub': 'Hilf uns, mehr zu entdecken: Flisk auf GitHub sponsern', 'Sponsor Flisk on GitHub': 'Flisk auf GitHub sponsern',
           'Find a tool': 'Tool suchen', 'Your tools': 'Deine Tools', 'Pin': 'Anpinnen', 'Unpin': 'Lösen', 'No tool matches that.': 'Kein Tool gefunden.', 'New': 'Neu', 'Production': 'Produktion', 'Active': 'Aktiv', 'Experimental': 'Experimentell', 'Archived': 'Archiviert',
           'Star a tool to pin it. The last tools you opened show up here too.': 'Markiere ein Tool mit dem Stern, um es anzupinnen. Zuletzt geöffnete Tools erscheinen hier auch.',
-          'Account': 'Konto', 'Sign in': 'Anmelden', 'Signed in as': 'Angemeldet als', 'Console': 'Console', 'Log out': 'Abmelden', 'Product map': 'Produktkarte' },
+          'Account': 'Konto', 'Sign in': 'Anmelden', 'Signed in as': 'Angemeldet als', 'Console': 'Console', 'Switch account': 'Konto wechseln', 'Log out': 'Abmelden', 'Product map': 'Produktkarte' },
     hi: { 'AI chat': 'AI चैट', 'Everyday': 'रोज़मर्रा', 'Desk': 'काम', 'Play': 'खेल', 'Learn': 'सीखें', 'Build': 'बनाएँ', 'Cloud': 'क्लाउड', 'Growth': 'विकास', 'Local': 'लोकल', 'Tools': 'टूल्स',
           'Products': 'प्रोडक्ट', 'All products': 'सभी प्रोडक्ट', 'Every Flisk product →': 'हर Flisk प्रोडक्ट →', 'Flisk products': 'Flisk प्रोडक्ट',
           'Talk to a human engineer': 'किसी इंजीनियर से बात करें', 'Talk to a human engineer on Discord': 'Discord पर किसी इंजीनियर से बात करें',
           'Get a free API key': 'मुफ़्त API कुंजी पाएँ', 'Help us explore more': 'और खोजने में हमारी मदद करें', 'Help us explore more: sponsor Flisk on GitHub': 'और खोजने में हमारी मदद करें: GitHub पर Flisk को स्पॉन्सर करें', 'Sponsor Flisk on GitHub': 'GitHub पर Flisk को स्पॉन्सर करें',
           'Find a tool': 'टूल खोजें', 'Your tools': 'आपके टूल', 'Pin': 'पिन करें', 'Unpin': 'पिन हटाएँ', 'No tool matches that.': 'कोई टूल नहीं मिला।', 'New': 'नया', 'Production': 'प्रोडक्शन', 'Active': 'सक्रिय', 'Experimental': 'प्रयोगात्मक', 'Archived': 'संग्रहीत',
           'Star a tool to pin it. The last tools you opened show up here too.': 'किसी टूल को पिन करने के लिए स्टार लगाएँ। आपके हाल में खोले गए टूल भी यहाँ दिखते हैं।',
-          'Account': 'खाता', 'Sign in': 'साइन इन', 'Signed in as': 'इस रूप में साइन इन', 'Console': 'कंसोल', 'Log out': 'लॉग आउट', 'Product map': 'प्रोडक्ट मैप' },
+          'Account': 'खाता', 'Sign in': 'साइन इन', 'Signed in as': 'इस रूप में साइन इन', 'Console': 'कंसोल', 'Switch account': 'खाता बदलें', 'Log out': 'लॉग आउट', 'Product map': 'प्रोडक्ट मैप' },
     uk: { 'AI chat': 'ШІ-чат', 'Everyday': 'Щодня', 'Desk': 'Робота', 'Play': 'Розваги', 'Learn': 'Навчання', 'Build': 'Створення', 'Cloud': 'Хмара', 'Growth': 'Зростання', 'Local': 'Локально', 'Tools': 'Інструменти',
           'Products': 'Продукти', 'All products': 'Усі продукти', 'Every Flisk product →': 'Усі продукти Flisk →', 'Flisk products': 'Продукти Flisk',
           'Talk to a human engineer': 'Поговори з живим інженером', 'Talk to a human engineer on Discord': 'Поговори з живим інженером у Discord',
           'Get a free API key': 'Отримати безкоштовний ключ API', 'Help us explore more': 'Допоможи нам шукати далі', 'Help us explore more: sponsor Flisk on GitHub': 'Допоможи нам шукати далі: підтримай Flisk на GitHub', 'Sponsor Flisk on GitHub': 'Підтримай Flisk на GitHub',
           'Find a tool': 'Знайти інструмент', 'Your tools': 'Твої інструменти', 'Pin': 'Закріпити', 'Unpin': 'Відкріпити', 'No tool matches that.': 'Такого інструмента немає.', 'New': 'Нове', 'Production': 'Продакшн', 'Active': 'Активний', 'Experimental': 'Експеримент', 'Archived': 'В архіві',
           'Star a tool to pin it. The last tools you opened show up here too.': 'Познач інструмент зіркою, щоб закріпити. Тут також видно останні відкриті.',
-          'Account': 'Акаунт', 'Sign in': 'Увійти', 'Signed in as': 'Вхід виконано:', 'Console': 'Консоль', 'Log out': 'Вийти', 'Product map': 'Карта продуктів' },
+          'Account': 'Акаунт', 'Sign in': 'Увійти', 'Signed in as': 'Вхід виконано:', 'Console': 'Консоль', 'Switch account': 'Змінити акаунт', 'Log out': 'Вийти', 'Product map': 'Карта продуктів' },
   };
   const words = WORDS[(document.documentElement.lang || '').slice(0, 2).toLowerCase()] || {};
   const t = (text) => words[text] || text;
@@ -648,7 +649,7 @@
         return;
       }
       me.dataset.in = ''; me.innerHTML = `${esc(login.slice(0, 2))}<img class="av" src="https://github.com/${esc(login)}.png?size=60" alt="" width="30" height="30" referrerpolicy="no-referrer">`;
-      mePanel.innerHTML = `<p class="who">${esc(t('Signed in as'))} <b>${esc(login)}</b></p>${a(acct.console || 'https://fleet.flisk.si/console', 'Console')}<button class="item out" type="button"><b>${esc(t('Log out'))}</b></button>`;
+      mePanel.innerHTML = `<p class="who">${esc(t('Signed in as'))} <b>${esc(login)}</b></p>${a(acct.console || 'https://fleet.flisk.si/console', 'Console')}${acct.switchTo ? a(acct.switchTo, 'Switch account') : ''}<button class="item out" type="button"><b>${esc(t('Log out'))}</b></button>`;
       mePanel.querySelector('.out').addEventListener('click', logOut);
     } catch (e) { shown = undefined; }
   };
