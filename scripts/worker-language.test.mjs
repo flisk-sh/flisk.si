@@ -25,7 +25,7 @@ async function visit(t, path, headers = {}, { missing = [], host = 'flisk.si' } 
 test('the browser language is read by weight, and unknown languages are skipped', () => {
   assert.equal(fromBrowser('nl-NL,nl;q=0.9,en;q=0.8'), 'nl');
   assert.equal(fromBrowser('en;q=0.5, de;q=0.9'), 'de');
-  assert.equal(fromBrowser('uk,de;q=0.4'), 'de');
+  assert.equal(fromBrowser('fr,de;q=0.4'), 'de');
   assert.equal(fromBrowser('nl;q=0,en'), 'en');
   assert.equal(fromBrowser('fr'), '');
   assert.equal(fromBrowser(null), '');
@@ -35,6 +35,7 @@ test('the first page opens in the browser language at the same address', async (
   const { response, body } = await visit(t, '/', { 'accept-language': 'de-DE,de;q=0.9' });
   assert.equal(response.status, 200);
   assert.equal(body, '/de/');
+  assert.equal((await visit(t, '/', { 'accept-language': 'uk-UA,uk;q=0.9,en;q=0.8' })).body, '/uk/');
 });
 
 test('/everything/ follows the same rule', async (t) => {
@@ -54,7 +55,7 @@ test('an earlier choice wins over the browser, and ?lang= over both', async (t) 
 
 test('the shared cookie wins over an older one of flisk.si alone, and a language it lacks leaves the browser to decide', async (t) => {
   assert.equal((await visit(t, '/', { cookie: 'flisk_lang=nl; a=b; flisk_lang=hi' })).body, '/hi/');
-  assert.equal((await visit(t, '/', { cookie: 'flisk_lang=uk', 'accept-language': 'de' })).body, '/de/');
+  assert.equal((await visit(t, '/', { cookie: 'flisk_lang=fr', 'accept-language': 'de' })).body, '/de/');
 });
 
 test('an address with a language, and every other page, is left alone', async (t) => {

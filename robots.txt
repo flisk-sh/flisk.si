@@ -4,6 +4,7 @@ layout: null
 # Every product keeps its own sitemap; this list is how crawlers find them. It is made from _data/catalog.yml.
 User-agent: *
 Allow: /
+Allow: /uk/
 Allow: /hi/
 
 Sitemap: https://flisk.si/sitemap.xml

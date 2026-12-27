@@ -11,11 +11,12 @@
   <link rel="alternate" hreflang="en" href="{{ site.url }}/{{ include.path }}" />
   <link rel="alternate" hreflang="nl" href="{{ site.url }}/nl/{{ include.path }}" />
   <link rel="alternate" hreflang="de" href="{{ site.url }}/de/{{ include.path }}" />
+  <link rel="alternate" hreflang="uk" href="{{ site.url }}/uk/{{ include.path }}" />
   <link rel="alternate" hreflang="hi" href="{{ site.url }}/hi/{{ include.path }}" />
   <link rel="alternate" hreflang="x-default" href="{{ site.url }}/{{ include.path }}" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Flisk" />
-  <meta property="og:locale" content="{% case code %}{% when 'nl' %}nl_NL{% when 'de' %}de_DE{% when 'hi' %}hi_IN{% else %}en_US{% endcase %}" />
+  <meta property="og:locale" content="{% case code %}{% when 'nl' %}nl_NL{% when 'de' %}de_DE{% when 'uk' %}uk_UA{% when 'hi' %}hi_IN{% else %}en_US{% endcase %}" />
   <meta property="og:title" content="{{ page_title }}" />
   <meta property="og:description" content="{{ page_desc }}" />
   <meta property="og:url" content="{{ site.url }}{{ prefix }}/{{ include.path }}" />

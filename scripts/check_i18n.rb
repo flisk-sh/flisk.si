@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Checks the Dutch, German and Hindi strings in _data/i18n and, with --built, the pages Jekyll made from them.
+# Checks the Dutch, German, Ukrainian and Hindi strings in _data/i18n and, with --built, the pages Jekyll made from them.
 #   ruby scripts/check_i18n.rb            data files only
 #   ruby scripts/check_i18n.rb --built    also the built _site (run after `bundle exec jekyll build`)
 # An item with no translation is allowed (the page falls back to English) and is only counted; a translation for a url that is
@@ -9,7 +9,7 @@ require "yaml"
 require "date"
 
 root = File.expand_path("..", __dir__)
-LANGS = %w[nl de hi].freeze
+LANGS = %w[nl de uk hi].freeze
 UI_KEYS = %w[skip home_label nav_label nav_cli nav_docs hero_before hero_after hero_title hero_title_end hero_sub home_title home_desc skip_ask ask_label ask_ai ask_search tries_label apps_title doors_label door_business door_business_text door_business_go door_developers door_developers_text door_developers_go see_all filter_label filter_placeholder found sections_label empty foot_text foot_edit language].freeze
 errors = []
 
@@ -28,6 +28,8 @@ LANGS.each do |lang|
   sections.each do |s|
     st = t.dig("sections", s["id"])
     errors << "#{lang}: section #{s["id"]} needs title and text" unless st.is_a?(Hash) && st["title"].to_s.strip != "" && st["text"].to_s.strip != ""
+    # An unquoted comma in a title cuts it there and makes a key of the rest.
+    errors << "#{lang}: section #{s["id"]} has more than title and text, quote its texts" if st.is_a?(Hash) && (st.keys - %w[title text]).any?
   end
   (t["sections"] || {}).each_key { |id| errors << "#{lang}: section #{id.inspect} is not in catalog.yml" unless sections.any? { |s| s["id"] == id } }
   items = t["items"] || {}
@@ -50,17 +52,18 @@ if ARGV.include?("--built")
     end
     html = File.read(file)
     errors << "built #{path}: <html lang=\"#{lang}\"> missing" unless html.include?("<html lang=\"#{lang}\">")
-    errors << "built #{path}: og:locale should be hi_IN" if lang == "hi" && !html.include?('property="og:locale" content="hi_IN"')
+    locale = { "uk" => "uk_UA", "hi" => "hi_IN" }[lang]
+    errors << "built #{path}: og:locale should be #{locale}" if locale && !html.include?("property=\"og:locale\" content=\"#{locale}\"")
     errors << "built #{path}: no redirect by browser language allowed" if html.include?("navigator.language")
-    %w[en nl de hi x-default].each { |h| errors << "built #{path}: hreflang #{h} missing" unless html.include?("hreflang=\"#{h}\"") }
+    %w[en nl de uk hi x-default].each { |h| errors << "built #{path}: hreflang #{h} missing" unless html.include?("hreflang=\"#{h}\"") }
     canon = "https://flisk.si/#{path.delete_suffix("index.html")}"
     errors << "built #{path}: canonical should be #{canon}" unless html.include?("rel=\"canonical\" href=\"#{canon}\"")
-    errors << "built #{path}: language switcher missing" unless html.scan('data-lang="').size == 8
+    errors << "built #{path}: language switcher missing" unless html.scan('data-lang="').size == 10
     errors << "built #{path}: header language picker missing" unless html.include?('<details class="lang-pill">')
     errors << "built #{path}: unrendered Liquid or %d left over" if html.include?("{{") || html.include?("%d")
   end
   map = File.read(File.join(site, "sitemap.xml"))
-  %w[https://flisk.si/ https://flisk.si/nl/ https://flisk.si/de/ https://flisk.si/hi/ https://flisk.si/everything/ https://flisk.si/nl/everything/ https://flisk.si/de/everything/ https://flisk.si/hi/everything/].each { |u| errors << "built sitemap.xml: #{u} missing" unless map.include?("<loc>#{u}</loc>") }
+  %w[https://flisk.si/ https://flisk.si/nl/ https://flisk.si/de/ https://flisk.si/uk/ https://flisk.si/hi/ https://flisk.si/everything/ https://flisk.si/nl/everything/ https://flisk.si/de/everything/ https://flisk.si/uk/everything/ https://flisk.si/hi/everything/].each { |u| errors << "built sitemap.xml: #{u} missing" unless map.include?("<loc>#{u}</loc>") }
   locs = map.scan(%r{<loc>([^<]*)</loc>}).flatten
   # The sitemap lists every live Flisk site: the pages of this one, the front page of each other one, then their other pages. GEL
   # writes the part of the other sites (GEL ADR 0066). Google takes other hosts here because Search Console holds flisk.si and flisk.sh.

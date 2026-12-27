@@ -11,7 +11,7 @@ The first page and `/everything/` exist in English, Dutch, German and Hindi, but
 ## Decision
 
 1. The edge Worker picks the language for `/` and `/everything/` and serves that page at the same address. It never redirects, and it does not look at the country.
-2. `/nl/`, `/de/` and `/hi/` always stay in their own language. `/?lang=en` always gives English.
+2. `/nl/`, `/de/`, `/uk/` (added 2026-12-27) and `/hi/` always stay in their own language. `/?lang=en` always gives English.
 3. The answer says `Vary: Accept-Language, Cookie` and may be kept only by the visitor's own browser. It carries no `ETag` or `Last-Modified`: all languages are built together, so a date cannot tell them apart.
 
 ## Consequences

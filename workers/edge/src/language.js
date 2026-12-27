@@ -3,8 +3,8 @@
 // (Accept-Language), else English. The page is served in place, never by a redirect, and the country never decides the language.
 import { mergeVary } from './negotiate.js';
 
-export const LANGS = ['en', 'nl', 'de', 'hi'];
-// The addresses without a language in them. Each has a copy under /nl/, /de/ and /hi/.
+export const LANGS = ['en', 'nl', 'de', 'uk', 'hi'];
+// The addresses without a language in them. Each has a copy under /nl/, /de/, /uk/ and /hi/.
 const PAGES = new Set(['/', '/everything/']);
 
 const known = (tag) => {

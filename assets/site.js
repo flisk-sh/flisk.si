@@ -90,7 +90,7 @@
    The edge Worker already answers in that language, or the browser's, without a redirect (docs/adr/0006). The forward below is for
    when the Worker is skipped: past its daily limit visitors reach the static pages directly. */
 (function () {
-  const LANGS = ['en', 'nl', 'de', 'hi'];
+  const LANGS = ['en', 'nl', 'de', 'uk', 'hi'];
   // An old cookie of flisk.si alone and the shared one can both be there: the newer, shared one comes last.
   const read = () => ([...document.cookie.matchAll(/(?:^|;\s*)flisk_lang=([a-z]{2})/g)].pop() || [])[1];
   const shared = /(^|\.)flisk\.si$/.test(location.hostname);
