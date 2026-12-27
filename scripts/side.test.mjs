@@ -32,3 +32,9 @@ test('a site in none of the lists is named as its bar names it, not by the open 
   assert.match(bar, /window\.fliskHere = PRODUCT \? \{ name: PRODUCT, picture: OPT\.icon \} : null;/);
   assert.match(source, /const here = listed \|\| window\.fliskHere;/);
 });
+test('Ctrl K stays with a cabinet that starts folded, which has keys of its own', () => {
+  const takes = (fliskMenu) => new Function('window', 'isOn', `return ${source.match(/const takesKey = (.*);/)[1]}`)({ fliskMenu }, () => !!fliskMenu)();
+  assert.equal(takes({}), true);
+  assert.equal(takes({ folded: true }), false);
+  assert.equal(takes(null), false);
+});

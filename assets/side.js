@@ -17,6 +17,8 @@
   let folded = null;
   try { folded = localStorage.getItem(KEY); } catch (e) { /* storage blocked: it starts open */ }
   const isOn = () => !!window.fliskMenu && typeof window.fliskMenu === 'object';
+  // A cabinet that starts folded has a column, and often a Ctrl K, of its own: the key stays with it.
+  const takesKey = () => isOn() && !window.fliskMenu.folded;
   // The person's own choice wins over the cabinet's wish to start folded.
   let isFolded = folded === null ? !!(isOn() && window.fliskMenu.folded) : folded === '1';
   let isDrawer = false;
@@ -90,7 +92,7 @@
     const here = listed || window.fliskHere;
     const isSmall = isFolded && !narrow.matches;
     const name = here ? here.name : document.title.split(/\s+[|—–-]\s+|\s*[:·|]\s*/)[0].trim();
-    const title = isSmall ? '' : `<a class="name" href="/">${here && here.picture ? `<img src="${icon(here.picture)}" alt="">` : ''}${esc(name)}</a><input type="search" placeholder="Search  (Ctrl K)" aria-label="Search Flisk" value="${esc(query)}">`;
+    const title = isSmall ? '' : `<a class="name" href="/">${here && here.picture ? `<img src="${icon(here.picture)}" alt="">` : ''}${esc(name)}</a><input type="search" placeholder="Search${takesKey() ? '  (Ctrl K)' : ''}" aria-label="Search Flisk" value="${esc(query)}">`;
     const word = narrow.matches ? '✕' : isSmall ? '›' : '‹ Fold';
     const label = narrow.matches ? 'Close menu' : isSmall ? 'Open menu' : 'Fold menu';
     const panel = `<nav class="${isSmall ? 'folded' : ''}" aria-label="Flisk menu">${title}<div class="rows"></div><button class="foot" type="button" aria-label="${label}">${word}</button></nav>`;
@@ -127,7 +129,7 @@
   root.addEventListener('input', (e) => { query = e.target.value; fill(); });
   root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && narrow.matches && isDrawer) toggle(); });
   addEventListener('keydown', (e) => {
-    if (!isOn() || e.defaultPrevented || e.altKey || e.shiftKey || e.key?.toLowerCase() !== 'k' || !(e.metaKey || e.ctrlKey)) return;
+    if (!takesKey() || e.defaultPrevented || e.altKey || e.shiftKey || e.key?.toLowerCase() !== 'k' || !(e.metaKey || e.ctrlKey)) return;
     e.preventDefault();
     if (narrow.matches) isDrawer = true; else isFolded = false;
     draw();
