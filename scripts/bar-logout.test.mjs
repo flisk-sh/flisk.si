@@ -33,3 +33,11 @@ test('a site that does not say which account a page is for signs out as before',
   assert.deepEqual(press('fleet.flisk.si'), { url: 'https://fleet.flisk.si/auth/signout', fields: [] });
   assert.equal(press('traces.flisk.si').url, 'https://traces.flisk.si/auth/signout');
 });
+
+test('Switch account shows only on a site that can tell an old tab from a new one, and is translated', () => {
+  const list = new Function(`${part('const ACCOUNT = {', '  const esc = ')} return ACCOUNT;`)();
+  const switching = Object.entries(list).filter(([, site]) => site.switchTo);
+  assert.deepEqual(switching.map(([host]) => host).sort(), ['chat', 'fleet', 'grow', 'host', 'learn'].map((s) => `${s}.flisk.si`));
+  for (const [host, site] of switching) assert.equal(new URL(site.switchTo, `https://${host}`).searchParams.get('switch'), '1');
+  assert.equal(bar.match(/'Switch account': '/g).length, 4); // nl, de, hi, uk
+});
