@@ -31,7 +31,8 @@ export const picksLanguage = (request, url) =>
   (request.method === 'GET' || request.method === 'HEAD') && PAGES.has(url.pathname) && !url.hostname.startsWith('www.');
 
 export function languageFor(request, url) {
-  const cookie = /(?:^|;\s*)flisk_lang=([a-z]{2})/.exec(request.headers.get('cookie') || '')?.[1];
+  // An old cookie of flisk.si alone and the shared one can both be there: the newer, shared one comes last.
+  const cookie = [...(request.headers.get('cookie') || '').matchAll(/(?:^|;\s*)flisk_lang=([a-z]{2})/g)].pop()?.[1];
   return known(url.searchParams.get('lang')) || known(cookie) || fromBrowser(request.headers.get('accept-language')) || 'en';
 }
 
