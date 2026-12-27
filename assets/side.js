@@ -103,11 +103,14 @@
     const bar = document.querySelector('flisk-bar');
     if (nav) nav.style.top = `${Math.max(0, bar ? bar.getBoundingClientRect().bottom : 0)}px`;
     const width = !isOn() || narrow.matches ? 0 : isFolded ? 56 : 272;
-    document.body.style.paddingLeft = width ? `${width + sitePadding}px` : ownPadding;
+    // A page whose body is a column in the middle of the window already leaves room beside it: only what is missing is added.
+    document.body.style.paddingLeft = ownPadding;
+    const room = width ? Math.max(0, width - document.body.getBoundingClientRect().left) : 0;
+    if (room) document.body.style.paddingLeft = `${room + sitePadding}px`;
     // For a site's own fixed or full-width parts, which padding does not move.
     document.documentElement.style.setProperty('--flisk-side', `${width}px`);
     // The bar stays across the whole top, as on a portal: the menu starts under it.
-    if (bar) bar.style.marginLeft = width ? `-${width + sitePadding}px` : '';
+    if (bar) bar.style.marginLeft = room ? `-${room + sitePadding}px` : '';
   }
 
   const toggle = () => {
