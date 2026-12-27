@@ -3,7 +3,7 @@ layout: legal
 title: Privacy
 description: Who runs Flisk, what flisk.si and the Flisk products store about you, why, for how long, who receives it, and your rights.
 permalink: /privacy/
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 This page is the shared privacy notice for all Flisk sites. It is an engineering description of what the code does, written from the code, and it is not legal advice. It is the only privacy page: every Flisk site links here, and what one product keeps is under [What each product keeps](#what-each-product-keeps).
@@ -17,7 +17,7 @@ This page is the shared privacy notice for all Flisk sites. It is an engineering
 
 ### Visit counts
 
-- **What:** Page path, time, where the visit came from, country, region and city worked out from the IP address, browser, operating system and device kind, the browser's first language, and a **visitor code**, a hash of a secret, the day, the site, the IP address and the browser, so it is different every day and on every site. The IP address and full browser string are used to make the code and are not stored. To count visitors over several days, visits from the same network, place and kind of browser count as probably one person.
+- **What:** Page path, time, where the visit came from, the name and number of the network, country, region and city worked out from the IP address, browser, operating system and device kind, the browser's first language, and a **visitor code**, a hash of a secret, the day, the site, the IP address and the browser, so it is different every day and on every site. The IP address and full browser string are used to make the code and are not stored. To count visitors over several days, visits from the same network, place and kind of browser count as probably one person.
 - **Why, and our legal basis:** To know which pages are read. Legitimate interests (GDPR Article 6(1)(f), LGPD Article 7 IX).
 - **Kept for:** Three months at Cloudflare. We cannot delete a single record earlier.
 - **Where this comes from:** [Flisk Analytics privacy notes](https://github.com/flisk-sh/analytics/blob/main/PRIVACY.md)
