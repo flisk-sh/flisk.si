@@ -3,6 +3,7 @@
    window.fliskMenu = { rows: [{ label, href, picture, signal }], folded: false }; dispatchEvent(new Event('flisk:menu'))
    and takes it away on sign-out with window.fliskMenu = null and the same event. A page that never asks does not load this.
    `folded` is for a cabinet with a column of its own: the menu starts as the narrow strip.
+   A cabinet with its own controls at the bottom of a phone lifts the phone button: :root { --flisk-side-bottom: 84px }
    It takes the left edge of the page by widening the body's left padding. A site's own fixed or 100vw parts are not moved by that:
    they can use var(--flisk-side). So look at a cabinet before it asks. Folded, it is a narrow strip of pictures. */
 (function () {
@@ -50,7 +51,7 @@
     h2 { margin: 12px 10px 2px; font-size: 12px; color: var(--dim); }
     .signal { margin-left: auto; font-size: 12px; color: var(--dim); }
     .foot { margin-top: auto; }
-    .open { position: fixed; left: 12px; bottom: 12px; z-index: 2147482000; width: 44px; height: 44px; justify-content: center; border-radius: 50%; background: var(--bg); box-shadow: 0 2px 10px rgb(0 0 0 / 0.3); }
+    .open { position: fixed; left: 12px; bottom: var(--flisk-side-bottom, 12px); z-index: 2147482000; width: 44px; height: 44px; justify-content: center; border-radius: 50%; background: var(--bg); box-shadow: 0 2px 10px rgb(0 0 0 / 0.3); }
     :focus-visible { outline: 2px solid #3b82f6; outline-offset: 1px; }`;
 
   const row = (r, small) => {
