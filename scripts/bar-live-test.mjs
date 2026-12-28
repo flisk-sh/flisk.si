@@ -75,6 +75,9 @@ async function site(url) {
       if (info.over) fail(name, `${info.over} bar controls run past the right edge`);
       // The list: opens, finds "maps", Escape clears the search, Escape again closes it and gives focus back.
       if (w === 1440 || w === 375) {
+        // A keyboard visitor has pressed keys by the time focus is here. Without one, a page that readies its own box on open
+        // (Chat does, for 2.5 s) can take the focus back between the next two lines.
+        await p.keyboard.press('Shift');
         await inBar(p, (h) => [...h.shadowRoot.querySelectorAll('.all-menu > button')].find((x) => x.offsetParent).focus());
         await p.keyboard.press('Enter'); await p.waitForTimeout(250);
         const list = await inBar(p, (h) => {
