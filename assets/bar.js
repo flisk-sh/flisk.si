@@ -493,6 +493,9 @@
          the margins between the controls go next, and on 360px and narrower the first-product chip too (it stays in the Products menu). */
       nav.tighter .menu.sw, nav.tighter .first, nav.tighter .help, nav.tighter .give, nav.tighter .menu.acct { margin-left: 0; margin-right: 0; }
       nav.tightest .first { display: none; }
+      /* A long product name ("Email Domain Score") takes two lines rather than push the controls off a 320px screen. */
+      nav.tightest .card { flex-shrink: 1; min-width: 0; grid-template-columns: auto minmax(0, 1fr); }
+      nav.tightest .pn { font-size: 1rem; white-space: normal; }
       nav.tight .panel.wide { position: fixed; top: 2.9rem; left: 0.5rem; right: 0.5rem; width: auto; overflow-y: auto; }
       /* The product bar is taller, so its compact menu starts lower and no longer covers the bar's bottom edge. */
       nav.prod.tight .panel.wide { top: 4.4rem; }
