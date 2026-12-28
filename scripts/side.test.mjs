@@ -36,8 +36,24 @@ test('Ctrl K stays with a cabinet that starts folded, which has keys of its own'
   const takes = (fliskMenu) => new Function('window', 'isOn', `return ${source.match(/const takesKey = (.*);/)[1]}`)({ fliskMenu }, () => !!fliskMenu)();
   assert.equal(takes({}), true);
   assert.equal(takes({ folded: true }), false);
+  assert.equal(takes({ key: false }), false);
   assert.equal(takes(null), false);
 });
 test('the menu takes its colour again once the page has its styles, not only when the script starts', () => {
   assert.match(source, /addEventListener\('load', recolour\);/);
+});
+
+test('the menu stands as in the mock-up the owner approved (docs/adr/0008)', () => {
+  const body = source.slice(source.indexOf("      : `${scope ?"), source.indexOf('if (html === drawn'));
+  const at = ['scopePart(', 'own.map(', 'alertPart(', 'foot.map(', 'More from Flisk', 'accountPart('].map((part) => body.indexOf(part));
+  assert.ok(at.every((i) => i > 0));
+  assert.deepEqual(at, [...at].sort((a, b) => a - b));
+});
+test('a tone is one of three words, so a cabinet cannot put anything else in the page', () => {
+  assert.equal(rule('toneOf')('bad'), 'bad');
+  assert.equal(rule('toneOf')('"><img>'), '');
+});
+test('the menu knows the person from the bar, which signs out the account that the page was opened as', () => {
+  const bar = readFileSync(new URL('../assets/bar.js', import.meta.url), 'utf8');
+  assert.match(bar, /window\.fliskAccount = login \? \{ name: login, switchTo: acct\.switchTo, signOut: logOut \} : null;/);
 });
