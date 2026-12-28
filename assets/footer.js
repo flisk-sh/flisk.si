@@ -103,7 +103,6 @@
     el('div', { class: 'legal' }, [
       el('a', { href: 'https://discord.gg/qMu5Xn8Kaq', target: '_blank', rel: 'noopener' }, ['Talk to a human engineer']),
       el('a', { href: 'mailto:hello@flisk.sh' }, ['hello@flisk.sh']),
-      el('a', { href: 'https://updates.flisk.si/' }, ['Product updates']),
       el('a', { href: SITE + '/privacy/' }, ['Privacy']),
       el('a', { href: SITE + '/terms/' }, ['Terms']),
       el('a', { href: SITE + '/report/' }, ['Report content']),

@@ -74,7 +74,7 @@ Impact, Confidence and Ease, 1 to 10 each, multiplied (ICE). The scores are esti
 ## Work, in order
 
 1. `updates.flisk.si`: the list, the button, the service worker, the Worker and its table, the privacy text. Built with this record.
-2. The "Product updates" link in the bar and the footer. Built with this record.
+2. The "Product updates" link in the bar and the footer, in the next pull request: the live check wants the address to answer first.
 3. Try one short name from start to end.
 4. The first update.
 
