@@ -1,6 +1,6 @@
 # ADR-0008: Product updates arrive as a browser notification
 
-- Status: Proposed (2026-12-27). The owner chose browser notifications on the same day; this record says how. Nothing is built.
+- Status: Accepted (2026-12-28). The owner chose browser notifications and merged this record. The bar link and the first update are still to come.
 
 ## In short
 
@@ -20,9 +20,9 @@ Browsers have this built in: [Web Push](https://developer.mozilla.org/en-US/docs
 1. **One channel, one address.** A browser ties the permission to one host. Asking on every Flisk site would mean one question per site and the same news several times. So the channel lives on `updates.flisk.si`, and the bar links to it as "Product updates".
 2. **We never ask on page load.** The browser's question appears only after a press on "Notify me" on `updates.flisk.si`. A question nobody expects gets refused, and a refusal cannot be asked again.
 3. **The page works without notifications.** `updates.flisk.si` lists all updates, newest first, for those who do not turn them on.
-4. **One file is one update.** `updates/2027-01-04-short-links.md` in this repository holds a title (at most 50 characters), a text (at most 120) and a link. A pull request with such a file is a draft that waits for the owner, because a sent notification cannot be taken back.
-5. **A small Worker with a D1 table sends.** It signs with our own key ([VAPID](https://www.rfc-editor.org/rfc/rfc8292)) and encrypts the text ([RFC 8291](https://www.rfc-editor.org/rfc/rfc8291)). No outside notification service sees our visitors.
-6. **It sends in small batches.** A free Worker may make [50 requests to outside services per run](https://developers.cloudflare.com/changelog/2026-02-11-subrequests-limit), so a timer sends at most 40 a minute, which is 2,400 an hour. Each piece is sent once. An address that answers 404 or 410 is deleted.
+4. **One file is one update.** `_updates/2027-01-04-short-links.md` in this repository holds a title (at most 50 characters), a text (at most 120) and a link. A pull request with such a file is a draft that waits for the owner, because a sent notification cannot be taken back.
+5. **A small Worker with one Durable Object sends.** The Object holds the subscribers in its own SQLite, so there is no database to create. It signs with our own key ([VAPID](https://www.rfc-editor.org/rfc/rfc8292)) and encrypts the text ([RFC 8291](https://www.rfc-editor.org/rfc/rfc8291)). No outside notification service sees our visitors.
+6. **It sends in small batches.** A free Worker may make [50 requests to outside services per run](https://developers.cloudflare.com/changelog/2026-02-11-subrequests-limit), so its alarm sends at most 40 a minute, which is 2,400 an hour. Each piece is sent once. An address that answers 404 or 410 is deleted.
 7. **We keep as little as possible.** The push address the browser gives us, its two keys and the date. No account, no name, no email. "Turn off" on the page deletes the row. The privacy page says this before the first person can subscribe.
 
 ## What goes out
@@ -64,7 +64,7 @@ Impact, Confidence and Ease, 1 to 10 each, multiplied (ICE). The scores are esti
 - It starts with no subscribers. The first updates reach almost nobody by notification; the list on the page is what people see.
 - On iPhone and iPad it works only after the person [adds the page to the Home Screen](https://developer.apple.com/documentation/usernotifications/sending-web-push-notifications-in-web-apps-and-browsers). The page says so there.
 - Somebody who opens the updates page must press twice: our button, then the browser's question.
-- The signing key is a new secret. If it is lost, everybody has to subscribe again.
+- The Worker makes its own signing key and keeps it with the subscribers, so nobody handles a secret. If that storage is lost, everybody has to subscribe again.
 - The push address counts as personal data.
 
 ## Work, in order

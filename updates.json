@@ -1,0 +1,6 @@
+---
+layout: null
+---
+[{% for u in site.updates %}
+  {"id": {{ u.relative_path | jsonify }}, "title": {{ u.title | jsonify }}, "text": {{ u.text | jsonify }}, "url": {{ u.url_to | jsonify }}, "date": {{ u.date | date_to_xmlschema | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+]

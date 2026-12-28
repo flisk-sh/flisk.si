@@ -1,0 +1,24 @@
+# updates.flisk.si: "Product updates", our releases as browser notifications (docs/adr/0008).
+# One Durable Object holds the subscribers and the signing key, so there is no database to create and no secret to set.
+# It runs on its own alarm, so it uses none of the account's cron triggers.
+name = "flisk-updates"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+routes = [{ pattern = "updates.flisk.si", custom_domain = true }]
+
+[assets]
+directory = "public"
+
+[[durable_objects.bindings]]
+name = "UPDATES"
+class_name = "Updates"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Updates"]
+
+# Errors and console lines only, never a record of every request.
+[observability.logs]
+enabled = true
+invocation_logs = false

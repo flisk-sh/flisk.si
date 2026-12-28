@@ -71,6 +71,12 @@ Flisk Analytics sets no cookie on visitors of the sites it counts. Whether stori
 
 Besides what is the same everywhere. "Until you ask" means we have set no end date that we can state: write to us and we delete it.
 
+### Product updates (updates.flisk.si)
+
+- Only when you press "Notify me": the address your browser gives us to reach it, the two keys that encrypt a message to it, and the day. No account, name or email address.
+- A message goes to your browser through the push service of its maker (for example Google, Mozilla, Apple or Microsoft). It is encrypted, so that service cannot read it.
+- Kept until you press "Turn off", or until the push service says the address no longer works.
+
 ### Chat (chat.flisk.si)
 
 You are talking to an AI; its answers can be wrong.
