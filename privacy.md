@@ -3,7 +3,7 @@ layout: legal
 title: Privacy
 description: Who runs Flisk, what flisk.si and the Flisk products store about you, why, for how long, who receives it, and your rights.
 permalink: /privacy/
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 This page is the shared privacy notice for all Flisk sites. It is an engineering description of what the code does, written from the code, and it is not legal advice. It is the only privacy page: every Flisk site links here, and what one product keeps is under [What each product keeps](#what-each-product-keeps).
@@ -180,6 +180,7 @@ When you ask about the code of a project in Platform, Chat reads the list of fil
 - Provider keys you connect are encrypted (AES-GCM); only the last four characters stay readable, and disconnecting deletes the key. Provider keys sent in request headers are used for that call and never stored.
 - Pods and usage, in Cloudflare D1: provider, size, price, start and stop times, failed providers, and one row per pod call with time, status, duration and, for a run, the first 200 characters of the command and its exit code, or for a file call the path. What looks like a secret in a command is hidden first, but that cannot catch every one. Environment variables are not recorded. MCP tool calls are only counted, per tool.
 - On account.flisk.si you can download or delete what Fleet keeps about you. A deletion first stops the pods Fleet has a key for; if one cannot be stopped, nothing is deleted.
+- When a script of a Fleet page fails in your browser, Fleet sends Traces the first part of the page's path, the type of the error, the script and line, and the version of Fleet. Never words of the error message, your name or anything you typed. 14 days.
 
 ### Still Supported and Actions Pin Check
 
