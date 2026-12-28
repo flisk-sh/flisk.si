@@ -31,13 +31,16 @@
   // The menu follows the colour of the page it is on: its body, else its root. Any CSS colour is read by painting one dot of it.
   const ink = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
   const paint = (colour) => { ink.clearRect(0, 0, 1, 1); ink.fillStyle = 'rgba(0,0,0,0)'; ink.fillStyle = colour; ink.fillRect(0, 0, 1, 1); return ink.getImageData(0, 0, 1, 1).data; };
-  const rgb = [document.body, document.documentElement].map((el) => paint(getComputedStyle(el).backgroundColor)).find((c) => c[3] > 0);
-  const isDark = rgb ? rgb[0] * 299 + rgb[1] * 587 + rgb[2] * 114 < 128000 : matchMedia('(prefers-color-scheme: dark)').matches && getComputedStyle(document.documentElement).colorScheme.includes('dark');
+  const darkPage = () => {
+    const rgb = [document.body, document.documentElement].map((el) => paint(getComputedStyle(el).backgroundColor)).find((c) => c[3] > 0);
+    return rgb ? rgb[0] * 299 + rgb[1] * 587 + rgb[2] * 114 < 128000 : matchMedia('(prefers-color-scheme: dark)').matches && getComputedStyle(document.documentElement).colorScheme.includes('dark');
+  };
+  let isDark = darkPage();
   // The page keeps its own left padding, and gets the menu's width on top of it.
   const ownPadding = document.body.style.paddingLeft;
   const sitePadding = parseFloat(getComputedStyle(document.body).paddingLeft) || 0;
 
-  const style = `
+  const style = () => `
     :host { --bg: ${isDark ? '#1c1c1c' : '#f1f1f1'}; --ink: ${isDark ? '#f4f4f4' : '#111'}; --dim: ${isDark ? '#a0a0a0' : '#5c5c5c'}; --wash: ${isDark ? '#2e2e2e' : '#e3e3e3'}; --line: ${isDark ? '#3a3a3a' : '#d9d9d9'};
       font: 14px/1.4 'Flisk Sans', system-ui, sans-serif; color: var(--ink); }
     nav { position: fixed; left: 0; bottom: 0; z-index: 2147482000; width: 272px; box-sizing: border-box; padding: 8px; background: var(--bg); overflow: auto; display: flex; flex-direction: column; gap: 4px; }
@@ -97,7 +100,7 @@
     const label = narrow.matches ? 'Close menu' : isSmall ? 'Open menu' : 'Fold menu';
     const panel = `<nav class="${isSmall ? 'folded' : ''}" aria-label="Flisk menu">${title}<div class="rows"></div><button class="foot" type="button" aria-label="${label}">${word}</button></nav>`;
     const isShown = !narrow.matches || isDrawer;
-    root.innerHTML = `<style>${style}</style>${isShown ? panel : '<button class="open" type="button" aria-label="Open menu">☰</button>'}`;
+    root.innerHTML = `<style>${style()}</style>${isShown ? panel : `<button class="open" type="button" aria-label="Open Flisk menu"><img src="${icon('flisk-cli')}" alt=""></button>`}`;
     fill();
     place();
   }
@@ -142,6 +145,18 @@
   // Rows that change are drawn in place; a menu that appears or goes is drawn whole.
   addEventListener('flisk:menu', () => (isOn() && root.querySelector('.rows') ? fill() : draw()));
   draw();
+  // A page's own styles may land after this script, and its theme may be switched while it is open: only the colours change.
+  const recolour = () => {
+    if (darkPage() === isDark) return;
+    isDark = !isDark;
+    const sheet = root.querySelector('style');
+    if (sheet) sheet.textContent = style();
+  };
+  addEventListener('load', recolour);
+  [500, 2500].forEach((ms) => setTimeout(recolour, ms));
+  const themed = new MutationObserver(() => requestAnimationFrame(recolour));
+  [document.documentElement, document.body].forEach((el) => themed.observe(el, { attributes: true, attributeFilter: ['class', 'data-theme', 'data-mode', 'data-flisk-theme', 'data-astryx-theme'] }));
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => requestAnimationFrame(recolour));
   // The bar may arrive after this script, and grows with its own fonts and pictures.
   const bar = document.querySelector('flisk-bar');
   if (bar) new ResizeObserver(place).observe(bar);

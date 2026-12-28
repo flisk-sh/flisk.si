@@ -38,3 +38,6 @@ test('Ctrl K stays with a cabinet that starts folded, which has keys of its own'
   assert.equal(takes({ folded: true }), false);
   assert.equal(takes(null), false);
 });
+test('the menu takes its colour again once the page has its styles, not only when the script starts', () => {
+  assert.match(source, /addEventListener\('load', recolour\);/);
+});
