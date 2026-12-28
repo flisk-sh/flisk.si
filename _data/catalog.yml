@@ -78,6 +78,10 @@ bar:
   # Flisk sites that are in no list below but load the bar. The bar shows each one's name and icon on its own pages (docs/adr/0003).
   # A site listed below needs no entry here.
   sites:
+    - name: Product updates
+      url: https://updates.flisk.si
+      icon: skills
+      text: What is new on Flisk, as browser notifications.
     - name: Flisk Account
       url: https://account.flisk.si
       icon: login

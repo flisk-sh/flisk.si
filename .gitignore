@@ -2,3 +2,6 @@ _site/
 .jekyll-cache/
 .sass-cache/
 Gemfile.lock
+
+workers/updates/src/updates.gen.js
+workers/updates/.wrangler/

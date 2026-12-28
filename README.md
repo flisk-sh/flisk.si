@@ -79,3 +79,7 @@ bundle exec jekyll serve
 ```
 
 Plain Jekyll, no plugins. MIT licensed.
+
+## Product updates
+
+[updates.flisk.si](https://updates.flisk.si) lists what is new and sends it as a browser notification ([ADR 0010](docs/adr/0010-product-updates-as-browser-notifications.md)). It is the Worker in `workers/updates`; one update is one file in [`updates/`](updates/README.md). A file added there is sent when it is merged, so such a pull request waits for the owner. Tests: `node --test scripts/updates.test.mjs`.
