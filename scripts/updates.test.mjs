@@ -139,7 +139,8 @@ test('only those the push service did not take are tried again', async () => {
   for (const s of [a, b]) sender.rows('INSERT INTO subs (endpoint, p256dh, auth, added) VALUES (?, ?, ?, ?)', s.endpoint, s.keys.p256dh, s.keys.auth, '2027-01-01');
   await sender.sync();
   await run();
-  assert.deepEqual(posts.map((p) => p.url), [a.endpoint, b.endpoint, a.endpoint]);
+  // Encryption takes its own time, so the order of the two first sends is not fixed (bun differs from node).
+  assert.deepEqual(posts.map((p) => p.url).sort(), [a.endpoint, a.endpoint, b.endpoint].sort());
 });
 
 test('an update dated ahead waits for its day', async () => {

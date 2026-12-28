@@ -83,28 +83,28 @@
   // The bar's own words follow the language of the page it sits on (<html lang>). Product names and the sentences under them stay English.
   const WORDS = {
     nl: { 'AI chat': 'AI-chat', 'Everyday': 'Dagelijks', 'Desk': 'Werk', 'Play': 'Spelen', 'Learn': 'Leren', 'Build': 'Bouwen', 'Cloud': 'Cloud', 'Growth': 'Groei', 'Local': 'Lokaal', 'Tools': 'Tools',
-          'Products': 'Producten', 'All products': 'Alle producten', 'Every Flisk product →': 'Elk Flisk-product →', 'Flisk products': 'Flisk-producten',
+          'Product updates': 'Productnieuws', 'Products': 'Producten', 'All products': 'Alle producten', 'Every Flisk product →': 'Elk Flisk-product →', 'Flisk products': 'Flisk-producten',
           'Talk to a human engineer': 'Praat met een echte engineer', 'Talk to a human engineer on Discord': 'Praat op Discord met een engineer',
           'Get a free API key': 'Haal een gratis API-sleutel', 'Help us explore more': 'Help ons verder verkennen', 'Help us explore more: sponsor Flisk on GitHub': 'Help ons verder verkennen: sponsor Flisk op GitHub', 'Sponsor Flisk on GitHub': 'Sponsor Flisk op GitHub',
           'Find a tool': 'Zoek een tool', 'Your tools': 'Jouw tools', 'Pin': 'Maak vast', 'Unpin': 'Maak los', 'No tool matches that.': 'Geen tool gevonden.', 'New': 'Nieuw', 'Production': 'Productie', 'Active': 'Actief', 'Experimental': 'Experimenteel', 'Archived': 'Gearchiveerd',
           'Star a tool to pin it. The last tools you opened show up here too.': 'Geef een tool een ster om hem vast te maken. Je laatst geopende tools staan hier ook.',
           'Account': 'Account', 'Sign in': 'Inloggen', 'Signed in as': 'Ingelogd als', 'Console': 'Console', 'Switch account': 'Van account wisselen', 'Log out': 'Uitloggen', 'Product map': 'Productkaart' },
     de: { 'AI chat': 'KI-Chat', 'Everyday': 'Alltag', 'Desk': 'Arbeit', 'Play': 'Spielen', 'Learn': 'Lernen', 'Build': 'Bauen', 'Cloud': 'Cloud', 'Growth': 'Wachstum', 'Local': 'Lokal', 'Tools': 'Tools',
-          'Products': 'Produkte', 'All products': 'Alle Produkte', 'Every Flisk product →': 'Jedes Flisk-Produkt →', 'Flisk products': 'Flisk-Produkte',
+          'Product updates': 'Produktneuigkeiten', 'Products': 'Produkte', 'All products': 'Alle Produkte', 'Every Flisk product →': 'Jedes Flisk-Produkt →', 'Flisk products': 'Flisk-Produkte',
           'Talk to a human engineer': 'Sprich mit einem echten Engineer', 'Talk to a human engineer on Discord': 'Sprich auf Discord mit einem Engineer',
           'Get a free API key': 'Hol dir einen kostenlosen API-Key', 'Help us explore more': 'Hilf uns, mehr zu entdecken', 'Help us explore more: sponsor Flisk on GitHub': 'Hilf uns, mehr zu entdecken: Flisk auf GitHub sponsern', 'Sponsor Flisk on GitHub': 'Flisk auf GitHub sponsern',
           'Find a tool': 'Tool suchen', 'Your tools': 'Deine Tools', 'Pin': 'Anpinnen', 'Unpin': 'Lösen', 'No tool matches that.': 'Kein Tool gefunden.', 'New': 'Neu', 'Production': 'Produktion', 'Active': 'Aktiv', 'Experimental': 'Experimentell', 'Archived': 'Archiviert',
           'Star a tool to pin it. The last tools you opened show up here too.': 'Markiere ein Tool mit dem Stern, um es anzupinnen. Zuletzt geöffnete Tools erscheinen hier auch.',
           'Account': 'Konto', 'Sign in': 'Anmelden', 'Signed in as': 'Angemeldet als', 'Console': 'Console', 'Switch account': 'Konto wechseln', 'Log out': 'Abmelden', 'Product map': 'Produktkarte' },
     hi: { 'AI chat': 'AI चैट', 'Everyday': 'रोज़मर्रा', 'Desk': 'काम', 'Play': 'खेल', 'Learn': 'सीखें', 'Build': 'बनाएँ', 'Cloud': 'क्लाउड', 'Growth': 'विकास', 'Local': 'लोकल', 'Tools': 'टूल्स',
-          'Products': 'प्रोडक्ट', 'All products': 'सभी प्रोडक्ट', 'Every Flisk product →': 'हर Flisk प्रोडक्ट →', 'Flisk products': 'Flisk प्रोडक्ट',
+          'Product updates': 'प्रोडक्ट अपडेट', 'Products': 'प्रोडक्ट', 'All products': 'सभी प्रोडक्ट', 'Every Flisk product →': 'हर Flisk प्रोडक्ट →', 'Flisk products': 'Flisk प्रोडक्ट',
           'Talk to a human engineer': 'किसी इंजीनियर से बात करें', 'Talk to a human engineer on Discord': 'Discord पर किसी इंजीनियर से बात करें',
           'Get a free API key': 'मुफ़्त API कुंजी पाएँ', 'Help us explore more': 'और खोजने में हमारी मदद करें', 'Help us explore more: sponsor Flisk on GitHub': 'और खोजने में हमारी मदद करें: GitHub पर Flisk को स्पॉन्सर करें', 'Sponsor Flisk on GitHub': 'GitHub पर Flisk को स्पॉन्सर करें',
           'Find a tool': 'टूल खोजें', 'Your tools': 'आपके टूल', 'Pin': 'पिन करें', 'Unpin': 'पिन हटाएँ', 'No tool matches that.': 'कोई टूल नहीं मिला।', 'New': 'नया', 'Production': 'प्रोडक्शन', 'Active': 'सक्रिय', 'Experimental': 'प्रयोगात्मक', 'Archived': 'संग्रहीत',
           'Star a tool to pin it. The last tools you opened show up here too.': 'किसी टूल को पिन करने के लिए स्टार लगाएँ। आपके हाल में खोले गए टूल भी यहाँ दिखते हैं।',
           'Account': 'खाता', 'Sign in': 'साइन इन', 'Signed in as': 'इस रूप में साइन इन', 'Console': 'कंसोल', 'Switch account': 'खाता बदलें', 'Log out': 'लॉग आउट', 'Product map': 'प्रोडक्ट मैप' },
     uk: { 'AI chat': 'ШІ-чат', 'Everyday': 'Щодня', 'Desk': 'Робота', 'Play': 'Розваги', 'Learn': 'Навчання', 'Build': 'Створення', 'Cloud': 'Хмара', 'Growth': 'Зростання', 'Local': 'Локально', 'Tools': 'Інструменти',
-          'Products': 'Продукти', 'All products': 'Усі продукти', 'Every Flisk product →': 'Усі продукти Flisk →', 'Flisk products': 'Продукти Flisk',
+          'Product updates': 'Новини продуктів', 'Products': 'Продукти', 'All products': 'Усі продукти', 'Every Flisk product →': 'Усі продукти Flisk →', 'Flisk products': 'Продукти Flisk',
           'Talk to a human engineer': 'Поговори з живим інженером', 'Talk to a human engineer on Discord': 'Поговори з живим інженером у Discord',
           'Get a free API key': 'Отримати безкоштовний ключ API', 'Help us explore more': 'Допоможи нам шукати далі', 'Help us explore more: sponsor Flisk on GitHub': 'Допоможи нам шукати далі: підтримай Flisk на GitHub', 'Sponsor Flisk on GitHub': 'Підтримай Flisk на GitHub',
           'Find a tool': 'Знайти інструмент', 'Your tools': 'Твої інструменти', 'Pin': 'Закріпити', 'Unpin': 'Відкріпити', 'No tool matches that.': 'Такого інструмента немає.', 'New': 'Нове', 'Production': 'Продакшн', 'Active': 'Активний', 'Experimental': 'Експеримент', 'Archived': 'В архіві',
@@ -236,6 +236,8 @@
   // On the compact bar the pill is hidden and the same entry sits at the top of the Products menu (it is hidden on the full bar).
   const keyIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="11" r="2.75"/><path d="M7 9l6.5-6.5M11 4.5l1.75 1.75M9.5 6l1.5 1.5"/></svg>';
   const keyItem = !keyUrl ? '' : `<a class="item keyitem" href="${esc(keyUrl)}" target="_blank" rel="noopener">${keyIcon}<span><b>${esc(t('Get a free API key'))}</b></span></a>`;
+  // What is new, with browser notifications (docs/adr/0010). Both product lists end with it.
+  const news = `<a class="every" href="${esc(carry('https://updates.flisk.si/'))}">${esc(t('Product updates'))}</a>`;
   // Two ways into the products: the grid icon (or the Products menu) opens the list with search and pins, and the map icon next to it
   // opens the product map, where a visitor picks who they are and the arrows show how the products connect.
   // The map is on for everyone on windows 760px and wider. ?flisk_map=0 hides it and remembers that, ?flisk_map=1 shows it again.
@@ -251,11 +253,11 @@
   const switcher = !PRODUCT ? '' : `<div class="menu all-menu sw">
       <button part="tone" type="button" aria-expanded="false" aria-controls="msw" aria-label="${esc(t('All Flisk products'))}"${tip(t('All Flisk products'), t('Switch to any Flisk product'))}><svg class="gr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h3.5v3.5H2zM6.25 2h3.5v3.5h-3.5zM10.5 2H14v3.5h-3.5zM2 6.25h3.5v3.5H2zM6.25 6.25h3.5v3.5h-3.5zM10.5 6.25H14v3.5h-3.5zM2 10.5h3.5V14H2zM6.25 10.5h3.5V14h-3.5zM10.5 10.5H14V14h-3.5z"/></svg></button>
       <div class="panel wide mega" part="tone" id="msw" hidden>${keyItem}${finder}<div class="cols">${MENUS.map(([label, items, group]) => `<div class="grp"><p>${esc(group ? t(group) + ' · ' + t(label) : t(label))}</p>${panel(items, true)}</div>`).join('')}</div>
-        <a class="every" href="${esc(carry(HOME + '/everything/'))}">${esc(t('Every Flisk product →'))}</a></div></div>`;
+        <a class="every" href="${esc(carry(HOME + '/everything/'))}">${esc(t('Every Flisk product →'))}</a>${news}</div></div>`;
   const all = PRODUCT ? '' : `<div class="menu all-menu always">
       <button part="tone" type="button" aria-expanded="false" aria-controls="mall">${esc(t('Products'))}<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
       <div class="panel wide mega" part="tone" id="mall" hidden>${keyItem}${finder}<div class="cols">${MENUS.map(([label, items, group]) => `<div class="grp"><p>${esc(group ? t(group) + ' · ' + t(label) : t(label))}</p>${panel(items, true)}</div>`).join('')}</div>
-        ${here === 'flisk.si' ? '' : `<a class="every" href="${esc(carry(HOME + '/everything/'))}">${esc(t('Every Flisk product →'))}</a>`}</div></div>`;
+        ${here === 'flisk.si' ? '' : `<a class="every" href="${esc(carry(HOME + '/everything/'))}">${esc(t('Every Flisk product →'))}</a>`}${news}</div></div>`;
   const [firstName, firstUrl] = FIRST;
   // Each line of the AI chat peek card opens the flagship with that question typed: chat.flisk.si reads ?q= on arrival,
   // puts it in the composer and never sends it (the visitor presses Enter). Built with the URL API so spaces and & in the
