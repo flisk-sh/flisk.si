@@ -389,6 +389,9 @@
       .help[data-tip]::after { left: auto; right: 0; transform: none; }
       .give[data-tip]::after { left: auto; right: 0; transform: translate(0, 4px); } .give[data-tip]:hover::after { transform: translate(0, 0); }
       @media (hover: none) { [data-tip]::after { display: none; } }
+      /* A tooltip that is not shown is not laid out: invisible ones past the right edge made narrow pages scroll sideways. */
+      [data-tip]:not(:hover, :focus-visible)::after { display: none; }
+      @starting-style { [data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 0; } }
       .panel { position: absolute; top: calc(100% + 0.45rem); left: 0; width: 24rem; padding: 0.5rem; box-sizing: border-box;
                background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border: 1px solid var(--line); border-radius: 0.875rem;
                box-shadow: var(--lift); white-space: normal; }

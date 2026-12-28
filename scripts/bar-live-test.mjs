@@ -18,7 +18,7 @@ const ALL = ['https://control.flisk.si/', 'https://pages.flisk.si/', 'https://ch
   // Sites that name no product in their tag, so their card comes from the catalog (docs/adr/0003).
   'https://ship.flisk.si/', 'https://account.flisk.si/', 'https://connectors.flisk.si/', 'https://mail-score.flisk.si/'];
 const SITES = ALL.filter((u) => !ONLY || u.includes(ONLY));
-const SIZES = [[1440, 900, 'light'], [1440, 900, 'dark'], [1024, 768, 'dark'], [768, 1024, 'light'], [375, 812, 'light'], [375, 812, 'dark']];
+const SIZES = [[1440, 900, 'light'], [1440, 900, 'dark'], [1024, 768, 'dark'], [768, 1024, 'light'], [375, 812, 'light'], [375, 812, 'dark'], [320, 740, 'light']];
 const FILES = ['bar.js', 'bar-map.js', 'footer.js'];
 const CHROME = process.env.CHROME || ['/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(existsSync);
 
