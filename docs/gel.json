@@ -1,5 +1,6 @@
 {
   "mode": "block",
+  "finished": { "what": "Asked something or went on to one of our products", "event": ["ask_*"], "click": ["*.flisk.si*", "flisk.sh*"] },
   "guards": {
     "secret-scan": "block",
     "pinned-actions": "block",
