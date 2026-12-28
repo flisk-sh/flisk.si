@@ -666,6 +666,9 @@
     const login = readLogin();
     if (login === shown) return;
     shown = login;
+    // The side menu (assets/side.js) shows the same person at its foot, with the same two ways.
+    window.fliskAccount = login ? { name: login, switchTo: acct.switchTo, signOut: logOut } : null;
+    dispatchEvent(new Event('flisk:menu'));
     const a = (href, text) => `<a class="item" href="${esc(href)}"><b>${esc(t(text))}</b></a>`;
     try {
       if (!login) {
