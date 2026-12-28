@@ -207,6 +207,12 @@ When you ask about the code of a project in Platform, Chat reads the list of fil
 - For an uncached check the server asks registry.npmjs.org, api.npmjs.org, pypi.org or pypistats.org, without your IP address.
 - Results are cached up to 10 minutes and shared between people. Uncached checks are counted per hour by IP address, in memory only. No cookies or browser storage of its own; its pages are counted as on every Flisk site, see [Visit counts](#visit-counts). Only unexpected errors are logged.
 
+### Product updates (updates.flisk.si)
+
+- Only when you press "Notify me": the address your browser gives us for notifications, the two keys that go with it and the date. No account, name or email. It is kept until you press "Turn off", or until your browser maker says the address no longer works.
+- **Who receives it:** each notification goes, encrypted so that only your browser can read it, through your browser maker's push service (Google, Mozilla, Apple or Microsoft), which sees your IP address and when a message arrives.
+- To slow down floods, a count per IP address is held in the server's memory for a short time. It is never stored.
+
 ### Other products
 
 We have not yet written down what the other Flisk products keep. Ask us and we will answer for the one you used.

@@ -13,6 +13,25 @@ permissions:
   contents: read
 
 jobs:
+  # updates.flisk.si: the updates page and the sender (docs/adr/0010). The merge of a file in updates/ sends it.
+  updates:
+    uses: flisk-sh/.github/.github/workflows/deploy-worker.yml@main
+    with:
+      url: https://updates.flisk.si
+      directory: workers/updates
+      test: node --test scripts/updates.test.mjs
+      database: false
+      # A new update is queued by the new code: ask once it has reached the Durable Object.
+      after_deploy: sleep 60 && curl -fsS https://updates.flisk.si/v1/key
+      checks: |
+        / 200 Product updates
+        /sw.js 200 showNotification
+        /v1/key 200 publicKey
+        /v1/updates 200 updates
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
   deploy:
     uses: flisk-sh/.github/.github/workflows/deploy-worker.yml@main
     with:

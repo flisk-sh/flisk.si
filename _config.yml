@@ -10,3 +10,4 @@ exclude:
   - scripts/
   - docs/adr/
   - workers/
+  - updates/
