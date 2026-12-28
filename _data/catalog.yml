@@ -65,6 +65,9 @@ bar:
     more:
       - { name: Chat, url: "https://chat.flisk.si/", icon: chat, about: Ask for anything }
       - { name: Search, url: "https://search.flisk.si/", icon: search, about: The web and the map }
+      - { name: Games, url: "https://games.flisk.si/", icon: games, about: Play in your browser }
+      - { name: Websites, url: "https://websites.flisk.si/", icon: websites, about: Sites made with AI models }
+      - { name: Ranker, url: "https://ranker.flisk.si/", icon: ranker, about: Rising projects on GitHub }
       - { name: Maps, url: "https://maps.flisk.si/", icon: maps, about: Places and directions }
       - { name: Studio, url: "https://studio.flisk.si/", icon: studio, about: Photos and PDFs }
       - { name: Ship, url: "https://ship.flisk.si/", icon: ship, about: Put a repo online }
