@@ -205,7 +205,7 @@ When you ask about the code of a project in Platform, Chat reads the list of fil
 
 - You send a registry name and package names. They are part of the request address on the website and API. Do not send names you need to keep private.
 - For an uncached check the server asks registry.npmjs.org, api.npmjs.org, pypi.org or pypistats.org, without your IP address.
-- Results are cached up to 10 minutes and shared between people. Uncached checks are counted per hour by IP address, in memory only. No cookies, browser storage or analytics. Only unexpected errors are logged.
+- Results are cached up to 10 minutes and shared between people. Uncached checks are counted per hour by IP address, in memory only. No cookies or browser storage of its own; its pages are counted as on every Flisk site, see [Visit counts](#visit-counts). Only unexpected errors are logged.
 
 ### Other products
 
