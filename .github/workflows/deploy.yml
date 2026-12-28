@@ -22,7 +22,7 @@ jobs:
       test: node --test scripts/updates.test.mjs
       database: false
       # A new update is queued by the new code: ask once it has reached the Durable Object.
-      after_deploy: sleep 60 && curl -fsS https://updates.flisk.si/v1/key
+      after_deploy: sleep 60 && curl --proto =https -fsS https://updates.flisk.si/v1/key
       checks: |
         / 200 Product updates
         /sw.js 200 showNotification
