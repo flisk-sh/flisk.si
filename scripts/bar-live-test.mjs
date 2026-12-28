@@ -18,7 +18,7 @@ const ALL = ['https://control.flisk.si/', 'https://pages.flisk.si/', 'https://ch
   // Sites that name no product in their tag, so their card comes from the catalog (docs/adr/0003).
   'https://ship.flisk.si/', 'https://account.flisk.si/', 'https://connectors.flisk.si/', 'https://mail-score.flisk.si/'];
 const SITES = ALL.filter((u) => !ONLY || u.includes(ONLY));
-const SIZES = [[1440, 900, 'light'], [1440, 900, 'dark'], [1024, 768, 'dark'], [768, 1024, 'light'], [375, 812, 'light'], [375, 812, 'dark']];
+const SIZES = [[1440, 900, 'light'], [1440, 900, 'dark'], [1024, 768, 'dark'], [768, 1024, 'light'], [375, 812, 'light'], [375, 812, 'dark'], [320, 740, 'light']];
 const FILES = ['bar.js', 'bar-map.js', 'footer.js'];
 const CHROME = process.env.CHROME || ['/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(existsSync);
 
@@ -65,13 +65,22 @@ async function site(url) {
         const bar = document.querySelector('flisk-bar'), nav = bar && bar.shadowRoot.querySelector('nav'), de = document.documentElement;
         const edge = nav ? nav.getBoundingClientRect().right : 0;
         const over = nav ? [...nav.querySelectorAll('a, button')].filter((e) => !e.closest('.panel, .peek, [hidden]') && e.getBoundingClientRect().width && e.getBoundingClientRect().right > edge + 0.5).length : 0;
-        return { bars: document.querySelectorAll('flisk-bar').length, feet: document.querySelectorAll('flisk-footer').length, card: (nav && nav.querySelector('.card .pn') || {}).textContent || '', barH: bar ? Math.round(bar.getBoundingClientRect().height) : 0, sw: de.scrollWidth, vw: de.clientWidth, over };
+        // The width without the shared header and footer tells their overflow from the page's own.
+        const sw = de.scrollWidth, shared = [...document.querySelectorAll('flisk-bar, flisk-footer')], was = shared.map((e) => e.style.display);
+        shared.forEach((e) => { e.style.display = 'none'; });
+        const own = de.scrollWidth;
+        shared.forEach((e, i) => { e.style.display = was[i]; });
+        return { own, bars: document.querySelectorAll('flisk-bar').length, feet: document.querySelectorAll('flisk-footer').length, card: (nav && nav.querySelector('.card .pn') || {}).textContent || '', barH: bar ? Math.round(bar.getBoundingClientRect().height) : 0, sw, vw: de.clientWidth, over };
       });
       const row = { name, ...info, checks: [] };
       if (info.bars !== 1) fail(name, `${info.bars} header bars`);
       if (!info.card) fail(name, 'the bar does not show the product name');
       if (![41, 65].includes(info.barH)) fail(name, `bar is ${info.barH}px high`);
-      if (info.sw > info.vw) fail(name, `page scrolls sideways (${info.sw}px in a ${info.vw}px window)`);
+      // At 320px a page's own wide content is its repository's to fix: here it only warns, and the shared parts still fail.
+      if (info.sw > info.vw) {
+        const what = `page scrolls sideways (${info.sw}px in a ${info.vw}px window)`;
+        if (w === 320 && info.sw <= info.own) warns.push(`${name}: ${what}, also without the header and footer`); else fail(name, what);
+      }
       if (info.over) fail(name, `${info.over} bar controls run past the right edge`);
       // The list: opens, finds "maps", Escape clears the search, Escape again closes it and gives focus back.
       if (w === 1440 || w === 375) {

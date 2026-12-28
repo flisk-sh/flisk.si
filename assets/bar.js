@@ -389,6 +389,9 @@
       .help[data-tip]::after { left: auto; right: 0; transform: none; }
       .give[data-tip]::after { left: auto; right: 0; transform: translate(0, 4px); } .give[data-tip]:hover::after { transform: translate(0, 0); }
       @media (hover: none) { [data-tip]::after { display: none; } }
+      /* A tooltip that is not shown is not laid out: invisible ones past the right edge made narrow pages scroll sideways. */
+      [data-tip]:not(:hover, :focus-visible)::after { display: none; }
+      @starting-style { [data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 0; } }
       .panel { position: absolute; top: calc(100% + 0.45rem); left: 0; width: 24rem; padding: 0.5rem; box-sizing: border-box;
                background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border: 1px solid var(--line); border-radius: 0.875rem;
                box-shadow: var(--lift); white-space: normal; }
@@ -490,6 +493,9 @@
          the margins between the controls go next, and on 360px and narrower the first-product chip too (it stays in the Products menu). */
       nav.tighter .menu.sw, nav.tighter .first, nav.tighter .help, nav.tighter .give, nav.tighter .menu.acct { margin-left: 0; margin-right: 0; }
       nav.tightest .first { display: none; }
+      /* A long product name ("Email Domain Score") takes two lines rather than push the controls off a 320px screen. */
+      nav.tightest .card { flex-shrink: 1; min-width: 0; grid-template-columns: auto minmax(0, 1fr); }
+      nav.tightest .pn { font-size: 1rem; white-space: normal; }
       nav.tight .panel.wide { position: fixed; top: 2.9rem; left: 0.5rem; right: 0.5rem; width: auto; overflow-y: auto; }
       /* The product bar is taller, so its compact menu starts lower and no longer covers the bar's bottom edge. */
       nav.prod.tight .panel.wide { top: 4.4rem; }
