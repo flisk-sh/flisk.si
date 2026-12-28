@@ -2,7 +2,7 @@
 // signed with our own key (VAPID, RFC 8292). No outside notification service.
 const bytes = (text) => new TextEncoder().encode(text);
 
-export const b64u = (data) => btoa(String.fromCharCode(...new Uint8Array(data))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+export const b64u = (data) => btoa(String.fromCharCode(...new Uint8Array(data))).replace(/\+/g, '-').replace(/\//g, '_').replaceAll('=', '');
 export const unb64u = (text) => Uint8Array.from(atob(String(text).replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
 
 const join = (...parts) => {
