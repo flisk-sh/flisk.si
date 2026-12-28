@@ -1,6 +1,15 @@
 {
   "mode": "block",
-  "finished": { "what": "Asked something or went on to one of our products", "event": ["ask_*"], "click": ["*.flisk.si*", "flisk.sh*"] },
+  "finished": {
+    "what": "Asked something or went on to one of our products",
+    "event": [
+      "ask_*"
+    ],
+    "click": [
+      "*.flisk.si*",
+      "flisk.sh*"
+    ]
+  },
   "guards": {
     "secret-scan": "block",
     "pinned-actions": "block",
@@ -86,7 +95,9 @@
     "browser-tests-run": "report",
     "file-url-path": "report",
     "path-outside": "report",
-    "unread-page": "report"
+    "unread-page": "report",
+    "stale-lockfile": "report",
+    "security-txt-expiry": "report"
   },
   "third_party_hosts": {
     "allow": [
