@@ -126,6 +126,15 @@
   };
   addEventListener('flisk:menu', loadSide);
   loadSide();
+  // A site with no header or footer of its own gets the shared one (assets/head.js, assets/footer.js, docs/adr/0011): bar.heads and bar.foots.
+  const loadParts = (heads, foots, at) => [heads.includes(at) && 'head', foots.includes(at) && 'footer'].filter(Boolean).forEach((part) => {
+    if (document.querySelector(`script[src$="/assets/${part}.js"]`)) return;
+    const own = document.createElement('script');
+    own.defer = true;
+    own.src = `https://flisk.si/assets/${part}.js`;
+    document.head.appendChild(own);
+  });
+  loadParts({{ site.data.catalog.bar.heads | map: "host" | jsonify }}, {{ site.data.catalog.bar.foots | jsonify }}, here);
   // Count visits on every site that shows the bar, unless the page already has Flisk Analytics. data-domain is the site's own host.
   // Any Flisk tracker tag counts as "already has it", whatever host serves it (analytics.flisk.si, flisk.sh, a site's own proxy):
   // a.js has no run-once guard, so a second copy would count every visit twice.
