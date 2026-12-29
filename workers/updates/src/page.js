@@ -24,35 +24,46 @@ export const page = (updates) => `<!doctype html>
   <link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=2">
   <script defer data-domain="updates.flisk.si" src="https://flisk.sh/a.js"></script>
   <style>
-    :root { --bg: #fbfdfc; --ink: #101412; --dim: #56605a; --line: #dfe7e2; --acc: #137a3c; --on: #fff; }
-    @media (prefers-color-scheme: dark) { :root { --bg: #0a0a0e; --ink: #ececf1; --dim: #a0a0ab; --line: #26262e; --acc: #22c55e; --on: #0a0a0e; } }
-    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 'Flisk Sans', ui-sans-serif, system-ui, sans-serif; }
-    main { max-width: 36rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
-    h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 0.5rem; }
-    p { margin: 0 0 1rem; }
-    a { color: var(--acc); }
-    button { font: inherit; font-weight: 600; min-height: 2.75rem; padding: 0 1.25rem; border-radius: 999px; border: 1px solid var(--acc); background: var(--acc); color: var(--on); cursor: pointer; }
-    button.off { background: transparent; color: var(--acc); }
-    button:disabled { opacity: 0.5; cursor: default; }
-    :focus-visible { outline: 2px solid #4dd0ff; outline-offset: 2px; }
-    #status { color: var(--dim); min-height: 1.5rem; margin-top: 0.75rem; }
-    ol { list-style: none; padding: 0; margin: 2rem 0 0; }
-    li { border-top: 1px solid var(--line); padding: 1.25rem 0; }
-    li h2 { font-size: 1.1rem; margin: 0 0 0.25rem; }
-    li p, time, .small { color: var(--dim); }
-    time, .small { font-size: 0.875rem; }
-    li p { margin: 0.25rem 0 0; }
+@font-face{font-family:Handjet;src:url(https://raw.githubusercontent.com/flisk-sh/gel/ad4ab189d0234542ebc16a4559298b046ad6f2b5/site/public/assets/handjet.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--paper:light-dark(#fcfbf8,#10110f);--alt:light-dark(#f4f3ee,#161815);--card:light-dark(#fff,#1c1f1b);--ink:light-dark(#12130f,#f2f2ea);--dim:light-dark(#5b5e54,#a9aca0);--line:light-dark(#e3e1d8,#2b2e29);--edge:light-dark(#8d8f84,#6d7167);--dot:light-dark(#d9d6cb,#2c302a);--acc:light-dark(#166534,#6ee7a0);--warn:light-dark(#854d0e,#facc6b);--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--pad:clamp(20px,5.6vw,72px)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 "Flisk Sans",system-ui,sans-serif;letter-spacing:normal;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px}:focus-visible{outline:2px solid var(--acc);outline-offset:3px}main:focus{outline:0}
+.skip{position:absolute;left:-9999px;top:8px;z-index:99;padding:8px 14px;background:var(--ink);color:var(--paper);font-weight:600}.skip:focus{left:8px}
+.hd{border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:4px 20px;flex-wrap:wrap;min-height:64px;max-width:1280px;margin:0 auto;padding:0 var(--pad);font-size:14px}
+.brand{padding:12px 0;font-size:17px;font-weight:600;letter-spacing:-.02em;text-decoration:none}.top nav{display:flex;gap:22px}.top nav a{padding:12px 0;text-decoration:none;white-space:nowrap}.top nav a:hover{box-shadow:inset 0 -2px 0 var(--acc)}
+h1{margin:0 0 20px;font-size:clamp(34px,4.2vw,46px);line-height:1.05;font-weight:400;letter-spacing:-.045em;text-wrap:balance}
+.px{display:block;font-family:Handjet,sans-serif;font-weight:520;font-size:1.13em;line-height:.9;letter-spacing:-.02em;color:var(--acc);font-variation-settings:"ELSH" 2,"ELGR" 1}
+h2{margin:0 0 12px;font-size:22px;line-height:1.2;font-weight:500;letter-spacing:-.025em}h3{margin:0;font-size:18px;line-height:1.3;font-weight:500;letter-spacing:-.02em}
+p{margin:0 0 16px}small,.dim{color:var(--dim)}small{font-size:14px}b{font-weight:600}
+button,.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:1px solid var(--edge);border-radius:11px;background:var(--card);color:var(--ink);font:inherit;font-weight:500;text-decoration:none;cursor:pointer}
+button:hover,.btn:hover{border-color:var(--ink)}.main{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+main{background:radial-gradient(circle,var(--dot) 1.05px,transparent 1.35px) 6px 6px/21.6px 21.6px}
+.wrap{display:grid;gap:40px 56px;max-width:1232px;margin:0 auto;padding:48px calc(var(--pad) - 24px) 72px;border-inline:1px solid var(--line)}.wrap>*{min-width:0}
+.lede{margin:20px 0 24px;max-width:36ch;font-size:18px;color:var(--dim)}.big h1{margin:0;font-size:clamp(42px,4.2vw,52px);line-height:1;letter-spacing:-.05em}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,21rem) minmax(0,1fr)}}
+@media(max-width:639px){.wrap{border-inline:0;padding-inline:20px}.top nav{gap:18px}}
+h2 a{text-decoration:none}h2 a:hover{text-decoration:underline}#toggle{min-height:52px;padding:10px 22px;background:var(--ink);border-color:var(--ink);color:var(--paper)}#toggle.off{background:var(--card);border-color:var(--edge);color:var(--ink)}button:disabled{opacity:.6;cursor:default}[hidden]{display:none!important}
+#status{min-height:24px;margin:12px 0 20px}.small,time{font-size:14px;color:var(--dim)}
+ol{margin:0;padding:0;list-style:none}ol li{display:flex;gap:16px;margin:0 0 16px;padding:20px 22px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 30px -26px #0009}ol img{flex:none;border-radius:11px}ol div{flex:1;min-width:0}ol h2{margin:2px 0 4px;font-size:18px}ol p{margin:0;color:var(--dim)}
   </style>
 </head>
 <body>
-  <main id="main">
-    <h1>Product updates</h1>
-    <p>${esc(ABOUT)}</p>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="hd"><div class="top"><a class="brand" href="/">Product updates</a><nav aria-label="Product updates"><a href="/v1/updates">JSON</a><a href="https://github.com/flisk-sh/flisk.si/tree/main/updates">GitHub</a></nav></div></header>
+  <main id="main" tabindex="-1" class="wrap">
+    <div class="big">
+    <h1>What is new <span class="px">on Flisk.</span></h1>
+    <p class="lede">${esc(ABOUT)}</p>
     <button id="toggle" type="button" hidden>Notify me</button>
-    <p id="status" role="status" aria-live="polite"></p>
-    <noscript><p>Notifications need JavaScript. The updates are listed below.</p></noscript>
+    <p id="status" class="dim" role="status" aria-live="polite"></p>
+    <noscript><p>Notifications need JavaScript. The updates are listed on this page.</p></noscript>
     <p class="small">No account and no email. We keep only the address your browser gives us for notifications. <a href="https://flisk.si/privacy/#product-updates-updatesfliskisi">Privacy</a></p>
-    ${updates.length ? `<ol>${updates.map((u) => `<li><time datetime="${esc(u.date)}">${esc(day(u.date))}</time><h2><a href="${esc(u.link)}">${esc(u.title)}</a></h2><p>${esc(u.text)}</p></li>`).join('')}</ol>` : '<ol><li><p>No updates yet. The first one will be listed here.</p></li></ol>'}
+    </div>
+    <div>
+    ${updates.length ? `<ol>${updates.map((u) => `<li><img src="https://flisk.si/icon-192.png" width="44" height="44" alt=""><div><time datetime="${esc(u.date)}">${esc(day(u.date))}</time><h2><a href="${esc(u.link)}">${esc(u.title)}</a></h2><p>${esc(u.text)}</p></div></li>`).join('')}</ol>` : '<ol><li><p>No updates yet. The first one will be listed here.</p></li></ol>'}
+    </div>
   </main>
   <script src="https://flisk.si/assets/footer.js" defer></script>
   <noscript><p class="small"><a href="https://flisk.si/privacy/">Privacy</a> · <a href="https://flisk.si/terms/">Terms</a></p></noscript>
@@ -69,7 +80,7 @@ export const clientScript = `// Turns notifications on and off. The browser's qu
   const say = (text) => { status.textContent = text; };
   const apple = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
-    say(apple ? 'On iPhone and iPad: press Share, then "Add to Home Screen", and open the page from there.' : 'This browser cannot show notifications from websites. The updates are listed below.');
+    say(apple ? 'On iPhone and iPad: press Share, then "Add to Home Screen", and open the page from there.' : 'This browser cannot show notifications from websites. The updates are listed on this page.');
     return;
   }
   const raw = (text) => Uint8Array.from(atob(text.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
