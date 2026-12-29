@@ -36,7 +36,7 @@ const run = ({ at = 'a.si', side = false, own = 0, top = 70 } = {}) => {
   const heads = [{ host: 'a.si', name: 'A', links: [{ label: 'x', url: '/x' }] }];
   const code = read('assets/head.js').replace(/^---\n---\n/, '').replace(/\{\{.*?\}\}/, JSON.stringify(heads));
   new Function('window', 'document', 'location', code)(window, document, { hostname: at });
-  return { placed, on, page };
+  return { placed, on, page, window };
 };
 test('a site with the bar only gets its header under the bar', () => assert.equal(run().placed.length, 1));
 test('a site that is not listed gets none', () => assert.equal(run({ at: 'b.si' }).placed.length, 0));
@@ -50,4 +50,13 @@ test('the row leaves when the page draws its own header later', () => {
   page.own = 3;
   on.load();
   assert.equal(placed.length, 0);
+});
+test('the row leaves as soon as the page asks for the side menu, and comes back on sign-out', () => {
+  const { placed, on, window } = run();
+  window.fliskMenu = { rows: [] };
+  on['flisk:menu']();
+  assert.equal(placed.length, 0);
+  window.fliskMenu = null;
+  on['flisk:menu']();
+  assert.equal(placed.length, 1);
 });

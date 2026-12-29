@@ -15,7 +15,8 @@
 
   // A row of the page's own: two links or buttons of a header or nav, right under the bar. A side menu counts too.
   const ownHeader = () => {
-    if (document.querySelector('flisk-side, .astryx-side-nav')) return true;
+    // window.fliskMenu: the page asked for the side menu, which may still be on its way (assets/side.js).
+    if (window.fliskMenu || document.querySelector('flisk-side, .astryx-side-nav')) return true;
     const above = [document.querySelector('flisk-bar'), host].reduce((h, e) => h + (e && e.isConnected ? e.getBoundingClientRect().height : 0), 0);
     return [...document.querySelectorAll('header a, header button, nav a, nav button')].filter((e) => {
       const r = e.getBoundingClientRect();
@@ -47,15 +48,15 @@
 
   const place = () => {
     if (ownHeader()) { host.remove(); return; }
-    const bar = document.querySelector('flisk-bar');
     if (host.isConnected) return;
+    const bar = document.querySelector('flisk-bar');
     if (bar) bar.after(host); else document.body.prepend(host);
   };
   const start = () => {
     place();
     // A page that draws its own header or side menu later wins.
     window.addEventListener('load', place);
-    window.addEventListener('flisk:menu', () => setTimeout(place, 300));
+    window.addEventListener('flisk:menu', place);
   };
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
