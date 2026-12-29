@@ -4,10 +4,10 @@ import test from 'node:test';
 
 // A site without a header or footer of its own gets the shared one (docs/adr/0011), and no other site does.
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
-const loader = new Function('document', `return ${read('assets/bar.js').match(/const loadParts = ([\s\S]*?\n {2}\}\));/)[1]}`);
-const loads = (heads, foots, at, there = '') => {
+const loader = new Function('document', 'window', `return ${read('assets/bar.js').match(/const loadParts = ([\s\S]*?\n {2}\}\));/)[1]}`);
+const loads = (heads, foots, at, there = '', window = {}) => {
   const added = [];
-  loader({ querySelector: (s) => (there && s.includes(there) ? {} : null), createElement: () => ({}), head: { appendChild: (s) => added.push(s.src) } })(heads, foots, at);
+  loader({ querySelector: (s) => (there && s.includes(there) ? {} : null), createElement: () => ({}), head: { appendChild: (s) => added.push(s.src) } }, window)(heads, foots, at);
   return added;
 };
 const HEAD = 'https://flisk.si/assets/head.js', FOOTER = 'https://flisk.si/assets/footer.js';
@@ -19,6 +19,7 @@ test('the bar loads the parts a listed site lacks', () => {
 });
 test('a site in neither list gets nothing', () => assert.deepEqual(loads(['a.si'], ['a.si'], 'b.si'), []));
 test('a page that loads the footer itself does not get it twice', () => assert.deepEqual(loads([], ['a.si'], 'a.si', 'footer.js'), []));
+test('a cabinet with the side menu gets no big footer', () => assert.deepEqual(loads([], ['a.si'], 'a.si', '', { fliskMenu: {} }), []));
 
 // What head.js does on a page, with a page that is just enough for it.
 const run = ({ at = 'a.si', side = false, own = 0, top = 70 } = {}) => {

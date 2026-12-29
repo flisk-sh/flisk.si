@@ -102,8 +102,14 @@ bar:
     - host: videos.flisk.si
       name: Videos
       links: [{ label: Latest, url: "/latest" }, { label: How it works, url: "/#how" }, { label: GitHub, url: "https://github.com/flisk-sh/videos" }]
+    - host: analytics.flisk.si
+      name: Flisk Analytics
+      links: [{ label: Discord, url: "https://discord.gg/qMu5Xn8Kaq" }, { label: GitHub, url: "https://github.com/flisk-sh/analytics" }]
+    - host: pages.flisk.si
+      name: Flisk Pages
+      links: [{ label: Live spaces, url: "/#spaces" }, { label: How it works, url: "/#how" }, { label: Install, url: "/#install" }, { label: GitHub, url: "https://github.com/flisk-sh/pages" }]
   # Sites whose own footer is missing, or is one note without the legal links: the bar loads assets/footer.js there.
-  foots: [badges.flisk.si, ranker.flisk.si, search.flisk.si, traces.flisk.si, voto.flisk.si]
+  foots: [analytics.flisk.si, backtogreen.flisk.si, badges.flisk.si, demo.flisk.si, diagram.flisk.si, jobs.flisk.si, os.flisk.si, ranker.flisk.si, readme.flisk.si, roadmap.flisk.si, search.flisk.si, traces.flisk.si, voto.flisk.si]
   # Flisk sites that are in no list below but load the bar. The bar shows each one's name and icon on its own pages (docs/adr/0003).
   # A site listed below needs no entry here.
   sites:

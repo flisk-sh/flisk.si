@@ -127,7 +127,8 @@
   addEventListener('flisk:menu', loadSide);
   loadSide();
   // A site with no header or footer of its own gets the shared one (assets/head.js, assets/footer.js, docs/adr/0011): bar.heads and bar.foots.
-  const loadParts = (heads, foots, at) => [heads.includes(at) && 'head', foots.includes(at) && 'footer'].filter(Boolean).forEach((part) => {
+  // A cabinet with the side menu keeps its page free of the big footer.
+  const loadParts = (heads, foots, at) => [heads.includes(at) && 'head', foots.includes(at) && !window.fliskMenu && 'footer'].filter(Boolean).forEach((part) => {
     if (document.querySelector(`script[src$="/assets/${part}.js"]`)) return;
     const own = document.createElement('script');
     own.defer = true;
