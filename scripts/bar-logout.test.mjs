@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-// Log out in the bar says which account the page was opened as. Without it, a tab from before a switch signs out the other account
+// Sign out in the bar says which account the page was opened as. Without it, a tab from before a switch signs out the other account
 // (flisk-sh/connectors ADR 0133, rule 3). This runs the bar's own ACCOUNT list, readLogin and logOut on a pretend page.
 const bar = readFileSync(new URL('../assets/bar.js', import.meta.url), 'utf8');
 const part = (from, to) => { const i = bar.indexOf(from), j = bar.indexOf(to, i); assert.ok(i > 0 && j > i, `assets/bar.js has no "${from}"`); return bar.slice(i, j); };
@@ -21,8 +21,7 @@ function press(host, { text = 'ada', as } = {}) {
 }
 
 test('a site whose page carries the account id gets it back', () => {
-  for (const host of ['fleet.flisk.si', 'host.flisk.si', 'traces.flisk.si']) assert.equal(press(host, { as: '7' }).url, `https://${host}/auth/signout?as=7`);
-  for (const [host, path] of [['analytics', '/logout'], ['ranker', '/logout'], ['voto', '/sign-out']]) assert.equal(press(`${host}.flisk.si`, { as: '7' }).url, `https://${host}.flisk.si${path}?as=7`);
+  for (const host of ['fleet.flisk.si', 'host.flisk.si', 'traces.flisk.si', 'analytics.flisk.si', 'inference.flisk.si', 'grow.flisk.si', 'ranker.flisk.si', 'voto.flisk.si']) assert.equal(press(host, { as: '7' }).url, `https://${host}/auth/signout?as=7`);
 });
 
 test('Learn reads the name from the form, Chat from the address', () => {
