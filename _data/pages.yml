@@ -1163,7 +1163,7 @@ tools.flisk.si:
     url: https://tools.flisk.si/about
     text: what it does and stores
   - title: Source
-    url: https://github.com/flisk-sh/flisk-tools
+    url: https://github.com/flisk-sh/awesome-claude-skills
     text: ''
   - title: Add yours to the store · Flisk Tools
     url: https://tools.flisk.si/publish
