@@ -53,7 +53,10 @@ bar:
       items: [GEL, README Score, Citable]
     - label: Small tools
       group: Build
-      items: [Flisk Tools, Gardener]
+      items: [Gardener]
+    - label: For Claude
+      group: Build
+      items: [Awesome Claude Skills, Awesome Claude Apps, Awesome Claude Agents, Flisk MCPs]
   # The sites that the sidebar of a Flisk portal leads to (flisk-sh/portal-template, kit/family.ts): the portals in the switch under its
   # name, and more of Flisk as pictures at its foot. The bar hands them over as window.fliskFamily. `icon` is a file of assets/icons.
   family:
@@ -102,6 +105,15 @@ bar:
     - host: pages.flisk.si
       name: Flisk Pages
       links: [{ label: Live spaces, url: "/#spaces" }, { label: How it works, url: "/#how" }, { label: Install, url: "/#install" }, { label: GitHub, url: "https://github.com/flisk-sh/pages" }]
+    - host: skills.flisk.si
+      name: Awesome Claude Skills
+      links: [{ label: Apps, url: "https://apps.flisk.si" }, { label: Agents, url: "https://agents.flisk.si" }, { label: MCP servers, url: "https://mcps.flisk.si" }, { label: GitHub, url: "https://github.com/flisk-sh/awesome-claude-skills" }]
+    - host: apps.flisk.si
+      name: Awesome Claude Apps
+      links: [{ label: Skills, url: "https://skills.flisk.si" }, { label: Agents, url: "https://agents.flisk.si" }, { label: MCP servers, url: "https://mcps.flisk.si" }, { label: GitHub, url: "https://github.com/flisk-sh/awesome-claude-apps" }]
+    - host: agents.flisk.si
+      name: Awesome Claude Agents
+      links: [{ label: Skills, url: "https://skills.flisk.si" }, { label: Apps, url: "https://apps.flisk.si" }, { label: MCP servers, url: "https://mcps.flisk.si" }, { label: GitHub, url: "https://github.com/flisk-sh/awesome-claude-agents" }]
   # Sites whose own footer is missing, or is one note without the legal links: the bar loads assets/footer.js there.
   foots: [analytics.flisk.si, backtogreen.flisk.si, badges.flisk.si, demo.flisk.si, diagram.flisk.si, jobs.flisk.si, os.flisk.si, ranker.flisk.si, readme.flisk.si, roadmap.flisk.si, search.flisk.si, traces.flisk.si, voto.flisk.si]
   # Flisk sites that are in no list below but load the bar. The bar shows each one's name and icon on its own pages (docs/adr/0003).
@@ -141,7 +153,7 @@ bar:
       icon: flisk-cli
       text: Run your whole app on your laptop with one command.
     - name: skill-news
-      url: https://skills.flisk.si
+      url: https://skill-news.flisk.si
       icon: skills
       text: A weekly popup in Claude Code with new skills, to install the ones you pick.
 
@@ -381,11 +393,6 @@ sections:
         text: See who visits your site. No cookies and no banner.
         status: active
         added: 2026-11-14
-      - name: Flisk Tools
-        url: https://tools.flisk.si/
-        icon: flisk-tools
-        text: Run small web and GitHub tools on your own GitHub, free.
-        status: active
 
   - id: ai
     title: AI and models
@@ -470,6 +477,24 @@ sections:
         text: Every Flisk MCP server with one line to add it, then the best official ones.
         status: active
         added: 2026-12-26
+      - name: Awesome Claude Skills
+        url: https://skills.flisk.si
+        icon: flisk-tools
+        text: Teach Claude a job. 402 skills, each with one line to add it.
+        status: active
+        added: 2026-12-29
+      - name: Awesome Claude Apps
+        url: https://apps.flisk.si
+        icon: studio
+        text: Apps to use with Claude, by Flisk and by others. Open one and start.
+        status: active
+        added: 2026-12-29
+      - name: Awesome Claude Agents
+        url: https://agents.flisk.si
+        icon: bot
+        text: AI workers that finish a job, and what each one can touch.
+        status: active
+        added: 2026-12-29
       - name: Build Me an App MCP
         url: https://build.flisk.si/mcp
         icon: build-me-an-app

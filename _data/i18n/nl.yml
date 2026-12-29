@@ -97,7 +97,6 @@ items:
   "https://business.flisk.si": "Zie of mensen en AI je website vinden en wie je vandaag een e-mail kunt sturen."
   "https://platform.flisk.si": "Verbind je website met deploy, AI, statistieken en controles vanuit één platform."
   "https://analytics.flisk.si": Zie wie je site bezoekt. Geen cookies en geen banner.
-  "https://tools.flisk.si/": Draai kleine web- en GitHub-tools gratis op je eigen GitHub.
   "https://build.flisk.si/": Zeg wat je wilt. Krijg de onderdelen en de commando's om het te draaien.
   "https://control.flisk.si": Gratis spraakbediening voor je Mac die voor je klikt en typt.
   "https://browser.flisk.si": Een browser die je agent kan gebruiken.
@@ -111,6 +110,9 @@ items:
   "https://github.com/flisk-sh/awesome-model-training": Gratis, open tools om kleine gespecialiseerde modellen te trainen.
   "https://github.com/flisk-sh/flisk-agent-stack": "Een kant-en-klare starter: een AI-helper met tools, een database en berichten."
   "https://mcps.flisk.si": "Elke MCP-server van Flisk met één regel om hem toe te voegen, daarna de beste officiële."
+  "https://skills.flisk.si": "Leer Claude een taak. 402 skills, elk met één regel om hem toe te voegen."
+  "https://apps.flisk.si": "Apps om met Claude te gebruiken, van Flisk en van anderen. Open er een en begin."
+  "https://agents.flisk.si": "AI-werkers die een klus afmaken, en waar elk bij kan."
   "https://build.flisk.si/mcp": Maakt een plan voor een app op basis van een gewone beschrijving. Op afstand, alleen-lezen, geen sleutel.
   "https://pages.flisk.si/mcp": Controleert een pagina en geeft de stappen om hem te publiceren.
   "https://citable.flisk.si/mcp": Controleert of AI-zoekmachines een site kunnen vinden, lezen en citeren.
