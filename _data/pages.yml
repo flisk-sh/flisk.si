@@ -1186,7 +1186,7 @@ host.flisk.si:
       the catch for each: Hugging Face Spaces, Oracle Always Free, Render, Koyeb,
       Fly and Cloudflare.'
   - title: Host API docs
-    url: https://host.flisk.si/docs
+    url: https://host.flisk.si/developers
     text: Start, list and stop pod hosts with one API call.
   - title: 'Sandbox rating: no card, with a link'
     url: https://host.flisk.si/rating
