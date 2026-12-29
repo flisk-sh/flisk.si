@@ -81,9 +81,6 @@ bar:
     - host: badges.flisk.si
       name: Flisk Badges
       links: [{ label: Contribute, url: "https://github.com/flisk-sh" }, { label: Discord, url: "https://discord.gg/qMu5Xn8Kaq" }, { label: GitHub, url: "https://github.com/flisk-sh/badges" }]
-    - host: updates.flisk.si
-      name: Product updates
-      links: [{ label: Every product, url: "https://flisk.si/everything/" }, { label: Discord, url: "https://discord.gg/qMu5Xn8Kaq" }, { label: GitHub, url: "https://github.com/flisk-sh/flisk.si" }]
     - host: founder.flisk.si
       name: Founder
       links: [{ label: Discord, url: "https://discord.gg/qMu5Xn8Kaq" }, { label: GitHub, url: "https://github.com/flisk-sh/founder" }]
@@ -93,9 +90,6 @@ bar:
     - host: control.flisk.si
       name: Flisk Control
       links: [{ label: How it works, url: "/#how" }, { label: Questions, url: "/#faq" }, { label: Install, url: "/#install" }, { label: GitHub, url: "https://github.com/flisk-sh/control" }]
-    - host: login.flisk.si
-      name: Flisk Login
-      links: [{ label: Your account, url: "https://account.flisk.si/" }, { label: Sites, url: "/sites" }, { label: GitHub, url: "https://github.com/flisk-sh/login" }]
     - host: traces.flisk.si
       name: Flisk Traces
       links: [{ label: Discord, url: "https://discord.gg/qMu5Xn8Kaq" }, { label: GitHub, url: "https://github.com/flisk-sh/traces" }]

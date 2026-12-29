@@ -5,7 +5,7 @@
 
 ## Context
 
-The shared bar lists every Flisk product. Most sites have a second row under it with their own name and links, and that row is what a visitor reads as the header. Ten sites had the bar only: Analytics, Badges, Flisk Browser, Flisk Control, Flisk Login, Founder, Pages, Product updates, Traces and Videos. Thirteen had no footer with the legal links. The owner asked for a real header everywhere, and for the fix to happen by itself.
+The shared bar lists every Flisk product. Most sites have a second row under it with their own name and links, and that row is what a visitor reads as the header. Ten sites had the bar only: Analytics, Badges, Flisk Browser, Flisk Control, Flisk Login, Founder, Pages, Product updates, Traces and Videos. Login and Product updates got a header in their own pages while this was made, so the list has the other eight. Thirteen had no footer with the legal links. The owner asked for a real header everywhere, and for the fix to happen by itself.
 
 ## Decision
 
