@@ -19,7 +19,7 @@
       {%- comment -%} A plain form, so it works without JavaScript. Enter presses the first button: Ask AI. submit=1 lets Chat send the question at once; Chat accepts that from flisk.si and not from other sites (src/link-submit.js in flisk-sh/chat). {%- endcomment %}
       <form class="ask" action="https://chat.flisk.si/" method="get">
         <label class="sr-only" for="ask">{{ ui.ask_label | default: "What do you need?" }}</label>
-        <input id="ask" name="q" type="text" maxlength="2000" autocomplete="off" enterkeyhint="go" placeholder="{{ ui.ask_label | default: 'What do you need?' }}" />
+        <input id="ask" name="q" type="text" autofocus maxlength="2000" autocomplete="off" enterkeyhint="go" placeholder="{{ ui.ask_label | default: 'What do you need?' }}" />
         <span class="ask-go">
           <button class="button primary" type="submit" name="submit" value="1" data-flisk-event="ask_ai">{{ ui.ask_ai | default: "Ask AI" }}</button>
           <button class="button" type="submit" formaction="https://search.flisk.si/" data-flisk-event="ask_search">{{ ui.ask_search | default: "Search" }}</button>
