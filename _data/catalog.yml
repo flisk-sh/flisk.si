@@ -75,6 +75,35 @@ bar:
       - { name: Host, url: "https://host.flisk.si/", icon: host, about: Your own free hosts }
       - { name: Inference, url: "https://inference.flisk.si/", icon: flisk-inference, about: One key for every model }
       - { name: See everything, url: "https://flisk.si/everything/", icon: flisk-tools, about: Every Flisk site }
+  # The site's own header (assets/head.js): a row under the bar with the site's name and its links, for a site that draws none itself.
+  # A link is an address on that site (/#install) or a full one. Leave a site out as soon as it has a header of its own (docs/adr/0011).
+  heads:
+    - host: badges.flisk.si
+      name: Flisk Badges
+      links: [{ label: Contribute, url: "https://github.com/flisk-sh" }, { label: Discord, url: "https://discord.gg/qMu5Xn8Kaq" }, { label: GitHub, url: "https://github.com/flisk-sh/badges" }]
+    - host: founder.flisk.si
+      name: Founder
+      links: [{ label: Discord, url: "https://discord.gg/qMu5Xn8Kaq" }, { label: GitHub, url: "https://github.com/flisk-sh/founder" }]
+    - host: browser.flisk.si
+      name: Flisk Browser
+      links: [{ label: For agents, url: "/#agents" }, { label: Install, url: "/#install" }, { label: Questions, url: "/#questions" }, { label: GitHub, url: "https://github.com/flisk-sh/browser" }]
+    - host: control.flisk.si
+      name: Flisk Control
+      links: [{ label: How it works, url: "/#how" }, { label: Questions, url: "/#faq" }, { label: Install, url: "/#install" }, { label: GitHub, url: "https://github.com/flisk-sh/control" }]
+    - host: traces.flisk.si
+      name: Flisk Traces
+      links: [{ label: Discord, url: "https://discord.gg/qMu5Xn8Kaq" }, { label: GitHub, url: "https://github.com/flisk-sh/traces" }]
+    - host: videos.flisk.si
+      name: Videos
+      links: [{ label: Latest, url: "/latest" }, { label: How it works, url: "/#how" }, { label: GitHub, url: "https://github.com/flisk-sh/videos" }]
+    - host: analytics.flisk.si
+      name: Flisk Analytics
+      links: [{ label: Discord, url: "https://discord.gg/qMu5Xn8Kaq" }, { label: GitHub, url: "https://github.com/flisk-sh/analytics" }]
+    - host: pages.flisk.si
+      name: Flisk Pages
+      links: [{ label: Live spaces, url: "/#spaces" }, { label: How it works, url: "/#how" }, { label: Install, url: "/#install" }, { label: GitHub, url: "https://github.com/flisk-sh/pages" }]
+  # Sites whose own footer is missing, or is one note without the legal links: the bar loads assets/footer.js there.
+  foots: [analytics.flisk.si, backtogreen.flisk.si, badges.flisk.si, demo.flisk.si, diagram.flisk.si, jobs.flisk.si, os.flisk.si, ranker.flisk.si, readme.flisk.si, roadmap.flisk.si, search.flisk.si, traces.flisk.si, voto.flisk.si]
   # Flisk sites that are in no list below but load the bar. The bar shows each one's name and icon on its own pages (docs/adr/0003).
   # A site listed below needs no entry here.
   sites:

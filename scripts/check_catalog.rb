@@ -62,6 +62,19 @@ family = catalog.dig("bar", "family")
   end
 end
 
+# assets/head.js draws these on the sites themselves, so an empty name or a dead link shows at once (docs/adr/0011).
+heads = catalog.dig("bar", "heads")
+errors << "bar.heads: needs a list" unless heads.is_a?(Array)
+Array(heads).each do |head|
+  label = "bar.heads/#{head["host"]}"
+  errors << "#{label}: needs a host and a name" unless head["host"].to_s.match?(/\A[a-z0-9.-]+\z/) && head["name"].is_a?(String)
+  links = Array(head["links"])
+  errors << "#{label}: needs 2 to 5 links" unless links.size.between?(2, 5)
+  links.each { |l| errors << "#{label}: a link needs a label and an address (/path or https://)" unless l["label"].is_a?(String) && l["url"].to_s.match?(%r{\A(https://|/(?!/))}) }
+end
+foots = catalog.dig("bar", "foots")
+errors << "bar.foots: needs a list of hosts" unless foots.is_a?(Array) && foots.all? { |h| h.to_s.match?(/\A[a-z0-9.-]+\z/) }
+
 # The shared bar names its flagship and menu items by name, so each name must match exactly one catalog item.
 names = sections.flat_map { |s| Array(s["items"]).map { |i| i.is_a?(Hash) ? i["name"] : nil } }.compact
 bar = catalog["bar"]
