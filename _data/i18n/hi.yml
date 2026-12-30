@@ -16,6 +16,7 @@ ui:
   nav_cli: Flisk CLI
   nav_docs: दस्तावेज़
   nav_teams: "टीम"
+  nav_usage: "उपयोग"
   hero_before: वह सब कुछ जो
   hero_after: बनाता है।
   hero_title: "बस कहिए।"
