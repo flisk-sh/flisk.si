@@ -120,7 +120,7 @@ export function retire(root, path) {
 
 const lastDaily = (root, date) => {
   const dir = join(root, 'blog');
-  const prev = existsSync(dir) ? readdirSync(dir).filter((d) => /^daily-\d{4}-\d\d-\d\d$/.test(d) && d < `daily-${date}`).sort().at(-1) : undefined;
+  const prev = existsSync(dir) ? readdirSync(dir).filter((d) => /^daily-\d{4}-\d\d-\d\d$/.test(d) && d < `daily-${date}`).sort((a, b) => (String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0)).at(-1) : undefined;
   return prev ? reposOf(join(dir, prev, 'index.html')) : [];
 };
 

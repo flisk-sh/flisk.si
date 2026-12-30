@@ -10,7 +10,7 @@ flisk.si is a free directory of what the Flisk team builds. By using it, or any 
 
 ## Who we are
 
-Flisk is an open-source project run by its maintainers on GitHub ([github.com/flisk-sh](https://github.com/flisk-sh)). It is not a company. Contact: <!--email_off-->[hello@flisk.sh](mailto:hello@flisk.sh)<!--/email_off-->. How we handle your data is in the [privacy notice](/privacy/).
+Flisk is an open-source project run by its maintainers on GitHub ([github.com/flisk-sh](https://github.com/flisk-sh)). It is not a company. Contact: <!--email_off-->[hello@flisk.si](mailto:hello@flisk.si)<!--/email_off-->. How we handle your data is in the [privacy notice](/privacy/).
 
 ## Using the site
 
@@ -36,7 +36,7 @@ Anyone can [report content](/report/). We may hide, remove or limit content, or 
 
 - **A person decides.** We do not remove content or end an account by automatic decision alone. Software may help us find content, and a person checks before a removal.
 - **You are told why.** When we restrict your content or account, we write to you, if we can reach you, with what we did, which rule or law it is based on, and how to appeal. For legal reasons we sometimes cannot say more.
-- **Appeal.** Write to <!--email_off-->[hello@flisk.sh](mailto:hello@flisk.sh)<!--/email_off--> with the subject "Appeal" and say what was removed and why you disagree. A person who did not make the first decision reads it, and we answer with the result and the reasons. If you are in the EU, you can also go to an out-of-court dispute body certified under Article 21 of the Digital Services Act, and to a court. Using them does not cost you the right to appeal here.
+- **Appeal.** Write to <!--email_off-->[hello@flisk.si](mailto:hello@flisk.si)<!--/email_off--> with the subject "Appeal" and say what was removed and why you disagree. A person who did not make the first decision reads it, and we answer with the result and the reasons. If you are in the EU, you can also go to an out-of-court dispute body certified under Article 21 of the Digital Services Act, and to a court. Using them does not cost you the right to appeal here.
 - **Repeat misuse.** We end the accounts of people who repeatedly post illegal content or infringe copyright.
 
 ## AI output can be wrong
@@ -57,4 +57,4 @@ The site and the projects it lists are provided "as is", without warranty of any
 
 ## Changes and contact
 
-We may change these terms. When we do, the date at the top changes, and the edit is public in the site's [history on GitHub](https://github.com/flisk-sh/flisk.si/commits/main/terms.md). Questions: <!--email_off-->[hello@flisk.sh](mailto:hello@flisk.sh)<!--/email_off-->.
+We may change these terms. When we do, the date at the top changes, and the edit is public in the site's [history on GitHub](https://github.com/flisk-sh/flisk.si/commits/main/terms.md). Questions: <!--email_off-->[hello@flisk.si](mailto:hello@flisk.si)<!--/email_off-->.

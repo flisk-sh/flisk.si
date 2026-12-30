@@ -17,6 +17,9 @@
   const FIRST_LABEL = {{ site.data.catalog.bar.first_label | default: site.data.catalog.bar.first | jsonify }};
   const FIRST_TITLE = {{ site.data.catalog.bar.first_title | jsonify }};
 
+  // Each domain has its own contact address: pages on flisk.sh keep theirs, every other Flisk site uses flisk.si.
+  const CONTACT = /(^|\.)flisk\.sh$/.test(location.hostname) ? 'hello@flisk.sh' : 'hello@flisk.si';
+
   const byName = {};
   for (const s of SECTIONS) for (const it of s.items || []) byName[it.name] = it;
 
@@ -102,7 +105,7 @@
     el('p', {}, ['Flisk is open source. Most of what is listed here is MIT licensed and runs on your own machine.']),
     el('div', { class: 'legal' }, [
       el('a', { href: 'https://discord.gg/qMu5Xn8Kaq', target: '_blank', rel: 'noopener' }, ['Talk to a human engineer']),
-      el('a', { href: 'mailto:hello@flisk.sh' }, ['hello@flisk.sh']),
+      el('a', { href: 'mailto:' + CONTACT }, [CONTACT]),
       el('a', { href: 'https://updates.flisk.si/' }, ['Product updates']),
       el('a', { href: SITE + '/privacy/' }, ['Privacy']),
       el('a', { href: SITE + '/terms/' }, ['Terms']),

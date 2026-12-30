@@ -36,4 +36,4 @@ Keys are per product; this site does not issue or store any.
 
 ## Support
 
-Questions: <!--email_off-->[hello@flisk.sh](mailto:hello@flisk.sh)<!--/email_off-->, or open an issue on the project's [GitHub repository](https://github.com/flisk-sh). Security problems: see [Contact](/contact/).
+Questions: <!--email_off-->[hello@flisk.si](mailto:hello@flisk.si)<!--/email_off-->, or open an issue on the project's [GitHub repository](https://github.com/flisk-sh). Security problems: see [Contact](/contact/).

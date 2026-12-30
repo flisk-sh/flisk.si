@@ -9,7 +9,7 @@ We are a small team. Email reaches a person; GitHub is best for anything about a
 
 ## Email
 
-Write to <!--email_off-->[hello@flisk.sh](mailto:hello@flisk.sh)<!--/email_off--> for general questions, partnerships, press, or anything that does not fit a repository. We read every message; a reply can take a few days.
+Write to <!--email_off-->[hello@flisk.si](mailto:hello@flisk.si)<!--/email_off--> for general questions, partnerships, press, or anything that does not fit a repository. We read every message; a reply can take a few days.
 
 ## Bugs and feature requests
 
@@ -22,7 +22,7 @@ Include what you did, what you expected and what happened. A link or a command t
 
 ## Security
 
-Please do not open a public issue for a security problem. Use the repository's **Security** tab and choose **Report a vulnerability** (GitHub private security advisories) at [github.com/flisk-sh](https://github.com/flisk-sh), or email <!--email_off-->[hello@flisk.sh](mailto:hello@flisk.sh)<!--/email_off--> with "security" in the subject. Tell us the affected project, the impact and how to reproduce it. We will confirm we received it, keep you updated, and credit you when the fix ships if you want.
+Please do not open a public issue for a security problem. Use the repository's **Security** tab and choose **Report a vulnerability** (GitHub private security advisories) at [github.com/flisk-sh](https://github.com/flisk-sh), or email <!--email_off-->[hello@flisk.si](mailto:hello@flisk.si)<!--/email_off--> with "security" in the subject. Tell us the affected project, the impact and how to reproduce it. We will confirm we received it, keep you updated, and credit you when the fix ships if you want.
 
 ## What this page is not
 
