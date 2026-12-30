@@ -30,7 +30,7 @@ h1{font-size:clamp(46px,7.4vw,104px);line-height:.95;letter-spacing:-.045em;marg
 .step i{font-style:normal;display:grid;place-items:center;width:88px;height:88px;border-radius:50%;background:#14100a;color:#fff;font-size:34px;font-weight:700}.step p{font-size:30px;line-height:1.3;letter-spacing:-.015em;max-width:28em}
 code{overflow-wrap:anywhere;font:500 .86em ui-monospace,monospace;background:#14100a;color:#fff;border-radius:6px;padding:1px 7px}
 .foot{font-size:15px;color:#aab1bd}
-@media(max-width:760px){.tile,.tile.xl,.tile.wide{grid-column:span 6}.tile.xl b{font-size:84px}.row{grid-template-columns:44px minmax(0,1fr)}.row .bar{grid-column:2}.two{grid-template-columns:1fr}.step{grid-template-columns:1fr}}`;
+@media(max-width:760px){.tile,.tile.xl,.tile.wide{grid-column:span 6}.tile.xl b{font-size:84px}.row{grid-template-columns:44px minmax(0,1fr)}.row .bar{grid-column:2}.two{grid-template-columns:1fr}.step{grid-template-columns:minmax(0,1fr)}}`;
 
 const page = (title, body) => `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>${CSS}</style><body>${body}</body></html>`;
 const hero = (color, kicker, title, lead) => `<header class="band ink" style="--c:${color}"><p class="kick">${esc(kicker)}</p><h1>${esc(title)}</h1><p class="lead">${esc(lead)}</p></header>`;
