@@ -9,7 +9,8 @@ const url = (r) => `https://github.com/${esc(r.repo)}`;
 const COLORS = ['#FFD766', '#8FB8FF', '#93DB9C', '#FFA6C9', '#C9B1FF', '#7FDCC4', '#FFB07A', '#7FDCEB'];
 const TOPICS = { agents: 'AI agents', models: 'AI models', code: 'For programmers', web: 'Web and design', apps: 'Apps', play: 'Games and 3D', security: 'Security', learn: 'Learning' };
 const topic = (r) => TOPICS[r.kind.split('/')[0]] ?? 'More';
-const short = (s, max = 140) => (s.length <= max ? s : `${s.slice(0, s.lastIndexOf(' ', max))}…`);
+// Cuts at a word; text with no space near the limit, such as Chinese, is cut at the limit.
+const short = (s, max = 140) => (s.length <= max ? s : `${s.slice(0, s.lastIndexOf(' ', max) > max * 0.6 ? s.lastIndexOf(' ', max) : max)}…`);
 
 const CSS = `
 *{box-sizing:border-box;margin:0}body{font:18px/1.5 "Flisk Sans",Inter,system-ui,sans-serif;background:#0b0d11;color:#fff}a{color:inherit;text-decoration:none}
@@ -27,7 +28,7 @@ h1{font-size:clamp(46px,7.4vw,104px);line-height:.95;letter-spacing:-.045em;marg
 .two{display:grid;grid-template-columns:1fr 1fr}.two>div{padding:64px 48px}
 .step{display:grid;grid-template-columns:120px minmax(0,1fr);gap:28px;align-items:start;color:#14100a;background:var(--c);padding:52px max(28px,calc((100% - 1120px)/2))}
 .step i{font-style:normal;display:grid;place-items:center;width:88px;height:88px;border-radius:50%;background:#14100a;color:#fff;font-size:34px;font-weight:700}.step p{font-size:30px;line-height:1.3;letter-spacing:-.015em;max-width:28em}
-code{white-space:nowrap;font:500 .86em ui-monospace,monospace;background:#14100a;color:#fff;border-radius:6px;padding:1px 7px}
+code{overflow-wrap:anywhere;font:500 .86em ui-monospace,monospace;background:#14100a;color:#fff;border-radius:6px;padding:1px 7px}
 .foot{font-size:15px;color:#aab1bd}
 @media(max-width:760px){.tile,.tile.xl,.tile.wide{grid-column:span 6}.tile.xl b{font-size:84px}.row{grid-template-columns:44px minmax(0,1fr)}.row .bar{grid-column:2}.two{grid-template-columns:1fr}.step{grid-template-columns:1fr}}`;
 
