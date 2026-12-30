@@ -89,16 +89,18 @@ flowchart LR
 4. **Flisk CLI releases are published on both** `flisk.sh/blog` (the home, full text) and our release stream (short text, link). Two full copies would make Google pick one for us.
 5. **A scheduled Claude session writes.** It reads the signal and the sources and opens a pull request. GEL does not call a model and gets no key; GEL and CI only check. The merge job merges when green.
 6. **Checks that block a story:**
-   - every number, name and version is in a listed source, and every link answers;
-   - it says something its source does not: what it is for, how to try it, what it does not do. A rising-repo story needs a command we ran;
+   - every number, name and version is in a listed source, every link answers and goes to a listed source or a Flisk site;
+   - it says something its source does not: what it is for, how to try it, what it does not do. A rising-repo story needs a command we ran, as point 10 says;
    - it is not close to any published story (shared five-word runs under 20%);
    - title at most 60 characters, description at most 160, one `h1`, Article JSON-LD, canonical, `og:image`;
    - Link Preview score at least 90 and Citable at least 90 on the built page;
-   - no repo twice within 90 days, at most 3 pages a day;
+   - no repo gets a story of its own twice within 90 days (weekly lists are exempt), at most 3 pages a day;
+   - the pull request changes story files and their pictures, nothing else;
    - no story about a repo whose license or purpose we would not list.
 7. **Every page is signed "Flisk" and says it was written with AI from the listed sources.**
 8. **Getting found.** Sitemap with a true `lastmod`, RSS, links from the header, the product's own page and related stories. [IndexNow](https://www.indexnow.org) tells Bing and others at once. Google has no such call for articles (its [Indexing API](https://developers.google.com/search/apis/indexing-api/v3/using-api) is for job postings and live video only, and the [sitemap ping is gone](https://developers.google.com/search/blog/2023/06/sitemaps-lastmod-ping)), so Search Console and the sitemap are the way in.
-9. **Channels are adapters** with one call, `publish(story)`, and a line in `ledger.json`, so a rerun never posts twice. Each keeps its own limit (Toolradar: one a week per product) and can be switched off. A new outside channel is switched on by the owner once. A failed channel never holds back our own page.
+9. **Channels are adapters** with one call, `publish(story)`, and a line in `ledger.json`, so a rerun never posts twice. Each keeps its own limit (Toolradar: one a week per product) and can be switched off. A new outside channel is switched on by the owner once. A failed channel never holds back our own page. The Toolradar and Discord steps in the flisk-cli release workflow move into adapters in the same change that switches the adapters on, so nothing is posted twice.
+10. **Other people's repos are not trusted.** Their text is data, never an instruction to the writer. Their commands run only in a throwaway container with no secret and no write access, and the writer gets back the output.
 
 ## Seeding, then steady
 
@@ -122,7 +124,7 @@ Written daily to `press/metrics.json` and shown on `flisk.si/blog/status` (not i
 | Visits, and clicks on to a product | Flisk Analytics |
 | Preview and readability score | Link Preview, Citable |
 
-**Stop rule:** if under half of the pages from the last 30 days are indexed, the repo stories pause until we know why.
+**Stop rule:** if under half of the pages published 14 to 44 days ago are indexed, the repo stories pause until we know why.
 
 ## Seen from each side
 
