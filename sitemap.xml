@@ -16,7 +16,9 @@
   <url><loc>https://flisk.si/privacy/</loc></url>
   <url><loc>https://flisk.si/terms/</loc></url>
   <url><loc>https://flisk.si/report/</loc></url>
+  <url><loc>https://agents.flisk.si/</loc></url>
   <url><loc>https://analytics.flisk.si/</loc></url>
+  <url><loc>https://apps.flisk.si/</loc></url>
   <url><loc>https://backtogreen.flisk.si/</loc></url>
   <url><loc>https://badges.flisk.si/</loc></url>
   <url><loc>https://bot.flisk.si/</loc></url>
@@ -63,11 +65,10 @@
   <url><loc>https://run-my-agents.flisk.si/</loc></url>
   <url><loc>https://search.flisk.si/</loc></url>
   <url><loc>https://ship.flisk.si/</loc></url>
-  <url><loc>https://skills.flisk.si/</loc></url>
-  <url><loc>https://apps.flisk.si/</loc></url>
-  <url><loc>https://agents.flisk.si/</loc></url>
   <url><loc>https://skill-news.flisk.si/</loc></url>
+  <url><loc>https://skills.flisk.si/</loc></url>
   <url><loc>https://studio.flisk.si/</loc></url>
+  <url><loc>https://tools.flisk.si/</loc></url>
   <url><loc>https://traces.flisk.si/</loc></url>
   <url><loc>https://translate.flisk.si/</loc></url>
   <url><loc>https://trends.flisk.si/</loc></url>
@@ -293,6 +294,10 @@
   <url><loc>https://badges.flisk.si/gaultier-1337-245357931/</loc></url>
   <url><loc>https://badges.flisk.si/swswordholy-tech-271720128/</loc></url>
   <url><loc>https://badges.flisk.si/mikemelen-47359741/</loc></url>
+  <url><loc>https://badges.flisk.si/fr0stybox-290175848/</loc></url>
+  <url><loc>https://badges.flisk.si/robertkeus-5426840/</loc></url>
+  <url><loc>https://badges.flisk.si/sunnyrk-19423674/</loc></url>
+  <url><loc>https://badges.flisk.si/sunek9-128136804/</loc></url>
   <url><loc>https://bot.flisk.si/computers</loc></url>
   <url><loc>https://chat.flisk.si/ja/</loc></url>
   <url><loc>https://chat.flisk.si/zh/</loc></url>
@@ -518,7 +523,7 @@
   <url><loc>https://grow.flisk.si/hi/</loc></url>
   <url><loc>https://grow.flisk.si/uk/</loc></url>
   <url><loc>https://host.flisk.si/zh/</loc></url>
-  <url><loc>https://host.flisk.si/docs</loc></url>
+  <url><loc>https://host.flisk.si/developers</loc></url>
   <url><loc>https://host.flisk.si/rating</loc></url>
   <url><loc>https://inference.flisk.si/zh/</loc></url>
   <url><loc>https://jobs.flisk.si/how</loc></url>
@@ -1660,7 +1665,7 @@
   <url><loc>https://partners.flisk.si/rules</loc></url>
   <url><loc>https://platform.flisk.si/start</loc></url>
   <url><loc>https://platform.flisk.si/services</loc></url>
-  <url><loc>https://platform.flisk.si/connect</loc></url>
+  <url><loc>https://platform.flisk.si/developers</loc></url>
   <url><loc>https://platform.flisk.si/compare</loc></url>
   <url><loc>https://ranker.flisk.si/submit</loc></url>
   <url><loc>https://ranker.flisk.si/badges</loc></url>
@@ -1810,13 +1815,415 @@
   <url><loc>https://run-my-agents.flisk.si/about</loc></url>
   <url><loc>https://run-my-agents.flisk.si/zh/about</loc></url>
   <url><loc>https://run-my-agents.flisk.si/play</loc></url>
+  <url><loc>https://skills.flisk.si/listing/alirezarezvani-a11y-audit</loc></url>
+  <url><loc>https://skills.flisk.si/listing/alirezarezvani-adversarial-reviewer</loc></url>
+  <url><loc>https://skills.flisk.si/listing/vercel-agent-browser</loc></url>
+  <url><loc>https://skills.flisk.si/listing/trailofbits-agentic-actions-auditor</loc></url>
+  <url><loc>https://skills.flisk.si/listing/sentry-agents-md</loc></url>
+  <url><loc>https://skills.flisk.si/listing/affaan-m-ai-regression-testing</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-api-design-principles</loc></url>
+  <url><loc>https://skills.flisk.si/listing/alirezarezvani-api-design-reviewer</loc></url>
+  <url><loc>https://skills.flisk.si/listing/jeffallan-api-designer</loc></url>
+  <url><loc>https://skills.flisk.si/listing/alirezarezvani-api-test-suite-builder</loc></url>
+  <url><loc>https://skills.flisk.si/listing/microsoft-appinsights-instrumentation</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-architecture-decision-records</loc></url>
+  <url><loc>https://skills.flisk.si/listing/jeffallan-architecture-designer</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mattpocock-ask-matt</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-auth-implementation-patterns</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-autoplan</loc></url>
+  <url><loc>https://skills.flisk.si/listing/hashicorp-aws-ami-builder</loc></url>
+  <url><loc>https://skills.flisk.si/listing/microsoft-azure-deploy</loc></url>
+  <url><loc>https://skills.flisk.si/listing/microsoft-azure-diagnostics</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-bash-defensive-patterns</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-bats-testing-patterns</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-benchmark</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-benchmark-models</loc></url>
+  <url><loc>https://skills.flisk.si/listing/better-auth-better-auth-best-practices</loc></url>
+  <url><loc>https://skills.flisk.si/listing/better-auth-better-auth-security-best-practices</loc></url>
+  <url><loc>https://skills.flisk.si/listing/superpowers-brainstorming</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-browse</loc></url>
+  <url><loc>https://skills.flisk.si/listing/affaan-m-browser-qa</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-canary</loc></url>
+  <url><loc>https://skills.flisk.si/listing/affaan-m-canary-watch</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-captain</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-careful</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-changelog-automation</loc></url>
+  <url><loc>https://skills.flisk.si/listing/jeffallan-chaos-engineer</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mrgoonie-chrome-devtools</loc></url>
+  <url><loc>https://skills.flisk.si/listing/alirezarezvani-ci-cd-pipeline-builder</loc></url>
+  <url><loc>https://skills.flisk.si/listing/anthropics-claude-api</loc></url>
+  <url><loc>https://skills.flisk.si/listing/openai-cli-creator</loc></url>
+  <url><loc>https://skills.flisk.si/listing/jeffallan-cli-developer</loc></url>
+  <url><loc>https://skills.flisk.si/listing/cloudflare-cloudflare</loc></url>
+  <url><loc>https://skills.flisk.si/listing/jeffallan-code-documenter</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mattpocock-code-review</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mrgoonie-code-review</loc></url>
+  <url><loc>https://skills.flisk.si/listing/sentry-code-review</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-code-review-excellence</loc></url>
+  <url><loc>https://skills.flisk.si/listing/jeffallan-code-reviewer</loc></url>
+  <url><loc>https://skills.flisk.si/listing/sentry-code-simplifier</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mattpocock-codebase-design</loc></url>
+  <url><loc>https://skills.flisk.si/listing/affaan-m-codebase-onboarding</loc></url>
+  <url><loc>https://skills.flisk.si/listing/trailofbits-codeql</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-codex</loc></url>
+  <url><loc>https://skills.flisk.si/listing/affaan-m-coding-standards</loc></url>
+  <url><loc>https://skills.flisk.si/listing/neolabhq-commit</loc></url>
+  <url><loc>https://skills.flisk.si/listing/sentry-commit</loc></url>
+  <url><loc>https://skills.flisk.si/listing/muratcankoylan-context-compression</loc></url>
+  <url><loc>https://skills.flisk.si/listing/muratcankoylan-context-degradation</loc></url>
+  <url><loc>https://skills.flisk.si/listing/muratcankoylan-context-optimization</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-context-restore</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-context-save</loc></url>
+  <url><loc>https://skills.flisk.si/listing/affaan-m-conventional-commit-review</loc></url>
+  <url><loc>https://skills.flisk.si/listing/sentry-create-branch</loc></url>
+  <url><loc>https://skills.flisk.si/listing/neolabhq-create-pr</loc></url>
+  <url><loc>https://skills.flisk.si/listing/neolabhq-create-skill</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-cso</loc></url>
+  <url><loc>https://skills.flisk.si/listing/affaan-m-database-migrations</loc></url>
+  <url><loc>https://skills.flisk.si/listing/jeffallan-database-optimizer</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-debugging-strategies</loc></url>
+  <url><loc>https://skills.flisk.si/listing/jeffallan-debugging-wizard</loc></url>
+  <url><loc>https://skills.flisk.si/listing/alirezarezvani-dependency-auditor</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-dependency-upgrade</loc></url>
+  <url><loc>https://skills.flisk.si/listing/vercel-deploy-to-vercel</loc></url>
+  <url><loc>https://skills.flisk.si/listing/affaan-m-deployment-patterns</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-deployment-pipeline-design</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-design-consultation</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-design-html</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-design-motion</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-design-review</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-design-shotgun</loc></url>
+  <url><loc>https://skills.flisk.si/listing/nextlevelbuilder-design-system</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-deslop-shared-libs</loc></url>
+  <url><loc>https://skills.flisk.si/listing/sawyerhood-dev-browser</loc></url>
+  <url><loc>https://skills.flisk.si/listing/trailofbits-devcontainer-setup</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-devex-review</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mrgoonie-devops</loc></url>
+  <url><loc>https://skills.flisk.si/listing/jeffallan-devops-engineer</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mattpocock-diagnosing-bugs</loc></url>
+  <url><loc>https://skills.flisk.si/listing/superpowers-diagnosing-superpowers</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-diagram</loc></url>
+  <url><loc>https://skills.flisk.si/listing/trailofbits-differential-review</loc></url>
+  <url><loc>https://skills.flisk.si/listing/superpowers-dispatching-parallel-agents</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-distributed-tracing</loc></url>
+  <url><loc>https://skills.flisk.si/listing/sentry-django-access-review</loc></url>
+  <url><loc>https://skills.flisk.si/listing/sentry-django-perf-review</loc></url>
+  <url><loc>https://skills.flisk.si/listing/anthropics-doc-coauthoring</loc></url>
+  <url><loc>https://skills.flisk.si/listing/sentry-doc-coauthoring</loc></url>
+  <url><loc>https://skills.flisk.si/listing/alirezarezvani-docker-development</loc></url>
+  <url><loc>https://skills.flisk.si/listing/sentry-document-api-endpoint</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-document-generate</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-document-release</loc></url>
+  <url><loc>https://skills.flisk.si/listing/vercel-dogfood</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mattpocock-domain-modeling</loc></url>
+  <url><loc>https://skills.flisk.si/listing/cloudflare-durable-objects</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-e2e-testing-patterns</loc></url>
+  <url><loc>https://skills.flisk.si/listing/expo-eas-observe</loc></url>
+  <url><loc>https://skills.flisk.si/listing/expo-eas-update</loc></url>
+  <url><loc>https://skills.flisk.si/listing/expo-eas-workflows</loc></url>
+  <url><loc>https://skills.flisk.si/listing/alirezarezvani-env-secrets-manager</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-error-handling-patterns</loc></url>
+  <url><loc>https://skills.flisk.si/listing/langchain-eval-engineering</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-eval-plan</loc></url>
+  <url><loc>https://skills.flisk.si/listing/muratcankoylan-evaluation</loc></url>
+  <url><loc>https://skills.flisk.si/listing/superpowers-executing-plans</loc></url>
+  <url><loc>https://skills.flisk.si/listing/expo-expo-dev-client</loc></url>
+  <url><loc>https://skills.flisk.si/listing/expo-expo-upgrade</loc></url>
+  <url><loc>https://skills.flisk.si/listing/jeffallan-feature-forge</loc></url>
+  <url><loc>https://skills.flisk.si/listing/sentry-find-bugs</loc></url>
+  <url><loc>https://skills.flisk.si/listing/superpowers-finishing-a-development-branch</loc></url>
+  <url><loc>https://skills.flisk.si/listing/firebase-firebase-crashlytics</loc></url>
+  <url><loc>https://skills.flisk.si/listing/firebase-firebase-hosting-basics</loc></url>
+  <url><loc>https://skills.flisk.si/listing/firebase-firebase-security-rules-auditor</loc></url>
+  <url><loc>https://skills.flisk.si/listing/firebase-firestore-rules-creation</loc></url>
+  <url><loc>https://skills.flisk.si/listing/neolabhq-fix-tests</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-cli-agent-ops</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-agents</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-benchmark</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-cli-build</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-build-runtimes</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-byo</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-contributing</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-data</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-databases</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-demo-bubbles</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-deploy-aws</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-deploy-azure</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-deploy-cloudflare</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-deploy-digitalocean</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-deploy-fly</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-deploy-gcp</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-deploy-heroku</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-deploy-railway</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-deploy-render</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-deploy-vercel</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-doctor</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-dry-run</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-cli-e2e-author</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-frontend</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-generated-files</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-helm</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-import-compose</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-import-procfile</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-layout</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-ports</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-cli-recipe-ai-agent</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-cli-recipe-blog</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-cli-recipe-saas</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-cli-recipe-shop</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-cli-recipe-starters</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-cli-release</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-cli-resource</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-scaffold</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-secrets</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-service-json</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-starlark-perf</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-cli-status</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-troubleshoot</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-ui</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-unfollowers</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-cli-up</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-upgrade</loc></url>
+  <url><loc>https://skills.flisk.si/listing/alirezarezvani-focused-fix</loc></url>
+  <url><loc>https://skills.flisk.si/listing/trailofbits-fp-check</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-freeze</loc></url>
+  <url><loc>https://skills.flisk.si/listing/anthropics-frontend-design</loc></url>
+  <url><loc>https://skills.flisk.si/listing/affaan-m-gateguard</loc></url>
+  <url><loc>https://skills.flisk.si/listing/google-gemini-api-dev</loc></url>
+  <url><loc>https://skills.flisk.si/listing/openai-gh-address-comments</loc></url>
+  <url><loc>https://skills.flisk.si/listing/trailofbits-gh-cli</loc></url>
+  <url><loc>https://skills.flisk.si/listing/openai-gh-fix-ci</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gh-skills-gh-pr-review-buttons</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gh-skills-gh-prioritizer</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gh-skills-gh-project-orchestrator</loc></url>
+  <url><loc>https://skills.flisk.si/listing/sentry-gha-security-review</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-git-advanced-workflows</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mattpocock-git-guardrails-claude-code</loc></url>
+  <url><loc>https://skills.flisk.si/listing/affaan-m-git-workflow</loc></url>
+  <url><loc>https://skills.flisk.si/listing/alirezarezvani-git-worktree-manager</loc></url>
+  <url><loc>https://skills.flisk.si/listing/callstack-github-actions</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-github-actions-templates</loc></url>
+  <url><loc>https://skills.flisk.si/listing/microsoft-github-issue-creator</loc></url>
+  <url><loc>https://skills.flisk.si/listing/jezweb-github-release</loc></url>
+  <url><loc>https://skills.flisk.si/listing/google-agents-cli-deploy</loc></url>
+  <url><loc>https://skills.flisk.si/listing/google-agents-cli-eval</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mattpocock-grill-me</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mattpocock-grill-with-docs</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mattpocock-grilling</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-openclaw-investigate</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-guard</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mattpocock-handoff</loc></url>
+  <url><loc>https://skills.flisk.si/listing/muratcankoylan-harness-engineering</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-health</loc></url>
+  <url><loc>https://skills.flisk.si/listing/affaan-m-hexagonal-architecture</loc></url>
+  <url><loc>https://skills.flisk.si/listing/huggingface-hf-cli</loc></url>
+  <url><loc>https://skills.flisk.si/listing/huggingface-huggingface-trackio</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mattpocock-implement</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mattpocock-implement-spec</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mattpocock-improve-codebase-architecture</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-investigate</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-ios-clean</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-ios-design-review</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-ios-fix</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-ios-qa</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-ios-sync</loc></url>
+  <url><loc>https://skills.flisk.si/listing/sentry-iterate-pr</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-javascript-testing-patterns</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-k8s-security-policies</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-land-and-deploy</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-landing-report</loc></url>
+  <url><loc>https://skills.flisk.si/listing/langchain-langchain-fundamentals</loc></url>
+  <url><loc>https://skills.flisk.si/listing/langchain-langgraph-human-in-the-loop</loc></url>
+  <url><loc>https://skills.flisk.si/listing/flisk-layer-autoresearch</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-learn</loc></url>
+  <url><loc>https://skills.flisk.si/listing/jeffallan-legacy-modernizer</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-llm-evaluation</loc></url>
+  <url><loc>https://skills.flisk.si/listing/anthropics-mcp-builder</loc></url>
+  <url><loc>https://skills.flisk.si/listing/microsoft-mcp-builder</loc></url>
+  <url><loc>https://skills.flisk.si/listing/affaan-m-mcp-server-patterns</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mrgoonie-mermaidjs-v11</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mattpocock-migrate-to-shoehorn</loc></url>
+  <url><loc>https://skills.flisk.si/listing/alirezarezvani-migration-architect</loc></url>
+  <url><loc>https://skills.flisk.si/listing/trailofbits-modern-python</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-modernize</loc></url>
+  <url><loc>https://skills.flisk.si/listing/jeffallan-monitoring-expert</loc></url>
+  <url><loc>https://skills.flisk.si/listing/muratcankoylan-multi-agent-patterns</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-multi-reviewer-patterns</loc></url>
+  <url><loc>https://skills.flisk.si/listing/trailofbits-mutation-testing</loc></url>
+  <url><loc>https://skills.flisk.si/listing/neon-neon-postgres</loc></url>
+  <url><loc>https://skills.flisk.si/listing/neon-neon-postgres-branches</loc></url>
+  <url><loc>https://skills.flisk.si/listing/neon-neon-postgres-egress-optimizer</loc></url>
+  <url><loc>https://skills.flisk.si/listing/openai-netlify-deploy</loc></url>
+  <url><loc>https://skills.flisk.si/listing/alirezarezvani-observability-designer</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-office-hours</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-open-gstack-browser</loc></url>
+  <url><loc>https://skills.flisk.si/listing/trailofbits-open-sourcing</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-openapi-spec-generation</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-parallel-debugging</loc></url>
+  <url><loc>https://skills.flisk.si/listing/alirezarezvani-performance-profiler</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-plan-ceo-review</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-plan-design-review</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-plan-devex-review</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-plan-eng-review</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-plan-tune</loc></url>
+  <url><loc>https://skills.flisk.si/listing/openai-playwright</loc></url>
+  <url><loc>https://skills.flisk.si/listing/jeffallan-playwright-expert</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-postgresql-table-design</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-postmortem-writing</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mattpocock-pr</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gh-skills-pr-commenter</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gh-skills-pr-feedback-handler</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gh-skills-pr-initiative-driver</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gh-skills-pr-labeler</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gh-skills-pr-manager</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gh-skills-pr-merger</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gh-skills-pr-opener</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gh-skills-pr-queue-digest</loc></url>
+  <url><loc>https://skills.flisk.si/listing/alirezarezvani-pr-review-expert</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gh-skills-pr-reviewer</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gh-skills-pr-workflow-orchestrator</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gh-skills-pr-worktree</loc></url>
+  <url><loc>https://skills.flisk.si/listing/sentry-pr-writer</loc></url>
+  <url><loc>https://skills.flisk.si/listing/prisma-prisma-cli</loc></url>
+  <url><loc>https://skills.flisk.si/listing/prisma-prisma-client-api</loc></url>
+  <url><loc>https://skills.flisk.si/listing/prisma-prisma-orm-setup</loc></url>
+  <url><loc>https://skills.flisk.si/listing/prisma-prisma-upgrade-v7</loc></url>
+  <url><loc>https://skills.flisk.si/listing/muratcankoylan-project-development</loc></url>
+  <url><loc>https://skills.flisk.si/listing/jezweb-project-docs</loc></url>
+  <url><loc>https://skills.flisk.si/listing/trailofbits-property-based-testing</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mattpocock-prototype</loc></url>
+  <url><loc>https://skills.flisk.si/listing/hashicorp-provider-test-patterns</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-python-performance-optimization</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-python-testing-patterns</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-qa</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-qa-only</loc></url>
+  <url><loc>https://skills.flisk.si/listing/callstack-react-native-best-practices</loc></url>
+  <url><loc>https://skills.flisk.si/listing/callstack-react-native-testing</loc></url>
+  <url><loc>https://skills.flisk.si/listing/superpowers-receiving-code-review</loc></url>
+  <url><loc>https://skills.flisk.si/listing/alirezarezvani-red-green-proof</loc></url>
+  <url><loc>https://skills.flisk.si/listing/hashicorp-refactor-module</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mrgoonie-repomix</loc></url>
+  <url><loc>https://skills.flisk.si/listing/trailofbits-reproduce-bug</loc></url>
+  <url><loc>https://skills.flisk.si/listing/superpowers-requesting-code-review</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mattpocock-research</loc></url>
+  <url><loc>https://skills.flisk.si/listing/neolabhq-resolve-fixed-pr-comments</loc></url>
+  <url><loc>https://skills.flisk.si/listing/jezweb-responsiveness-check</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mattpocock-retro</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-retro</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-review</loc></url>
+  <url><loc>https://skills.flisk.si/listing/neolabhq-review-local-changes</loc></url>
+  <url><loc>https://skills.flisk.si/listing/neolabhq-review-pr</loc></url>
+  <url><loc>https://skills.flisk.si/listing/trailofbits-review-walkthrough</loc></url>
+  <url><loc>https://skills.flisk.si/listing/neolabhq-root-cause-tracing</loc></url>
+  <url><loc>https://skills.flisk.si/listing/hashicorp-run-acceptance-tests</loc></url>
+  <url><loc>https://skills.flisk.si/listing/alirezarezvani-runbook-generator</loc></url>
+  <url><loc>https://skills.flisk.si/listing/affaan-m-safety-guard</loc></url>
+  <url><loc>https://skills.flisk.si/listing/trailofbits-sarif-parsing</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-sast-configuration</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-scrape</loc></url>
+  <url><loc>https://skills.flisk.si/listing/affaan-m-search-first</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-secrets-management</loc></url>
+  <url><loc>https://skills.flisk.si/listing/jeffallan-secure-code-guardian</loc></url>
+  <url><loc>https://skills.flisk.si/listing/openai-security-best-practices</loc></url>
+  <url><loc>https://skills.flisk.si/listing/alirezarezvani-security-pen-testing</loc></url>
+  <url><loc>https://skills.flisk.si/listing/affaan-m-security-review</loc></url>
+  <url><loc>https://skills.flisk.si/listing/sentry-security-review</loc></url>
+  <url><loc>https://skills.flisk.si/listing/jeffallan-security-reviewer</loc></url>
+  <url><loc>https://skills.flisk.si/listing/affaan-m-security-scan</loc></url>
+  <url><loc>https://skills.flisk.si/listing/openai-security-threat-model</loc></url>
+  <url><loc>https://skills.flisk.si/listing/trailofbits-semgrep</loc></url>
+  <url><loc>https://skills.flisk.si/listing/trailofbits-semgrep-rule-creator</loc></url>
+  <url><loc>https://skills.flisk.si/listing/openai-sentry</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-setup-browser-cookies</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-setup-deploy</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-setup-gbrain</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mattpocock-setup-matt-pocock-skills</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mattpocock-setup-pre-commit</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mattpocock-setup-ts-deep-modules</loc></url>
+  <url><loc>https://skills.flisk.si/listing/shadcn-shadcn</loc></url>
+  <url><loc>https://skills.flisk.si/listing/trailofbits-sharp-edges</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-ship</loc></url>
+  <url><loc>https://skills.flisk.si/listing/alirezarezvani-ship-gate</loc></url>
+  <url><loc>https://skills.flisk.si/listing/anthropics-skill-creator</loc></url>
+  <url><loc>https://skills.flisk.si/listing/alirezarezvani-skill-security-auditor</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-skillify</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-spec</loc></url>
+  <url><loc>https://skills.flisk.si/listing/alirezarezvani-spec-driven-workflow</loc></url>
+  <url><loc>https://skills.flisk.si/listing/jeffallan-spec-miner</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-sql-optimization-patterns</loc></url>
+  <url><loc>https://skills.flisk.si/listing/jeffallan-sre-engineer</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-stride-analysis-patterns</loc></url>
+  <url><loc>https://skills.flisk.si/listing/stripe-stripe-best-practices</loc></url>
+  <url><loc>https://skills.flisk.si/listing/stripe-stripe-projects</loc></url>
+  <url><loc>https://skills.flisk.si/listing/superpowers-subagent-driven-development</loc></url>
+  <url><loc>https://skills.flisk.si/listing/supabase-supabase</loc></url>
+  <url><loc>https://skills.flisk.si/listing/supabase-supabase-postgres-best-practices</loc></url>
+  <url><loc>https://skills.flisk.si/listing/trailofbits-supply-chain-risk-auditor</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-sync-gbrain</loc></url>
+  <url><loc>https://skills.flisk.si/listing/superpowers-systematic-debugging</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mrgoonie-systematic-debugging</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-tailwind-design-system</loc></url>
+  <url><loc>https://skills.flisk.si/listing/leonxlnx-taste-skill</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mattpocock-tdd</loc></url>
+  <url><loc>https://skills.flisk.si/listing/affaan-m-tdd-workflow</loc></url>
+  <url><loc>https://skills.flisk.si/listing/alirezarezvani-tech-debt-tracker</loc></url>
+  <url><loc>https://skills.flisk.si/listing/hashicorp-terraform-policy</loc></url>
+  <url><loc>https://skills.flisk.si/listing/hashicorp-terraform-search-import</loc></url>
+  <url><loc>https://skills.flisk.si/listing/hashicorp-terraform-stacks</loc></url>
+  <url><loc>https://skills.flisk.si/listing/hashicorp-terraform-style-guide</loc></url>
+  <url><loc>https://skills.flisk.si/listing/hashicorp-terraform-test</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-test-audit</loc></url>
+  <url><loc>https://skills.flisk.si/listing/superpowers-test-driven-development</loc></url>
+  <url><loc>https://skills.flisk.si/listing/neolabhq-test-driven-development</loc></url>
+  <url><loc>https://skills.flisk.si/listing/jeffallan-test-master</loc></url>
+  <url><loc>https://skills.flisk.si/listing/jeffallan-the-fool</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mattpocock-to-spec</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mattpocock-to-tickets</loc></url>
+  <url><loc>https://skills.flisk.si/listing/muratcankoylan-tool-design</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mattpocock-triage</loc></url>
+  <url><loc>https://skills.flisk.si/listing/jeffallan-typescript-pro</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-ubicloud</loc></url>
+  <url><loc>https://skills.flisk.si/listing/nextlevelbuilder-ui-styling</loc></url>
+  <url><loc>https://skills.flisk.si/listing/nextlevelbuilder-ui-ux-pro-max</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-unfreeze</loc></url>
+  <url><loc>https://skills.flisk.si/listing/neolabhq-update-docs</loc></url>
+  <url><loc>https://skills.flisk.si/listing/stripe-upgrade-stripe</loc></url>
+  <url><loc>https://skills.flisk.si/listing/callstack-upgrading-react-native</loc></url>
+  <url><loc>https://skills.flisk.si/listing/superpowers-using-git-worktrees</loc></url>
+  <url><loc>https://skills.flisk.si/listing/superpowers-using-superpowers</loc></url>
+  <url><loc>https://skills.flisk.si/listing/trailofbits-variant-analysis</loc></url>
+  <url><loc>https://skills.flisk.si/listing/vercel-vercel-cli-with-tokens</loc></url>
+  <url><loc>https://skills.flisk.si/listing/vercel-composition-patterns</loc></url>
+  <url><loc>https://skills.flisk.si/listing/vercel-vercel-optimize</loc></url>
+  <url><loc>https://skills.flisk.si/listing/vercel-react-best-practices</loc></url>
+  <url><loc>https://skills.flisk.si/listing/vercel-react-view-transitions</loc></url>
+  <url><loc>https://skills.flisk.si/listing/superpowers-verification-before-completion</loc></url>
+  <url><loc>https://skills.flisk.si/listing/affaan-m-verification-loop</loc></url>
+  <url><loc>https://skills.flisk.si/listing/jezweb-vitest</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mattpocock-wayfinder</loc></url>
+  <url><loc>https://skills.flisk.si/listing/wshobson-wcag-audit-patterns</loc></url>
+  <url><loc>https://skills.flisk.si/listing/anthropics-web-artifacts-builder</loc></url>
+  <url><loc>https://skills.flisk.si/listing/vercel-web-design-guidelines</loc></url>
+  <url><loc>https://skills.flisk.si/listing/cloudflare-web-perf</loc></url>
+  <url><loc>https://skills.flisk.si/listing/anthropics-webapp-testing</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mattpocock-wizard</loc></url>
+  <url><loc>https://skills.flisk.si/listing/cloudflare-workers-best-practices</loc></url>
+  <url><loc>https://skills.flisk.si/listing/cloudflare-workers-profiling</loc></url>
+  <url><loc>https://skills.flisk.si/listing/cloudflare-wrangler</loc></url>
+  <url><loc>https://skills.flisk.si/listing/gstack-write-skill</loc></url>
+  <url><loc>https://skills.flisk.si/listing/neolabhq-write-tests</loc></url>
+  <url><loc>https://skills.flisk.si/listing/mattpocock-writing-for-agents</loc></url>
+  <url><loc>https://skills.flisk.si/listing/superpowers-writing-plans</loc></url>
+  <url><loc>https://skills.flisk.si/listing/superpowers-writing-skills</loc></url>
+  <url><loc>https://skills.flisk.si/listing/callstack-writing-user-docs</loc></url>
+  <url><loc>https://skills.flisk.si/listing/openai-yeet</loc></url>
   <url><loc>https://studio.flisk.si/resize-photos/</loc></url>
   <url><loc>https://studio.flisk.si/merge-pdfs/</loc></url>
   <url><loc>https://studio.flisk.si/shrink-pdf/</loc></url>
   <url><loc>https://studio.flisk.si/watermark-pdf/</loc></url>
   <url><loc>https://trends.flisk.si/race</loc></url>
   <url><loc>https://trends.flisk.si/now</loc></url>
-  <url><loc>https://trends.flisk.si/new</loc></url>
+  <url><loc>https://trends.flisk.si/latest</loc></url>
   <url><loc>https://trends.flisk.si/time</loc></url>
   <url><loc>https://trends.flisk.si/how</loc></url>
   <url><loc>https://videos.flisk.si/latest</loc></url>
