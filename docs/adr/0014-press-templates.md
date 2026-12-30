@@ -5,21 +5,20 @@
 
 ## In short
 
-- A page is a **long grid**: full-width colour bands and big tiles, read by scrolling, as in the [Voto guide](https://voto.flisk.si/guide). Here the picture is the data, so every issue looks different without anyone drawing it.
+- A page is a **dark page of thin cards**: the leader large, four beside it, the rest as a ranked list with owner pictures and bars. The owner picked this on 2026-12-30 from three drawn looks (paper magazine, dark product, picture gallery), after rejecting the first one, full-width colour bands, as dated.
+- **Who judges the look:** the owner. A change of look is shown as pictures and waits for a pick; the writer's daily review fixes faults only.
 - **Daily, weekly and release pages are made by fixed templates.** No model. They are most of what we publish.
-- **Story and news pages are written** by an AI session or a person, into the same bands.
+- **Story and news pages are written** by an AI session or a person, into the same cards.
 
-![The five templates](0014-press-templates.jpg)
-
-The daily, weekly and release samples use real numbers of 2026-12-30. The story and news samples hold marked sample words; the Sentry news is made up. To draw them again: `cd docs/adr/0014 && node render.mjs`, then open `out/`.
+![The daily template](0014-press-templates.jpg)
 
 ## The templates
 
 | Template | When | Comes from | Who writes | Bands |
 | --- | --- | --- | --- | --- |
-| `daily` | every day | Ranker, today | fixed | cover with the leader, a grid of ten where number one is four times the size |
-| `weekly` | Monday | Ranker, seven days | fixed | cover, ten rows with bars, where the stars went by topic, what rose only over the week |
-| `release` | a release | the changelog | fixed | cover with the version, one numbered band per change |
+| `daily` | every day | Ranker, today | fixed | the leader large, four cards, five rows; then VOTO's winners and launches |
+| `weekly` | Monday | Ranker, seven days | fixed | five cards, five rows with bars, where the stars went by topic |
+| `release` | a release | the changelog | fixed | cover with the version, one numbered card per change |
 | `story` | when picked | the repo and its sources | written | cover, what it is, try it, what it does not do |
 | `news` | when it happens | the integration or event | written | cover, before and now side by side, what to do |
 
@@ -37,15 +36,16 @@ The daily, weekly and release samples use real numbers of 2026-12-30. The story 
 
 ## Options
 
-ICE as in ADR 0013.
+ICE as in ADR 0013. Drawn with the same day's data, at phone and computer width.
 
 | Look | I | C | E | ICE | Why, or why not |
 | --- | --- | --- | --- | --- | --- |
-| **Long grid of colour bands, drawn from data** | 8 | 7 | 7 | 392 | Chosen. Stands out, needs no artist, one stylesheet |
-| Plain article column | 5 | 8 | 9 | 360 | Fast to build, looks like every blog |
-| Illustrated scenes like Voto's | 8 | 5 | 2 | 80 | Each scene is drawn by hand, so it cannot run every day |
+| **Dark product** | 8 | 8 | 8 | 512 | Chosen by the owner |
+| Paper magazine | 7 | 7 | 8 | 392 | The writer's pick; the owner chose otherwise |
+| Picture gallery | 7 | 5 | 6 | 210 | Weak without real pictures; GitHub's previews repeat the text |
+| Colour bands (first build) | 4 | 3 | 9 | 108 | Rejected by the owner as dated |
 
 ## Consequences
 
-- One stylesheet serves five templates, so a change shows everywhere at once.
-- The sample renderer is a sketch for the look. The build renders the same bands inside the site's layout, with the header.
+- One stylesheet serves every template, so a change shows everywhere at once.
+- Owner pictures load from GitHub ([privacy](../../privacy.md)). Fonts are Geist, served by this site.

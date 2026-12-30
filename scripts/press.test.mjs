@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { TOPICS, daily, fit, listed, topic, weekly, retire, words, write } from '../press/build.mjs';
+import { TOPICS, daily, fit, listed, topic, weekly, retire, voto, words, write } from '../press/build.mjs';
 
 const list = Array.from({ length: 10 }, (_, i) => ({ repo: `owner/repo-${i}`, gain: 100 - i, tagline: 'Does one thing.', kind: 'code/x' }));
 
@@ -69,4 +69,37 @@ test('a topic is counted over the whole list, not the ten shown, and the page sa
 
 test('a topic page kept out of search is not linked from the blog', () => {
   assert.match(readFileSync(new URL('../blog/index.html', import.meta.url), 'utf8'), /assign topics = .*p\.noindex != true/);
+});
+
+test('what VOTO has is on the daily page, and a VOTO that is down or closed leaves no band', async () => {
+  const id = '01a2bcd4-a2b1-7001-a608-fd3ccde631ad';
+  const asked = [];
+  const got = await voto(async (url) => {
+    asked.push(url);
+    if (url.endsWith('/results')) return { items: [{ rank: 1, launch: { listing_id: id, name: 'Won', tagline: 'It won.' } }] };
+    return { launches: [{ listing_id: id, name: '<b>New</b>', tagline: 'Out today.' }, { listing_id: '../x', name: 'Bad', tagline: '' }, { listing_id: id, name: 'Swap', tagline: 'face swap app' }] };
+  }, new Date('2027-01-05T08:20:00Z'));
+  assert.ok(asked[0].endsWith('/days/2027-01-04/results'));
+  assert.deepEqual(got.map((l) => l.kicker), ['No. 1 on 4 January', 'Launching 5 January']);
+  const { body } = daily(list, '2027-01-05', [], got);
+  assert.ok(body.includes(`voto.flisk.si/listings/${id}`) && !body.includes('<b>New'));
+  const none = await voto(async () => { throw new Error('423'); });
+  assert.ok(!daily(list, '2027-01-05', [], none).body.includes('VOTO'));
+});
+
+test('every class of the blog starts with p-, so the site stylesheet cannot reach it', () => {
+  const { body } = daily(list, '2027-01-01', [], [{ id: 'x', name: 'A', tagline: 'B.', kicker: 'Launching today' }]);
+  const used = [...(body + readFileSync(new URL('../blog/index.html', import.meta.url), 'utf8')).matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/));
+  assert.deepEqual(used.filter((c) => !c.startsWith('p-')), []);
+});
+
+test('a row says whose repo it is, and a long name has places to break', () => {
+  const long = list.map((r, i) => ({ ...r, repo: `me/awesome_agentSkills.kit-${i}` }));
+  const { body } = daily(long, '2027-01-01');
+  assert.ok(body.includes('<small>me/</small>') && body.includes('awesome_<wbr>agent<wbr>Skills.<wbr>kit-<wbr>9'));
+});
+
+test('a week with no known topic still makes its page, without the topic numbers', () => {
+  const page = weekly(list.map((r) => ({ ...r, kind: '' })), '2027-01-04');
+  assert.ok(!page.description.includes('busiest') && !page.body.includes('Where the stars went'));
 });

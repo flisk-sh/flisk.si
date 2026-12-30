@@ -7,7 +7,6 @@ import { pathToFileURL } from 'node:url';
 
 const RANKER = 'https://ranker.flisk.si';
 export const TOPICS = { agents: 'AI agents', models: 'AI models', code: 'For programmers', web: 'Web and design', apps: 'Apps', play: 'Games and 3D', security: 'Security', learning: 'Learning' };
-const COLORS = ['#FFD766', '#8FB8FF', '#93DB9C', '#FFA6C9', '#C9B1FF', '#7FDCC4', '#FFB07A', '#7FDCEB'];
 const LEAST = 5;
 const NEW_ENOUGH = 4;
 
@@ -31,15 +30,23 @@ export function words(tagline, max = 140) {
 
 const said = (tagline, max) => { const s = words(tagline, max); return s ? `<p>${esc(s)}</p>` : ''; };
 
-// A name breaks after the slash or a hyphen, never inside a word.
-const name = (repo) => { const [owner, ...rest] = repo.split('/'); return `<small>${esc(owner)}/</small><wbr>${esc(rest.join('/')).replace(/-/g, '-<wbr>')}`; };
+// A name breaks after - _ . or before a capital, never inside a word.
+const name = (repo) => esc(repo.split('/')[1]).replace(/([-_.])/g, '$1<wbr>').replace(/([a-z])(?=[A-Z])/g, '$1<wbr>');
+const owner = (repo) => esc(repo.split('/')[0]);
+const face = (repo) => `<img class="p-face" src="https://avatars.githubusercontent.com/${owner(repo)}?s=80" alt="" width="32" height="32" loading="lazy">`;
 const link = (r) => `https://github.com/${esc(r.repo)}`;
-const hero = (color, kicker, title, lead) => `<header class="band ink" style="--c:${color}"><p class="kick">${esc(kicker)}</p><h1>${esc(title)}</h1><p class="lead">${esc(lead)}</p></header>`;
-const tile = (r, i, cls) => `<a class="tile ${cls}" style="--c:${COLORS[i % COLORS.length]}" href="${link(r)}" rel="noopener"><span class="kick">${i + 1} · ${esc(topicOf(r))}</span><span><b>+${num(r.gain)}</b><h3>${name(r.repo)}</h3></span>${said(r.tagline, cls === 'xl' ? 190 : 110)}</a>`;
-const rows = (list) => { const top = list[0].gain; return list.map((r, i) => `<a class="row" href="${link(r)}" rel="noopener"><span class="no">${i + 1}</span><span><h3>${name(r.repo)}</h3>${said(r.tagline)}</span><span class="bar" style="--c:${COLORS[i % COLORS.length]};width:${Math.max(30, Math.round((r.gain / top) * 100))}%">+${num(r.gain)}</span></a>`).join('\n'); };
-const source = (date, span) => `<p class="band note">Only repos that <a href="${RANKER}">Flisk Ranker</a> recommends, not all of GitHub; face swap, deepfake and hacking tools are left out. New stars ${span}, counted on ${date}. Descriptions are the projects' own words. A fixed template made this page from the numbers, without AI.</p>`;
+const hero = (kicker, title, lead) => `<header class="p-wrap p-hero"><p class="p-kick">${esc(kicker)}</p><h1>${esc(title)}</h1><p class="p-lead">${esc(lead)}</p></header>`;
+const card = (r, i) => `<a class="p-card" href="${link(r)}" rel="noopener"><span class="p-who">${face(r.repo)}${owner(r.repo)}</span><span><h3>${name(r.repo)}</h3>${said(r.tagline, i === 0 ? 190 : 100)}</span><span class="p-g">+${num(r.gain)}</span></a>`;
+const rows = (list, from = 0) => { const top = list[from]?.gain; return list.length > from ? `<div class="p-list">\n${list.slice(from).map((r, i) => `<a class="p-r" href="${link(r)}" rel="noopener"><span class="p-no">${from + i + 1}</span>${face(r.repo)}<span><h3><small>${owner(r.repo)}/</small><wbr>${name(r.repo)}</h3>${said(r.tagline)}</span><span class="p-bar"><i style="width:${Math.max(12, Math.round((r.gain / top) * 110))}px"></i><span class="p-g">+${num(r.gain)}</span></span></a>`).join('\n')}\n</div>` : ''; };
+const board = (top) => `<div class="p-cards p-top">\n${top.slice(0, 5).map(card).join('\n')}\n</div>\n${rows(top, 5)}`;
+const source = (date, span) => `<p class="p-wrap p-note">Only repos that <a href="${RANKER}">Flisk Ranker</a> recommends, not all of GitHub; face swap, deepfake and hacking tools are left out. New stars ${span}, counted on ${date}. Descriptions are the projects' own words. A fixed template made this page from the numbers, without AI.</p>`;
 
-export function daily(list, date, before = []) {
+const VOTO = 'https://voto.flisk.si';
+const product = (p) => `<a class="p-card p-sum" href="${VOTO}/listings/${esc(p.id)}"><span class="p-kick">${esc(p.kicker)}</span><span><h3>${esc(p.name)}</h3>${said(p.tagline, 110)}</span></a>`;
+/** What VOTO, our launch board, has: yesterday's winners, then what launches today. Nothing there, no band. */
+const launches = (list) => (list.length ? `<h2>On <a href="${VOTO}">VOTO</a>, where products launch</h2>\n<div class="p-cards">\n${list.map(product).join('\n')}\n</div>` : '');
+
+export function daily(list, date, before = [], voto = []) {
   const top = list.slice(0, 10);
   if (top.length < LEAST) return null;
   const fresh = top.filter((r) => !before.includes(r.repo)).length;
@@ -47,7 +54,7 @@ export function daily(list, date, before = []) {
   const description = `The ${top.length} recommended repos on Flisk Ranker that gained the most stars on ${date}, led by ${top[0].repo} with ${num(top[0].gain)}.`;
   return {
     path: `blog/daily-${date}`, kind: 'daily', title, description, noindex: before.length > 0 && fresh < NEW_ENOUGH, repos: top.map((r) => r.repo),
-    body: `${hero(COLORS[0], `Flisk daily · ${date}`, title, description)}\n<div class="band"><div class="grid">\n${top.map((r, i) => tile(r, i, i === 0 ? 'xl' : i === 9 ? 'full' : '')).join('\n')}\n</div></div>\n${source(date, 'that day')}`,
+    body: `${hero(`${date} · daily`, title, description)}\n<div class="p-wrap">\n${board(top)}\n${launches(voto)}\n</div>\n${source(date, 'that day')}`,
   };
 }
 
@@ -57,10 +64,10 @@ export function weekly(list, date) {
   // Counted over every repo that was looked at, not only the ten shown: ten say too little about a topic.
   const by = Object.entries(list.reduce((a, r) => ({ ...a, [topicOf(r)]: (a[topicOf(r)] ?? 0) + r.gain }), {})).filter(([t]) => t !== 'More').sort((a, b) => b[1] - a[1]);
   const title = `The week on GitHub to ${date}`;
-  const description = `${top[0].repo} gained the most stars among the repos Flisk Ranker recommends, ${num(top[0].gain)}. ${by[0][0]} was the busiest topic of the ${list.length} counted.`;
+  const description = `${top[0].repo} gained the most stars among the repos Flisk Ranker recommends, ${num(top[0].gain)}.${by.length ? ` ${by[0][0]} was the busiest topic of the ${list.length} counted.` : ''}`;
   return {
     path: `blog/week-${date}`, kind: 'weekly', title, description, noindex: false, repos: top.map((r) => r.repo),
-    body: `${hero(COLORS[1], 'Flisk weekly', title, description)}\n<div class="band"><h2>The ${top.length} that rose most</h2>\n${rows(top)}\n</div>\n<div class="band ink" style="--c:${COLORS[2]}"><h2>Where the stars went, across ${list.length} repos</h2><div class="grid">${by.slice(0, 3).map(([t, g]) => `<div class="tile sum" style="--c:#fff"><span class="kick">${esc(t)}</span><b>+${num(g)}</b></div>`).join('')}</div></div>\n${source(date, 'in seven days')}`,
+    body: `${hero(`${date} · weekly`, title, description)}\n<div class="p-wrap">\n${board(top)}${by.length ? `\n<h2>Where the stars went, across ${list.length} repos</h2>\n<div class="p-cards">${by.slice(0, 3).map(([t, g]) => `<div class="p-card p-sum"><span class="p-kick">${esc(t)}</span><b>+${num(g)}</b></div>`).join('')}</div>` : ''}\n</div>\n${source(date, 'in seven days')}`,
   };
 }
 
@@ -74,7 +81,7 @@ export function topic(key, list, date, before = []) {
   const fresh = top.filter((r) => !before.includes(r.repo)).length;
   return {
     path: `blog/topics/${key}`, kind: 'topic', title, description, noindex: before.length > 0 && fresh < LEAST, repos: top.map((r) => r.repo), replace: true,
-    body: `${hero(COLORS[(Object.keys(TOPICS).indexOf(key) + 2) % COLORS.length], `Flisk topics · week to ${date}`, title, description)}\n<div class="band">\n${rows(top)}\n</div>\n${source(date, 'in seven days')}`,
+    body: `${hero(`week to ${date} · topic`, title, description)}\n<div class="p-wrap">\n${board(top)}\n</div>\n${source(date, 'in seven days')}`,
   };
 }
 
@@ -117,11 +124,12 @@ const lastDaily = (root, date) => {
   return prev ? reposOf(join(dir, prev, 'index.html')) : [];
 };
 
+// Tries three times, but not where the answer is a plain no (4xx).
 async function get(path) {
   for (let attempt = 1; ; attempt++) {
-    const res = await fetch(`${RANKER}${path}`, { signal: AbortSignal.timeout(30000) }).catch((e) => e);
+    const res = await fetch(new URL(path, RANKER), { signal: AbortSignal.timeout(30000) }).catch((e) => e);
     if (res.ok) return res.json();
-    if (attempt === 3) throw new Error(`${path}: ${res.status ?? res.message}`);
+    if (attempt === 3 || (res.status >= 400 && res.status < 500)) throw new Error(`${path}: ${res.status ?? res.message}`);
     await new Promise((r) => setTimeout(r, attempt * 5000));
   }
 }
@@ -139,6 +147,21 @@ async function ranked(period, want) {
   return out;
 }
 
+const UUID = /^[0-9a-f-]{36}$/;
+/** VOTO's public API: yesterday's winners once its day is over, and today's board. A day with neither, or VOTO down, is no launches. */
+export async function voto(read, now = new Date()) {
+  const day = (back) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date(now.getTime() - back * 86400000));
+  const ask = (path) => read(`${VOTO}/api/v1/days/${path}`).catch((e) => { console.warn(`VOTO ${path}: ${e.message}`); return null; });
+  // A page stays for years, so a label says the day and never "today".
+  const said = (d) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${d}T00:00:00Z`));
+  const [won, today] = [await ask(`${day(1)}/results`), await ask('today/board')];
+  const shown = [
+    ...(won?.items ?? []).slice(0, 3).map((i) => ({ ...i.launch, kicker: `No. ${Number(i.rank)} on ${said(day(1))}` })),
+    ...(today?.launches ?? []).slice(0, 6).map((l) => ({ ...l, kicker: `Launching ${said(today?.day ?? day(0))}` })),
+  ];
+  return shown.filter((l) => UUID.test(l.listing_id) && l.name && fit(`${l.name} ${l.tagline}`)).map((l) => ({ id: l.listing_id, name: l.name, tagline: l.tagline, kicker: l.kicker }));
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const [what = 'daily', date = new Date().toISOString().slice(0, 10)] = process.argv.slice(2);
   const root = process.cwd();
@@ -146,7 +169,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   if (date !== new Date().toISOString().slice(0, 10)) throw new Error(`only today can be made, not ${date}`);
   const made = [], search = [], hidden = [];
   const add = (page) => { if (write(root, page, date)) { made.push(page.path); (page.noindex ? hidden : search).push(page.path); } };
-  if (what !== 'weekly') add(daily(await ranked('daily', 10), date, lastDaily(root, date)));
+  if (what !== 'weekly') add(daily(await ranked('daily', 10), date, lastDaily(root, date), await voto(get)));
   if (what !== 'daily') {
     const list = await ranked('weekly', 100);
     add(weekly(list, date));

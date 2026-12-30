@@ -77,7 +77,7 @@ flowchart LR
 | Trigger | When | Makes |
 | --- | --- | --- |
 | A release is published | at once (`repository_dispatch` from the release workflow) | a release note |
-| Daily timer | 07:00 UTC, after Ranker's numbers | at most one story about a rising repo |
+| Daily timer | 08:20 UTC, after VOTO's day turns | at most one story about a rising repo |
 | Weekly timer | Monday | the week's top repos, and a digest of small releases |
 | A person asks | by hand, with a topic | news and integrations |
 | Daily timer | 05:00 UTC | numbers for every published page |
@@ -89,7 +89,7 @@ flowchart LR
 3. **Stories are on `flisk.si/blog`**, a folder and not a subdomain, so what they earn counts for `flisk.si`. "Blog" is a link in the header.
 4. **Flisk CLI releases are published on both** `flisk.sh/blog` (the home, full text) and our release stream (short text, link). Two full copies would make Google pick one for us.
 5. **Two lanes.**
-   - **Fixed, most pages.** GitHub Actions fetches the data, fills a template, runs the checks and opens a pull request: `press.yml` (daily 07:00 UTC, and weekly and topic pages on Monday); release pages and daily numbers are still to build. The page's file name is its id, so a rerun changes nothing. Ranker answers with today's numbers only, so a missed day stays missed. A failed run is red like any other. The token that opens the pull request must be one that starts the checks, made through `flisk-sh/secrets`.
+   - **Fixed, most pages.** GitHub Actions fetches the data, fills a template, runs the checks and opens a pull request: `press.yml` (daily 08:20 UTC, and weekly and topic pages on Monday); release pages and daily numbers are still to build. Ranker and [VOTO](https://voto.flisk.si) (yesterday's winners and today's launches, from its public API) are the inputs so far. The page's file name is its id, so a rerun changes nothing. Ranker answers with today's numbers only, so a missed day stays missed. A failed run is red like any other. The token that opens the pull request must be one that starts the checks, made through `flisk-sh/secrets`.
    - **Written, a few.** A scheduled Claude session does the job in [`press/WRITER.md`](../../press/WRITER.md). The job is in Git and names no tool, so another runner can take it over or run beside it.
 
    GEL does not call a model and gets no key; GEL and CI only check. The merge job merges when green.

@@ -6,10 +6,14 @@ description: "Every day and every week: the repos gaining the most stars, by top
 {% assign issues = site.pages | where: "layout", "press" | where_exp: "p", "p.kind" %}
 {% assign topics = issues | where: "kind", "topic" | where_exp: "p", "p.noindex != true" | sort: "title" %}
 {% assign dated = issues | where_exp: "p", "p.kind != 'topic'" | sort: "date" | reverse %}
-<header class="band ink" style="--c:#8FB8FF"><p class="kick">Flisk blog</p><h1>What is rising on GitHub</h1><p class="lead">New every day. Software updates of our own products are on <a href="https://updates.flisk.si"><u>updates.flisk.si</u></a>.</p></header>
-<div class="band"><h2>Latest</h2><div class="list">
-{% for p in dated limit: 60 %}<a class="tile" style="--c:{% cycle '#FFD766', '#93DB9C', '#FFA6C9', '#C9B1FF', '#7FDCC4', '#FFB07A' %}" href="{{ p.url }}"><span class="kick">{{ p.kind }} · {{ p.date | date: "%-d %B %Y" }}</span><h3>{{ p.title | escape }}</h3><p>{{ p.description | escape }}</p></a>
-{% endfor %}</div></div>
-{% if topics.size > 0 %}<div class="band"><h2>By topic</h2><div class="list">
-{% for p in topics %}<a class="tile sum" style="--c:#fff" href="{{ p.url }}"><h3>{{ p.title | escape }}</h3></a>
-{% endfor %}</div></div>{% endif %}
+<header class="p-wrap p-hero"><p class="p-kick">Flisk blog</p><h1>What is rising on GitHub</h1><p class="p-lead">New every day. Software updates of our own products are on <a href="https://updates.flisk.si"><u>updates.flisk.si</u></a>.</p></header>
+<div class="p-wrap">
+<div class="p-cards">
+{% for p in dated limit: 60 %}<a class="p-card" href="{{ p.url }}"><span class="p-kick">{{ p.kind }} · {{ p.date | date: "%-d %B %Y" }}</span><span><h3>{{ p.title | escape }}</h3><p>{{ p.description | escape }}</p></span></a>
+{% endfor %}</div>
+{% if topics.size > 0 %}<h2>By topic</h2>
+<div class="p-cards">
+{% for p in topics %}<a class="p-card p-sum" href="{{ p.url }}"><h3>{{ p.title | escape }}</h3></a>
+{% endfor %}</div>{% endif %}
+</div>
+<p class="p-wrap p-note">Counted by <a href="https://ranker.flisk.si">Flisk Ranker</a>.</p>
