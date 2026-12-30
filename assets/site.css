@@ -221,6 +221,11 @@ h1 span { display: inline-block; }
   .tools:has(input:not(:placeholder-shown)) .jump { display: none; }
 }
 
+/* Teams and Usage need the room. The bar above has Discord too, and the end of the page links to GitHub. */
+@media (max-width: 760px) {
+  .top-links a[href*="discord"], .top-links a[href*="github"] { display: none; }
+}
+
 @media (max-width: 640px) {
   h1 span { display: block; }
   .ask { display: block; }
@@ -230,13 +235,18 @@ h1 span { display: inline-block; }
   .apps a { padding: 0.9rem 0.15rem; }
   .app-text { display: none; }
   .app-name { margin-top: 0.55rem; font-size: 0.875rem; }
-  .top-links a:nth-child(-n + 2), .top-links a[href*="discord"] { display: none; } /* the bar above has Discord too; Teams needs the room */
+  .top-links a:nth-child(-n + 2) { display: none; }
   .filter kbd { display: none; }
 }
 
 /* Small phones: the longest headline, the German one, stays two lines. */
 @media (max-width: 400px) {
   h1 { font-size: 2.6rem; }
+}
+
+/* The Ukrainian words are longer: on a phone the picture stands for the name. */
+@media (max-width: 430px) {
+  .brand-word:lang(uk) { display: none; }
 }
 
 /* The narrowest phones: the header and the headline still fit. */

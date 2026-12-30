@@ -16,6 +16,7 @@ ui:
   nav_cli: Flisk CLI
   nav_docs: Documentatie
   nav_teams: "Teams"
+  nav_usage: "Verbruik"
   hero_before: Alles wat
   hero_after: bouwt.
   hero_title: "Vraag het."
