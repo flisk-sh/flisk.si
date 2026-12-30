@@ -4,7 +4,7 @@ title: "Blog: what is rising on GitHub"
 description: "Every day and every week: the repos gaining the most stars, by topic, counted by Flisk Ranker."
 ---
 {% assign issues = site.pages | where: "layout", "press" | where_exp: "p", "p.kind" %}
-{% assign topics = issues | where: "kind", "topic" | sort: "title" %}
+{% assign topics = issues | where: "kind", "topic" | where_exp: "p", "p.noindex != true" | sort: "title" %}
 {% assign dated = issues | where_exp: "p", "p.kind != 'topic'" | sort: "date" | reverse %}
 <header class="band ink" style="--c:#8FB8FF"><p class="kick">Flisk blog</p><h1>What is rising on GitHub</h1><p class="lead">New every day. Software updates of our own products are on <a href="https://updates.flisk.si"><u>updates.flisk.si</u></a>.</p></header>
 <div class="band"><h2>Latest</h2><div class="list">

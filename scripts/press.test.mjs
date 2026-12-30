@@ -58,3 +58,15 @@ test('every Ranker topic has its own name, and a thin topic page leaves search',
   assert.match(readFileSync(join(root, 'blog/topics/code/index.html'), 'utf8'), /\nnoindex: true\n/);
   assert.equal(retire(root, 'blog/topics/apps'), false);
 });
+
+test('a topic is counted over the whole list, not the ten shown, and the page says what is left out', () => {
+  const wide = [...list, ...Array.from({ length: 5 }, (_, i) => ({ repo: `w/app-${i}`, gain: 1000, tagline: 'An app.', kind: 'apps/x' }))];
+  const { description, body } = weekly([...wide.slice(0, 10), ...wide.slice(10)], '2027-01-04');
+  assert.match(description, /Apps was the busiest topic of the 15 counted/);
+  assert.ok(body.includes('+5,000') && body.includes('across 15 repos'));
+  assert.ok(body.includes('face swap, deepfake and hacking tools are left out'));
+});
+
+test('a topic page kept out of search is not linked from the blog', () => {
+  assert.match(readFileSync(new URL('../blog/index.html', import.meta.url), 'utf8'), /assign topics = .*p\.noindex != true/);
+});

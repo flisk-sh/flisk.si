@@ -37,7 +37,7 @@ const link = (r) => `https://github.com/${esc(r.repo)}`;
 const hero = (color, kicker, title, lead) => `<header class="band ink" style="--c:${color}"><p class="kick">${esc(kicker)}</p><h1>${esc(title)}</h1><p class="lead">${esc(lead)}</p></header>`;
 const tile = (r, i, cls) => `<a class="tile ${cls}" style="--c:${COLORS[i % COLORS.length]}" href="${link(r)}" rel="noopener"><span class="kick">${i + 1} · ${esc(topicOf(r))}</span><span><b>+${num(r.gain)}</b><h3>${name(r.repo)}</h3></span>${said(r.tagline, cls === 'xl' ? 190 : 110)}</a>`;
 const rows = (list) => { const top = list[0].gain; return list.map((r, i) => `<a class="row" href="${link(r)}" rel="noopener"><span class="no">${i + 1}</span><span><h3>${name(r.repo)}</h3>${said(r.tagline)}</span><span class="bar" style="--c:${COLORS[i % COLORS.length]};width:${Math.max(30, Math.round((r.gain / top) * 100))}%">+${num(r.gain)}</span></a>`).join('\n'); };
-const source = (date, span) => `<p class="band note">Only repos that <a href="${RANKER}">Flisk Ranker</a> recommends, not all of GitHub. New stars ${span}, counted on ${date}. Descriptions are the projects' own words. A fixed template made this page from the numbers, without AI.</p>`;
+const source = (date, span) => `<p class="band note">Only repos that <a href="${RANKER}">Flisk Ranker</a> recommends, not all of GitHub; face swap, deepfake and hacking tools are left out. New stars ${span}, counted on ${date}. Descriptions are the projects' own words. A fixed template made this page from the numbers, without AI.</p>`;
 
 export function daily(list, date, before = []) {
   const top = list.slice(0, 10);
@@ -54,12 +54,13 @@ export function daily(list, date, before = []) {
 export function weekly(list, date) {
   const top = list.slice(0, 10);
   if (top.length < LEAST) return null;
-  const by = Object.entries(top.reduce((a, r) => ({ ...a, [topicOf(r)]: (a[topicOf(r)] ?? 0) + r.gain }), {})).sort((a, b) => b[1] - a[1]);
+  // Counted over every repo that was looked at, not only the ten shown: ten say too little about a topic.
+  const by = Object.entries(list.reduce((a, r) => ({ ...a, [topicOf(r)]: (a[topicOf(r)] ?? 0) + r.gain }), {})).filter(([t]) => t !== 'More').sort((a, b) => b[1] - a[1]);
   const title = `The week on GitHub to ${date}`;
-  const description = `${top[0].repo} gained the most stars among the repos Flisk Ranker recommends, ${num(top[0].gain)}. ${by[0][0]} was the busiest topic.`;
+  const description = `${top[0].repo} gained the most stars among the repos Flisk Ranker recommends, ${num(top[0].gain)}. ${by[0][0]} was the busiest topic of the ${list.length} counted.`;
   return {
     path: `blog/week-${date}`, kind: 'weekly', title, description, noindex: false, repos: top.map((r) => r.repo),
-    body: `${hero(COLORS[1], 'Flisk weekly', title, description)}\n<div class="band"><h2>The ${top.length} that rose most</h2>\n${rows(top)}\n</div>\n<div class="band ink" style="--c:${COLORS[2]}"><h2>Where the stars went</h2><div class="grid">${by.slice(0, 3).map(([t, g]) => `<div class="tile sum" style="--c:#fff"><span class="kick">${esc(t)}</span><b>+${num(g)}</b></div>`).join('')}</div></div>\n${source(date, 'in seven days')}`,
+    body: `${hero(COLORS[1], 'Flisk weekly', title, description)}\n<div class="band"><h2>The ${top.length} that rose most</h2>\n${rows(top)}\n</div>\n<div class="band ink" style="--c:${COLORS[2]}"><h2>Where the stars went, across ${list.length} repos</h2><div class="grid">${by.slice(0, 3).map(([t, g]) => `<div class="tile sum" style="--c:#fff"><span class="kick">${esc(t)}</span><b>+${num(g)}</b></div>`).join('')}</div></div>\n${source(date, 'in seven days')}`,
   };
 }
 
