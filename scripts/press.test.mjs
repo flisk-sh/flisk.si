@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { daily, fit, listed, topic, weekly, words, write } from '../press/build.mjs';
+import { TOPICS, daily, fit, listed, topic, weekly, retire, words, write } from '../press/build.mjs';
 
 const list = Array.from({ length: 10 }, (_, i) => ({ repo: `owner/repo-${i}`, gain: 100 - i, tagline: 'Does one thing.', kind: 'code/x' }));
 
@@ -48,4 +48,13 @@ test('a new page joins the sitemap once, among the pages of this site', () => {
 test('a face swap or a hacking agent is not put forward', () => {
   for (const s of ['real time face swap and one-click video deepfake', 'Autonomous Hacking Agent for Red Team', 'AI autonomous penetration testing system']) assert.equal(fit(s), false, s);
   assert.equal(fit('A modern task manager.'), true);
+});
+
+test('every Ranker topic has its own name, and a thin topic page leaves search', () => {
+  assert.equal(TOPICS.learning, 'Learning');
+  const root = mkdtempSync(join(tmpdir(), 'press-'));
+  write(root, topic('code', list, '2027-01-04'), '2027-01-04');
+  assert.equal(retire(root, 'blog/topics/code'), true);
+  assert.match(readFileSync(join(root, 'blog/topics/code/index.html'), 'utf8'), /\nnoindex: true\n/);
+  assert.equal(retire(root, 'blog/topics/apps'), false);
 });

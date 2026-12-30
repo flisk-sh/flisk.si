@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const RANKER = 'https://ranker.flisk.si';
-export const TOPICS = { agents: 'AI agents', models: 'AI models', code: 'For programmers', web: 'Web and design', apps: 'Apps', play: 'Games and 3D', security: 'Security', learn: 'Learning' };
+export const TOPICS = { agents: 'AI agents', models: 'AI models', code: 'For programmers', web: 'Web and design', apps: 'Apps', play: 'Games and 3D', security: 'Security', learning: 'Learning' };
 const COLORS = ['#FFD766', '#8FB8FF', '#93DB9C', '#FFA6C9', '#C9B1FF', '#7FDCC4', '#FFB07A', '#7FDCEB'];
 const LEAST = 5;
 const NEW_ENOUGH = 4;
@@ -29,20 +29,22 @@ export function words(tagline, max = 140) {
   return `${s.slice(0, space > max * 0.6 ? space : max).replace(/[\s,;:.(\-—]+$/, '')}…`;
 }
 
+const said = (tagline, max) => { const s = words(tagline, max); return s ? `<p>${esc(s)}</p>` : ''; };
+
 // A name breaks after the slash or a hyphen, never inside a word.
 const name = (repo) => { const [owner, ...rest] = repo.split('/'); return `<small>${esc(owner)}/</small><wbr>${esc(rest.join('/')).replace(/-/g, '-<wbr>')}`; };
 const link = (r) => `https://github.com/${esc(r.repo)}`;
 const hero = (color, kicker, title, lead) => `<header class="band ink" style="--c:${color}"><p class="kick">${esc(kicker)}</p><h1>${esc(title)}</h1><p class="lead">${esc(lead)}</p></header>`;
-const tile = (r, i, cls) => `<a class="tile ${cls}" style="--c:${COLORS[i % COLORS.length]}" href="${link(r)}" rel="noopener"><span class="kick">${i + 1} · ${esc(topicOf(r))}</span><span><b>+${num(r.gain)}</b><h3>${name(r.repo)}</h3></span><p>${esc(words(r.tagline, cls === 'xl' ? 190 : 110))}</p></a>`;
-const rows = (list) => { const top = list[0].gain; return list.map((r, i) => `<a class="row" href="${link(r)}" rel="noopener"><span class="no">${i + 1}</span><span><h3>${name(r.repo)}</h3><p>${esc(words(r.tagline))}</p></span><span class="bar" style="--c:${COLORS[i % COLORS.length]};width:${Math.max(30, Math.round((r.gain / top) * 100))}%">+${num(r.gain)}</span></a>`).join('\n'); };
-const source = (date, span) => `<p class="band note">New stars ${span}, counted by <a href="${RANKER}">Flisk Ranker</a> on ${date}. Descriptions are the projects' own words. A fixed template made this page from the numbers, without AI.</p>`;
+const tile = (r, i, cls) => `<a class="tile ${cls}" style="--c:${COLORS[i % COLORS.length]}" href="${link(r)}" rel="noopener"><span class="kick">${i + 1} · ${esc(topicOf(r))}</span><span><b>+${num(r.gain)}</b><h3>${name(r.repo)}</h3></span>${said(r.tagline, cls === 'xl' ? 190 : 110)}</a>`;
+const rows = (list) => { const top = list[0].gain; return list.map((r, i) => `<a class="row" href="${link(r)}" rel="noopener"><span class="no">${i + 1}</span><span><h3>${name(r.repo)}</h3>${said(r.tagline)}</span><span class="bar" style="--c:${COLORS[i % COLORS.length]};width:${Math.max(30, Math.round((r.gain / top) * 100))}%">+${num(r.gain)}</span></a>`).join('\n'); };
+const source = (date, span) => `<p class="band note">Only repos that <a href="${RANKER}">Flisk Ranker</a> recommends, not all of GitHub. New stars ${span}, counted on ${date}. Descriptions are the projects' own words. A fixed template made this page from the numbers, without AI.</p>`;
 
 export function daily(list, date, before = []) {
   const top = list.slice(0, 10);
   if (top.length < LEAST) return null;
   const fresh = top.filter((r) => !before.includes(r.repo)).length;
   const title = `Rising today: ${top[0].repo.split('/')[1]}, ${top[1].repo.split('/')[1]} and ${top.length - 2} more`;
-  const description = `The ${top.length} repos on GitHub that gained the most stars on ${date}, led by ${top[0].repo} with ${num(top[0].gain)}.`;
+  const description = `The ${top.length} recommended repos on Flisk Ranker that gained the most stars on ${date}, led by ${top[0].repo} with ${num(top[0].gain)}.`;
   return {
     path: `blog/daily-${date}`, kind: 'daily', title, description, noindex: before.length > 0 && fresh < NEW_ENOUGH, repos: top.map((r) => r.repo),
     body: `${hero(COLORS[0], `Flisk daily · ${date}`, title, description)}\n<div class="band"><div class="grid">\n${top.map((r, i) => tile(r, i, i === 0 ? 'xl' : i === 9 ? 'full' : '')).join('\n')}\n</div></div>\n${source(date, 'that day')}`,
@@ -54,7 +56,7 @@ export function weekly(list, date) {
   if (top.length < LEAST) return null;
   const by = Object.entries(top.reduce((a, r) => ({ ...a, [topicOf(r)]: (a[topicOf(r)] ?? 0) + r.gain }), {})).sort((a, b) => b[1] - a[1]);
   const title = `The week on GitHub to ${date}`;
-  const description = `${top[0].repo} gained the most stars, ${num(top[0].gain)}. ${by[0][0]} was the busiest topic of the top ten.`;
+  const description = `${top[0].repo} gained the most stars among the repos Flisk Ranker recommends, ${num(top[0].gain)}. ${by[0][0]} was the busiest topic.`;
   return {
     path: `blog/week-${date}`, kind: 'weekly', title, description, noindex: false, repos: top.map((r) => r.repo),
     body: `${hero(COLORS[1], 'Flisk weekly', title, description)}\n<div class="band"><h2>The ${top.length} that rose most</h2>\n${rows(top)}\n</div>\n<div class="band ink" style="--c:${COLORS[2]}"><h2>Where the stars went</h2><div class="grid">${by.slice(0, 3).map(([t, g]) => `<div class="tile sum" style="--c:#fff"><span class="kick">${esc(t)}</span><b>+${num(g)}</b></div>`).join('')}</div></div>\n${source(date, 'in seven days')}`,
@@ -67,7 +69,7 @@ export function topic(key, list, date, before = []) {
   if (top.length < LEAST) return null;
   const label = TOPICS[key];
   const title = `${label}: the repos rising this week`;
-  const description = `${label} on GitHub in the week to ${date}: ${top[0].repo} leads with ${num(top[0].gain)} new stars.`;
+  const description = `${label} on Flisk Ranker in the week to ${date}: ${top[0].repo} leads with ${num(top[0].gain)} new stars.`;
   const fresh = top.filter((r) => !before.includes(r.repo)).length;
   return {
     path: `blog/topics/${key}`, kind: 'topic', title, description, noindex: before.length > 0 && fresh < LEAST, repos: top.map((r) => r.repo), replace: true,
@@ -100,6 +102,14 @@ export function write(root, page, date) {
   return true;
 }
 
+/** A topic with too few repos this week keeps its old page, out of search: it no longer says what rises now. */
+export function retire(root, path) {
+  const file = join(root, path, 'index.html');
+  if (!existsSync(file)) return false;
+  writeFileSync(file, readFileSync(file, 'utf8').replace('\nnoindex: false\n', '\nnoindex: true\n'));
+  return true;
+}
+
 const lastDaily = (root, date) => {
   const dir = join(root, 'blog');
   const prev = existsSync(dir) ? readdirSync(dir).filter((d) => /^daily-\d{4}-\d\d-\d\d$/.test(d) && d < `daily-${date}`).sort().at(-1) : undefined;
@@ -120,7 +130,8 @@ async function ranked(period, want) {
   const kinds = new Map((await get('/api/repos')).map((r) => [r.repo.toLowerCase(), r.kind]));
   const out = [];
   for (const row of await get(`/api/trending?period=${period}`)) {
-    const hit = (await get(`/api/lookup?q=${encodeURIComponent(row.name)}`)).matches.find((m) => m.repo.toLowerCase() === row.repo.toLowerCase());
+    const hit = (await get(`/api/lookup?q=${encodeURIComponent(row.repo)}`)).matches.find((m) => m.repo.toLowerCase() === row.repo.toLowerCase());
+    if (!hit) console.warn(`not found in the lookup, left out: ${row.repo}`);
     if (hit?.gate === 'recommended' && row.gain > 0 && fit(hit.tagline)) out.push({ repo: row.repo, gain: row.gain, tagline: hit.tagline, kind: kinds.get(row.repo.toLowerCase()) ?? '' });
     if (out.length >= want) break;
   }
@@ -130,13 +141,19 @@ async function ranked(period, want) {
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const [what = 'daily', date = new Date().toISOString().slice(0, 10)] = process.argv.slice(2);
   const root = process.cwd();
+  // Ranker answers with today's numbers only, so another day would be published under a false date.
+  if (date !== new Date().toISOString().slice(0, 10)) throw new Error(`only today can be made, not ${date}`);
   const made = [], search = [], hidden = [];
   const add = (page) => { if (write(root, page, date)) { made.push(page.path); (page.noindex ? hidden : search).push(page.path); } };
   if (what !== 'weekly') add(daily(await ranked('daily', 10), date, lastDaily(root, date)));
   if (what !== 'daily') {
     const list = await ranked('weekly', 100);
     add(weekly(list, date));
-    for (const key of Object.keys(TOPICS)) add(topic(key, list, date, reposOf(join(root, 'blog/topics', key, 'index.html'))));
+    for (const key of Object.keys(TOPICS)) {
+      const page = topic(key, list, date, reposOf(join(root, 'blog/topics', key, 'index.html')));
+      if (page) add(page);
+      else if (retire(root, `blog/topics/${key}`)) hidden.push(`blog/topics/${key}`);
+    }
   }
   const file = join(root, 'sitemap.xml');
   const map = readFileSync(file, 'utf8').split('\n').filter((l) => !hidden.some((path) => l.includes(`<loc>https://flisk.si/${path}/</loc>`))).join('\n');
