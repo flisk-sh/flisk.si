@@ -98,3 +98,8 @@ test('a row says whose repo it is, and a long name has places to break', () => {
   const { body } = daily(long, '2027-01-01');
   assert.ok(body.includes('<small>me/</small>') && body.includes('awesome_<wbr>agent<wbr>Skills.<wbr>kit-<wbr>9'));
 });
+
+test('a week with no known topic still makes its page, without the topic numbers', () => {
+  const page = weekly(list.map((r) => ({ ...r, kind: '' })), '2027-01-04');
+  assert.ok(!page.description.includes('busiest') && !page.body.includes('Where the stars went'));
+});

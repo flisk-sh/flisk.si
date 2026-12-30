@@ -64,10 +64,10 @@ export function weekly(list, date) {
   // Counted over every repo that was looked at, not only the ten shown: ten say too little about a topic.
   const by = Object.entries(list.reduce((a, r) => ({ ...a, [topicOf(r)]: (a[topicOf(r)] ?? 0) + r.gain }), {})).filter(([t]) => t !== 'More').sort((a, b) => b[1] - a[1]);
   const title = `The week on GitHub to ${date}`;
-  const description = `${top[0].repo} gained the most stars among the repos Flisk Ranker recommends, ${num(top[0].gain)}. ${by[0][0]} was the busiest topic of the ${list.length} counted.`;
+  const description = `${top[0].repo} gained the most stars among the repos Flisk Ranker recommends, ${num(top[0].gain)}.${by.length ? ` ${by[0][0]} was the busiest topic of the ${list.length} counted.` : ''}`;
   return {
     path: `blog/week-${date}`, kind: 'weekly', title, description, noindex: false, repos: top.map((r) => r.repo),
-    body: `${hero(`${date} · weekly`, title, description)}\n<div class="p-wrap">\n${board(top)}\n<h2>Where the stars went, across ${list.length} repos</h2>\n<div class="p-cards">${by.slice(0, 3).map(([t, g]) => `<div class="p-card p-sum"><span class="p-kick">${esc(t)}</span><b>+${num(g)}</b></div>`).join('')}</div>\n</div>\n${source(date, 'in seven days')}`,
+    body: `${hero(`${date} · weekly`, title, description)}\n<div class="p-wrap">\n${board(top)}${by.length ? `\n<h2>Where the stars went, across ${list.length} repos</h2>\n<div class="p-cards">${by.slice(0, 3).map(([t, g]) => `<div class="p-card p-sum"><span class="p-kick">${esc(t)}</span><b>+${num(g)}</b></div>`).join('')}</div>` : ''}\n</div>\n${source(date, 'in seven days')}`,
   };
 }
 
