@@ -30,14 +30,14 @@ export function words(tagline, max = 140) {
 
 const said = (tagline, max) => { const s = words(tagline, max); return s ? `<p>${esc(s)}</p>` : ''; };
 
-// A name breaks after a hyphen, never inside a word.
-const name = (repo) => esc(repo.split('/')[1]).replace(/-/g, '-<wbr>');
+// A name breaks after - _ . or before a capital, never inside a word.
+const name = (repo) => esc(repo.split('/')[1]).replace(/([-_.])/g, '$1<wbr>').replace(/([a-z])(?=[A-Z])/g, '$1<wbr>');
 const owner = (repo) => esc(repo.split('/')[0]);
 const face = (repo) => `<img class="p-face" src="https://avatars.githubusercontent.com/${owner(repo)}?s=80" alt="" width="32" height="32" loading="lazy">`;
 const link = (r) => `https://github.com/${esc(r.repo)}`;
 const hero = (kicker, title, lead) => `<header class="p-wrap p-hero"><p class="p-kick">${esc(kicker)}</p><h1>${esc(title)}</h1><p class="p-lead">${esc(lead)}</p></header>`;
 const card = (r, i) => `<a class="p-card" href="${link(r)}" rel="noopener"><span class="p-who">${face(r.repo)}${owner(r.repo)}</span><span><h3>${name(r.repo)}</h3>${said(r.tagline, i === 0 ? 190 : 100)}</span><span class="p-g">+${num(r.gain)}</span></a>`;
-const rows = (list, from = 0) => { const top = list[from]?.gain; return list.length > from ? `<div class="p-list">\n${list.slice(from).map((r, i) => `<a class="p-r" href="${link(r)}" rel="noopener"><span class="p-no">${from + i + 1}</span>${face(r.repo)}<span><h3>${name(r.repo)}</h3>${said(r.tagline)}</span><span class="p-bar"><i style="width:${Math.max(12, Math.round((r.gain / top) * 110))}px"></i><span class="p-g">+${num(r.gain)}</span></span></a>`).join('\n')}\n</div>` : ''; };
+const rows = (list, from = 0) => { const top = list[from]?.gain; return list.length > from ? `<div class="p-list">\n${list.slice(from).map((r, i) => `<a class="p-r" href="${link(r)}" rel="noopener"><span class="p-no">${from + i + 1}</span>${face(r.repo)}<span><h3><small>${owner(r.repo)}/</small><wbr>${name(r.repo)}</h3>${said(r.tagline)}</span><span class="p-bar"><i style="width:${Math.max(12, Math.round((r.gain / top) * 110))}px"></i><span class="p-g">+${num(r.gain)}</span></span></a>`).join('\n')}\n</div>` : ''; };
 const board = (top) => `<div class="p-cards p-top">\n${top.slice(0, 5).map(card).join('\n')}\n</div>\n${rows(top, 5)}`;
 const source = (date, span) => `<p class="p-wrap p-note">Only repos that <a href="${RANKER}">Flisk Ranker</a> recommends, not all of GitHub; face swap, deepfake and hacking tools are left out. New stars ${span}, counted on ${date}. Descriptions are the projects' own words. A fixed template made this page from the numbers, without AI.</p>`;
 
@@ -124,11 +124,12 @@ const lastDaily = (root, date) => {
   return prev ? reposOf(join(dir, prev, 'index.html')) : [];
 };
 
+// Tries three times, but not where the answer is a plain no (4xx).
 async function get(path) {
   for (let attempt = 1; ; attempt++) {
-    const res = await fetch(`${RANKER}${path}`, { signal: AbortSignal.timeout(30000) }).catch((e) => e);
+    const res = await fetch(new URL(path, RANKER), { signal: AbortSignal.timeout(30000) }).catch((e) => e);
     if (res.ok) return res.json();
-    if (attempt === 3) throw new Error(`${path}: ${res.status ?? res.message}`);
+    if (attempt === 3 || (res.status >= 400 && res.status < 500)) throw new Error(`${path}: ${res.status ?? res.message}`);
     await new Promise((r) => setTimeout(r, attempt * 5000));
   }
 }
@@ -151,18 +152,14 @@ const UUID = /^[0-9a-f-]{36}$/;
 export async function voto(read, now = new Date()) {
   const day = (back) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date(now.getTime() - back * 86400000));
   const ask = (path) => read(`${VOTO}/api/v1/days/${path}`).catch((e) => { console.warn(`VOTO ${path}: ${e.message}`); return null; });
+  // A page stays for years, so a label says the day and never "today".
+  const said = (d) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${d}T00:00:00Z`));
   const [won, today] = [await ask(`${day(1)}/results`), await ask('today/board')];
   const shown = [
-    ...(won?.items ?? []).slice(0, 3).map((i) => ({ ...i.launch, kicker: `No. ${Number(i.rank)} yesterday` })),
-    ...(today?.launches ?? []).slice(0, 6).map((l) => ({ ...l, kicker: 'Launching today' })),
+    ...(won?.items ?? []).slice(0, 3).map((i) => ({ ...i.launch, kicker: `No. ${Number(i.rank)} on ${said(day(1))}` })),
+    ...(today?.launches ?? []).slice(0, 6).map((l) => ({ ...l, kicker: `Launching ${said(today?.day ?? day(0))}` })),
   ];
   return shown.filter((l) => UUID.test(l.listing_id) && l.name && fit(`${l.name} ${l.tagline}`)).map((l) => ({ id: l.listing_id, name: l.name, tagline: l.tagline, kicker: l.kicker }));
-}
-
-async function json(url) {
-  const res = await fetch(url, { signal: AbortSignal.timeout(30000) });
-  if (!res.ok) throw new Error(String(res.status));
-  return res.json();
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
@@ -172,7 +169,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   if (date !== new Date().toISOString().slice(0, 10)) throw new Error(`only today can be made, not ${date}`);
   const made = [], search = [], hidden = [];
   const add = (page) => { if (write(root, page, date)) { made.push(page.path); (page.noindex ? hidden : search).push(page.path); } };
-  if (what !== 'weekly') add(daily(await ranked('daily', 10), date, lastDaily(root, date), await voto(json)));
+  if (what !== 'weekly') add(daily(await ranked('daily', 10), date, lastDaily(root, date), await voto(get)));
   if (what !== 'daily') {
     const list = await ranked('weekly', 100);
     add(weekly(list, date));

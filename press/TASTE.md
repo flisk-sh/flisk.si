@@ -33,7 +33,7 @@ A fault the owner names counts twice as much as one found by the writer. The wri
 
 | Date | Fault | Seen by | Kept away by |
 | --- | --- | --- | --- |
-| 2026-12-30 | "anomalyco/blood" broke into "b" and "lood" on a phone. A width check passed it | writer, when the owner asked about taste | a name breaks after the slash |
+| 2026-12-30 | "anomalyco/blood" broke into "b" and "lood" on a phone. A width check passed it | writer, when the owner asked about taste | a name may break only after - _ . or before a capital; test |
 | 2026-12-30 | Empty-looking Chinese descriptions on an English page | writer | test |
 | 2026-12-30 | A face swap tool and hacking agents on a company blog | writer | test |
 | 2026-12-30 | The footer could not be read on the dark | writer | style |

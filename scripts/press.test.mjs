@@ -80,7 +80,7 @@ test('what VOTO has is on the daily page, and a VOTO that is down or closed leav
     return { launches: [{ listing_id: id, name: '<b>New</b>', tagline: 'Out today.' }, { listing_id: '../x', name: 'Bad', tagline: '' }, { listing_id: id, name: 'Swap', tagline: 'face swap app' }] };
   }, new Date('2027-01-05T08:20:00Z'));
   assert.ok(asked[0].endsWith('/days/2027-01-04/results'));
-  assert.deepEqual(got.map((l) => l.kicker), ['No. 1 yesterday', 'Launching today']);
+  assert.deepEqual(got.map((l) => l.kicker), ['No. 1 on 4 January', 'Launching 5 January']);
   const { body } = daily(list, '2027-01-05', [], got);
   assert.ok(body.includes(`voto.flisk.si/listings/${id}`) && !body.includes('<b>New'));
   const none = await voto(async () => { throw new Error('423'); });
@@ -91,4 +91,10 @@ test('every class of the blog starts with p-, so the site stylesheet cannot reac
   const { body } = daily(list, '2027-01-01', [], [{ id: 'x', name: 'A', tagline: 'B.', kicker: 'Launching today' }]);
   const used = [...(body + readFileSync(new URL('../blog/index.html', import.meta.url), 'utf8')).matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/));
   assert.deepEqual(used.filter((c) => !c.startsWith('p-')), []);
+});
+
+test('a row says whose repo it is, and a long name has places to break', () => {
+  const long = list.map((r, i) => ({ ...r, repo: `me/awesome_agentSkills.kit-${i}` }));
+  const { body } = daily(long, '2027-01-01');
+  assert.ok(body.includes('<small>me/</small>') && body.includes('awesome_<wbr>agent<wbr>Skills.<wbr>kit-<wbr>9'));
 });
