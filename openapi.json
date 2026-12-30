@@ -6,7 +6,7 @@
     "description": "The public, read-only API for flisk.si. It exposes one JSON file with the site's identity and links, and the OpenAPI document itself. Both are static files; there is no upstream service and no authentication.",
     "contact": {
       "name": "Flisk",
-      "email": "hello@flisk.sh",
+      "email": "hello@flisk.si",
       "url": "https://flisk.si/contact/"
     },
     "license": {
