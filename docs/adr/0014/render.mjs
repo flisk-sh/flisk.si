@@ -27,7 +27,7 @@ h1{font-size:clamp(46px,7.4vw,104px);line-height:.95;letter-spacing:-.045em;marg
 .row .no{font-size:40px;font-weight:700;color:#5b6270}.row p{color:#aab1bd;font-size:16px}.bar{height:34px;border-radius:8px;background:var(--c);color:#14100a;font:600 15px/34px ui-monospace,monospace;padding-left:10px;white-space:nowrap}
 .two{display:grid;grid-template-columns:1fr 1fr}.two>div{padding:64px 48px}
 .step{display:grid;grid-template-columns:120px minmax(0,1fr);gap:28px;align-items:start;color:#14100a;background:var(--c);padding:52px max(28px,calc((100% - 1120px)/2))}
-.step i{font-style:normal;display:grid;place-items:center;width:88px;height:88px;border-radius:50%;background:#14100a;color:#fff;font-size:34px;font-weight:700}.step p{font-size:30px;line-height:1.3;letter-spacing:-.015em;max-width:28em}
+.step i{font-style:normal;display:grid;place-items:center;width:88px;height:88px;border-radius:50%;background:#14100a;color:#fff;font-size:34px;font-weight:700}.step p{font-size:30px;line-height:1.3;letter-spacing:-.015em;max-width:28em;overflow-wrap:anywhere}
 code{overflow-wrap:anywhere;font:500 .86em ui-monospace,monospace;background:#14100a;color:#fff;border-radius:6px;padding:1px 7px}
 .foot{font-size:15px;color:#aab1bd}
 @media(max-width:760px){.tile,.tile.xl,.tile.wide{grid-column:span 6}.tile.xl b{font-size:84px}.row{grid-template-columns:44px minmax(0,1fr)}.row .bar{grid-column:2}.two{grid-template-columns:1fr}.step{grid-template-columns:minmax(0,1fr)}}`;
