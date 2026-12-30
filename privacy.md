@@ -50,6 +50,11 @@ This page is the shared privacy notice for all Flisk sites. It is an engineering
 - **Kept for:** One year
 - **Where this comes from:** `assets/site.js` and `assets/bar.js` in [flisk.si](https://github.com/flisk-sh/flisk.si)
 
+### Pictures on the blog
+
+- **What:** Pages under `flisk.si/blog` show the picture of each repository's owner. Your browser loads it from `avatars.githubusercontent.com`, so GitHub receives your IP address. We send GitHub nothing about you.
+- **Where this comes from:** `press/build.mjs` in [flisk.si](https://github.com/flisk-sh/flisk.si)
+
 ### Browser storage of the analytics script
 
 - **What:** Not cookies: `_fa` in `sessionStorage` (a random tab id that joins the pages of one visit, gone when the tab closes), `_fo` in `sessionStorage` (the name of a link from a Flisk page on GitHub, gone when the tab closes), and `f_no` in `localStorage` (only if you open a page with `#flisk-ignore` to not be counted; `#flisk-count` removes it).
