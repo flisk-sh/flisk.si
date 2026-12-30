@@ -39,3 +39,7 @@ A fault the owner names counts twice as much as one found by the writer. The wri
 | 2026-12-30 | The footer could not be read on the dark | writer | style |
 | 2026-12-30 | The daily headline repeated the number in the first tile | writer | the headline names repos |
 | 2026-12-30 | The release sample shows raw changelog lines full of setting names | writer | open: the release page is not built yet |
+| 2026-12-30 | "Where the stars went" counted only the ten repos shown, so a topic page added up to more than its total | a bot reviewer, after the merge | test |
+| 2026-12-30 | The daily list left some repos out without saying so | a bot reviewer, after the merge | test |
+| 2026-12-30 | A topic page taken out of search stayed linked from the blog | a bot reviewer, after the merge | test |
+| 2026-12-30 | Merged before a review that was still being written had arrived | writer | merge a few minutes after the last check, then read the reviews again |
