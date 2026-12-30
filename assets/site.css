@@ -230,7 +230,7 @@ h1 span { display: inline-block; }
   .apps a { padding: 0.9rem 0.15rem; }
   .app-text { display: none; }
   .app-name { margin-top: 0.55rem; font-size: 0.875rem; }
-  .top-links a:nth-child(-n + 2) { display: none; }
+  .top-links a:nth-child(-n + 2), .top-links a[href*="discord"] { display: none; } /* the bar above has Discord too; Teams needs the room */
   .filter kbd { display: none; }
 }
 
