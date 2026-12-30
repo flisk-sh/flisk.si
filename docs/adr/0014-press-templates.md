@@ -1,6 +1,6 @@
 # ADR-0014: Five templates for Flisk Press, three of them without AI
 
-- Status: Proposed (2026-12-30). Waits for the owner.
+- Status: Accepted (2026-12-30). `daily`, `weekly` and the topic pages are built in [`press/build.mjs`](../../press/build.mjs); what counts as good is [`press/TASTE.md`](../../press/TASTE.md).
 - Builds on [ADR 0013](0013-flisk-press-publishes-stories-by-itself.md).
 
 ## In short
@@ -27,9 +27,9 @@ The daily, weekly and release samples use real numbers of 2026-12-30. The story 
 
 ## Rules for every template
 
-1. The cover is also the `og:image`, drawn from the same data at 1200×630.
+1. The cover is also the `og:image`, drawn from the same data at 1200×630. Not built yet: the pages share the site's picture.
 2. Works at 390 px wide, in one column. Text is real text, never a picture of text. No script is needed to read it.
-3. Repos come only from what Ranker marks `recommended`.
+3. Repos come only from what Ranker marks `recommended`, without face swap, deepfake and autonomous hacking tools.
 4. Other people's descriptions are escaped, cut at a word, and said to be theirs.
 5. The foot says where the numbers are from and whether AI wrote it.
 6. A template with too little data makes no page: fewer than five repos, or an empty changelog.

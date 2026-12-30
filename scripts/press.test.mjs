@@ -1,0 +1,51 @@
+// The fixed templates of Flisk Press: what they refuse to make, and what they keep out of search (docs/adr/0014).
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { test } from 'node:test';
+import { daily, fit, listed, topic, weekly, words, write } from '../press/build.mjs';
+
+const list = Array.from({ length: 10 }, (_, i) => ({ repo: `owner/repo-${i}`, gain: 100 - i, tagline: 'Does one thing.', kind: 'code/x' }));
+
+test('too little data makes no page', () => {
+  assert.equal(daily(list.slice(0, 4), '2027-01-01'), null);
+  assert.equal(weekly(list.slice(0, 4), '2027-01-01'), null);
+  assert.equal(topic('apps', list, '2027-01-01'), null);
+});
+
+test('a list that barely changed is kept out of search', () => {
+  assert.equal(daily(list, '2027-01-02', list.slice(0, 7).map((r) => r.repo)).noindex, true);
+  assert.equal(daily(list, '2027-01-02', list.slice(0, 6).map((r) => r.repo)).noindex, false);
+});
+
+test('words from a repo never become markup or a Liquid tag', () => {
+  const evil = [{ ...list[0], tagline: '<script>x</script> {% include a %} {{ site }}' }, ...list.slice(1)];
+  const { body } = daily(evil, '2027-01-01');
+  assert.ok(!body.includes('<script') && !body.includes('{%') && !body.includes('{{'));
+});
+
+test('a description is English, whole words, and no comma before the cut', () => {
+  assert.equal(words('现代任务管理器 · A modern task manager.'), 'A modern task manager.');
+  assert.equal(words('装进口袋：手机本机运行。'), '');
+  assert.equal(words('Small, fast, and very very very long', 12), 'Small, fast…');
+});
+
+test('a page that exists is left alone', () => {
+  const root = mkdtempSync(join(tmpdir(), 'press-'));
+  const page = daily(list, '2027-01-01');
+  assert.equal(write(root, page, '2027-01-01'), true);
+  assert.equal(write(root, page, '2027-01-01'), false);
+  assert.match(readFileSync(join(root, page.path, 'index.html'), 'utf8'), /^---\nlayout: press\n/);
+});
+
+test('a new page joins the sitemap once, among the pages of this site', () => {
+  const map = '<urlset>\n  <url><loc>https://flisk.si/</loc></url>\n  <url><loc>https://agents.flisk.si/</loc></url>\n</urlset>\n';
+  const next = listed(listed(map, ['blog/week-2027-01-04']), ['blog/week-2027-01-04']);
+  assert.equal(next, map.replace('  <url><loc>https://agents', '  <url><loc>https://flisk.si/blog/week-2027-01-04/</loc></url>\n  <url><loc>https://agents'));
+});
+
+test('a face swap or a hacking agent is not put forward', () => {
+  for (const s of ['real time face swap and one-click video deepfake', 'Autonomous Hacking Agent for Red Team', 'AI autonomous penetration testing system']) assert.equal(fit(s), false, s);
+  assert.equal(fit('A modern task manager.'), true);
+});

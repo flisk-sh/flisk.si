@@ -1,6 +1,6 @@
 # ADR-0013: Flisk Press publishes stories and release notes by itself
 
-- Status: Proposed (2026-12-30). Waits for the owner.
+- Status: Accepted (2026-12-30, the owner: "yes, okay, and keep improving"). Built so far: the daily, weekly and topic pages of the fixed lane.
 
 ## In short
 
@@ -89,7 +89,7 @@ flowchart LR
 3. **Stories are on `flisk.si/blog`**, a folder and not a subdomain, so what they earn counts for `flisk.si`. "Blog" is a link in the header.
 4. **Flisk CLI releases are published on both** `flisk.sh/blog` (the home, full text) and our release stream (short text, link). Two full copies would make Google pick one for us.
 5. **Two lanes.**
-   - **Fixed, most pages.** GitHub Actions fetches the data, fills a template, runs the checks and opens a pull request: `press-release` (on a release), `press-daily` (07:00 UTC), `press-weekly` (Monday), `press-numbers` (05:00 UTC). The page's file name is its id, so a rerun changes nothing and a missed day can be run again by date. A failed run is red like any other. The token that opens the pull request must be one that starts the checks, made through `flisk-sh/secrets`.
+   - **Fixed, most pages.** GitHub Actions fetches the data, fills a template, runs the checks and opens a pull request: `press.yml` (daily 07:00 UTC, and weekly and topic pages on Monday); release pages and daily numbers are still to build. The page's file name is its id, so a rerun changes nothing and a missed day can be run again by date. A failed run is red like any other. The token that opens the pull request must be one that starts the checks, made through `flisk-sh/secrets`.
    - **Written, a few.** A scheduled Claude session does the job in [`press/WRITER.md`](../../press/WRITER.md). The job is in Git and names no tool, so another runner can take it over or run beside it.
 
    GEL does not call a model and gets no key; GEL and CI only check. The merge job merges when green.

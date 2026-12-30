@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script defer data-domain="flisk.si" src="https://flisk.sh/a.js"></script>
+  <title>{{ page.title | escape }} · Flisk</title>
+  <meta name="description" content="{{ page.description | escape }}" />
+  {%- if page.noindex %}
+  <meta name="robots" content="noindex, follow" />
+  {%- endif %}
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Flisk" />
+  <meta property="og:title" content="{{ page.title | escape }}" />
+  <meta property="og:description" content="{{ page.description | escape }}" />
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
+  <meta property="og:image" content="{{ site.url }}/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0b0d11" />
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/fonts/flisk-sans.css?v=2" />
+  <link rel="stylesheet" href="/assets/site.css?v={{ site.time | date: '%s' }}" data-flisk-bar-font />
+  <link rel="stylesheet" href="/assets/press.css?v={{ site.time | date: '%s' }}" />
+  {%- if page.date %}
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"datePublished":"{{ page.date | date: '%Y-%m-%d' }}","author":{"@type":"Organization","name":"Flisk","url":"https://flisk.si"},"publisher":{"@type":"Organization","name":"Flisk","url":"https://flisk.si"},"mainEntityOfPage":"{{ site.url }}{{ page.url }}"}</script>
+  {%- endif %}
+</head>
+<body class="press">
+  <header class="press-top">
+    <a href="/">flisk</a>
+    <nav aria-label="Main"><a href="/blog/">Blog</a><a href="https://updates.flisk.si">Updates</a><a href="https://ranker.flisk.si">Ranker</a></nav>
+  </header>
+  <main id="main">
+    {{ content }}
+  </main>
+  <footer class="foot">
+    {% include legal_footer.html %}
+  </footer>
+  <script src="/assets/bar.js?v={{ site.time | date: '%s' }}" data-product="Flisk" data-icon="flisk-cli" data-accent="#22c55e" data-text="Everything Flisk builds, in one place." defer></script>
+</body>
+</html>
