@@ -10,7 +10,7 @@ Use this page if something on a Flisk site that shows content people made, such 
 
 ## Where to send it
 
-Email <!--email_off-->[hello@flisk.sh](mailto:hello@flisk.sh)<!--/email_off--> with the subject "Copyright" or "Illegal content". A person reads it. Please do not send it through a public GitHub issue, because the issue is public.
+Email <!--email_off-->[hello@flisk.si](mailto:hello@flisk.si)<!--/email_off--> with the subject "Copyright" or "Illegal content". A person reads it. Please do not send it through a public GitHub issue, because the issue is public.
 
 ## What to include
 

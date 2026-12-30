@@ -11,7 +11,7 @@ This page is the shared privacy notice for all Flisk sites. It is an engineering
 ## Who runs Flisk
 
 - **Who:** Flisk is an open-source project run by its maintainers on GitHub ([github.com/flisk-sh](https://github.com/flisk-sh)). It is not a company, and this page names no legal entity or postal address.
-- **Contact for everything on this page:** <!--email_off-->[hello@flisk.sh](mailto:hello@flisk.sh)<!--/email_off-->. A person reads it. We have not named a data protection officer; this address is the contact point.
+- **Contact for everything on this page:** <!--email_off-->[hello@flisk.si](mailto:hello@flisk.si)<!--/email_off-->. A person reads it. We have not named a data protection officer; this address is the contact point.
 
 ## What is the same on every Flisk product
 
@@ -234,7 +234,7 @@ Cloudflare and GitHub are US companies and may process data in the United States
 
 Under the EU and UK GDPR you can ask for access to your data, correction, erasure, restriction, a copy you can move (portability), and you can object to processing based on legitimate interests. Where we rely on consent you can withdraw it at any time. Under Brazil's LGPD (Article 18) you can ask whether we process your data, for access, correction, anonymisation or deletion, portability, information about who receives it, and you can revoke consent. Under California law (CCPA/CPRA) you can ask what we hold, to delete or correct it, and to opt out of sale or sharing. **We do not sell or share personal data**, so there is nothing to opt out of, and we do not treat you worse for asking.
 
-**How:** write to <!--email_off-->[hello@flisk.sh](mailto:hello@flisk.sh)<!--/email_off--> and say which site and what you want. We answer within the time the law sets, one month under the GDPR. Some data we cannot find by person: the daily visitor code cannot be traced back to you, so a request about visit counts cannot be answered for one person. We may ask for proof that the account is yours before we give or delete account data.
+**How:** write to <!--email_off-->[hello@flisk.si](mailto:hello@flisk.si)<!--/email_off--> and say which site and what you want. We answer within the time the law sets, one month under the GDPR. Some data we cannot find by person: the daily visitor code cannot be traced back to you, so a request about visit counts cannot be answered for one person. We may ask for proof that the account is yours before we give or delete account data.
 
 ## Complaints
 

@@ -59,7 +59,7 @@ export async function newSigningKey() {
 
 export async function authorization(endpoint, signing, now = Date.now()) {
   const part = (value) => b64u(bytes(JSON.stringify(value)));
-  const unsigned = `${part({ typ: 'JWT', alg: 'ES256' })}.${part({ aud: new URL(endpoint).origin, exp: Math.floor(now / 1000) + 12 * 3600, sub: 'mailto:hello@flisk.sh' })}`;
+  const unsigned = `${part({ typ: 'JWT', alg: 'ES256' })}.${part({ aud: new URL(endpoint).origin, exp: Math.floor(now / 1000) + 12 * 3600, sub: 'mailto:hello@flisk.si' })}`;
   const key = await crypto.subtle.importKey('jwk', signing.private, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
   const signature = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, bytes(unsigned));
   return `vapid t=${unsigned}.${b64u(signature)}, k=${signing.public}`;
