@@ -6,6 +6,7 @@
   <url><loc>https://flisk.si/uk/</loc></url>
   <url><loc>https://flisk.si/hi/</loc></url>
   <url><loc>https://flisk.si/everything/</loc></url>
+  <url><loc>https://flisk.si/blog/</loc></url>
   <url><loc>https://flisk.si/nl/everything/</loc></url>
   <url><loc>https://flisk.si/de/everything/</loc></url>
   <url><loc>https://flisk.si/uk/everything/</loc></url>
@@ -16,6 +17,13 @@
   <url><loc>https://flisk.si/privacy/</loc></url>
   <url><loc>https://flisk.si/terms/</loc></url>
   <url><loc>https://flisk.si/report/</loc></url>
+  <url><loc>https://flisk.si/blog/daily-2026-12-30/</loc></url>
+  <url><loc>https://flisk.si/blog/week-2026-12-30/</loc></url>
+  <url><loc>https://flisk.si/blog/topics/agents/</loc></url>
+  <url><loc>https://flisk.si/blog/topics/models/</loc></url>
+  <url><loc>https://flisk.si/blog/topics/code/</loc></url>
+  <url><loc>https://flisk.si/blog/topics/web/</loc></url>
+  <url><loc>https://flisk.si/blog/topics/apps/</loc></url>
   <url><loc>https://agents.flisk.si/</loc></url>
   <url><loc>https://analytics.flisk.si/</loc></url>
   <url><loc>https://apps.flisk.si/</loc></url>

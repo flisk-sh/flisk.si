@@ -10,7 +10,7 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf
 test('the header leads to the Team page and to Usage, also on a phone', () => {
   const nav = read('_includes/page_top.html').split('class="top-links"')[1].split('</nav>')[0];
   const links = [...nav.matchAll(/<a href="([^"]+)">/g)].map((m) => m[1]);
-  for (const page of ['https://account.flisk.si/teams', 'https://platform.flisk.si/usage']) assert.ok(links.indexOf(page) >= 2, page);
+  for (const page of ['/blog/', 'https://account.flisk.si/teams', 'https://platform.flisk.si/usage']) assert.ok(links.indexOf(page) >= 2, page);
 });
 
 test('every language names both links', () => {

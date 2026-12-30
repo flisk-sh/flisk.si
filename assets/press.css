@@ -1,0 +1,41 @@
+/* Flisk Press pages (flisk.si ADR 0014): full-width colour bands and big tiles, on the dark of the night. */
+body.press { background: #0b0d11; color: #fff; }
+.press a { text-decoration: none; }
+.press-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem max(1.25rem, calc(50% - 35rem)); font-weight: 540; }
+.press-top nav { display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: .9375rem; }
+.press .band { padding: clamp(2.5rem, 6vw, 4.5rem) max(1.25rem, calc(50% - 35rem)); margin: 0; }
+.press .ink { color: #14100a; background: var(--c); }
+.press .kick { display: block; font: 500 .8rem/1.4 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+.press h1 { font-size: clamp(2.4rem, 6.5vw, 5.5rem); line-height: 1; letter-spacing: -.04em; margin: 1rem 0 1.25rem; font-weight: 700; overflow-wrap: break-word; }
+.press h2 { font-size: clamp(1.7rem, 3.5vw, 2.6rem); margin-bottom: 1.75rem; font-weight: 650; }
+.press .lead { font-size: clamp(1.1rem, 2vw, 1.4rem); max-width: 34em; }
+.press h3 { font-weight: 650; font-size: 1.35rem; line-height: 1.15; overflow-wrap: break-word; }
+.press h3 small { font-size: .7em; font-weight: 500; opacity: .7; }
+.press .grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .875rem; }
+.press .tile { grid-column: span 2; display: flex; flex-direction: column; justify-content: space-between; gap: 1.1rem; min-height: 14rem; padding: 1.5rem; border-radius: 1.4rem; background: var(--c); color: #14100a; }
+.press .tile b { display: block; font-size: 3rem; line-height: 1.1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.press .tile p { font-size: .95rem; line-height: 1.4; }
+.press .tile.xl { grid-column: span 4; grid-row: span 2; }
+.press .tile.xl b { font-size: clamp(3rem, 9vw, 7.5rem); }
+.press .tile.xl h3 { font-size: clamp(1.6rem, 3.5vw, 2.75rem); }
+.press .tile.xl p { font-size: 1.25rem; max-width: 26em; }
+.press .tile.full { grid-column: span 6; min-height: 10rem; }
+.press .tile.sum { min-height: 8rem; }
+.press .row { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) 18rem; gap: 1.5rem; align-items: center; padding: 1.35rem 0; border-top: 1px solid #262b34; }
+.press .row .no { font-size: 2.2rem; font-weight: 700; color: #6b7280; }
+.press .row p { color: #aab1bd; font-size: 1rem; }
+.press .bar { display: block; justify-self: start; padding: .4rem .65rem; border-radius: .5rem; background: var(--c); color: #14100a; font: 600 .95rem ui-monospace, monospace; white-space: nowrap; }
+.press .note { color: #aab1bd; font-size: .95rem; }
+.press .note a { text-decoration: underline; }
+.press .foot { color: #aab1bd; }
+.press .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .875rem; }
+.press .list .tile { grid-column: auto; min-height: 12rem; }
+@media (max-width: 760px) {
+  .press .tile, .press .tile.xl, .press .tile.full { grid-column: span 6; min-height: 0; }
+  .press .row { grid-template-columns: 2.5rem minmax(0, 1fr); gap: .75rem; }
+  .press .row .bar { grid-column: 2; }
+}
+/* The footer is made for the light pages: here its words must be read on the dark. */
+.press .foot, .press .foot a, .press .foot p { color: #aab1bd; }
+.press .foot { border-color: #262b34; }
+.press .list .tile.sum { min-height: 0; }
