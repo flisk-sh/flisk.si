@@ -1,0 +1,202 @@
+{
+ "daily": [
+  {
+   "repo": "anomalyco/blood",
+   "name": "blood",
+   "stars": 28152,
+   "gain": 5021,
+   "tagline": "A safe systems programming language with zero unsafe, typed effects, value semantics, and a self-hosting compiler.",
+   "kind": "code/languages",
+   "gate": "recommended"
+  },
+  {
+   "repo": "dkaraush/tinyasr",
+   "name": "tinyasr",
+   "stars": 11353,
+   "gain": 4770,
+   "tagline": "Lightweight speech recognition library and collection of quantized INT4 models bringing competitive, multilingual ASR accuracy at a tiny download size (~30–38 MiB per model) for 75 languages to…",
+   "kind": "models/speech",
+   "gate": "recommended"
+  },
+  {
+   "repo": "stablyai/orca",
+   "name": "orca",
+   "stars": 225706,
+   "gain": 2816,
+   "tagline": "Orca lets you run a fleet of coding agents (e.g. Claude Code, Codex) with your own subscription. Available on desktop, mobile and remote runtime.",
+   "kind": "agents/coding",
+   "gate": "recommended"
+  },
+  {
+   "repo": "0x0funky/agent-sprite-forge",
+   "name": "agent-sprite-forge",
+   "stars": 14660,
+   "gain": 1720,
+   "tagline": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+   "kind": "agents/skills",
+   "gate": "recommended"
+  },
+  {
+   "repo": "Ray-lea/Argus",
+   "name": "Argus",
+   "stars": 45234,
+   "gain": 1665,
+   "tagline": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.",
+   "kind": "code/libraries",
+   "gate": "recommended"
+  },
+  {
+   "repo": "BitterSecurity/Decepticon",
+   "name": "Decepticon",
+   "stars": 31888,
+   "gain": 1573,
+   "tagline": "Autonomous Hacking Agent for Red Team",
+   "kind": "security/defence",
+   "gate": "recommended"
+  },
+  {
+   "repo": "mattpocock/skills",
+   "name": "skills",
+   "stars": 362225,
+   "gain": 1495,
+   "tagline": "Skills for Real Engineers. Straight from my .agents directory.",
+   "kind": "agents/skills",
+   "gate": "recommended"
+  },
+  {
+   "repo": "Koimsurai/Arke",
+   "name": "Arke",
+   "stars": 32693,
+   "gain": 1467,
+   "tagline": "A fast, beautiful file explorer for Windows that never makes you wait. Built with Rust and GPUI.",
+   "kind": "code/libraries",
+   "gate": "recommended"
+  },
+  {
+   "repo": "morluto/rea",
+   "name": "rea",
+   "stars": 517036,
+   "gain": 1456,
+   "tagline": "Reverse engineer anything with agents, from app behavior down to native binaries.",
+   "kind": "agents/skills",
+   "gate": "recommended"
+  },
+  {
+   "repo": "BaaRai/ARTEX",
+   "name": "ARTEX",
+   "stars": 59589,
+   "gain": 1409,
+   "tagline": "ARTEX - AI autonomous penetration testing system (English translation; upstream: Autumn-27/ARTEX, AGPL-3.0)",
+   "kind": "security/testing",
+   "gate": "recommended"
+  }
+ ],
+ "weekly": [
+  {
+   "repo": "anomalyco/blood",
+   "name": "blood",
+   "stars": 28152,
+   "gain": 21290,
+   "tagline": "A safe systems programming language with zero unsafe, typed effects, value semantics, and a self-hosting compiler.",
+   "kind": "code/languages",
+   "gate": "recommended"
+  },
+  {
+   "repo": "stablyai/orca",
+   "name": "orca",
+   "stars": 225706,
+   "gain": 18126,
+   "tagline": "Orca lets you run a fleet of coding agents (e.g. Claude Code, Codex) with your own subscription. Available on desktop, mobile and remote runtime.",
+   "kind": "agents/coding",
+   "gate": "recommended"
+  },
+  {
+   "repo": "ccch1mneyyy/dsh-Go",
+   "name": "dsh-Go",
+   "stars": 85946,
+   "gain": 14682,
+   "tagline": "dsh-go — DeepSeek Harness 装进口袋：手机本机运行，也能遥控你的电脑。",
+   "kind": "apps/phone",
+   "gate": "recommended"
+  },
+  {
+   "repo": "Ray-lea/Argus",
+   "name": "Argus",
+   "stars": 45234,
+   "gain": 10768,
+   "tagline": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.",
+   "kind": "code/libraries",
+   "gate": "recommended"
+  },
+  {
+   "repo": "HuhDept/WinRust",
+   "name": "WinRust",
+   "stars": 20818,
+   "gain": 10655,
+   "tagline": "Windows shell replacement in Rust: taskbar, file manager, NTFS search, task manager, disk cleaner. One installer exe.",
+   "kind": "code/terminal",
+   "gate": "recommended"
+  },
+  {
+   "repo": "dkaraush/tinyasr",
+   "name": "tinyasr",
+   "stars": 11353,
+   "gain": 9249,
+   "tagline": "Lightweight speech recognition library and collection of quantized INT4 models bringing competitive, multilingual ASR accuracy at a tiny download size (~30–38 MiB per model) for 75 languages to…",
+   "kind": "models/speech",
+   "gate": "recommended"
+  },
+  {
+   "repo": "BaaRai/ARTEX",
+   "name": "ARTEX",
+   "stars": 59589,
+   "gain": 8916,
+   "tagline": "ARTEX - AI autonomous penetration testing system (English translation; upstream: Autumn-27/ARTEX, AGPL-3.0)",
+   "kind": "security/testing",
+   "gate": "recommended"
+  },
+  {
+   "repo": "BitterSecurity/Decepticon",
+   "name": "Decepticon",
+   "stars": 31888,
+   "gain": 8779,
+   "tagline": "Autonomous Hacking Agent for Red Team",
+   "kind": "security/defence",
+   "gate": "recommended"
+  },
+  {
+   "repo": "pingdotgg/t3code",
+   "name": "t3code",
+   "stars": 118280,
+   "gain": 8551,
+   "tagline": "The best way to control Claude Code, Codex and more from any computer or phone",
+   "kind": "agents/coding",
+   "gate": "recommended"
+  },
+  {
+   "repo": "morluto/rea",
+   "name": "rea",
+   "stars": 517036,
+   "gain": 8204,
+   "tagline": "Reverse engineer anything with agents, from app behavior down to native binaries.",
+   "kind": "agents/skills",
+   "gate": "recommended"
+  }
+ ],
+ "date": "2026-12-30",
+ "release": {
+  "product": "Flisk CLI",
+  "version": "1.4.103",
+  "date": "2026-12-30",
+  "items": [
+   "`resource_restart` refuses an invalid `waitSeconds` (non-number, negative, or above 300) with a usage error instead of clamping or defaulting it, and its published schema states the 0 to 300 range.",
+   "Demo and starter commands refuse conflicting or missing `--template` values before starting setup.",
+   "`flisk create --json --start` now fails fast with a JSON error envelope instead of blocking in foreground `flisk up`.",
+   "`flisk create` refuses unsupported Node.js versions below 20.9 when Node is required by the chosen stack.",
+   "`flisk create --runtime docker --start` now suggests the actual directory to retry a failed dependency install, instead of doubling the path.",
+   "Bash completion now suggests command names, subcommands and project values while you type a partial word.",
+   "`flisk resource` reports every resource type that accepts `--framework` when the option is used on an unsupported type.",
+   "Newly generated Java workers use the default five-second poll interval when WORKER_POLL_INTERVAL is missing or invalid, instead of crashing or busy-looping."
+  ]
+ }
+}

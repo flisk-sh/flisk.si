@@ -11,3 +11,4 @@ exclude:
   - docs/adr/
   - workers/
   - updates/
+  - press/

@@ -7,6 +7,7 @@
 - **Flisk Press** is a publishing pipeline: a signal goes in (a release, a repo that rises on Ranker, news), a story comes out on our sites, and copies go to other places.
 - Two streams, as GitHub has [a changelog](https://github.blog/changelog/) and [a blog](https://github.blog/): **releases** on `updates.flisk.si`, every release of every product; **stories** on `flisk.si/blog`, only what is worth reading.
 - One story is one Markdown file in Git. Publishing is a merge. No new server and no database.
+- **Two lanes.** Most pages come from fixed templates run by GitHub Actions, without AI. A few are written by an AI session. Either lane works when the other is stopped. The templates are [ADR 0014](0014-press-templates.md).
 - Every text has one home address. Other places get a short version with a link, or `rel=canonical` to the home.
 - The goal is pages Google indexes and people read, so quality gates come before volume.
 
@@ -87,7 +88,11 @@ flowchart LR
 2. **The release stream is `updates.flisk.si`.** Each release note gets its own page `updates.flisk.si/<slug>`, in the sitemap and an RSS feed. Listing and notifying are split: every release is listed, and a browser notification goes only when `notify: true`, which keeps ADR 0010's "at most one a week" and the owner's say.
 3. **Stories are on `flisk.si/blog`**, a folder and not a subdomain, so what they earn counts for `flisk.si`. "Blog" is a link in the header.
 4. **Flisk CLI releases are published on both** `flisk.sh/blog` (the home, full text) and our release stream (short text, link). Two full copies would make Google pick one for us.
-5. **A scheduled Claude session writes.** It reads the signal and the sources and opens a pull request. GEL does not call a model and gets no key; GEL and CI only check. The merge job merges when green.
+5. **Two lanes.**
+   - **Fixed, most pages.** GitHub Actions fetches the data, fills a template, runs the checks and opens a pull request: `press-release` (on a release), `press-daily` (07:00 UTC), `press-weekly` (Monday), `press-numbers` (05:00 UTC). The page's file name is its id, so a rerun changes nothing and a missed day can be run again by date. A failed run is red like any other. The token that opens the pull request must be one that starts the checks, made through `flisk-sh/secrets`.
+   - **Written, a few.** A scheduled Claude session does the job in [`press/WRITER.md`](../../press/WRITER.md). The job is in Git and names no tool, so another runner can take it over or run beside it.
+
+   GEL does not call a model and gets no key; GEL and CI only check. The merge job merges when green.
 6. **Checks that block a story:**
    - every number, name and version is in a listed source, every link answers and goes to a listed source or a Flisk site;
    - it says something its source does not: what it is for, how to try it, what it does not do. A rising-repo story needs a command we ran, as point 10 says;
@@ -141,17 +146,20 @@ Written daily to `press/metrics.json` and shown on `flisk.si/blog/status` (not i
 
 Impact, Confidence, Ease, 1 to 10, multiplied (ICE). Estimates.
 
+The owner said on 2026-12-30: a Claude session for writing, reusable from other tools, and most pages without AI.
+
 | Who writes | I | C | E | ICE | Why, or why not |
 | --- | --- | --- | --- | --- | --- |
-| **Scheduled Claude session** | 8 | 7 | 7 | 392 | Chosen. Can read the source and run the command. Uses plan limits |
+| **Scheduled Claude session** | 8 | 7 | 7 | 392 | Chosen for stories and news. Can read the source and run the command. Uses plan limits |
 | Flisk Inference (our free model) | 5 | 5 | 8 | 200 | Free, but its judge already flips between runs, and it cannot try anything |
-| Fixed templates filled with data | 3 | 8 | 9 | 216 | Cheap and safe from wrong facts, but it is the thin content Google names |
+| **Fixed templates filled with data** | 6 | 8 | 9 | 432 | Chosen for releases and lists, most pages. Free and cannot invent a fact. A list that barely changes is thin, so ADR 0014 keeps such a page out of search |
 | A CMS or a blog service | 6 | 6 | 4 | 144 | A server or a bill, and publishing stops being a pull request |
 
 ## Consequences
 
 - At one story a day the site gets about 400 pages a year. That is enough only if they are read; the stop rule watches that.
 - Search Console must be set up for `flisk.si` and `flisk.sh` with a key the measuring job may use. Not checked yet whether it is.
-- The 100 look-alike articles on `flisk.sh` should be rewritten or set to `noindex` before the seeding starts. That is the owner's choice.
+- The 100 look-alike articles on `flisk.sh` get `noindex` and leave its sitemap until rewritten (owner, 2026-12-30, flisk-sh/website PR 431).
+- The owner reads the first 10 written stories before they go out. After that it is automatic.
 - `updates.flisk.si` changes from one page to a page per release. ADR 0010's notification rules stay.
 - Story files are English only at first.
