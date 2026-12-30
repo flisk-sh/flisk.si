@@ -15,6 +15,7 @@ ui:
   nav_label: Головне меню
   nav_cli: Flisk CLI
   nav_docs: Документація
+  nav_teams: "Команди"
   hero_before: Усе, що
   hero_after: створює.
   hero_title: "Просто запитайте."
