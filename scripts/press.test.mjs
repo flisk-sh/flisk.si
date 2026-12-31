@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { TOPICS, cover, daily, fit, listed, shelf, trend, weekly, retire, voto, words, write } from '../press/build.mjs';
+import { TOPICS, cover, daily, scan, fit, listed, shelf, trend, weekly, retire, voto, words, write } from '../press/build.mjs';
 
 const list = Array.from({ length: 10 }, (_, i) => ({ repo: `owner/repo-${i}`, gain: 100 - i, tagline: 'Does one thing.', kind: 'code/x', stars: 500 }));
 
@@ -122,4 +122,15 @@ test('adult and hacking projects are not listed, and a shelf says how many it ch
 // GitHub Pages builds with Jekyll 3, where where_exp takes one comparison. "a or b" stopped the whole site from building on 2026-12-31.
 test('no where_exp of the blog joins two comparisons', () => {
   for (const f of ['../blog/index.html', '../blog/stories.json']) assert.doesNotMatch(readFileSync(new URL(f, import.meta.url), 'utf8'), /where_exp: "p", "[^"]* (or|and) /);
+});
+
+test('a scan makes a page with pictures, only https, and leaves search when little is new', () => {
+  const items = Array.from({ length: 6 }, (_, i) => ({ title: `Game <${i}>`, url: `https://example.com/${i}`, image: i ? `https://img.example/${i}.jpg` : 'javascript:x', about: '{{ site }}', players: 10 }));
+  const page = scan('games', { items, more: [{ title: 'Bad', url: 'javascript:alert(1)' }] }, '2027-01-04');
+  assert.equal(page.path, 'blog/games-2027-01-04');
+  assert.equal(page.repos.length, 6);
+  assert.ok(page.body.includes('class="p-shot"') && !page.body.includes('javascript:') && !page.body.includes('{{') && !page.body.includes('<0>'));
+  assert.equal(scan('games', { items, more: [] }, '2027-01-05', page.repos).noindex, true);
+  assert.equal(scan('videos', { items: items.slice(0, 2), more: [] }, '2027-01-04'), null);
+  assert.equal(scan('videos', null, '2027-01-04'), null);
 });

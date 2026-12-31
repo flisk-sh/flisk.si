@@ -64,3 +64,8 @@ body.press { background: #08090a radial-gradient(900px 420px at 70% -80px, #3b2a
 .press .p-tile .p-chips { margin: 0; }
 .press h2 a:hover { color: #9b9cf8; }
 @media (max-width: 760px) { .press .p-hero { grid-template-columns: minmax(0, 1fr); gap: 1rem; } .press .p-hero .p-art { order: -1; max-width: 22rem; margin: 0 auto; } }
+
+/* What the scanner found (docs/adr/0015): the picture on top. */
+.press .p-find { justify-content: flex-start; }
+.press img.p-shot { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .6rem; background: #ffffff0a; }
+.press .p-find .p-who { margin-top: auto; }
