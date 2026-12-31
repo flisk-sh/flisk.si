@@ -4,7 +4,7 @@ import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { catalogued, change, icon, ours, releasePage } from '../press/releases.mjs';
+import { catalogued, change, icon, ours, own, releasePage } from '../press/releases.mjs';
 import { TOPICS, cover, daily, scan, fit, listed, shelf, trend, weekly, retire, voto, words, write } from '../press/build.mjs';
 
 const list = Array.from({ length: 10 }, (_, i) => ({ repo: `owner/repo-${i}`, gain: 100 - i, tagline: 'Does one thing.', kind: 'code/x', stars: 500 }));
@@ -175,4 +175,6 @@ test('a scan makes a page with pictures, only https, and leaves search when litt
 test('every repository has a logo, and each one is a file on the site', () => {
   for (const repo of ['gel', 'readme-score', 'flisk-template-vue', 'codeql-goose', 'releases', 'never-heard-of']) assert.ok(existsSync(new URL(`../assets/icons/${icon(repo)}.svg`, import.meta.url)), repo);
   assert.equal(icon('pages'), 'put-my-page-online');
+  assert.equal(own('https://link-preview.flisk.si', 'checks'), 'link-preview');
+  assert.equal(own('https://example.com', 'checks'), 'checks');
 });
