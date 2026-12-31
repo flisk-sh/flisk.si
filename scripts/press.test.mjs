@@ -158,9 +158,10 @@ test('a release page is not a story issue, and a version raise is not a change',
 });
 
 test('a scan makes a page with pictures, only https, and leaves search when little is new', () => {
-  const items = Array.from({ length: 6 }, (_, i) => ({ title: `Game <${i}>`, url: `https://example.com/${i}`, image: i ? `https://img.example/${i}.jpg` : 'javascript:x', about: '{{ site }}', players: 10 }));
+  const items = Array.from({ length: 6 }, (_, i) => ({ title: `Game <${i}>`, url: `https://example.com/${i}`, image: i ? `https://img.example/${i}.jpg` : 'javascript:x', about: '{{ site }}', points: 10 }));
   const page = scan('games', { items, more: [{ title: 'Bad', url: 'javascript:alert(1)' }] }, '2027-01-04');
   assert.equal(page.path, 'blog/games-2027-01-04');
+  assert.ok(page.body.includes('Trending browser games') && !page.body.includes('Steam'));
   assert.equal(page.repos.length, 6);
   const root = mkdtempSync(join(tmpdir(), 'press-'));
   write(root, page, '2027-01-04');

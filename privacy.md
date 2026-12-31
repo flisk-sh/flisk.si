@@ -52,7 +52,7 @@ This page is the shared privacy notice for all Flisk sites. It is an engineering
 
 ### Pictures on the blog
 
-- **What:** Pages under `flisk.si/blog` show the picture of each repository's owner. Your browser loads it from `avatars.githubusercontent.com`, so GitHub receives your IP address. We send GitHub nothing about you. The daily pages of games, videos and websites show pictures from where each one lives (Steam, YouTube, media.ccc.de, or the site's own server), so that server receives your IP address; we ask your browser to send no referrer.
+- **What:** Pages under `flisk.si/blog` show the picture of each repository's owner. Your browser loads it from `avatars.githubusercontent.com`, so GitHub receives your IP address. We send GitHub nothing about you. The daily pages of games, videos and websites show pictures from where each one lives (the game's own site, YouTube, media.ccc.de, or the site's own server), so that server receives your IP address; we ask your browser to send no referrer.
 - **Where this comes from:** `press/build.mjs` in [flisk.si](https://github.com/flisk-sh/flisk.si)
 
 ### Browser storage of the analytics script
