@@ -185,3 +185,9 @@ test('a thin release page stays out of search, a full one does not', () => {
   assert.equal(releasePage(r(3)).noindex, true);
   assert.equal(releasePage(r(4)).noindex, false);
 });
+
+test('a long address stays inside its card, and the header stacks on a phone', () => {
+  const css = readFileSync(new URL('../assets/press.css', import.meta.url), 'utf8');
+  assert.match(css, /\.p-card p \{ min-width: 0; overflow-wrap: anywhere; \}/);
+  assert.match(css, /\.press-top \{ flex-direction: column;/);
+});
