@@ -1,6 +1,6 @@
 // Routes. `feed()` is the Durable Object, so the tests can run this without Cloudflare.
 import { validSubscription } from './push.js';
-import { page, serviceWorker, clientScript, manifest, openapi, llms } from './page.js';
+import { page, notFound, serviceWorker, clientScript, manifest, openapi, llms } from './page.js';
 
 const answer = (body, type, extra = {}) => new Response(body, {
   headers: {
@@ -51,7 +51,10 @@ export async function handle(request, { updates: all, feed, waitUntil }) {
       case '/v1/updates': return new Response(JSON.stringify({ updates }), { headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=300' } });
       case '/v1/key': return json({ publicKey: await feed().publicKey() });
     }
-    return json({ error: 'not found' }, 404);
+    // A program asks under /v1/ and reads JSON. A person who followed a wrong address gets a page with a way back.
+    if (url.pathname.startsWith('/v1/')) return json({ error: 'not found' }, 404);
+    const gone = answer(notFound, 'text/html', { 'cache-control': 'no-store' });
+    return new Response(gone.body, { status: 404, headers: gone.headers });
   }
 
   if (url.pathname !== '/v1/subscriptions' || !['POST', 'DELETE'].includes(request.method)) return json({ error: 'not found' }, 404);

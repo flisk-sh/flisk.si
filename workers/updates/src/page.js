@@ -73,6 +73,28 @@ ol{margin:0;padding:0;list-style:none}ol li{display:flex;gap:16px;margin:0 0 16p
 </html>
 `;
 
+export const notFound = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Page not found · Flisk</title>
+  <link rel="icon" href="https://flisk.si/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=2">
+  <style>body{margin:0;font:400 16px/1.5 "Flisk Sans",system-ui,sans-serif}main{max-width:36rem;margin:0 auto;padding:64px 20px}h1{font-weight:400}a{color:inherit;text-underline-offset:3px}</style>
+</head>
+<body>
+  <main>
+    <h1>Page not found</h1>
+    <p>There is nothing at this address. <a href="/">See the product updates</a>.</p>
+  </main>
+  <script src="https://flisk.si/assets/bar.js" data-product="Product updates" data-icon="skills" data-accent="#22c55e" data-text="What is new on Flisk, as browser notifications." defer></script>
+</body>
+</html>
+`;
+
 export const clientScript = `// Turns notifications on and off. The browser's question appears only after a press.
 (async () => {
   const button = document.getElementById('toggle');
