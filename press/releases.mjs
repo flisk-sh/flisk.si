@@ -52,6 +52,8 @@ const hero = (kicker, title, lead, drawing) => `<header class="p-wrap p-hero"><d
 const LABELS = { added: 'New', changed: 'Changed', fixed: 'Fixed' };
 /** A release has a page of its own when there is something to read. */
 const worth = (r) => r.changes.length >= 2;
+/** Google is asked to index only a release with enough to read: a thin page costs the others their visit. */
+const FULL = 4;
 /** The line a release is told by: something new first, then a fix. */
 const lead = (r) => ['added', 'fixed', 'changed'].map((g) => r.changes.find((c) => c.group === g)).find(Boolean)?.text;
 const summary = (r) => Object.entries(LABELS).map(([g, l]) => { const n = r.changes.filter((c) => c.group === g).length; return n ? `${n} ${l.toLowerCase()}` : ''; }).filter(Boolean).join(', ') || 'upkeep only';
@@ -64,7 +66,7 @@ export function releasePage(r, ranked = new Set()) {
   const description = `${r.repo} ${r.tag}, released on ${day(r.date)}: ${summary(r)}.`;
   const groups = Object.entries(LABELS).map(([g, l]) => { const list = r.changes.filter((c) => c.group === g); return list.length ? `<h2>${l}</h2>\n<div class="p-list">\n${list.map((c, i) => `<div class="p-r"><span class="p-no">${i + 1}</span><span class="p-dot p-${g}"></span><span><h3>${esc(c.text)}</h3></span></div>`).join('\n')}\n</div>` : ''; }).filter(Boolean).join('\n');
   return {
-    path: `blog/releases/${slug(r)}`, kind: 'release', title, description, noindex: false,
+    path: `blog/releases/${slug(r)}`, kind: 'release', title, description, noindex: r.changes.length < FULL,
     body: `${hero(`${day(r.date)} · release`, `${r.repo} ${r.tag}`, description, 'release').replace('<p class="p-kick">', `${logo(icon(r.repo))}<p class="p-kick">`)}\n<div class="p-wrap">\n${groups}\n<nav class="p-chips">${ranked.has(r.repo) ? `<a class="p-chip" href="${RANKER}/flisk-sh/${esc(r.repo)}">${esc(r.repo)} on Ranker</a>` : ''}<a class="p-chip" href="/blog/releases/">All releases</a></nav>\n</div>\n<p class="p-wrap p-note">The lines are the titles of the changes in this release. A fixed template made this page, without AI.</p>`,
   };
 }
@@ -148,6 +150,6 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   }
   writeFileSync(join(root, '_includes/press_latest.html'), latest(all, items, ranked));
   const file = join(root, 'sitemap.xml');
-  writeFileSync(file, listed(readFileSync(file, 'utf8'), ['blog/releases', 'blog/new', ...made.map((p) => p.path)]));
+  writeFileSync(file, listed(readFileSync(file, 'utf8'), ['blog/releases', 'blog/new', ...made.filter((p) => !p.noindex).map((p) => p.path)]));
   console.log(`${all.length} releases, ${made.length} new pages, ${items.length} additions`);
 }

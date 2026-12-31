@@ -179,3 +179,9 @@ test('every repository has a logo, and each one is a file on the site', () => {
   assert.equal(own('https://link-preview.flisk.si', 'checks'), 'link-preview');
   assert.equal(own('https://example.com', 'checks'), 'checks');
 });
+
+test('a thin release page stays out of search, a full one does not', () => {
+  const r = (n) => ({ repo: 'gel', tag: 'v1.0.0', date: '2027-01-01', changes: Array.from({ length: n }, (_, i) => change(`feat: thing ${i}`)) });
+  assert.equal(releasePage(r(3)).noindex, true);
+  assert.equal(releasePage(r(4)).noindex, false);
+});
