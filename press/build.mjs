@@ -1,5 +1,6 @@
 // Flisk Press, the fixed lane (docs/adr/0013, 0014): Ranker's numbers in, pages out, no model.
 //   node press/build.mjs daily|weekly|trends|all [YYYY-MM-DD]
+// daily also makes the pages of games, videos and websites from Ranker's scanner (docs/adr/0015).
 // A dated page is written once. Trend pages, the front and (weekly) the topic shelves are written again.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -120,6 +121,32 @@ export function shelf(key, all, rising, date) {
   };
 }
 
+/** Ranker's daily scans beside the repos (docs/adr/0015): what they are called, and the two lists each holds. */
+export const SCANS = {
+  games: { art: 'play', label: 'Games', title: 'Games to try today', lists: ['New on Steam and climbing its chart', 'Made for the browser, shown on Hacker News'], site: ['games.flisk.si', 'Play browser games on Flisk Games'], from: 'Steam\'s charts and "Show HN" posts on Hacker News' },
+  videos: { art: 'rising', label: 'Videos', title: 'Videos worth watching today', lists: ['Voted up on Hacker News', 'New conference talks'], site: ['videos.flisk.si/trending', 'More on Flisk Videos'], from: 'Hacker News and media.ccc.de' },
+  websites: { art: 'web', label: 'Websites', title: 'New websites worth opening', lists: ['Their makers say an AI model made them', 'Voted very high on Hacker News'], site: ['websites.flisk.si', 'All the sites on Flisk Websites'], from: '"Show HN" posts on Hacker News, and Bluesky' },
+};
+const https = (u) => (/^https:\/\/[^\s"'<>]+$/.test(u ?? '') ? esc(u) : '');
+const facts = (x) => (x.made ? `The maker says: ${x.made}` : x.players ? `${num(x.players)} playing at once` : x.points ? `${num(x.points)} points on Hacker News` : x.views ? `${num(x.views)} views` : x.by || '');
+const find = (x) => `<a class="p-card p-find" href="${https(x.url)}" rel="noopener nofollow">${https(x.image) ? `<img class="p-shot" src="${https(x.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}<span><h3>${esc(x.title)}</h3>${said(x.about, 120)}</span><span class="p-who">${esc(facts(x))}</span></a>`;
+
+export function scan(kind, answer, date, before = []) {
+  const s = SCANS[kind];
+  const clean = (list, max) => (list ?? []).map((x) => ({ ...x, title: String(x.title ?? '').replace(/\[(video|audio)\]$/i, '').trim() })).filter((x) => x.title && https(x.url) && fit(`${x.title} ${x.about}`)).slice(0, max);
+  const [items, more] = [clean(answer?.items, 24), clean(answer?.more, 12)];
+  const all = [...items, ...more];
+  if (all.length < LEAST) return null;
+  const urls = all.map((x) => x.url);
+  const title = `${s.title}: ${all[0].title}`.slice(0, 90);
+  const description = `${all.length} ${kind} found by Flisk Ranker on ${date}, starting with ${all[0].title} and ${all[1].title}.`;
+  const block = (name, list) => (list.length ? `\n<h2>${name}</h2>\n<div class="p-cards">\n${list.map(find).join('\n')}\n</div>` : '');
+  return {
+    path: `blog/${kind}-${date}`, kind, title, description, noindex: before.length > 0 && urls.filter((u) => !before.includes(u)).length < NEW_ENOUGH, repos: urls,
+    body: `${hero(`${date} · ${s.label.toLowerCase()}`, title, description, s.art)}\n<div class="p-wrap">\n<p><a class="p-chip" href="https://${s.site[0]}">${s.site[1]}</a></p>${block(s.lists[0], items)}${block(s.lists[1], more)}\n</div>\n<p class="p-wrap p-note">Found by <a href="${RANKER}">Flisk Ranker</a> in ${esc(s.from)}. Nobody here has tried them all. Names and descriptions are their makers' words. A fixed template made this page, without AI.</p>`,
+  };
+}
+
 /** The front of the blog: every list with its leaders, every topic with its drawing, and the dated issues. */
 export function cover(trends, all, date) {
   const block = (key) => { const list = trends[key] ?? []; const [, when] = PERIODS[key]; return list.length >= LEAST ? `<h2><a href="/blog/trending/${key}/">Trending ${when}</a></h2>\n<div class="p-cards">\n${list.slice(0, 6).map((r, i) => card(r, i + 1)).join('\n')}\n</div>` : ''; };
@@ -132,7 +159,12 @@ description: "What is rising on GitHub today, this week, this month and this yea
 ---
 {% assign issues = site.pages | where: "layout", "press" | where_exp: "p", "p.kind != 'trend'" | where_exp: "p", "p.kind != 'topic'" | where_exp: "p", "p.kind != 'shelf'" | where_exp: "p", "p.repos" | sort: "date" | reverse %}
 ${hero(`${date} · Flisk blog`, 'Trending open source, every day', `${num(all.length)} recommended projects from Flisk Ranker, sorted by what is rising now and by topic.`)}
+{% assign today = issues | where_exp: "p", "p.scan" %}
 <div class="p-wrap">
+{% if today.size > 0 %}<h2>New today: games, videos and websites</h2>
+<div class="p-cards">
+{% for p in today limit: 3 %}<a class="p-card p-tile" href="{{ p.url }}"><img class="p-thumb" src="/assets/press/art/{% if p.kind == 'games' %}play{% elsif p.kind == 'videos' %}rising{% else %}web{% endif %}.svg" alt="" width="480" height="320"><span class="p-kick">{{ p.kind }} · {{ p.date | date: "%-d %B %Y" }}</span><span><h3>{{ p.title | escape }}</h3><p>{{ p.description | escape }}</p></span></a>
+{% endfor %}</div>{% endif %}
 ${periods('')}
 {% include press_latest.html %}
 ${['today', 'week', 'month', 'year'].map(block).filter(Boolean).join('\n')}
@@ -149,7 +181,7 @@ ${tiles.join('\n')}
 `;
 }
 
-const front = (p, date) => ['---', 'layout: press', `kind: ${p.kind}`, `title: ${JSON.stringify(p.title)}`, `description: ${JSON.stringify(p.description)}`, `date: ${date}`, `noindex: ${p.noindex}`, ...(p.repos ? [`repos: ${JSON.stringify(p.repos)}`] : []), '---', ''].join('\n');
+const front = (p, date) => ['---', 'layout: press', `kind: ${p.kind}`, `title: ${JSON.stringify(p.title)}`, `description: ${JSON.stringify(p.description)}`, `date: ${date}`, `noindex: ${p.noindex}`, ...(p.scan ? ['scan: true'] : []), ...(p.repos ? [`repos: ${JSON.stringify(p.repos)}`] : []), '---', ''].join('\n');
 // sitemap.xml is one plain list: GEL rewrites it and keeps this site's own lines (flisk-sh/gel ADR 0066). So a page is a line,
 // added after the last page of this site, and a page kept out of search is not one.
 export function listed(map, paths) {
@@ -182,9 +214,9 @@ export function retire(root, path) {
   return true;
 }
 
-const lastDaily = (root, date) => {
+const lastOf = (root, kind, date) => {
   const dir = join(root, 'blog');
-  const prev = existsSync(dir) ? readdirSync(dir).filter((d) => /^daily-\d{4}-\d\d-\d\d$/.test(d) && d < `daily-${date}`).sort((a, b) => (String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0)).at(-1) : undefined;
+  const prev = existsSync(dir) ? readdirSync(dir).filter((d) => d.startsWith(`${kind}-`) && /^[a-z]+-\d{4}-\d\d-\d\d$/.test(d) && d < `${kind}-${date}`).sort((a, b) => (String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0)).at(-1) : undefined;
   return prev ? reposOf(join(dir, prev, 'index.html')) : [];
 };
 
@@ -246,7 +278,11 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const found = await catalogue(Object.values(rows).flat().map((r) => r.repo));
   const trends = Object.fromEntries(Object.entries(rows).map(([key, list]) => [key, ranked(list, found)]));
   const all = [...found.values()];
-  if (what === 'daily' || what === 'all') add(daily(trends.today, date, lastDaily(root, date), await voto(get)));
+  if (what === 'daily' || what === 'all') add(daily(trends.today, date, lastOf(root, 'daily', date), await voto(get)));
+  // A scan that did not arrive is no page of its own; the rest of the day still goes out.
+  if (what === 'daily' || what === 'all') {
+    for (const kind of Object.keys(SCANS)) add(scan(kind, await get(`/api/v1/${kind}`).catch((e) => { console.warn(e.message); return null; }), date, lastOf(root, kind, date)));
+  }
   if (what === 'weekly' || what === 'all') add(weekly(trends.week, date));
   for (const key of Object.keys(PERIODS)) {
     const page = trend(key, trends[key], date);

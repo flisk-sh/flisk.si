@@ -1,4 +1,4 @@
-// Flisk's own stream (docs/adr/0015): every release of every public flisk-sh repository, and what was added, without a model.
+// Flisk's own stream (docs/adr/0016): every release of every public flisk-sh repository, and what was added, without a model.
 //   node press/releases.mjs
 // Releases come from git tags and the commit titles between them; additions from _data/catalog.yml.
 import { execFileSync } from 'node:child_process';

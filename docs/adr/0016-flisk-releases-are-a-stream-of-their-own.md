@@ -1,4 +1,4 @@
-# ADR-0015: Flisk's releases are a stream of their own
+# ADR-0016: Flisk's releases are a stream of their own
 
 - Status: Accepted (2026-12-31). Builds on [ADR 0013](0013-flisk-press-publishes-stories-by-itself.md).
 
