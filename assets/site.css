@@ -221,6 +221,11 @@ h1 span { display: inline-block; }
   .tools:has(input:not(:placeholder-shown)) .jump { display: none; }
 }
 
+/* Trending opens the blog, so it stands for Blog where there is no room for both. */
+@media (max-width: 900px) {
+  .top-links a[href="/blog/"] + a[href="/blog/"] { display: none; }
+}
+
 /* Teams and Usage need the room. The bar above has Discord too, and the end of the page links to GitHub. */
 @media (max-width: 760px) {
   .top-links a[href*="discord"], .top-links a[href*="github"] { display: none; }
