@@ -4,6 +4,7 @@ import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { catalogued, change, releasePage } from '../press/releases.mjs';
 import { TOPICS, cover, daily, fit, listed, shelf, trend, weekly, retire, voto, words, write } from '../press/build.mjs';
 
 const list = Array.from({ length: 10 }, (_, i) => ({ repo: `owner/repo-${i}`, gain: 100 - i, tagline: 'Does one thing.', kind: 'code/x', stars: 500 }));
@@ -122,4 +123,25 @@ test('adult and hacking projects are not listed, and a shelf says how many it ch
 // GitHub Pages builds with Jekyll 3, where where_exp takes one comparison. "a or b" stopped the whole site from building on 2026-12-31.
 test('no where_exp of the blog joins two comparisons', () => {
   for (const f of ['../blog/index.html', '../blog/stories.json']) assert.doesNotMatch(readFileSync(new URL(f, import.meta.url), 'utf8'), /where_exp: "p", "[^"]* (or|and) /);
+});
+
+test('upkeep is not a change a reader sees, and a release with little to say has no page', () => {
+  for (const s of ['chore: bump x', 'ci: run tests', 'docs: readme', 'fix(deps): bump y', 'v1.2.3']) assert.equal(change(s), null, s);
+  assert.deepEqual(change('feat(cli): run two services (#4)'), { group: 'added', text: 'Run two services' });
+  assert.equal(releasePage({ repo: 'a', tag: 'v1.0.0', date: '2027-01-01', changes: [change('fix: one')] }), null);
+  const page = releasePage({ repo: '.github', tag: 'v1.0.0', date: '2027-01-01', changes: [change('feat: {{ x }}'), change('fix: two')] });
+  assert.equal(page.path, 'blog/releases/github-1-0-0');
+  assert.ok(!page.body.includes('{{'));
+});
+
+test('an addition is dated from the catalog, or from the day its repository was made', () => {
+  const yaml = '  - name: A\n    url: https://a.flisk.si\n    text: Does A.\n  - name: B\n    url: https://b.example\n    text: Does B.\n    added: 2027-01-02\n  - name: C\n    url: https://c.example\n    text: No date.\n';
+  const got = catalogued(yaml, [{ name: 'a', html_url: 'https://github.com/flisk-sh/a', created_at: '2026-12-01T00:00:00Z' }]);
+  assert.deepEqual(got.map((i) => i.name), ['B', 'A']);
+});
+
+test('a click on a repo goes to Ranker, never straight to GitHub', () => {
+  const html = daily(list, '2027-01-01').body + cover({ today: list }, list, '2027-01-01') + releasePage({ repo: 'gel', tag: 'v1.0.0', date: '2027-01-01', changes: [change('feat: a'), change('fix: b')] }).body;
+  assert.ok(html.includes('https://ranker.flisk.si/owner/repo-0'));
+  assert.doesNotMatch(html, /href="https:\/\/github\.com/);
 });

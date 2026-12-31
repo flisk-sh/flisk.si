@@ -1,0 +1,124 @@
+// Flisk's own stream (docs/adr/0015): every release of every public flisk-sh repository, and what was added, without a model.
+//   node press/releases.mjs
+// Releases come from git tags and the commit titles between them; additions from _data/catalog.yml.
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { esc, listed, write } from './build.mjs';
+
+const ORG = 'https://github.com/flisk-sh';
+const VERSION = /^v?(\d+)\.(\d+)\.(\d+)$/;
+const EACH = 10;
+const RANKER = 'https://ranker.flisk.si';
+/** Our repositories open on Ranker too, never straight on GitHub. */
+const ours = (url) => url.replace(/^https:\/\/github\.com\/(flisk-sh\/[^/#?]+).*$/, `${RANKER}/$1`);
+
+const order = (tag) => tag.match(VERSION).slice(1).map(Number);
+const newer = (a, b) => { const x = order(a), y = order(b); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; };
+
+/** A commit title a reader cares about, said plainly; null for upkeep. */
+export function change(subject) {
+  const m = subject.replace(/\s*\(#\d+\)\s*$/, '').match(/^(?:(\w+)(?:\(([^)]*)\))?(!)?:\s*)?(.+)$/);
+  const [, type, scope, breaking, text] = m;
+  if (/^(chore|ci|docs|test|tests|build|refactor|style|release|revert)$/i.test(type ?? '') || /^(bump|merge|release|v?\d+\.\d+)/i.test(text) || /deps/i.test(scope ?? '')) return null;
+  const group = breaking ? 'changed' : type === 'feat' ? 'added' : type === 'fix' ? 'fixed' : 'changed';
+  return { group, text: text[0].toUpperCase() + text.slice(1) };
+}
+
+const day = (iso) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
+const month = (iso) => new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
+const slug = (r) => `${r.repo.replace(/[^a-z0-9-]+/gi, '-').replace(/^-+|-+$/g, '')}-${r.tag.replace(/^v/, '').replace(/\./g, '-')}`.toLowerCase();
+const art = (k) => `<img class="p-art" src="/assets/press/art/${k}.svg" alt="" width="480" height="320">`;
+const hero = (kicker, title, lead, drawing) => `<header class="p-wrap p-hero"><div><p class="p-kick">${esc(kicker)}</p><h1>${esc(title)}</h1><p class="p-lead">${esc(lead)}</p></div>${art(drawing)}</header>`;
+const LABELS = { added: 'New', changed: 'Changed', fixed: 'Fixed' };
+/** A release has a page of its own when there is something to read. */
+const worth = (r) => r.changes.length >= 2;
+const summary = (r) => Object.entries(LABELS).map(([g, l]) => { const n = r.changes.filter((c) => c.group === g).length; return n ? `${n} ${l.toLowerCase()}` : ''; }).filter(Boolean).join(', ') || 'upkeep only';
+const href = (r) => (worth(r) ? `/blog/releases/${slug(r)}/` : `${RANKER}/flisk-sh/${r.repo}`);
+const card = (r) => `<a class="p-card" href="${esc(href(r))}"><span class="p-kick">${day(r.date)}</span><span><h3>${esc(r.repo)} <span class="p-g">${esc(r.tag)}</span></h3><p>${esc(r.changes[0]?.text ?? 'Upkeep only.')}</p></span><span class="p-who">${summary(r)}</span></a>`;
+
+export function releasePage(r) {
+  if (!worth(r)) return null;
+  const title = `${r.repo} ${r.tag}: ${r.changes[0].text}`.slice(0, 110);
+  const description = `${r.repo} ${r.tag}, released on ${day(r.date)}: ${summary(r)}.`;
+  const groups = Object.entries(LABELS).map(([g, l]) => { const list = r.changes.filter((c) => c.group === g); return list.length ? `<h2>${l}</h2>\n<div class="p-list">\n${list.map((c, i) => `<div class="p-r"><span class="p-no">${i + 1}</span><span class="p-dot p-${g}"></span><span><h3>${esc(c.text)}</h3></span></div>`).join('\n')}\n</div>` : ''; }).filter(Boolean).join('\n');
+  return {
+    path: `blog/releases/${slug(r)}`, kind: 'release', title, description, noindex: false,
+    body: `${hero(`${day(r.date)} · release`, `${r.repo} ${r.tag}`, description, 'release')}\n<div class="p-wrap">\n${groups}\n<nav class="p-chips"><a class="p-chip" href="${RANKER}/flisk-sh/${esc(r.repo)}">${esc(r.repo)} on Ranker</a><a class="p-chip" href="/blog/releases/">All releases</a></nav>\n</div>\n<p class="p-wrap p-note">The lines are the titles of the changes in this release. A fixed template made this page, without AI.</p>`,
+  };
+}
+
+const page = (title, description, body) => `---\nlayout: press\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(description)}\n---\n${body}\n`;
+
+export function changelog(every) {
+  const all = every.filter((r) => r.changes.length); // a release with nothing to tell is not listed
+  const months = Object.groupBy(all, (r) => month(r.date));
+  const title = 'Flisk releases';
+  const description = `Every release of Flisk's open-source projects: ${all.length} releases across ${new Set(all.map((r) => r.repo)).size} projects.`;
+  return page(title, description, `${hero('Changelog', title, description, 'release')}\n<div class="p-wrap">\n<nav class="p-chips"><a class="p-chip" href="/blog/new/">What is new in Flisk</a><a class="p-chip" href="https://updates.flisk.si">Get a notification for the big ones</a></nav>\n${Object.entries(months).map(([m, list]) => `<h2>${m}</h2>\n<div class="p-cards">\n${list.map(card).join('\n')}\n</div>`).join('\n')}\n</div>`);
+}
+
+export function additions(items) {
+  const months = Object.groupBy(items, (i) => month(i.date));
+  const title = 'What is new in Flisk';
+  const description = `${items.length} products, tools and templates, by the month they arrived.`;
+  return page(title, description, `${hero('New', title, description, 'new')}\n<div class="p-wrap">\n<nav class="p-chips"><a class="p-chip" href="/blog/releases/">All releases</a></nav>\n${Object.entries(months).map(([m, list]) => `<h2>${m}</h2>\n<div class="p-cards">\n${list.map((i) => `<a class="p-card" href="${esc(ours(i.url))}"><span class="p-kick">${day(i.date)}</span><span><h3>${esc(i.name)}</h3><p>${esc(i.text)}</p></span></a>`).join('\n')}\n</div>`).join('\n')}\n</div>`);
+}
+
+const latest = (all, items) => `<h2><a href="/blog/releases/">Latest Flisk releases</a></h2>\n<div class="p-cards">\n${all.filter(worth).slice(0, 6).map(card).join('\n')}\n</div>\n<h2><a href="/blog/new/">Recently added to Flisk</a></h2>\n<div class="p-cards">\n${items.slice(0, 6).map((i) => `<a class="p-card p-sum" href="${esc(ours(i.url))}"><span class="p-kick">${day(i.date)}</span><span><h3>${esc(i.name)}</h3><p>${esc(i.text)}</p></span></a>`).join('\n')}\n</div>\n`;
+
+const run = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'pipe'] });
+
+function repositories() {
+  const out = run('gh', ['api', '-X', 'GET', 'search/repositories', '-f', 'q=org:flisk-sh is:public archived:false', '-f', 'per_page=100', '--jq', '.items[] | {name, html_url, created_at, description}']);
+  return out.trim().split('\n').map((l) => JSON.parse(l));
+}
+
+/** The last releases of one repository: its version tags, and the commit titles between each and the one before. */
+function releases(repo, scratch) {
+  const dir = join(scratch, repo);
+  if (!run('git', ['ls-remote', '--tags', `${ORG}/${repo}`]).split('\n').some((l) => VERSION.test(l.split('refs/tags/')[1] ?? ''))) return [];
+  run('git', ['clone', '-q', '--bare', '--filter=tree:0', `${ORG}/${repo}`, dir]);
+  const tags = run('git', ['tag'], dir).split('\n').filter((t) => VERSION.test(t)).sort(newer).reverse();
+  return tags.slice(0, EACH).map((tag, i) => {
+    const before = tags[i + 1];
+    const subjects = run('git', ['log', '--no-merges', '--format=%s', '-n', '60', before ? `${before}..${tag}` : tag], dir).split('\n').filter(Boolean);
+    return { repo, tag, date: run('git', ['log', '-1', '--format=%cI', tag], dir).trim(), changes: subjects.map(change).filter(Boolean).slice(0, 20) };
+  });
+}
+
+// The catalog is plain YAML of one shape: "- name:" starts an item, its fields follow, indented.
+export function catalogued(yaml, repos) {
+  const born = new Map(repos.flatMap((r) => [[r.html_url.toLowerCase(), r.created_at], [`https://${r.name}.flisk.si`, r.created_at]]));
+  const seen = new Set();
+  return yaml.split(/^\s*- name:/m).slice(1).flatMap((block) => {
+    const field = (k) => block.match(new RegExp(`^\\s+${k}:\\s*(.+)$`, 'm'))?.[1].trim().replace(/^["']|["']$/g, '');
+    const name = block.split('\n')[0].trim().replace(/^["']|["']$/g, '');
+    const url = field('url'), text = field('text');
+    const date = field('added') ?? born.get(url?.toLowerCase().replace(/\/$/, ''));
+    if (!url?.startsWith('https://') || !text || !date || seen.has(url)) return [];
+    seen.add(url);
+    return [{ name, url, text, date }];
+  }).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  const root = process.cwd();
+  const repos = repositories();
+  const scratch = mkdtempSync(join(tmpdir(), 'releases-'));
+  const all = repos.flatMap((r) => releases(r.name, scratch)).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+  rmSync(scratch, { recursive: true, force: true });
+  if (all.length < 10) throw new Error(`only ${all.length} releases found, so nothing is written`);
+  const items = catalogued(readFileSync(join(root, '_data/catalog.yml'), 'utf8'), repos);
+  const made = all.map(releasePage).filter((p) => write(root, p, p && all.find((r) => `blog/releases/${slug(r)}` === p.path).date.slice(0, 10)));
+  for (const [path, html] of [['blog/releases', changelog(all)], ['blog/new', additions(items)]]) {
+    mkdirSync(join(root, path), { recursive: true });
+    writeFileSync(join(root, path, 'index.html'), html);
+  }
+  writeFileSync(join(root, '_includes/press_latest.html'), latest(all, items));
+  const file = join(root, 'sitemap.xml');
+  writeFileSync(file, listed(readFileSync(file, 'utf8'), ['blog/releases', 'blog/new', ...made.map((p) => p.path)]));
+  console.log(`${all.length} releases, ${made.length} new pages, ${items.length} additions`);
+}

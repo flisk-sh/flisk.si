@@ -64,3 +64,7 @@ body.press { background: #08090a radial-gradient(900px 420px at 70% -80px, #3b2a
 .press .p-tile .p-chips { margin: 0; }
 .press h2 a:hover { color: #9b9cf8; }
 @media (max-width: 760px) { .press .p-hero { grid-template-columns: minmax(0, 1fr); gap: 1rem; } .press .p-hero .p-art { order: -1; max-width: 22rem; margin: 0 auto; } }
+.press .p-dot { width: 10px; height: 10px; border-radius: 9px; background: #8b8cf6; margin: auto; }
+.press .p-dot.p-added { background: #7ee2a8; }
+.press .p-dot.p-fixed { background: #ffb35c; }
+.press .p-card h3 .p-g { font-size: .85rem; }
