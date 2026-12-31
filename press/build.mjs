@@ -123,12 +123,12 @@ export function shelf(key, all, rising, date) {
 
 /** Ranker's daily scans beside the repos (docs/adr/0015): what they are called, and the two lists each holds. */
 export const SCANS = {
-  games: { art: 'play', label: 'Games', title: 'Games to try today', lists: ['New on Steam and climbing its chart', 'Made for the browser, shown on Hacker News'], site: ['games.flisk.si', 'Play browser games on Flisk Games'], from: 'Steam\'s charts and "Show HN" posts on Hacker News' },
+  games: { art: 'play', label: 'Games', title: 'Games to try today', lists: ['Trending browser games', 'New browser games'], site: ['games.flisk.si', 'Play browser games on Flisk Games'], from: '"Show HN" posts on Hacker News' },
   videos: { art: 'rising', label: 'Videos', title: 'Videos worth watching today', lists: ['Voted up on Hacker News', 'New conference talks'], site: ['videos.flisk.si/trending', 'More on Flisk Videos'], from: 'Hacker News and media.ccc.de' },
   websites: { art: 'web', label: 'Websites', title: 'New websites worth opening', lists: ['Their makers say an AI model made them', 'Voted very high on Hacker News'], site: ['websites.flisk.si', 'All the sites on Flisk Websites'], from: '"Show HN" posts on Hacker News, and Bluesky' },
 };
 const https = (u) => (/^https:\/\/[^\s"'<>]+$/.test(u ?? '') ? esc(u) : '');
-const facts = (x) => (x.made ? `The maker says: ${x.made}` : x.players ? `${num(x.players)} playing at once` : x.points ? `${num(x.points)} points on Hacker News` : x.views ? `${num(x.views)} views` : x.by || '');
+const facts = (x) => (x.made ? `The maker says: ${x.made}` : x.points ? `${num(x.points)} points on Hacker News` : x.views ? `${num(x.views)} views` : x.by || '');
 const find = (x) => `<a class="p-card p-find" href="${https(x.url)}" rel="noopener nofollow">${https(x.image) ? `<img class="p-shot" src="${https(x.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}<span><h3>${esc(x.title)}</h3>${said(x.about, 120)}</span><span class="p-who">${esc(facts(x))}</span></a>`;
 
 export function scan(kind, answer, date, before = []) {
