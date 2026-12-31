@@ -2,5 +2,5 @@
 layout: null
 ---
 {%- comment -%} The pages and the repos each one lists. VOTO reads this and shows them on a product's page (docs/adr/0013). {%- endcomment -%}
-{%- assign issues = site.pages | where: "layout", "press" | where_exp: "p", "p.kind == 'daily' or p.kind == 'weekly'" | where_exp: "p", "p.noindex != true" | sort: "date" | reverse -%}
+{%- assign issues = site.pages | where: "layout", "press" | where_exp: "p", "p.kind != 'trend'" | where_exp: "p", "p.kind != 'topic'" | where_exp: "p", "p.kind != 'shelf'" | where_exp: "p", "p.repos" | where_exp: "p", "p.noindex != true" | sort: "date" | reverse -%}
 {"items":[{% for p in issues limit: 60 %}{"url":{{ p.url | absolute_url | jsonify }},"title":{{ p.title | jsonify }},"date":{{ p.date | date: "%Y-%m-%d" | jsonify }},"repos":{{ p.repos | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}

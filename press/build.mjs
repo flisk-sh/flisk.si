@@ -129,7 +129,7 @@ layout: press
 title: "Trending open source, every day"
 description: "What is rising on GitHub today, this week, this month and this year, by topic, counted by Flisk Ranker."
 ---
-{% assign issues = site.pages | where: "layout", "press" | where_exp: "p", "p.kind == 'daily' or p.kind == 'weekly'" | sort: "date" | reverse %}
+{% assign issues = site.pages | where: "layout", "press" | where_exp: "p", "p.kind != 'trend'" | where_exp: "p", "p.kind != 'topic'" | where_exp: "p", "p.kind != 'shelf'" | where_exp: "p", "p.repos" | sort: "date" | reverse %}
 ${hero(`${date} · Flisk blog`, 'Trending open source, every day', `${num(all.length)} recommended projects from Flisk Ranker, sorted by what is rising now and by topic.`)}
 <div class="p-wrap">
 ${periods('')}
