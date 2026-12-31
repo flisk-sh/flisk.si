@@ -1,0 +1,151 @@
+---
+layout: press
+kind: release
+title: "flisk-cli v1.4.87: No-Docker demo becomes a three-service stack you own"
+description: "flisk-cli v1.4.87, released on 21 December 2026: 3 new, 27 changed, 99 fixed."
+date: 2026-12-21
+noindex: false
+---
+<header class="p-wrap p-hero"><div><p class="p-kick">21 December 2026 · release</p><h1>flisk-cli v1.4.87</h1><p class="p-lead">flisk-cli v1.4.87, released on 21 December 2026: 3 new, 27 changed, 99 fixed.</p></div><img class="p-art" src="/assets/press/art/release.svg" alt="" width="480" height="320"></header>
+<div class="p-wrap">
+<h2>New</h2>
+<div class="p-list">
+<div class="p-r"><span class="p-no">1</span><span class="p-dot p-added"></span><span><h3>No-Docker demo becomes a three-service stack you own</h3></span></div>
+<div class="p-r"><span class="p-no">2</span><span class="p-dot p-added"></span><span><h3>Add Rattle as a backend language, with a self-publishing toolchain</h3></span></div>
+<div class="p-r"><span class="p-no">3</span><span class="p-dot p-added"></span><span><h3>Store the opening MCP answers as static files</h3></span></div>
+</div>
+<h2>Changed</h2>
+<div class="p-list">
+<div class="p-r"><span class="p-no">1</span><span class="p-dot p-changed"></span><span><h3>Defer loading the dashboard renderer until ui runs</h3></span></div>
+<div class="p-r"><span class="p-no">2</span><span class="p-dot p-changed"></span><span><h3>Remove the images of deleted projects in flisk up</h3></span></div>
+<div class="p-r"><span class="p-no">3</span><span class="p-dot p-changed"></span><span><h3>Reject resource paths that escape the project through a symlink, including --dockerfile and the migrator</h3></span></div>
+<div class="p-r"><span class="p-no">4</span><span class="p-dot p-changed"></span><span><h3>Cap flisk version reads and read npm installs without starting shims</h3></span></div>
+<div class="p-r"><span class="p-no">5</span><span class="p-dot p-changed"></span><span><h3>Read running containers once per run and cap probes at 8</h3></span></div>
+<div class="p-r"><span class="p-no">6</span><span class="p-dot p-changed"></span><span><h3>Apply Biome fixes and rebuild cli/dist</h3></span></div>
+<div class="p-r"><span class="p-no">7</span><span class="p-dot p-changed"></span><span><h3>Read Win32_Service once in port-owner query</h3></span></div>
+<div class="p-r"><span class="p-no">8</span><span class="p-dot p-changed"></span><span><h3>Refuse resource --feature prisma over an existing &#60;name&#62;-migrator (#799)</h3></span></div>
+<div class="p-r"><span class="p-no">9</span><span class="p-dot p-changed"></span><span><h3>Check every service.json is writable before flisk stack changes any (#801)</h3></span></div>
+<div class="p-r"><span class="p-no">10</span><span class="p-dot p-changed"></span><span><h3>Reject flisk stack --list with a stack name or --resources (#802)</h3></span></div>
+<div class="p-r"><span class="p-no">11</span><span class="p-dot p-changed"></span><span><h3>Count any HTTP reply as a running service in flisk networks</h3></span></div>
+<div class="p-r"><span class="p-no">12</span><span class="p-dot p-changed"></span><span><h3>Avoid quadratic placeholder regexes in public-env secret scan</h3></span></div>
+<div class="p-r"><span class="p-no">13</span><span class="p-dot p-changed"></span><span><h3>Validate FLISK_UP_READY_TIMEOUT_MS before waiting for readiness (#810)</h3></span></div>
+<div class="p-r"><span class="p-no">14</span><span class="p-dot p-changed"></span><span><h3>List files only in eject dry run output (#98)</h3></span></div>
+<div class="p-r"><span class="p-no">15</span><span class="p-dot p-changed"></span><span><h3>Escape control characters and quote spec.master name and version as Starlark</h3></span></div>
+<div class="p-r"><span class="p-no">16</span><span class="p-dot p-changed"></span><span><h3>Run bash stacks-and-resources lookups in parallel</h3></span></div>
+<div class="p-r"><span class="p-no">17</span><span class="p-dot p-changed"></span><span><h3>Stream upgrade downloads to disk and hash as they arrive</h3></span></div>
+<div class="p-r"><span class="p-no">18</span><span class="p-dot p-changed"></span><span><h3>Stream upgrade downloads to disk and hash as they arrive</h3></span></div>
+<div class="p-r"><span class="p-no">19</span><span class="p-dot p-changed"></span><span><h3>Stream upgrade downloads to disk and hash as they arrive</h3></span></div>
+<div class="p-r"><span class="p-no">20</span><span class="p-dot p-changed"></span><span><h3>Stream upgrade downloads to disk and hash as they arrive</h3></span></div>
+<div class="p-r"><span class="p-no">21</span><span class="p-dot p-changed"></span><span><h3>Stream upgrade downloads to disk and hash as they arrive</h3></span></div>
+<div class="p-r"><span class="p-no">22</span><span class="p-dot p-changed"></span><span><h3>Stream upgrade downloads to disk and hash as they arrive</h3></span></div>
+<div class="p-r"><span class="p-no">23</span><span class="p-dot p-changed"></span><span><h3>Stream upgrade downloads to disk and hash as they arrive</h3></span></div>
+<div class="p-r"><span class="p-no">24</span><span class="p-dot p-changed"></span><span><h3>Stream upgrade downloads to disk and hash as they arrive</h3></span></div>
+<div class="p-r"><span class="p-no">25</span><span class="p-dot p-changed"></span><span><h3>Answer MCP resource_list and stack_list in-process</h3></span></div>
+<div class="p-r"><span class="p-no">26</span><span class="p-dot p-changed"></span><span><h3>Install local services concurrently in flisk create</h3></span></div>
+<div class="p-r"><span class="p-no">27</span><span class="p-dot p-changed"></span><span><h3>Look up bash completion stacks and resources only when needed</h3></span></div>
+</div>
+<h2>Fixed</h2>
+<div class="p-list">
+<div class="p-r"><span class="p-no">1</span><span class="p-dot p-fixed"></span><span><h3>Install ca-certificates in the toolchain stage</h3></span></div>
+<div class="p-r"><span class="p-no">2</span><span class="p-dot p-fixed"></span><span><h3>Detect and report local service crash loops (#999)</h3></span></div>
+<div class="p-r"><span class="p-no">3</span><span class="p-dot p-fixed"></span><span><h3>Sort imported names in commands/project.ts</h3></span></div>
+<div class="p-r"><span class="p-no">4</span><span class="p-dot p-fixed"></span><span><h3>Name the CI workflow flisk project adds (#1001)</h3></span></div>
+<div class="p-r"><span class="p-no">5</span><span class="p-dot p-fixed"></span><span><h3>Resolve default branch ref in git preflight (#1112)</h3></span></div>
+<div class="p-r"><span class="p-no">6</span><span class="p-dot p-fixed"></span><span><h3>Make the generated CI workflow pass on a fresh checkout</h3></span></div>
+<div class="p-r"><span class="p-no">7</span><span class="p-dot p-fixed"></span><span><h3>Pull Docker models concurrently under one deadline</h3></span></div>
+<div class="p-r"><span class="p-no">8</span><span class="p-dot p-fixed"></span><span><h3>Drop unsupported --concurrent-tasks from install-deps.sh</h3></span></div>
+<div class="p-r"><span class="p-no">9</span><span class="p-dot p-fixed"></span><span><h3>Skip Docker Model Runner models that are already present</h3></span></div>
+<div class="p-r"><span class="p-no">10</span><span class="p-dot p-fixed"></span><span><h3>Test that every lazy command module imports, register wait in the switch</h3></span></div>
+<div class="p-r"><span class="p-no">11</span><span class="p-dot p-fixed"></span><span><h3>Add vite/client types to 1 Vite apps (GEL)</h3></span></div>
+<div class="p-r"><span class="p-no">12</span><span class="p-dot p-fixed"></span><span><h3>Install without lifecycle scripts in 1 shell scripts (GEL)</h3></span></div>
+<div class="p-r"><span class="p-no">13</span><span class="p-dot p-fixed"></span><span><h3>1 MCP listing fixes from GEL (1 -&#62; 0 findings)</h3></span></div>
+<div class="p-r"><span class="p-no">14</span><span class="p-dot p-fixed"></span><span><h3>Mark the image-build bun install as needing scripts (S6505)</h3></span></div>
+<div class="p-r"><span class="p-no">15</span><span class="p-dot p-fixed"></span><span><h3>Patch effect and deepmerge-ts in the prisma job example</h3></span></div>
+<div class="p-r"><span class="p-no">16</span><span class="p-dot p-fixed"></span><span><h3>Refuse resource names that discovery skips</h3></span></div>
+<div class="p-r"><span class="p-no">17</span><span class="p-dot p-fixed"></span><span><h3>Clear the two GEL guard findings on main</h3></span></div>
+<div class="p-r"><span class="p-no">18</span><span class="p-dot p-fixed"></span><span><h3>A Vite frontend's generated tsconfig loads vite/client types</h3></span></div>
+<div class="p-r"><span class="p-no">19</span><span class="p-dot p-fixed"></span><span><h3>5 CodeQL sanitization fixes in 5 files (GEL)</h3></span></div>
+<div class="p-r"><span class="p-no">20</span><span class="p-dot p-fixed"></span><span><h3>No install scripts, frozen installs, non-root user in 10 Dockerfiles (GEL)</h3></span></div>
+<div class="p-r"><span class="p-no">21</span><span class="p-dot p-fixed"></span><span><h3>19 MCP listing fixes from GEL (27 -&#62; 8 findings)</h3></span></div>
+<div class="p-r"><span class="p-no">22</span><span class="p-dot p-fixed"></span><span><h3>Make 14 example images build again, and build changed ones in CI</h3></span></div>
+<div class="p-r"><span class="p-no">23</span><span class="p-dot p-fixed"></span><span><h3>Use [[ ]] in the toolchain scripts, so GEL guards pass on main</h3></span></div>
+<div class="p-r"><span class="p-no">24</span><span class="p-dot p-fixed"></span><span><h3>Pack each library crate's .rtg and .rts beside its .rti</h3></span></div>
+<div class="p-r"><span class="p-no">25</span><span class="p-dot p-fixed"></span><span><h3>Use [[ ]] tests in package.sh (bash:S7688)</h3></span></div>
+<div class="p-r"><span class="p-no">26</span><span class="p-dot p-fixed"></span><span><h3>Pack each library crate's .rtc next to its .rti</h3></span></div>
+<div class="p-r"><span class="p-no">27</span><span class="p-dot p-fixed"></span><span><h3>Sync .claude/skills flisk-agent-ops with its shipped template</h3></span></div>
+<div class="p-r"><span class="p-no">28</span><span class="p-dot p-fixed"></span><span><h3>Sync .claude/skills flisk-recipe-ai-agent with its shipped template</h3></span></div>
+<div class="p-r"><span class="p-no">29</span><span class="p-dot p-fixed"></span><span><h3>Reword 9 lines the Claude plugin directory would refuse (GEL)</h3></span></div>
+<div class="p-r"><span class="p-no">30</span><span class="p-dot p-fixed"></span><span><h3>Carry the build between bootstrap stages, and keep the workflow inside the repo's CI gates</h3></span></div>
+<div class="p-r"><span class="p-no">31</span><span class="p-dot p-fixed"></span><span><h3>Reword undefined lines the Claude plugin directory would refuse (GEL)</h3></span></div>
+<div class="p-r"><span class="p-no">32</span><span class="p-dot p-fixed"></span><span><h3>Stop config detail navigation switching hidden services (#1059)</h3></span></div>
+<div class="p-r"><span class="p-no">33</span><span class="p-dot p-fixed"></span><span><h3>8 MCP listing fixes from GEL (35 -&#62; 27 findings)</h3></span></div>
+<div class="p-r"><span class="p-no">34</span><span class="p-dot p-fixed"></span><span><h3>5 mechanical fixes in 2 files (GEL)</h3></span></div>
+<div class="p-r"><span class="p-no">35</span><span class="p-dot p-fixed"></span><span><h3>Resolve .env placeholders in service.json and flag unresolved vars</h3></span></div>
+<div class="p-r"><span class="p-no">36</span><span class="p-dot p-fixed"></span><span><h3>Render INFO badge for status events in EventsScreen (#1058)</h3></span></div>
+<div class="p-r"><span class="p-no">37</span><span class="p-dot p-fixed"></span><span><h3>5 mechanical fixes in 2 files (GEL)</h3></span></div>
+<div class="p-r"><span class="p-no">38</span><span class="p-dot p-fixed"></span><span><h3>Avoid Unicode ellipsis truncation in ASCII mode</h3></span></div>
+<div class="p-r"><span class="p-no">39</span><span class="p-dot p-fixed"></span><span><h3>Expand FileTree for selected paths and autogenerated files on FILES tab</h3></span></div>
+<div class="p-r"><span class="p-no">40</span><span class="p-dot p-fixed"></span><span><h3>Make new mcp and agent resources pass their own lint</h3></span></div>
+<div class="p-r"><span class="p-no">41</span><span class="p-dot p-fixed"></span><span><h3>Keep DetailPanel titles, labels, and resource rows single-line for long names</h3></span></div>
+<div class="p-r"><span class="p-no">42</span><span class="p-dot p-fixed"></span><span><h3>Make new mcp and agent resources pass their own lint</h3></span></div>
+<div class="p-r"><span class="p-no">43</span><span class="p-dot p-fixed"></span><span><h3>Make new mcp and agent resources pass their own lint</h3></span></div>
+<div class="p-r"><span class="p-no">44</span><span class="p-dot p-fixed"></span><span><h3>Make new mcp and agent resources pass their own lint</h3></span></div>
+<div class="p-r"><span class="p-no">45</span><span class="p-dot p-fixed"></span><span><h3>Make new mcp and agent resources pass their own lint</h3></span></div>
+<div class="p-r"><span class="p-no">46</span><span class="p-dot p-fixed"></span><span><h3>Make new mcp and agent resources pass their own lint</h3></span></div>
+<div class="p-r"><span class="p-no">47</span><span class="p-dot p-fixed"></span><span><h3>Make new mcp and agent resources pass their own lint</h3></span></div>
+<div class="p-r"><span class="p-no">48</span><span class="p-dot p-fixed"></span><span><h3>Load Bun types in the scaffold test tsconfig</h3></span></div>
+<div class="p-r"><span class="p-no">49</span><span class="p-dot p-fixed"></span><span><h3>Load Bun types in the scaffold test tsconfig</h3></span></div>
+<div class="p-r"><span class="p-no">50</span><span class="p-dot p-fixed"></span><span><h3>Load Bun types in the scaffold test tsconfig</h3></span></div>
+<div class="p-r"><span class="p-no">51</span><span class="p-dot p-fixed"></span><span><h3>Load Bun types in the scaffold test tsconfig</h3></span></div>
+<div class="p-r"><span class="p-no">52</span><span class="p-dot p-fixed"></span><span><h3>Load Bun types in the scaffold test tsconfig</h3></span></div>
+<div class="p-r"><span class="p-no">53</span><span class="p-dot p-fixed"></span><span><h3>5 mechanical fixes in 2 files (GEL)</h3></span></div>
+<div class="p-r"><span class="p-no">54</span><span class="p-dot p-fixed"></span><span><h3>Make HelpPanel responsive to narrow terminals without border overflow</h3></span></div>
+<div class="p-r"><span class="p-no">55</span><span class="p-dot p-fixed"></span><span><h3>Validate TILT_PORT with getTiltPollingPort in loadTiltEvents</h3></span></div>
+<div class="p-r"><span class="p-no">56</span><span class="p-dot p-fixed"></span><span><h3>Remove footer height=&#123;3&#125; border collision and keep narrow footer rows single-line</h3></span></div>
+<div class="p-r"><span class="p-no">57</span><span class="p-dot p-fixed"></span><span><h3>Add responsive narrow modes to TabBar for terminals below 52 columns</h3></span></div>
+<div class="p-r"><span class="p-no">58</span><span class="p-dot p-fixed"></span><span><h3>Keep warnings out of Fix first and say a pass had warnings (#126)</h3></span></div>
+<div class="p-r"><span class="p-no">59</span><span class="p-dot p-fixed"></span><span><h3>Spawn a runnable program on Windows and keep workspace installs apart</h3></span></div>
+<div class="p-r"><span class="p-no">60</span><span class="p-dot p-fixed"></span><span><h3>Drop backtracking regexes from the coverage summary</h3></span></div>
+<div class="p-r"><span class="p-no">61</span><span class="p-dot p-fixed"></span><span><h3>Report unresolved placeholders outside environment (#589)</h3></span></div>
+<div class="p-r"><span class="p-no">62</span><span class="p-dot p-fixed"></span><span><h3>Accept fastapi as the Python backend in create and resource (#548)</h3></span></div>
+<div class="p-r"><span class="p-no">63</span><span class="p-dot p-fixed"></span><span><h3>Keep the premium license key out of cache paths (#979)</h3></span></div>
+<div class="p-r"><span class="p-no">64</span><span class="p-dot p-fixed"></span><span><h3>Honour --timeout when a snapshot never resolves (#983)</h3></span></div>
+<div class="p-r"><span class="p-no">65</span><span class="p-dot p-fixed"></span><span><h3>Honour readiness timeouts in local-process projects</h3></span></div>
+<div class="p-r"><span class="p-no">66</span><span class="p-dot p-fixed"></span><span><h3>Honour readiness timeouts in local-process projects</h3></span></div>
+<div class="p-r"><span class="p-no">67</span><span class="p-dot p-fixed"></span><span><h3>Honour readiness timeouts in local-process projects</h3></span></div>
+<div class="p-r"><span class="p-no">68</span><span class="p-dot p-fixed"></span><span><h3>Honour readiness timeouts in local-process projects</h3></span></div>
+<div class="p-r"><span class="p-no">69</span><span class="p-dot p-fixed"></span><span><h3>Honour readiness timeouts in local-process projects</h3></span></div>
+<div class="p-r"><span class="p-no">70</span><span class="p-dot p-fixed"></span><span><h3>Honour readiness timeouts in local-process projects</h3></span></div>
+<div class="p-r"><span class="p-no">71</span><span class="p-dot p-fixed"></span><span><h3>Honour readiness timeouts in local-process projects</h3></span></div>
+<div class="p-r"><span class="p-no">72</span><span class="p-dot p-fixed"></span><span><h3>Honour readiness timeouts in local-process projects</h3></span></div>
+<div class="p-r"><span class="p-no">73</span><span class="p-dot p-fixed"></span><span><h3>Stop retrying a container whose port is taken and name who holds it</h3></span></div>
+<div class="p-r"><span class="p-no">74</span><span class="p-dot p-fixed"></span><span><h3>Style extra-argument usage errors in text mode (#468)</h3></span></div>
+<div class="p-r"><span class="p-no">75</span><span class="p-dot p-fixed"></span><span><h3>Report signals and capture limits (#811)</h3></span></div>
+<div class="p-r"><span class="p-no">76</span><span class="p-dot p-fixed"></span><span><h3>Check inferred child readiness (#815)</h3></span></div>
+<div class="p-r"><span class="p-no">77</span><span class="p-dot p-fixed"></span><span><h3>Keep selectedStack intact when switching services in ResourcesScreen (#976)</h3></span></div>
+<div class="p-r"><span class="p-no">78</span><span class="p-dot p-fixed"></span><span><h3>Clamp ResourceTable narrow column widths and add responsive modes</h3></span></div>
+<div class="p-r"><span class="p-no">79</span><span class="p-dot p-fixed"></span><span><h3>Clear confirmed search on Esc and remove stale Search banner</h3></span></div>
+<div class="p-r"><span class="p-no">80</span><span class="p-dot p-fixed"></span><span><h3>Speak 2026-07-28 so clients skip the handshake</h3></span></div>
+<div class="p-r"><span class="p-no">81</span><span class="p-dot p-fixed"></span><span><h3>Stop ResourceSelectInput from capturing 1-5 tab shortcuts as list selection</h3></span></div>
+<div class="p-r"><span class="p-no">82</span><span class="p-dot p-fixed"></span><span><h3>Render fallback in ConfigScreen when service.config is undefined (#967)</h3></span></div>
+<div class="p-r"><span class="p-no">83</span><span class="p-dot p-fixed"></span><span><h3>Render 0-byte files in FileTree without crashing Ink</h3></span></div>
+<div class="p-r"><span class="p-no">84</span><span class="p-dot p-fixed"></span><span><h3>Wait for the Traefik frontend route (#814)</h3></span></div>
+<div class="p-r"><span class="p-no">85</span><span class="p-dot p-fixed"></span><span><h3>Skip container files on local refresh (#543)</h3></span></div>
+<div class="p-r"><span class="p-no">86</span><span class="p-dot p-fixed"></span><span><h3>Emit JSON USAGE envelope when --json is passed without --check-assets</h3></span></div>
+<div class="p-r"><span class="p-no">87</span><span class="p-dot p-fixed"></span><span><h3>Display FLISK_PUBLIC_HOST in the header instead of undefined</h3></span></div>
+<div class="p-r"><span class="p-no">88</span><span class="p-dot p-fixed"></span><span><h3>Redact embedded URL credentials in clone, doctor, and validation outputs</h3></span></div>
+<div class="p-r"><span class="p-no">89</span><span class="p-dot p-fixed"></span><span><h3>Generate master configs after compose import (#537)</h3></span></div>
+<div class="p-r"><span class="p-no">90</span><span class="p-dot p-fixed"></span><span><h3>Clear the GEL S5852 finding and tolerate a refused coverage badge PR</h3></span></div>
+<div class="p-r"><span class="p-no">91</span><span class="p-dot p-fixed"></span><span><h3>Start native executables directly on Windows</h3></span></div>
+<div class="p-r"><span class="p-no">92</span><span class="p-dot p-fixed"></span><span><h3>Report --json from the discovery the command already made</h3></span></div>
+<div class="p-r"><span class="p-no">93</span><span class="p-dot p-fixed"></span><span><h3>Name the target folder in the agent skills messages</h3></span></div>
+<div class="p-r"><span class="p-no">94</span><span class="p-dot p-fixed"></span><span><h3>Tie a rejected sample to the argument it names</h3></span></div>
+<div class="p-r"><span class="p-no">95</span><span class="p-dot p-fixed"></span><span><h3>Name the folder an import writes into</h3></span></div>
+<div class="p-r"><span class="p-no">96</span><span class="p-dot p-fixed"></span><span><h3>Report a rejected sample call instead of failing the server</h3></span></div>
+<div class="p-r"><span class="p-no">97</span><span class="p-dot p-fixed"></span><span><h3>Count a Go-style service 404 as an answer, not a missing route</h3></span></div>
+<div class="p-r"><span class="p-no">98</span><span class="p-dot p-fixed"></span><span><h3>Accept in-project dot-prefixed paths</h3></span></div>
+<div class="p-r"><span class="p-no">99</span><span class="p-dot p-fixed"></span><span><h3>Reject conflicting config options</h3></span></div>
+</div>
+<nav class="p-chips"><a class="p-chip" href="https://ranker.flisk.si/flisk-sh/flisk-cli">flisk-cli on Ranker</a><a class="p-chip" href="/blog/releases/">All releases</a></nav>
+</div>
+<p class="p-wrap p-note">The lines are the titles of the changes in this release. A fixed template made this page, without AI.</p>

@@ -149,7 +149,7 @@ ${tiles.join('\n')}
 `;
 }
 
-const front = (p, date) => ['---', 'layout: press', `kind: ${p.kind}`, `title: ${JSON.stringify(p.title)}`, `description: ${JSON.stringify(p.description)}`, `date: ${date}`, `noindex: ${p.noindex}`, `repos: ${JSON.stringify(p.repos)}`, '---', ''].join('\n');
+const front = (p, date) => ['---', 'layout: press', `kind: ${p.kind}`, `title: ${JSON.stringify(p.title)}`, `description: ${JSON.stringify(p.description)}`, `date: ${date}`, `noindex: ${p.noindex}`, ...(p.repos ? [`repos: ${JSON.stringify(p.repos)}`] : []), '---', ''].join('\n');
 // sitemap.xml is one plain list: GEL rewrites it and keeps this site's own lines (flisk-sh/gel ADR 0066). So a page is a line,
 // added after the last page of this site, and a page kept out of search is not one.
 export function listed(map, paths) {

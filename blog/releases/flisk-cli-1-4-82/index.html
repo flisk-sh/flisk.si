@@ -1,0 +1,140 @@
+---
+layout: press
+kind: release
+title: "flisk-cli v1.4.82: Pressing Enter on build.flisk.si starts the build in chat"
+description: "flisk-cli v1.4.82, released on 9 December 2026: 2 new, 20 changed, 96 fixed."
+date: 2026-12-10
+noindex: false
+---
+<header class="p-wrap p-hero"><div><p class="p-kick">9 December 2026 · release</p><h1>flisk-cli v1.4.82</h1><p class="p-lead">flisk-cli v1.4.82, released on 9 December 2026: 2 new, 20 changed, 96 fixed.</p></div><img class="p-art" src="/assets/press/art/release.svg" alt="" width="480" height="320"></header>
+<div class="p-wrap">
+<h2>New</h2>
+<div class="p-list">
+<div class="p-r"><span class="p-no">1</span><span class="p-dot p-added"></span><span><h3>Pressing Enter on build.flisk.si starts the build in chat</h3></span></div>
+<div class="p-r"><span class="p-no">2</span><span class="p-dot p-added"></span><span><h3>Prompt-first home page on build.flisk.si</h3></span></div>
+</div>
+<h2>Changed</h2>
+<div class="p-list">
+<div class="p-r"><span class="p-no">1</span><span class="p-dot p-changed"></span><span><h3>Document one usage-error exit code for unknown commands</h3></span></div>
+<div class="p-r"><span class="p-no">2</span><span class="p-dot p-changed"></span><span><h3>Name the chosen ingress port in doctor Service Health</h3></span></div>
+<div class="p-r"><span class="p-no">3</span><span class="p-dot p-changed"></span><span><h3>Apply Biome fixes and rebuild cli/dist</h3></span></div>
+<div class="p-r"><span class="p-no">4</span><span class="p-dot p-changed"></span><span><h3>Explain that local processes have no build step for logs --source build</h3></span></div>
+<div class="p-r"><span class="p-no">5</span><span class="p-dot p-changed"></span><span><h3>Validate --health-path with the service schema rule before writing</h3></span></div>
+<div class="p-r"><span class="p-no">6</span><span class="p-dot p-changed"></span><span><h3>Refuse --config-file with project --check</h3></span></div>
+<div class="p-r"><span class="p-no">7</span><span class="p-dot p-changed"></span><span><h3>Reject agent list --no-stack together with --stack</h3></span></div>
+<div class="p-r"><span class="p-no">8</span><span class="p-dot p-changed"></span><span><h3>Fail logs --run with an unknown numeric run id</h3></span></div>
+<div class="p-r"><span class="p-no">9</span><span class="p-dot p-changed"></span><span><h3>Accept the documented status, logs and doctor flags in the MCP tool sche</h3></span></div>
+<div class="p-r"><span class="p-no">10</span><span class="p-dot p-changed"></span><span><h3>Name a stopped frontend in flisk open instead of waiting for it</h3></span></div>
+<div class="p-r"><span class="p-no">11</span><span class="p-dot p-changed"></span><span><h3>Report explicit Compose restart policies in the import coverage summary</h3></span></div>
+<div class="p-r"><span class="p-no">12</span><span class="p-dot p-changed"></span><span><h3>Plan each --extras resource once when the flag repeats a value</h3></span></div>
+<div class="p-r"><span class="p-no">13</span><span class="p-dot p-changed"></span><span><h3>Advertise native database containers as host:port, not http URLs</h3></span></div>
+<div class="p-r"><span class="p-no">14</span><span class="p-dot p-changed"></span><span><h3>Keep infrastructure databases out of distribute status --init plans</h3></span></div>
+<div class="p-r"><span class="p-no">15</span><span class="p-dot p-changed"></span><span><h3>Suggest the https:// form for a bare host in flisk mcp check</h3></span></div>
+<div class="p-r"><span class="p-no">16</span><span class="p-dot p-changed"></span><span><h3>Inject dependsOn provides into local-process service environments</h3></span></div>
+<div class="p-r"><span class="p-no">17</span><span class="p-dot p-changed"></span><span><h3>Show the missing distribution.json hint once in distribute board</h3></span></div>
+<div class="p-r"><span class="p-no">18</span><span class="p-dot p-changed"></span><span><h3>Hide internal flisk resource command from flisk tool add output</h3></span></div>
+<div class="p-r"><span class="p-no">19</span><span class="p-dot p-changed"></span><span><h3>Reject flisk stack --json without a mode before printing the stack screen</h3></span></div>
+<div class="p-r"><span class="p-no">20</span><span class="p-dot p-changed"></span><span><h3>Use agent wording in flisk agent list text output</h3></span></div>
+</div>
+<h2>Fixed</h2>
+<div class="p-list">
+<div class="p-r"><span class="p-no">1</span><span class="p-dot p-fixed"></span><span><h3>Allow the quoted --help hint in the usage-error example</h3></span></div>
+<div class="p-r"><span class="p-no">2</span><span class="p-dot p-fixed"></span><span><h3>3 mechanical fixes in 2 files (GEL)</h3></span></div>
+<div class="p-r"><span class="p-no">3</span><span class="p-dot p-fixed"></span><span><h3>Align bare tool add stream and exit code with group commands</h3></span></div>
+<div class="p-r"><span class="p-no">4</span><span class="p-dot p-fixed"></span><span><h3>Ignore unknown channels and truncate long board cells</h3></span></div>
+<div class="p-r"><span class="p-no">5</span><span class="p-dot p-fixed"></span><span><h3>Display absolute --out paths outside project</h3></span></div>
+<div class="p-r"><span class="p-no">6</span><span class="p-dot p-fixed"></span><span><h3>Split comma-separated --feature values</h3></span></div>
+<div class="p-r"><span class="p-no">7</span><span class="p-dot p-fixed"></span><span><h3>Leave Tilt's wait job out of the failure output of up --wait</h3></span></div>
+<div class="p-r"><span class="p-no">8</span><span class="p-dot p-fixed"></span><span><h3>Remove misleading overlay file count</h3></span></div>
+<div class="p-r"><span class="p-no">9</span><span class="p-dot p-fixed"></span><span><h3>Let readers and tests accept the trimmed project.json</h3></span></div>
+<div class="p-r"><span class="p-no">10</span><span class="p-dot p-fixed"></span><span><h3>Label manifest and resource folder distinctly in --verbose</h3></span></div>
+<div class="p-r"><span class="p-no">11</span><span class="p-dot p-fixed"></span><span><h3>Label manifest and resource folder distinctly in --verbose</h3></span></div>
+<div class="p-r"><span class="p-no">12</span><span class="p-dot p-fixed"></span><span><h3>Label manifest and resource folder distinctly in --verbose</h3></span></div>
+<div class="p-r"><span class="p-no">13</span><span class="p-dot p-fixed"></span><span><h3>Label manifest and resource folder distinctly in --verbose</h3></span></div>
+<div class="p-r"><span class="p-no">14</span><span class="p-dot p-fixed"></span><span><h3>Clear the last lint errors on main since #572</h3></span></div>
+<div class="p-r"><span class="p-no">15</span><span class="p-dot p-fixed"></span><span><h3>Support --no-stacks to omit stack output</h3></span></div>
+<div class="p-r"><span class="p-no">16</span><span class="p-dot p-fixed"></span><span><h3>Report out-of-range --after cursor accurately</h3></span></div>
+<div class="p-r"><span class="p-no">17</span><span class="p-dot p-fixed"></span><span><h3>Report out-of-range --after cursor accurately</h3></span></div>
+<div class="p-r"><span class="p-no">18</span><span class="p-dot p-fixed"></span><span><h3>Report out-of-range --after cursor accurately</h3></span></div>
+<div class="p-r"><span class="p-no">19</span><span class="p-dot p-fixed"></span><span><h3>Report out-of-range --after cursor accurately</h3></span></div>
+<div class="p-r"><span class="p-no">20</span><span class="p-dot p-fixed"></span><span><h3>Report out-of-range --after cursor accurately</h3></span></div>
+<div class="p-r"><span class="p-no">21</span><span class="p-dot p-fixed"></span><span><h3>Report out-of-range --after cursor accurately</h3></span></div>
+<div class="p-r"><span class="p-no">22</span><span class="p-dot p-fixed"></span><span><h3>Report out-of-range --after cursor accurately</h3></span></div>
+<div class="p-r"><span class="p-no">23</span><span class="p-dot p-fixed"></span><span><h3>Report out-of-range --after cursor accurately</h3></span></div>
+<div class="p-r"><span class="p-no">24</span><span class="p-dot p-fixed"></span><span><h3>Report out-of-range --after cursor accurately</h3></span></div>
+<div class="p-r"><span class="p-no">25</span><span class="p-dot p-fixed"></span><span><h3>Report out-of-range --after cursor accurately</h3></span></div>
+<div class="p-r"><span class="p-no">26</span><span class="p-dot p-fixed"></span><span><h3>Report out-of-range --after cursor accurately</h3></span></div>
+<div class="p-r"><span class="p-no">27</span><span class="p-dot p-fixed"></span><span><h3>Report out-of-range --after cursor accurately</h3></span></div>
+<div class="p-r"><span class="p-no">28</span><span class="p-dot p-fixed"></span><span><h3>Report out-of-range --after cursor accurately</h3></span></div>
+<div class="p-r"><span class="p-no">29</span><span class="p-dot p-fixed"></span><span><h3>Report out-of-range --after cursor accurately</h3></span></div>
+<div class="p-r"><span class="p-no">30</span><span class="p-dot p-fixed"></span><span><h3>Report out-of-range --after cursor accurately</h3></span></div>
+<div class="p-r"><span class="p-no">31</span><span class="p-dot p-fixed"></span><span><h3>Generated backends pass their own lint (#153)</h3></span></div>
+<div class="p-r"><span class="p-no">32</span><span class="p-dot p-fixed"></span><span><h3>Do not call stopped services healthy with --unhealthy</h3></span></div>
+<div class="p-r"><span class="p-no">33</span><span class="p-dot p-fixed"></span><span><h3>Let resource_create pass image and dockerfile (#605)</h3></span></div>
+<div class="p-r"><span class="p-no">34</span><span class="p-dot p-fixed"></span><span><h3>5 mechanical fixes in 2 files (GEL)</h3></span></div>
+<div class="p-r"><span class="p-no">35</span><span class="p-dot p-fixed"></span><span><h3>Refuse replacing existing resource on --path mismatch unless --force</h3></span></div>
+<div class="p-r"><span class="p-no">36</span><span class="p-dot p-fixed"></span><span><h3>Identify owning Flisk project and service on local port conflict</h3></span></div>
+<div class="p-r"><span class="p-no">37</span><span class="p-dot p-fixed"></span><span><h3>Visible focus ring on the prompt box, page never served stale</h3></span></div>
+<div class="p-r"><span class="p-no">38</span><span class="p-dot p-fixed"></span><span><h3>Keep Plan prefix out of the prompt box and let it grow</h3></span></div>
+<div class="p-r"><span class="p-no">39</span><span class="p-dot p-fixed"></span><span><h3>Require an answer for every definition of done item of linked issues (#464)</h3></span></div>
+<div class="p-r"><span class="p-no">40</span><span class="p-dot p-fixed"></span><span><h3>Check merge conflicts and the issue's definition of done</h3></span></div>
+<div class="p-r"><span class="p-no">41</span><span class="p-dot p-fixed"></span><span><h3>Reject services outside the active selection (#482)</h3></span></div>
+<div class="p-r"><span class="p-no">42</span><span class="p-dot p-fixed"></span><span><h3>Align JSON and text usage exit codes (#468)</h3></span></div>
+<div class="p-r"><span class="p-no">43</span><span class="p-dot p-fixed"></span><span><h3>Install local app packages from the workspace root (#475)</h3></span></div>
+<div class="p-r"><span class="p-no">44</span><span class="p-dot p-fixed"></span><span><h3>Refuse a --project that is a file (#514)</h3></span></div>
+<div class="p-r"><span class="p-no">45</span><span class="p-dot p-fixed"></span><span><h3>Support JSON output and standard errors (#478)</h3></span></div>
+<div class="p-r"><span class="p-no">46</span><span class="p-dot p-fixed"></span><span><h3>Reject unknown scaffold features (#319)</h3></span></div>
+<div class="p-r"><span class="p-no">47</span><span class="p-dot p-fixed"></span><span><h3>Skip Docker runtime check on --dry-run (#286)</h3></span></div>
+<div class="p-r"><span class="p-no">48</span><span class="p-dot p-fixed"></span><span><h3>Report router and PostgreSQL off in local-process runtime</h3></span></div>
+<div class="p-r"><span class="p-no">49</span><span class="p-dot p-fixed"></span><span><h3>Enforce 59-char limit for resource names</h3></span></div>
+<div class="p-r"><span class="p-no">50</span><span class="p-dot p-fixed"></span><span><h3>Fail early when the local project is idle (#476)</h3></span></div>
+<div class="p-r"><span class="p-no">51</span><span class="p-dot p-fixed"></span><span><h3>Show contextual help for unknown commands and options (#469)</h3></span></div>
+<div class="p-r"><span class="p-no">52</span><span class="p-dot p-fixed"></span><span><h3>Reject options unsupported by the selected type (#318)</h3></span></div>
+<div class="p-r"><span class="p-no">53</span><span class="p-dot p-fixed"></span><span><h3>Use the runtime predicate for populated projects, so image-only projects keep the full project.json</h3></span></div>
+<div class="p-r"><span class="p-no">54</span><span class="p-dot p-fixed"></span><span><h3>Use the runtime predicate for populated projects, so image-only projects keep the full project.json</h3></span></div>
+<div class="p-r"><span class="p-no">55</span><span class="p-dot p-fixed"></span><span><h3>Use the runtime predicate for populated projects, so image-only projects keep the full project.json</h3></span></div>
+<div class="p-r"><span class="p-no">56</span><span class="p-dot p-fixed"></span><span><h3>Secure .env before the importer runs, and make POSIX mode assertions explicit</h3></span></div>
+<div class="p-r"><span class="p-no">57</span><span class="p-dot p-fixed"></span><span><h3>Secure .env before the importer runs, and make POSIX mode assertions explicit</h3></span></div>
+<div class="p-r"><span class="p-no">58</span><span class="p-dot p-fixed"></span><span><h3>Secure .env before the importer runs, and make POSIX mode assertions explicit</h3></span></div>
+<div class="p-r"><span class="p-no">59</span><span class="p-dot p-fixed"></span><span><h3>Secure .env before the importer runs, and make POSIX mode assertions explicit</h3></span></div>
+<div class="p-r"><span class="p-no">60</span><span class="p-dot p-fixed"></span><span><h3>5 mechanical fixes in 2 files (GEL)</h3></span></div>
+<div class="p-r"><span class="p-no">61</span><span class="p-dot p-fixed"></span><span><h3>Write a trimmed project.json for local-runtime projects</h3></span></div>
+<div class="p-r"><span class="p-no">62</span><span class="p-dot p-fixed"></span><span><h3>Write a trimmed project.json for local-runtime projects</h3></span></div>
+<div class="p-r"><span class="p-no">63</span><span class="p-dot p-fixed"></span><span><h3>Write a trimmed project.json for local-runtime projects</h3></span></div>
+<div class="p-r"><span class="p-no">64</span><span class="p-dot p-fixed"></span><span><h3>Write a trimmed project.json for local-runtime projects</h3></span></div>
+<div class="p-r"><span class="p-no">65</span><span class="p-dot p-fixed"></span><span><h3>Write a trimmed project.json for local-runtime projects</h3></span></div>
+<div class="p-r"><span class="p-no">66</span><span class="p-dot p-fixed"></span><span><h3>Write a trimmed project.json for local-runtime projects</h3></span></div>
+<div class="p-r"><span class="p-no">67</span><span class="p-dot p-fixed"></span><span><h3>Write a trimmed project.json for local-runtime projects</h3></span></div>
+<div class="p-r"><span class="p-no">68</span><span class="p-dot p-fixed"></span><span><h3>Write a trimmed project.json for local-runtime projects</h3></span></div>
+<div class="p-r"><span class="p-no">69</span><span class="p-dot p-fixed"></span><span><h3>Write a trimmed project.json for local-runtime projects</h3></span></div>
+<div class="p-r"><span class="p-no">70</span><span class="p-dot p-fixed"></span><span><h3>Write a trimmed project.json for local-runtime projects</h3></span></div>
+<div class="p-r"><span class="p-no">71</span><span class="p-dot p-fixed"></span><span><h3>Write a trimmed project.json for local-runtime projects</h3></span></div>
+<div class="p-r"><span class="p-no">72</span><span class="p-dot p-fixed"></span><span><h3>Write a trimmed project.json for local-runtime projects</h3></span></div>
+<div class="p-r"><span class="p-no">73</span><span class="p-dot p-fixed"></span><span><h3>Write a trimmed project.json for local-runtime projects</h3></span></div>
+<div class="p-r"><span class="p-no">74</span><span class="p-dot p-fixed"></span><span><h3>Write a trimmed project.json for local-runtime projects</h3></span></div>
+<div class="p-r"><span class="p-no">75</span><span class="p-dot p-fixed"></span><span><h3>Write a trimmed project.json for local-runtime projects</h3></span></div>
+<div class="p-r"><span class="p-no">76</span><span class="p-dot p-fixed"></span><span><h3>Write a trimmed project.json for local-runtime projects</h3></span></div>
+<div class="p-r"><span class="p-no">77</span><span class="p-dot p-fixed"></span><span><h3>Write a trimmed project.json for local-runtime projects</h3></span></div>
+<div class="p-r"><span class="p-no">78</span><span class="p-dot p-fixed"></span><span><h3>Tighten .env written by the importer to 0600</h3></span></div>
+<div class="p-r"><span class="p-no">79</span><span class="p-dot p-fixed"></span><span><h3>Tighten .env written by the importer to 0600</h3></span></div>
+<div class="p-r"><span class="p-no">80</span><span class="p-dot p-fixed"></span><span><h3>Tighten .env written by the importer to 0600</h3></span></div>
+<div class="p-r"><span class="p-no">81</span><span class="p-dot p-fixed"></span><span><h3>Tighten .env written by the importer to 0600</h3></span></div>
+<div class="p-r"><span class="p-no">82</span><span class="p-dot p-fixed"></span><span><h3>Tighten .env written by the importer to 0600</h3></span></div>
+<div class="p-r"><span class="p-no">83</span><span class="p-dot p-fixed"></span><span><h3>Tighten .env written by the importer to 0600</h3></span></div>
+<div class="p-r"><span class="p-no">84</span><span class="p-dot p-fixed"></span><span><h3>Tighten .env written by the importer to 0600</h3></span></div>
+<div class="p-r"><span class="p-no">85</span><span class="p-dot p-fixed"></span><span><h3>Report timeout diagnostics once (#477)</h3></span></div>
+<div class="p-r"><span class="p-no">86</span><span class="p-dot p-fixed"></span><span><h3>Tighten .env written by the importer to 0600</h3></span></div>
+<div class="p-r"><span class="p-no">87</span><span class="p-dot p-fixed"></span><span><h3>Tighten .env written by the importer to 0600</h3></span></div>
+<div class="p-r"><span class="p-no">88</span><span class="p-dot p-fixed"></span><span><h3>Tighten .env written by the importer to 0600</h3></span></div>
+<div class="p-r"><span class="p-no">89</span><span class="p-dot p-fixed"></span><span><h3>Tighten .env written by the importer to 0600</h3></span></div>
+<div class="p-r"><span class="p-no">90</span><span class="p-dot p-fixed"></span><span><h3>Tighten .env written by the importer to 0600</h3></span></div>
+<div class="p-r"><span class="p-no">91</span><span class="p-dot p-fixed"></span><span><h3>Tighten .env written by the importer to 0600</h3></span></div>
+<div class="p-r"><span class="p-no">92</span><span class="p-dot p-fixed"></span><span><h3>Tighten .env written by the importer to 0600</h3></span></div>
+<div class="p-r"><span class="p-no">93</span><span class="p-dot p-fixed"></span><span><h3>Fail with SESSION_NOT_FOUND for unknown --session-id (#485)</h3></span></div>
+<div class="p-r"><span class="p-no">94</span><span class="p-dot p-fixed"></span><span><h3>Fail immediately when target frontend is not part of the running stack</h3></span></div>
+<div class="p-r"><span class="p-no">95</span><span class="p-dot p-fixed"></span><span><h3>Explain when a service is outside the run</h3></span></div>
+<div class="p-r"><span class="p-no">96</span><span class="p-dot p-fixed"></span><span><h3>Do not report ready while a service is stopped</h3></span></div>
+</div>
+<nav class="p-chips"><a class="p-chip" href="https://ranker.flisk.si/flisk-sh/flisk-cli">flisk-cli on Ranker</a><a class="p-chip" href="/blog/releases/">All releases</a></nav>
+</div>
+<p class="p-wrap p-note">The lines are the titles of the changes in this release. A fixed template made this page, without AI.</p>

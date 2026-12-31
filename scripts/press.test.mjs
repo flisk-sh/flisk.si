@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { catalogued, change, releasePage } from '../press/releases.mjs';
+import { catalogued, change, ours, releasePage } from '../press/releases.mjs';
 import { TOPICS, cover, daily, fit, listed, shelf, trend, weekly, retire, voto, words, write } from '../press/build.mjs';
 
 const list = Array.from({ length: 10 }, (_, i) => ({ repo: `owner/repo-${i}`, gain: 100 - i, tagline: 'Does one thing.', kind: 'code/x', stars: 500 }));
@@ -143,5 +143,16 @@ test('an addition is dated from the catalog, or from the day its repository was 
 test('a click on a repo goes to Ranker, never straight to GitHub', () => {
   const html = daily(list, '2027-01-01').body + cover({ today: list }, list, '2027-01-01') + releasePage({ repo: 'gel', tag: 'v1.0.0', date: '2027-01-01', changes: [change('feat: a'), change('fix: b')] }).body;
   assert.ok(html.includes('https://ranker.flisk.si/owner/repo-0'));
+  assert.equal(ours('https://github.com/flisk-sh/gel/tree/main', new Set(['gel'])), 'https://ranker.flisk.si/flisk-sh/gel');
+  assert.equal(ours('https://github.com/flisk-sh/nope', new Set()), '/blog/releases/');
   assert.doesNotMatch(html, /href="https:\/\/github\.com/);
+});
+
+test('a release page is not a story issue, and a version raise is not a change', () => {
+  const root = mkdtempSync(join(tmpdir(), 'press-'));
+  const page = releasePage({ repo: 'gel', tag: 'v1.0.0', date: '2027-01-01', changes: [change('feat: release notes for each app'), change('fix: merge duplicate services')] });
+  write(root, page, '2027-01-01');
+  assert.doesNotMatch(readFileSync(join(root, page.path, 'index.html'), 'utf8'), /^repos:/m);
+  assert.equal(change('Raise the version to 0.6.0'), null);
+  assert.equal(change('Rebuild cli/dist for main 99e374f'), null);
 });

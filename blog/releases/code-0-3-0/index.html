@@ -1,18 +1,38 @@
 ---
 layout: press
 kind: release
-title: "code v0.3.0: Refuse messages and mode changes on tasks of an ended Factory run"
-description: "code v0.3.0, released on 18 December 2026: 2 new, 18 changed."
+title: "code v0.3.0: Redesign code.flisk.si around the permission moment"
+description: "code v0.3.0, released on 18 December 2026: 23 new, 33 changed, 54 fixed."
 date: 2026-12-18
 noindex: false
-repos: undefined
 ---
-<header class="p-wrap p-hero"><div><p class="p-kick">18 December 2026 · release</p><h1>code v0.3.0</h1><p class="p-lead">code v0.3.0, released on 18 December 2026: 2 new, 18 changed.</p></div><img class="p-art" src="/assets/press/art/release.svg" alt="" width="480" height="320"></header>
+<header class="p-wrap p-hero"><div><p class="p-kick">18 December 2026 · release</p><h1>code v0.3.0</h1><p class="p-lead">code v0.3.0, released on 18 December 2026: 23 new, 33 changed, 54 fixed.</p></div><img class="p-art" src="/assets/press/art/release.svg" alt="" width="480" height="320"></header>
 <div class="p-wrap">
 <h2>New</h2>
 <div class="p-list">
 <div class="p-r"><span class="p-no">1</span><span class="p-dot p-added"></span><span><h3>Redesign code.flisk.si around the permission moment</h3></span></div>
 <div class="p-r"><span class="p-no">2</span><span class="p-dot p-added"></span><span><h3>Open a flisk-code:// link as a new task with the text in the box</h3></span></div>
+<div class="p-r"><span class="p-no">3</span><span class="p-dot p-added"></span><span><h3>A question card with answer options, and a planner that says only what it checked</h3></span></div>
+<div class="p-r"><span class="p-no">4</span><span class="p-dot p-added"></span><span><h3>Per-turn usage, token warning and stop, and count resumed Claude sessions once (ADR-166)</h3></span></div>
+<div class="p-r"><span class="p-no">5</span><span class="p-dot p-added"></span><span><h3>Record whether a task reached its goal (ADR-164)</h3></span></div>
+<div class="p-r"><span class="p-no">6</span><span class="p-dot p-added"></span><span><h3>Co-Factory and Auto-Factory as composer modes</h3></span></div>
+<div class="p-r"><span class="p-no">7</span><span class="p-dot p-added"></span><span><h3>Add self-check rules for plans, stash, test reports and waits</h3></span></div>
+<div class="p-r"><span class="p-no">8</span><span class="p-dot p-added"></span><span><h3>Take a goal to merged pull requests behind gates the app checks (ADR-158)</h3></span></div>
+<div class="p-r"><span class="p-no">9</span><span class="p-dot p-added"></span><span><h3>Background Bash, Monitor, TaskStop, web tools and workflow script files</h3></span></div>
+<div class="p-r"><span class="p-no">10</span><span class="p-dot p-added"></span><span><h3>Task_status, wait_task and full read_task</h3></span></div>
+<div class="p-r"><span class="p-no">11</span><span class="p-dot p-added"></span><span><h3>Babysit PRs, a mode that watches a task's PRs and fixes them (ADR-156)</h3></span></div>
+<div class="p-r"><span class="p-no">12</span><span class="p-dot p-added"></span><span><h3>Point the agent at Flisk Code's source and answer /loop clearly</h3></span></div>
+<div class="p-r"><span class="p-no">13</span><span class="p-dot p-added"></span><span><h3>Make the prompt icon rose</h3></span></div>
+<div class="p-r"><span class="p-no">14</span><span class="p-dot p-added"></span><span><h3>Use purple prompt icon instead of code brackets</h3></span></div>
+<div class="p-r"><span class="p-no">15</span><span class="p-dot p-added"></span><span><h3>Use purple compass Flisk icon</h3></span></div>
+<div class="p-r"><span class="p-no">16</span><span class="p-dot p-added"></span><span><h3>The real Flisk Code logo as the app icon</h3></span></div>
+<div class="p-r"><span class="p-no">17</span><span class="p-dot p-added"></span><span><h3>Code | Browser app switcher in the title bar</h3></span></div>
+<div class="p-r"><span class="p-no">18</span><span class="p-dot p-added"></span><span><h3>Tab accepts the follow-up suggestion in an empty composer</h3></span></div>
+<div class="p-r"><span class="p-no">19</span><span class="p-dot p-added"></span><span><h3>Run a routine every few minutes (5 to 59), so /loop has a scheduler</h3></span></div>
+<div class="p-r"><span class="p-no">20</span><span class="p-dot p-added"></span><span><h3>A Continue button when Flisk Code was closed during a turn</h3></span></div>
+<div class="p-r"><span class="p-no">21</span><span class="p-dot p-added"></span><span><h3>Suggest the next follow-up change in the composer</h3></span></div>
+<div class="p-r"><span class="p-no">22</span><span class="p-dot p-added"></span><span><h3>An agent key and a flisk-code MCP that drive tasks, in Co-pilot only (ADR-153)</h3></span></div>
+<div class="p-r"><span class="p-no">23</span><span class="p-dot p-added"></span><span><h3>Claude (this computer) can run workflows</h3></span></div>
 </div>
 <h2>Changed</h2>
 <div class="p-list">
@@ -34,6 +54,78 @@ repos: undefined
 <div class="p-r"><span class="p-no">16</span><span class="p-dot p-changed"></span><span><h3>Git status works when only core.hooksPath is refused</h3></span></div>
 <div class="p-r"><span class="p-no">17</span><span class="p-dot p-changed"></span><span><h3>Group title names the call waiting for approval</h3></span></div>
 <div class="p-r"><span class="p-no">18</span><span class="p-dot p-changed"></span><span><h3>Approval card: the decision stays in view on a long card</h3></span></div>
+<div class="p-r"><span class="p-no">19</span><span class="p-dot p-changed"></span><span><h3>Each task keeps its own message draft and images</h3></span></div>
+<div class="p-r"><span class="p-no">20</span><span class="p-dot p-changed"></span><span><h3>Raise prodLocMax to 21000 with ADR-0169</h3></span></div>
+<div class="p-r"><span class="p-no">21</span><span class="p-dot p-changed"></span><span><h3>No refused replies, no button to an answered card, no false &#34;not installed&#34;</h3></span></div>
+<div class="p-r"><span class="p-no">22</span><span class="p-dot p-changed"></span><span><h3>Page tells the Mac app where the sidebar ends</h3></span></div>
+<div class="p-r"><span class="p-no">23</span><span class="p-dot p-changed"></span><span><h3>Factory goal check installs the locked packages first</h3></span></div>
+<div class="p-r"><span class="p-no">24</span><span class="p-dot p-changed"></span><span><h3>Question card says Type your answer. without options and offers Stop</h3></span></div>
+<div class="p-r"><span class="p-no">25</span><span class="p-dot p-changed"></span><span><h3>Skills on Usage or Scheduled leaves the page and opens the skill menu at once</h3></span></div>
+<div class="p-r"><span class="p-no">26</span><span class="p-dot p-changed"></span><span><h3>Test that push passes over core.hookspath alone, with real git</h3></span></div>
+<div class="p-r"><span class="p-no">27</span><span class="p-dot p-changed"></span><span><h3>Read the rest of a diff when one file is too large; push over core.hooksPath</h3></span></div>
+<div class="p-r"><span class="p-no">28</span><span class="p-dot p-changed"></span><span><h3>Open Workspace opens the Mac folder chooser</h3></span></div>
+<div class="p-r"><span class="p-no">29</span><span class="p-dot p-changed"></span><span><h3>Verifier closing block shows a placeholder why; the verifier gets the whole goal</h3></span></div>
+<div class="p-r"><span class="p-no">30</span><span class="p-dot p-changed"></span><span><h3>Verifier sees the goal; an empty pass is no verdict</h3></span></div>
+<div class="p-r"><span class="p-no">31</span><span class="p-dot p-changed"></span><span><h3>Planner must name the cause of a bug or ask one question</h3></span></div>
+<div class="p-r"><span class="p-no">32</span><span class="p-dot p-changed"></span><span><h3>Refuse API messages to a planning or asking run's task, naming the question card</h3></span></div>
+<div class="p-r"><span class="p-no">33</span><span class="p-dot p-changed"></span><span><h3>Create dependabot.yml</h3></span></div>
+</div>
+<h2>Fixed</h2>
+<div class="p-list">
+<div class="p-r"><span class="p-no">1</span><span class="p-dot p-fixed"></span><span><h3>Show the planning row's second line and wrap an option with no spaces</h3></span></div>
+<div class="p-r"><span class="p-no">2</span><span class="p-dot p-fixed"></span><span><h3>A sidebar row for a run that has no task yet</h3></span></div>
+<div class="p-r"><span class="p-no">3</span><span class="p-dot p-fixed"></span><span><h3>The first-run problems a dogfood found, in one change</h3></span></div>
+<div class="p-r"><span class="p-no">4</span><span class="p-dot p-fixed"></span><span><h3>An item whose check cannot run takes no turns, and Resume clears the old reason</h3></span></div>
+<div class="p-r"><span class="p-no">5</span><span class="p-dot p-fixed"></span><span><h3>Show a task whose first turn failed as stopped, not idle</h3></span></div>
+<div class="p-r"><span class="p-no">6</span><span class="p-dot p-fixed"></span><span><h3>Keep the merge line whole when the prompt is cut, and test that the flag clears</h3></span></div>
+<div class="p-r"><span class="p-no">7</span><span class="p-dot p-fixed"></span><span><h3>A resumed session's lost-background notice is not a run without hooks (ADR-165)</h3></span></div>
+<div class="p-r"><span class="p-no">8</span><span class="p-dot p-fixed"></span><span><h3>Keep asking for the base merge until the pull request can merge</h3></span></div>
+<div class="p-r"><span class="p-no">9</span><span class="p-dot p-fixed"></span><span><h3>An expired approval card leaves the task waiting and is asked again (ADR-167)</h3></span></div>
+<div class="p-r"><span class="p-no">10</span><span class="p-dot p-fixed"></span><span><h3>Keep Autopilot and each task's mode across a restart or crash</h3></span></div>
+<div class="p-r"><span class="p-no">11</span><span class="p-dot p-fixed"></span><span><h3>Keep a worktree until archived and pushed, and start no turn on a full disk (ADR-162)</h3></span></div>
+<div class="p-r"><span class="p-no">12</span><span class="p-dot p-fixed"></span><span><h3>Do not end a turn while its own background command is still running (ADR-161)</h3></span></div>
+<div class="p-r"><span class="p-no">13</span><span class="p-dot p-fixed"></span><span><h3>Save why a turn stopped with the thread so a restart keeps it stopped (ADR-160)</h3></span></div>
+<div class="p-r"><span class="p-no">14</span><span class="p-dot p-fixed"></span><span><h3>Fetch the base for a task whose pull request conflicts with it</h3></span></div>
+<div class="p-r"><span class="p-no">15</span><span class="p-dot p-fixed"></span><span><h3>Let an item's own new test merge without a click</h3></span></div>
+<div class="p-r"><span class="p-no">16</span><span class="p-dot p-fixed"></span><span><h3>Refuse a check that cannot be parsed, and plan again when an approved plan has one</h3></span></div>
+<div class="p-r"><span class="p-no">17</span><span class="p-dot p-fixed"></span><span><h3>Take screenshots with a goal, and show the watch length only in Babysit</h3></span></div>
+<div class="p-r"><span class="p-no">18</span><span class="p-dot p-fixed"></span><span><h3>Restore a gone worktree folder and show a failed turn as stopped, not idle (ADR-160)</h3></span></div>
+<div class="p-r"><span class="p-no">19</span><span class="p-dot p-fixed"></span><span><h3>Keep watching a green PR (ADR-156)</h3></span></div>
+<div class="p-r"><span class="p-no">20</span><span class="p-dot p-fixed"></span><span><h3>Propose no check for an item's own predicate or an open thread</h3></span></div>
+<div class="p-r"><span class="p-no">21</span><span class="p-dot p-fixed"></span><span><h3>Let Stop during planning stay stopped, and keep the person where they are</h3></span></div>
+<div class="p-r"><span class="p-no">22</span><span class="p-dot p-fixed"></span><span><h3>Drop nothing from a Factory message, and keep planning through a failed read</h3></span></div>
+<div class="p-r"><span class="p-no">23</span><span class="p-dot p-fixed"></span><span><h3>Give tasks review text only from bots and members, and keep settled answers</h3></span></div>
+<div class="p-r"><span class="p-no">24</span><span class="p-dot p-fixed"></span><span><h3>Answer and settle open review threads</h3></span></div>
+<div class="p-r"><span class="p-no">25</span><span class="p-dot p-fixed"></span><span><h3>Keep agent-key writes within ADR-153, and never count a cancelled check as green</h3></span></div>
+<div class="p-r"><span class="p-no">26</span><span class="p-dot p-fixed"></span><span><h3>Rebuild the astryx bundle, main's copy is stale, and rebuild it on edits to its imports</h3></span></div>
+<div class="p-r"><span class="p-no">27</span><span class="p-dot p-fixed"></span><span><h3>Send_message throws when the server refuses the message instead of answering Sent</h3></span></div>
+<div class="p-r"><span class="p-no">28</span><span class="p-dot p-fixed"></span><span><h3>Allow StructuredOutput through the approval gate</h3></span></div>
+<div class="p-r"><span class="p-no">29</span><span class="p-dot p-fixed"></span><span><h3>Move a task off a model that refused for its limit, and keep Stop and the retry notice</h3></span></div>
+<div class="p-r"><span class="p-no">30</span><span class="p-dot p-fixed"></span><span><h3>Fix 16 session anomalies, mask own links, add invariant checks</h3></span></div>
+<div class="p-r"><span class="p-no">31</span><span class="p-dot p-fixed"></span><span><h3>Count git commands with flags, and gh pr create from older rows</h3></span></div>
+<div class="p-r"><span class="p-no">32</span><span class="p-dot p-fixed"></span><span><h3>End a turn when Claude Code has answered, not when its process exits</h3></span></div>
+<div class="p-r"><span class="p-no">33</span><span class="p-dot p-fixed"></span><span><h3>Show a task only the branches and pull requests it made</h3></span></div>
+<div class="p-r"><span class="p-no">34</span><span class="p-dot p-fixed"></span><span><h3>Keep the Babysit state label whole beside a long PR title</h3></span></div>
+<div class="p-r"><span class="p-no">35</span><span class="p-dot p-fixed"></span><span><h3>Rebuild the CSS bundles, main's copies are stale</h3></span></div>
+<div class="p-r"><span class="p-no">36</span><span class="p-dot p-fixed"></span><span><h3>/loop makes a routine on Scheduled; suggested title names the task</h3></span></div>
+<div class="p-r"><span class="p-no">37</span><span class="p-dot p-fixed"></span><span><h3>A stopped turn no longer crashes the request</h3></span></div>
+<div class="p-r"><span class="p-no">38</span><span class="p-dot p-fixed"></span><span><h3>Fall back to the local branch when origin is unreachable, and fail loudly</h3></span></div>
+<div class="p-r"><span class="p-no">39</span><span class="p-dot p-fixed"></span><span><h3>End turns on silence not a fixed clock, and stop retrying at the account limit</h3></span></div>
+<div class="p-r"><span class="p-no">40</span><span class="p-dot p-fixed"></span><span><h3>Narrow linked skill roots, keep escape outside roots, label expired cards</h3></span></div>
+<div class="p-r"><span class="p-no">41</span><span class="p-dot p-fixed"></span><span><h3>Say Scheduled for built-in /schedule as well as /loop</h3></span></div>
+<div class="p-r"><span class="p-no">42</span><span class="p-dot p-fixed"></span><span><h3>Cap the text box at the message limit so repeated pastes cannot freeze the app</h3></span></div>
+<div class="p-r"><span class="p-no">43</span><span class="p-dot p-fixed"></span><span><h3>Read skill symlink targets, say not found, label expired approvals</h3></span></div>
+<div class="p-r"><span class="p-no">44</span><span class="p-dot p-fixed"></span><span><h3>Show the new Flisk Browser icon in the app switcher</h3></span></div>
+<div class="p-r"><span class="p-no">45</span><span class="p-dot p-fixed"></span><span><h3>Link a task to the PR it opened, and check pushes locally</h3></span></div>
+<div class="p-r"><span class="p-no">46</span><span class="p-dot p-fixed"></span><span><h3>Do not double /v1 when the saved base URL ends in it</h3></span></div>
+<div class="p-r"><span class="p-no">47</span><span class="p-dot p-fixed"></span><span><h3>Switch OpenCode models without resending their base URL</h3></span></div>
+<div class="p-r"><span class="p-no">48</span><span class="p-dot p-fixed"></span><span><h3>Offer only public chat models in Settings model picker</h3></span></div>
+<div class="p-r"><span class="p-no">49</span><span class="p-dot p-fixed"></span><span><h3>Act on short replies, and read the output Claude Code saved for this run (ADR-154)</h3></span></div>
+<div class="p-r"><span class="p-no">50</span><span class="p-dot p-fixed"></span><span><h3>A task on a partial clone gets a worktree, not your own branch and changes (ADR-146)</h3></span></div>
+<div class="p-r"><span class="p-no">51</span><span class="p-dot p-fixed"></span><span><h3>List only the current project's routines (#129)</h3></span></div>
+<div class="p-r"><span class="p-no">52</span><span class="p-dot p-fixed"></span><span><h3>Clarify Project, Profile, and Usage account naming (#131)</h3></span></div>
+<div class="p-r"><span class="p-no">53</span><span class="p-dot p-fixed"></span><span><h3>A named skill's folder is readable by Claude (this computer), also behind a link (ADR-140)</h3></span></div>
+<div class="p-r"><span class="p-no">54</span><span class="p-dot p-fixed"></span><span><h3>Approve mock write card on approval origin (#115)</h3></span></div>
 </div>
 <nav class="p-chips"><a class="p-chip" href="https://ranker.flisk.si/flisk-sh/code">code on Ranker</a><a class="p-chip" href="/blog/releases/">All releases</a></nav>
 </div>
