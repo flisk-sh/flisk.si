@@ -24,6 +24,10 @@
 
 **Categories** are not new templates. `weekly` runs once more for each Ranker topic (AI agents, AI models, for programmers, web and design, apps, games, security, learning) with that topic's repos, as `flisk.si/blog/topics/<topic>/`. A monthly issue is `weekly` over thirty days.
 
+## Lists that fill the blog (2026-12-31)
+
+The owner found the blog almost empty. Four trend pages (today, week, month, year) are written again every day, and a shelf for every topic and subtopic with five or more recommended repos every Monday, ranked by stars with the week's risers on top. The front shows all of them. Every page has a drawing, made by [`press/art.mjs`](../../press/art.mjs).
+
 ## Rules for every template
 
 1. The cover is also the `og:image`, drawn from the same data at 1200×630. Not built yet: the pages share the site's picture.

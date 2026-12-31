@@ -52,3 +52,15 @@ body.press { background: #08090a radial-gradient(900px 420px at 70% -80px, #3b2a
 /* The footer is made for the light pages: here its words must be read on the dark. */
 .press .foot, .press .foot a, .press .foot p { color: #9a9ba3; }
 .press .foot { border-color: #ffffff17; }
+
+/* Drawings, chips and topic tiles. */
+.press .p-hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem; align-items: center; }
+.press .p-art { width: 100%; height: auto; }
+.press .p-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.25rem; }
+.press a.p-chip { padding: .35rem .75rem; border: 1px solid #ffffff1f; border-radius: 99px; font-size: .8rem; color: #c3c4cc; }
+.press a.p-chip:hover, .press a.p-chip.p-on { border-color: #8b8cf6; color: #fff; background: #8b8cf61f; }
+.press .p-card.p-tile { justify-content: flex-start; gap: .9rem; }
+.press .p-thumb { width: 100%; height: auto; border-radius: .7rem; background: #ffffff05; }
+.press .p-tile .p-chips { margin: 0; }
+.press h2 a:hover { color: #9b9cf8; }
+@media (max-width: 760px) { .press .p-hero { grid-template-columns: minmax(0, 1fr); gap: 1rem; } .press .p-hero .p-art { order: -1; max-width: 22rem; margin: 0 auto; } }
