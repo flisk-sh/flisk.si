@@ -3,7 +3,7 @@ layout: press
 title: "Trending open source, every day"
 description: "What is rising on GitHub today, this week, this month and this year, by topic, counted by Flisk Ranker."
 ---
-{% assign issues = site.pages | where: "layout", "press" | where_exp: "p", "p.kind == 'daily' or p.kind == 'weekly'" | sort: "date" | reverse %}
+{% assign issues = site.pages | where: "layout", "press" | where_exp: "p", "p.kind != 'trend'" | where_exp: "p", "p.kind != 'topic'" | where_exp: "p", "p.kind != 'shelf'" | where_exp: "p", "p.repos" | sort: "date" | reverse %}
 <header class="p-wrap p-hero"><div><p class="p-kick">2026-12-31 · Flisk blog</p><h1>Trending open source, every day</h1><p class="p-lead">1,732 recommended projects from Flisk Ranker, sorted by what is rising now and by topic.</p></div><img class="p-art" src="/assets/press/art/rising.svg" alt="" width="480" height="320"></header>
 <div class="p-wrap">
 <nav class="p-chips" aria-label="Period"><a class="p-chip" href="/blog/trending/today/">today</a><a class="p-chip" href="/blog/trending/week/">this week</a><a class="p-chip" href="/blog/trending/month/">this month</a><a class="p-chip" href="/blog/trending/year/">this year</a></nav>

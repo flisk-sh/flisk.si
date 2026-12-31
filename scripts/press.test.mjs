@@ -118,3 +118,8 @@ test('adult and hacking projects are not listed, and a shelf says how many it ch
   assert.match(page.title, /the 40 most starred of 50/);
   assert.ok(!page.body.includes('/blog/topics/code/servers/'));
 });
+
+// GitHub Pages builds with Jekyll 3, where where_exp takes one comparison. "a or b" stopped the whole site from building on 2026-12-31.
+test('no where_exp of the blog joins two comparisons', () => {
+  for (const f of ['../blog/index.html', '../blog/stories.json']) assert.doesNotMatch(readFileSync(new URL(f, import.meta.url), 'utf8'), /where_exp: "p", "[^"]* (or|and) /);
+});
