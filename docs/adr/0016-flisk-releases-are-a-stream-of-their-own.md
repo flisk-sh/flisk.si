@@ -34,7 +34,7 @@ flowchart LR
 ```
 
 - A release is a version tag. Its lines are the commit titles since the tag before, without upkeep. No model writes them.
-- Every release is looked at, and one with two or more such lines has a page.
+- Every release is looked at, and one with two or more such lines has a page. Search engines are asked to index it from four lines up: Google indexes few of our pages (68 of about 7,800 on 2026-12-31), so thin ones stay out.
 - [updates.flisk.si](https://updates.flisk.si) stays the notification for the big ones. The changelog links it.
 
 ## Not done
