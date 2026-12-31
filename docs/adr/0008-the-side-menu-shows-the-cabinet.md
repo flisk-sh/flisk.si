@@ -13,6 +13,7 @@
 The menu looks like the one of a portal (portal-template ADR 0010): the name with the other parts of Flisk, search, the project, the screens with a short live answer, one card for what waits for the person, one row of pictures "More from Flisk", and the account.
 
 - A cabinet hands over its own rows in `window.fliskMenu`. The fields are listed at the top of `assets/side.js`.
+- The menu adds one row itself: Usage, which opens platform.flisk.si/usage (flisk-sh/.github ADR-0025). A cabinet with its own row called Usage keeps only that one.
 - An answer is given only when the cabinet knows it. A row without one stays empty, and is never shown as zero or fine.
 - While the menu stands beside the page, `<html>` has `data-flisk-side="column"`. A cabinet hides its own column with that rule. On a phone, and when the script does not load, its own column is still there.
 - The account comes from `bar.js`, so Sign out in the menu is the same Log out as in the bar.
