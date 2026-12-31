@@ -26,7 +26,7 @@ const topicOf = (r) => TOPICS[(r.kind || '').split('/')[0]] ?? 'More';
 const latin = (s) => (s.match(/[\u2E80-\u9FFF\uAC00-\uD7AF\u0400-\u04FF\u0600-\u06FF]/g) ?? []).length === 0;
 
 // Ranker may recommend them; a company blog does not put them forward (press/TASTE.md).
-const NOT_OURS = /deep-?fake|face.?swap|hacking agent|penetration testing system/i;
+const NOT_OURS = /deep-?fake|face.?swap|hacking.?(agent|tool)|penetration.?test|pentest|hentai|porn|adult content|nsfw/i;
 export const fit = (tagline) => !NOT_OURS.test(String(tagline ?? ''));
 
 /** A project's own words, fit for an English page: the English part, cut at a word, never ending on a comma. */
@@ -104,13 +104,15 @@ const chips = (keys) => `<nav class="p-chips" aria-label="Subtopics">${keys.map(
 export function shelf(key, all, rising, date) {
   const [main, sub] = key.split('/');
   const mine = (r) => (sub ? r.kind === key : (r.kind || '').split('/')[0] === main);
-  const top = all.filter(mine).sort((a, b) => b.stars - a.stars).slice(0, 40);
+  const every = all.filter(mine).sort((a, b) => b.stars - a.stars);
+  const top = every.slice(0, 40);
   if (top.length < LEAST) return null;
   const up = rising.filter(mine).slice(0, 5);
   const label = sub ? SUBS[key] : TOPICS[main];
-  const title = `${label}: ${top.length} open-source projects people star`;
-  const description = `${label} on Flisk Ranker: ${top[0].repo} has the most stars, ${num(top[0].stars)}. ${top.length} recommended projects, counted on ${date}.`;
-  const kids = sub ? Object.keys(SUBS).filter((k) => k.startsWith(`${main}/`) && k !== key) : Object.keys(SUBS).filter((k) => k.startsWith(`${main}/`));
+  const many = every.length > top.length ? `the ${top.length} most starred of ${num(every.length)}` : `${top.length} open-source`;
+  const title = `${label}: ${many} projects`;
+  const description = `${label} on Flisk Ranker: ${top[0].repo} has the most stars, ${num(top[0].stars)}. ${num(every.length)} recommended projects, counted on ${date}.`;
+  const kids = Object.keys(SUBS).filter((k) => k.startsWith(`${main}/`) && k !== key && all.filter((r) => r.kind === k).length >= LEAST);
   return {
     path: `blog/topics/${key}`, kind: sub ? 'shelf' : 'topic', title, description, noindex: false, repos: top.slice(0, 20).map((r) => r.repo), replace: true,
     body: `${hero(`${date} · ${sub ? TOPICS[main] : 'topic'}`, title, description, main)}\n<div class="p-wrap">\n${chips(kids)}${up.length ? `\n<h2>Rising this week</h2>\n<div class="p-cards">\n${up.map((r, i) => card(r, i + 1)).join('\n')}\n</div>` : ''}\n<h2>The most starred</h2>\n${board(top.map(({ gain, ...r }) => r))}\n</div>\n<p class="p-wrap p-note">Only repos that <a href="${RANKER}">Flisk Ranker</a> recommends; face swap, deepfake and hacking tools are left out. Stars counted on ${date}. Descriptions are the projects' own words. Made by a fixed template, without AI.</p>`,
@@ -189,7 +191,7 @@ async function get(path) {
   for (let attempt = 1; ; attempt++) {
     const res = await fetch(new URL(path, RANKER), { signal: AbortSignal.timeout(30000) }).catch((e) => e);
     if (res.ok) return res.json();
-    if (attempt === 3 || (res.status >= 400 && res.status < 500)) throw new Error(`${path}: ${res.status ?? res.message}`);
+    if (attempt === 3 || (res.status >= 400 && res.status < 500 && res.status !== 429)) throw new Error(`${path}: ${res.status ?? res.message}`);
     await new Promise((r) => setTimeout(r, attempt * 5000));
   }
 }
@@ -199,12 +201,16 @@ async function catalogue(extra) {
   const kinds = new Map((await get('/api/repos')).map((r) => [r.repo.toLowerCase(), r]));
   const queue = [...new Set([...[...kinds.values()].filter((r) => r.kind).map((r) => r.repo), ...extra])];
   const found = new Map();
+  let failed = 0;
   await Promise.all(Array.from({ length: 8 }, async () => {
     for (let repo = queue.pop(); repo; repo = queue.pop()) {
-      const hit = (await get(`/api/lookup?q=${encodeURIComponent(repo)}`)).matches.find((m) => m.repo.toLowerCase() === repo.toLowerCase());
-      if (hit?.gate === 'recommended' && fit(hit.tagline)) found.set(repo.toLowerCase(), { repo: hit.repo, stars: hit.stars, tagline: hit.tagline, kind: kinds.get(repo.toLowerCase())?.kind ?? '' });
+      const answer = await get(`/api/lookup?q=${encodeURIComponent(repo)}`).catch((e) => { failed++; console.warn(e.message); return { matches: [] }; });
+      const hit = answer.matches.find((m) => m.repo.toLowerCase() === repo.toLowerCase());
+      if (hit?.gate === 'recommended' && fit(`${hit.repo} ${hit.tagline}`)) found.set(repo.toLowerCase(), { repo: hit.repo, stars: hit.stars, tagline: hit.tagline, kind: kinds.get(repo.toLowerCase())?.kind ?? '' });
     }
   }));
+  // A half answer from Ranker must not empty the blog.
+  if (failed > 60 || found.size < 500) throw new Error(`Ranker answered too little: ${found.size} recommended, ${failed} lookups failed`);
   return found;
 }
 
@@ -240,7 +246,11 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const all = [...found.values()];
   if (what === 'daily' || what === 'all') add(daily(trends.today, date, lastDaily(root, date), await voto(get)));
   if (what === 'weekly' || what === 'all') add(weekly(trends.week, date));
-  for (const key of Object.keys(PERIODS)) add(trend(key, trends[key], date));
+  for (const key of Object.keys(PERIODS)) {
+    const page = trend(key, trends[key], date);
+    if (page) add(page);
+    else if (retire(root, `blog/trending/${key}`)) hidden.push(`blog/trending/${key}`);
+  }
   for (const key of [...Object.keys(TOPICS), ...Object.keys(SUBS)]) {
     // A catalogue that barely changes is written once a week, not every morning.
     if (what === 'daily' && existsSync(join(root, 'blog/topics', key, 'index.html'))) continue;

@@ -36,7 +36,7 @@ The owner found the blog almost empty. Four trend pages (today, week, month, yea
 4. Other people's descriptions are escaped, cut at a word, and said to be theirs.
 5. The foot says where the numbers are from and whether AI wrote it.
 6. A template with too little data makes no page: fewer than five repos, or an empty changelog.
-7. **A list page is indexed only if it is new enough.** A `daily` needs four of its ten repos to differ from the day before, a topic page five from the week before. Otherwise it is published with `noindex`. A list that barely changes is the thin page Google counts as spam.
+7. **A dated list page is indexed only if it is new enough.** A trend page or a shelf keeps one address and is updated in place, so it stays indexed. A `daily` needs four of its ten repos to differ from the day before, a topic page five from the week before. Otherwise it is published with `noindex`. A list that barely changes is the thin page Google counts as spam.
 
 ## Options
 

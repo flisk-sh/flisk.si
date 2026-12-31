@@ -110,3 +110,11 @@ test('a shelf ranks by all stars, and the front links only topics that have a pa
   const front = cover({ today: list }, all, '2027-01-04');
   assert.ok(front.includes('/blog/topics/code/') && front.includes('/blog/topics/code/servers/') && !front.includes('/blog/topics/apps/'));
 });
+
+test('adult and hacking projects are not listed, and a shelf says how many it chose from', () => {
+  for (const s of ['o/Hentai-Park a client', 'x/hackingtool ALL IN ONE Hacking Tool', 'x/pentagi agents for penetration testing', 'x/y adult content client']) assert.equal(fit(s), false, s);
+  const many = Array.from({ length: 50 }, (_, i) => ({ repo: `o/r${i}`, stars: i, tagline: 'A.', kind: 'code/git' }));
+  const page = shelf('code', many, [], '2027-01-04');
+  assert.match(page.title, /the 40 most starred of 50/);
+  assert.ok(!page.body.includes('/blog/topics/code/servers/'));
+});

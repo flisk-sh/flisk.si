@@ -14,7 +14,8 @@ A fault the owner names counts twice as much as one found by the writer. The wri
 ## Held by a test
 
 - No page from fewer than five repos.
-- A list that barely changed is not shown to search.
+- A daily issue that barely changed is not shown to search.
+- No adult, hacking or face swap project is listed.
 - A repo's words never become markup.
 - A description is English, cut at a word, with no comma before the dots.
 - No face swap, deepfake or autonomous hacking tool is put forward.
