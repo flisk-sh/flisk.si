@@ -142,7 +142,7 @@ export function scan(kind, answer, date, before = []) {
   const description = `${all.length} ${kind} found by Flisk Ranker on ${date}, starting with ${all[0].title} and ${all[1].title}.`;
   const block = (name, list) => (list.length ? `\n<h2>${name}</h2>\n<div class="p-cards">\n${list.map(find).join('\n')}\n</div>` : '');
   return {
-    path: `blog/${kind}-${date}`, kind, title, description, noindex: before.length > 0 && urls.filter((u) => !before.includes(u)).length < NEW_ENOUGH, repos: urls,
+    path: `blog/${kind}-${date}`, kind, scan: true, title, description, noindex: before.length > 0 && urls.filter((u) => !before.includes(u)).length < NEW_ENOUGH, repos: urls,
     body: `${hero(`${date} · ${s.label.toLowerCase()}`, title, description, s.art)}\n<div class="p-wrap">\n<p><a class="p-chip" href="https://${s.site[0]}">${s.site[1]}</a></p>${block(s.lists[0], items)}${block(s.lists[1], more)}\n</div>\n<p class="p-wrap p-note">Found by <a href="${RANKER}">Flisk Ranker</a> in ${esc(s.from)}. Nobody here has tried them all. Names and descriptions are their makers' words. A fixed template made this page, without AI.</p>`,
   };
 }
