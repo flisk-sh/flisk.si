@@ -4,14 +4,15 @@ import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { TOPICS, daily, fit, listed, topic, weekly, retire, voto, words, write } from '../press/build.mjs';
+import { TOPICS, cover, daily, fit, listed, shelf, trend, weekly, retire, voto, words, write } from '../press/build.mjs';
 
-const list = Array.from({ length: 10 }, (_, i) => ({ repo: `owner/repo-${i}`, gain: 100 - i, tagline: 'Does one thing.', kind: 'code/x' }));
+const list = Array.from({ length: 10 }, (_, i) => ({ repo: `owner/repo-${i}`, gain: 100 - i, tagline: 'Does one thing.', kind: 'code/x', stars: 500 }));
 
 test('too little data makes no page', () => {
   assert.equal(daily(list.slice(0, 4), '2027-01-01'), null);
   assert.equal(weekly(list.slice(0, 4), '2027-01-01'), null);
-  assert.equal(topic('apps', list, '2027-01-01'), null);
+  assert.equal(shelf('apps', list, [], '2027-01-01'), null);
+  assert.equal(trend('today', list.slice(0, 4), '2027-01-01'), null);
 });
 
 test('a list that barely changed is kept out of search', () => {
@@ -53,7 +54,7 @@ test('a face swap or a hacking agent is not put forward', () => {
 test('every Ranker topic has its own name, and a thin topic page leaves search', () => {
   assert.equal(TOPICS.learning, 'Learning');
   const root = mkdtempSync(join(tmpdir(), 'press-'));
-  write(root, topic('code', list, '2027-01-04'), '2027-01-04');
+  write(root, shelf('code', list, [], '2027-01-04'), '2027-01-04');
   assert.equal(retire(root, 'blog/topics/code'), true);
   assert.match(readFileSync(join(root, 'blog/topics/code/index.html'), 'utf8'), /\nnoindex: true\n/);
   assert.equal(retire(root, 'blog/topics/apps'), false);
@@ -67,9 +68,6 @@ test('a topic is counted over the whole list, not the ten shown, and the page sa
   assert.ok(body.includes('face swap, deepfake and hacking tools are left out'));
 });
 
-test('a topic page kept out of search is not linked from the blog', () => {
-  assert.match(readFileSync(new URL('../blog/index.html', import.meta.url), 'utf8'), /assign topics = .*p\.noindex != true/);
-});
 
 test('what VOTO has is on the daily page, and a VOTO that is down or closed leaves no band', async () => {
   const id = '01a2bcd4-a2b1-7001-a608-fd3ccde631ad';
@@ -89,7 +87,7 @@ test('what VOTO has is on the daily page, and a VOTO that is down or closed leav
 
 test('every class of the blog starts with p-, so the site stylesheet cannot reach it', () => {
   const { body } = daily(list, '2027-01-01', [], [{ id: 'x', name: 'A', tagline: 'B.', kicker: 'Launching today' }]);
-  const used = [...(body + readFileSync(new URL('../blog/index.html', import.meta.url), 'utf8')).matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/));
+  const used = [...(body + trend('week', list, '2027-01-01').body + shelf('code', list, list, '2027-01-01').body + cover({ today: list }, list, '2027-01-01')).matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/));
   assert.deepEqual(used.filter((c) => !c.startsWith('p-')), []);
 });
 
@@ -102,4 +100,21 @@ test('a row says whose repo it is, and a long name has places to break', () => {
 test('a week with no known topic still makes its page, without the topic numbers', () => {
   const page = weekly(list.map((r) => ({ ...r, kind: '' })), '2027-01-04');
   assert.ok(!page.description.includes('busiest') && !page.body.includes('Where the stars went'));
+});
+
+test('a shelf ranks by all stars, and the front links only topics that have a page', () => {
+  const all = list.map((r, i) => ({ ...r, stars: i * 1000, kind: 'code/servers' }));
+  const page = shelf('code/servers', all, [], '2027-01-04');
+  assert.equal(page.repos[0], 'owner/repo-9');
+  assert.ok(page.body.includes('★ 9,000') && page.body.includes('art/code.svg'));
+  const front = cover({ today: list }, all, '2027-01-04');
+  assert.ok(front.includes('/blog/topics/code/') && front.includes('/blog/topics/code/servers/') && !front.includes('/blog/topics/apps/'));
+});
+
+test('adult and hacking projects are not listed, and a shelf says how many it chose from', () => {
+  for (const s of ['o/Hentai-Park a client', 'x/hackingtool ALL IN ONE Hacking Tool', 'x/pentagi agents for penetration testing', 'x/y adult content client']) assert.equal(fit(s), false, s);
+  const many = Array.from({ length: 50 }, (_, i) => ({ repo: `o/r${i}`, stars: i, tagline: 'A.', kind: 'code/git' }));
+  const page = shelf('code', many, [], '2027-01-04');
+  assert.match(page.title, /the 40 most starred of 50/);
+  assert.ok(!page.body.includes('/blog/topics/code/servers/'));
 });

@@ -1,12 +1,21 @@
 // Flisk Press, the fixed lane (docs/adr/0013, 0014): Ranker's numbers in, pages out, no model.
-//   node press/build.mjs daily|weekly|all [YYYY-MM-DD]
-// A page that exists is left alone, so a rerun changes nothing. weekly also writes one page per topic.
+//   node press/build.mjs daily|weekly|trends|all [YYYY-MM-DD]
+// A dated page is written once. Trend pages, the front and (weekly) the topic shelves are written again.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const RANKER = 'https://ranker.flisk.si';
 export const TOPICS = { agents: 'AI agents', models: 'AI models', code: 'For programmers', web: 'Web and design', apps: 'Apps', play: 'Games and 3D', security: 'Security', learning: 'Learning' };
+const SUBS = {
+  'agents/skills': 'Agent skills', 'agents/mcp': 'MCP servers and tools', 'agents/building': 'Agent frameworks', 'agents/coding': 'Coding agents', 'agents/memory': 'Agent memory',
+  'code/servers': 'Servers', 'code/terminal': 'Terminal tools', 'code/libraries': 'Libraries', 'code/languages': 'Programming languages', 'code/databases': 'Databases', 'code/git': 'Git tools',
+  'apps/desktop': 'Desktop apps', 'apps/phone': 'Phone apps', 'apps/media': 'Media apps', 'apps/work': 'Apps for work', 'apps/things': 'Apps for things', 'apps/money': 'Money apps',
+  'models/chat': 'Chat models', 'models/running': 'Running models', 'models/training': 'Training models', 'models/speech': 'Speech models', 'models/pictures': 'Picture models', 'models/search': 'Search models',
+  'web/look': 'Design and interface kits', 'web/browsers': 'Browsers', 'web/sites': 'Website builders', 'learning/courses': 'Courses', 'learning/lists': 'Curated lists', 'learning/data': 'Datasets',
+  'play/games': 'Open-source games', 'play/three': '3D projects', 'play/engines': 'Game engines', 'security/privacy': 'Privacy tools', 'security/defence': 'Defence tools', 'security/testing': 'Security testing',
+};
+const PERIODS = { today: ['daily', 'today'], week: ['weekly', 'this week'], month: ['monthly', 'this month'], year: ['yearly', 'this year'] };
 const LEAST = 5;
 const NEW_ENOUGH = 4;
 
@@ -17,7 +26,7 @@ const topicOf = (r) => TOPICS[(r.kind || '').split('/')[0]] ?? 'More';
 const latin = (s) => (s.match(/[\u2E80-\u9FFF\uAC00-\uD7AF\u0400-\u04FF\u0600-\u06FF]/g) ?? []).length === 0;
 
 // Ranker may recommend them; a company blog does not put them forward (press/TASTE.md).
-const NOT_OURS = /deep-?fake|face.?swap|hacking agent|penetration testing system/i;
+const NOT_OURS = /deep-?fake|face.?swap|hacking.?(agent|tool)|penetration.?test|pentest|hentai|porn|adult content|nsfw/i;
 export const fit = (tagline) => !NOT_OURS.test(String(tagline ?? ''));
 
 /** A project's own words, fit for an English page: the English part, cut at a word, never ending on a comma. */
@@ -35,9 +44,13 @@ const name = (repo) => esc(repo.split('/')[1]).replace(/([-_.])/g, '$1<wbr>').re
 const owner = (repo) => esc(repo.split('/')[0]);
 const face = (repo) => `<img class="p-face" src="https://avatars.githubusercontent.com/${owner(repo)}?s=80" alt="" width="32" height="32" loading="lazy">`;
 const link = (r) => `https://github.com/${esc(r.repo)}`;
-const hero = (kicker, title, lead) => `<header class="p-wrap p-hero"><p class="p-kick">${esc(kicker)}</p><h1>${esc(title)}</h1><p class="p-lead">${esc(lead)}</p></header>`;
-const card = (r, i) => `<a class="p-card" href="${link(r)}" rel="noopener"><span class="p-who">${face(r.repo)}${owner(r.repo)}</span><span><h3>${name(r.repo)}</h3>${said(r.tagline, i === 0 ? 190 : 100)}</span><span class="p-g">+${num(r.gain)}</span></a>`;
-const rows = (list, from = 0) => { const top = list[from]?.gain; return list.length > from ? `<div class="p-list">\n${list.slice(from).map((r, i) => `<a class="p-r" href="${link(r)}" rel="noopener"><span class="p-no">${from + i + 1}</span>${face(r.repo)}<span><h3><small>${owner(r.repo)}/</small><wbr>${name(r.repo)}</h3>${said(r.tagline)}</span><span class="p-bar"><i style="width:${Math.max(12, Math.round((r.gain / top) * 110))}px"></i><span class="p-g">+${num(r.gain)}</span></span></a>`).join('\n')}\n</div>` : ''; };
+const art = (key, cls = 'p-art') => `<img class="${cls}" src="/assets/press/art/${key}.svg" alt="" width="480" height="320">`;
+const hero = (kicker, title, lead, drawing = 'rising') => `<header class="p-wrap p-hero"><div><p class="p-kick">${esc(kicker)}</p><h1>${esc(title)}</h1><p class="p-lead">${esc(lead)}</p></div>${art(drawing)}</header>`;
+// New stars for a rising list, all stars for a list of the biggest.
+const value = (r) => r.gain ?? r.stars;
+const shown = (r) => (r.gain === undefined ? `★ ${num(r.stars)}` : `+${num(r.gain)}`);
+const card = (r, i) => `<a class="p-card" href="${link(r)}" rel="noopener"><span class="p-who">${face(r.repo)}${owner(r.repo)}</span><span><h3>${name(r.repo)}</h3>${said(r.tagline, i === 0 ? 190 : 100)}</span><span class="p-g">${shown(r)}</span></a>`;
+const rows = (list, from = 0) => { const top = list[from] && value(list[from]); return list.length > from ? `<div class="p-list">\n${list.slice(from).map((r, i) => `<a class="p-r" href="${link(r)}" rel="noopener"><span class="p-no">${from + i + 1}</span>${face(r.repo)}<span><h3><small>${owner(r.repo)}/</small><wbr>${name(r.repo)}</h3>${said(r.tagline)}</span><span class="p-bar"><i style="width:${Math.max(12, Math.round((value(r) / top) * 110))}px"></i><span class="p-g">${shown(r)}</span></span></a>`).join('\n')}\n</div>` : ''; };
 const board = (top) => `<div class="p-cards p-top">\n${top.slice(0, 5).map(card).join('\n')}\n</div>\n${rows(top, 5)}`;
 const source = (date, span) => `<p class="p-wrap p-note">Only repos that <a href="${RANKER}">Flisk Ranker</a> recommends, not all of GitHub; face swap, deepfake and hacking tools are left out. New stars ${span}, counted on ${date}. Descriptions are the projects' own words. A fixed template made this page from the numbers, without AI.</p>`;
 
@@ -71,18 +84,67 @@ export function weekly(list, date) {
   };
 }
 
-/** One address per topic, written again each week. */
-export function topic(key, list, date, before = []) {
-  const top = list.filter((r) => (r.kind || '').split('/')[0] === key).slice(0, 10);
+/** Rising over a day, a week, a month and a year: one address each, written again every day. */
+export function trend(key, list, date) {
+  const top = list.slice(0, 50);
   if (top.length < LEAST) return null;
-  const label = TOPICS[key];
-  const title = `${label}: the repos rising this week`;
-  const description = `${label} on Flisk Ranker in the week to ${date}: ${top[0].repo} leads with ${num(top[0].gain)} new stars.`;
-  const fresh = top.filter((r) => !before.includes(r.repo)).length;
+  const [, when] = PERIODS[key];
+  const title = `Trending ${when}: ${top.length} open-source repos`;
+  const description = `${top[0].repo} leads ${when} with ${num(top[0].gain)} new stars. ${top.length} recommended repos from Flisk Ranker, counted on ${date}.`;
   return {
-    path: `blog/topics/${key}`, kind: 'topic', title, description, noindex: before.length > 0 && fresh < LEAST, repos: top.map((r) => r.repo), replace: true,
-    body: `${hero(`week to ${date} · topic`, title, description)}\n<div class="p-wrap">\n${board(top)}\n</div>\n${source(date, 'in seven days')}`,
+    path: `blog/trending/${key}`, kind: 'trend', title, description, noindex: false, repos: top.map((r) => r.repo), replace: true,
+    body: `${hero(`${date} · trending`, title, description)}\n<div class="p-wrap">\n${periods(key)}\n${board(top)}\n</div>\n${source(date, when)}`,
   };
+}
+
+const periods = (on) => `<nav class="p-chips" aria-label="Period">${Object.entries(PERIODS).map(([k, [, when]]) => `<a class="p-chip${k === on ? ' p-on' : ''}" href="/blog/trending/${k}/">${when}</a>`).join('')}</nav>`;
+const chips = (keys) => `<nav class="p-chips" aria-label="Subtopics">${keys.map((k) => `<a class="p-chip" href="/blog/topics/${k}/">${SUBS[k]}</a>`).join('')}</nav>`;
+
+/** The most starred of a topic or a subtopic, with what rose this week on top. */
+export function shelf(key, all, rising, date) {
+  const [main, sub] = key.split('/');
+  const mine = (r) => (sub ? r.kind === key : (r.kind || '').split('/')[0] === main);
+  const every = all.filter(mine).sort((a, b) => b.stars - a.stars);
+  const top = every.slice(0, 40);
+  if (top.length < LEAST) return null;
+  const up = rising.filter(mine).slice(0, 5);
+  const label = sub ? SUBS[key] : TOPICS[main];
+  const many = every.length > top.length ? `the ${top.length} most starred of ${num(every.length)}` : `${top.length} open-source`;
+  const title = `${label}: ${many} projects`;
+  const description = `${label} on Flisk Ranker: ${top[0].repo} has the most stars, ${num(top[0].stars)}. ${num(every.length)} recommended projects, counted on ${date}.`;
+  const kids = Object.keys(SUBS).filter((k) => k.startsWith(`${main}/`) && k !== key && all.filter((r) => r.kind === k).length >= LEAST);
+  return {
+    path: `blog/topics/${key}`, kind: sub ? 'shelf' : 'topic', title, description, noindex: false, repos: top.slice(0, 20).map((r) => r.repo), replace: true,
+    body: `${hero(`${date} · ${sub ? TOPICS[main] : 'topic'}`, title, description, main)}\n<div class="p-wrap">\n${chips(kids)}${up.length ? `\n<h2>Rising this week</h2>\n<div class="p-cards">\n${up.map((r, i) => card(r, i + 1)).join('\n')}\n</div>` : ''}\n<h2>The most starred</h2>\n${board(top.map(({ gain, ...r }) => r))}\n</div>\n<p class="p-wrap p-note">Only repos that <a href="${RANKER}">Flisk Ranker</a> recommends; face swap, deepfake and hacking tools are left out. Stars counted on ${date}. Descriptions are the projects' own words. Made by a fixed template, without AI.</p>`,
+  };
+}
+
+/** The front of the blog: every list with its leaders, every topic with its drawing, and the dated issues. */
+export function cover(trends, all, date) {
+  const block = (key) => { const list = trends[key] ?? []; const [, when] = PERIODS[key]; return list.length >= LEAST ? `<h2><a href="/blog/trending/${key}/">Trending ${when}</a></h2>\n<div class="p-cards">\n${list.slice(0, 6).map((r, i) => card(r, i + 1)).join('\n')}\n</div>` : ''; };
+  const count = (main) => all.filter((r) => (r.kind || '').split('/')[0] === main).length;
+  const tiles = Object.entries(TOPICS).filter(([k]) => count(k) >= LEAST).map(([k, label]) => `<div class="p-card p-tile">${art(k, 'p-thumb')}<span><h3><a href="/blog/topics/${k}/">${label}</a></h3><p>${num(count(k))} projects</p></span>${chips(Object.keys(SUBS).filter((s) => s.startsWith(`${k}/`) && all.filter((r) => r.kind === s).length >= LEAST))}</div>`);
+  return `---
+layout: press
+title: "Trending open source, every day"
+description: "What is rising on GitHub today, this week, this month and this year, by topic, counted by Flisk Ranker."
+---
+{% assign issues = site.pages | where: "layout", "press" | where_exp: "p", "p.kind == 'daily' or p.kind == 'weekly'" | sort: "date" | reverse %}
+${hero(`${date} · Flisk blog`, 'Trending open source, every day', `${num(all.length)} recommended projects from Flisk Ranker, sorted by what is rising now and by topic.`)}
+<div class="p-wrap">
+${periods('')}
+${['today', 'week', 'month', 'year'].map(block).filter(Boolean).join('\n')}
+<h2>Every topic</h2>
+<div class="p-cards">
+${tiles.join('\n')}
+</div>
+<h2>Daily and weekly issues</h2>
+<div class="p-cards">
+{% for p in issues limit: 30 %}<a class="p-card" href="{{ p.url }}"><span class="p-kick">{{ p.kind }} · {{ p.date | date: "%-d %B %Y" }}</span><span><h3>{{ p.title | escape }}</h3><p>{{ p.description | escape }}</p></span></a>
+{% endfor %}</div>
+</div>
+<p class="p-wrap p-note">Counted by <a href="${RANKER}">Flisk Ranker</a>. Software updates of our own products are on <a href="https://updates.flisk.si">updates.flisk.si</a>.</p>
+`;
 }
 
 const front = (p, date) => ['---', 'layout: press', `kind: ${p.kind}`, `title: ${JSON.stringify(p.title)}`, `description: ${JSON.stringify(p.description)}`, `date: ${date}`, `noindex: ${p.noindex}`, `repos: ${JSON.stringify(p.repos)}`, '---', ''].join('\n');
@@ -129,23 +191,31 @@ async function get(path) {
   for (let attempt = 1; ; attempt++) {
     const res = await fetch(new URL(path, RANKER), { signal: AbortSignal.timeout(30000) }).catch((e) => e);
     if (res.ok) return res.json();
-    if (attempt === 3 || (res.status >= 400 && res.status < 500)) throw new Error(`${path}: ${res.status ?? res.message}`);
+    if (attempt === 3 || (res.status >= 400 && res.status < 500 && res.status !== 429)) throw new Error(`${path}: ${res.status ?? res.message}`);
     await new Promise((r) => setTimeout(r, attempt * 5000));
   }
 }
 
-/** Ranker's rows with a description and a topic, only the repos Ranker marks recommended. */
-async function ranked(period, want) {
-  const kinds = new Map((await get('/api/repos')).map((r) => [r.repo.toLowerCase(), r.kind]));
-  const out = [];
-  for (const row of await get(`/api/trending?period=${period}`)) {
-    const hit = (await get(`/api/lookup?q=${encodeURIComponent(row.repo)}`)).matches.find((m) => m.repo.toLowerCase() === row.repo.toLowerCase());
-    if (!hit) console.warn(`not found in the lookup, left out: ${row.repo}`);
-    if (hit?.gate === 'recommended' && row.gain > 0 && fit(hit.tagline)) out.push({ repo: row.repo, gain: row.gain, tagline: hit.tagline, kind: kinds.get(row.repo.toLowerCase()) ?? '' });
-    if (out.length >= want) break;
-  }
-  return out;
+/** Every repo Ranker marks recommended, with its words, stars and topic. About 3,300 lookups, eight at a time. */
+async function catalogue(extra) {
+  const kinds = new Map((await get('/api/repos')).map((r) => [r.repo.toLowerCase(), r]));
+  const queue = [...new Set([...[...kinds.values()].filter((r) => r.kind).map((r) => r.repo), ...extra])];
+  const found = new Map();
+  let failed = 0;
+  await Promise.all(Array.from({ length: 8 }, async () => {
+    for (let repo = queue.pop(); repo; repo = queue.pop()) {
+      const answer = await get(`/api/lookup?q=${encodeURIComponent(repo)}`).catch((e) => { failed++; console.warn(e.message); return { matches: [] }; });
+      const hit = answer.matches.find((m) => m.repo.toLowerCase() === repo.toLowerCase());
+      if (hit?.gate === 'recommended' && fit(`${hit.repo} ${hit.tagline}`)) found.set(repo.toLowerCase(), { repo: hit.repo, stars: hit.stars, tagline: hit.tagline, kind: kinds.get(repo.toLowerCase())?.kind ?? '' });
+    }
+  }));
+  // A half answer from Ranker must not empty the blog.
+  if (failed > 60 || found.size < 500) throw new Error(`Ranker answered too little: ${found.size} recommended, ${failed} lookups failed`);
+  return found;
 }
+
+/** A trending answer, kept to the recommended repos, with their words. */
+const ranked = (rows, found) => rows.flatMap((row) => { const hit = found.get(row.repo.toLowerCase()); return hit && row.gain > 0 ? [{ ...hit, gain: row.gain }] : []; });
 
 const UUID = /^[0-9a-f-]{36}$/;
 /** VOTO's public API: yesterday's winners once its day is over, and today's board. A day with neither, or VOTO down, is no launches. */
@@ -169,18 +239,29 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   if (date !== new Date().toISOString().slice(0, 10)) throw new Error(`only today can be made, not ${date}`);
   const made = [], search = [], hidden = [];
   const add = (page) => { if (write(root, page, date)) { made.push(page.path); (page.noindex ? hidden : search).push(page.path); } };
-  if (what !== 'weekly') add(daily(await ranked('daily', 10), date, lastDaily(root, date), await voto(get)));
-  if (what !== 'daily') {
-    const list = await ranked('weekly', 100);
-    add(weekly(list, date));
-    for (const key of Object.keys(TOPICS)) {
-      const page = topic(key, list, date, reposOf(join(root, 'blog/topics', key, 'index.html')));
-      if (page) add(page);
-      else if (retire(root, `blog/topics/${key}`)) hidden.push(`blog/topics/${key}`);
-    }
+  const rows = {};
+  for (const [key, [period]] of Object.entries(PERIODS)) rows[key] = await get(`/api/trending?period=${period}`);
+  const found = await catalogue(Object.values(rows).flat().map((r) => r.repo));
+  const trends = Object.fromEntries(Object.entries(rows).map(([key, list]) => [key, ranked(list, found)]));
+  const all = [...found.values()];
+  if (what === 'daily' || what === 'all') add(daily(trends.today, date, lastDaily(root, date), await voto(get)));
+  if (what === 'weekly' || what === 'all') add(weekly(trends.week, date));
+  for (const key of Object.keys(PERIODS)) {
+    const page = trend(key, trends[key], date);
+    if (page) add(page);
+    else if (retire(root, `blog/trending/${key}`)) hidden.push(`blog/trending/${key}`);
   }
+  for (const key of [...Object.keys(TOPICS), ...Object.keys(SUBS)]) {
+    // A catalogue that barely changes is written once a week, not every morning.
+    if (what === 'daily' && existsSync(join(root, 'blog/topics', key, 'index.html'))) continue;
+    const page = shelf(key, all, trends.week, date);
+    if (page) add(page);
+    else if (retire(root, `blog/topics/${key}`)) hidden.push(`blog/topics/${key}`);
+  }
+  mkdirSync(join(root, 'blog'), { recursive: true });
+  writeFileSync(join(root, 'blog/index.html'), cover(trends, all, date));
   const file = join(root, 'sitemap.xml');
   const map = readFileSync(file, 'utf8').split('\n').filter((l) => !hidden.some((path) => l.includes(`<loc>https://flisk.si/${path}/</loc>`))).join('\n');
   writeFileSync(file, listed(map, search));
-  console.log(made.length ? `made ${made.join(', ')}` : 'nothing new');
+  console.log(made.length ? `made ${made.length} pages: ${made.join(', ')}` : 'nothing new');
 }

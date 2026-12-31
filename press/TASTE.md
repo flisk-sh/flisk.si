@@ -14,7 +14,8 @@ A fault the owner names counts twice as much as one found by the writer. The wri
 ## Held by a test
 
 - No page from fewer than five repos.
-- A list that barely changed is not shown to search.
+- A daily issue that barely changed is not shown to search.
+- No adult, hacking or face swap project is listed.
 - A repo's words never become markup.
 - A description is English, cut at a word, with no comma before the dots.
 - No face swap, deepfake or autonomous hacking tool is put forward.
@@ -45,3 +46,4 @@ A fault the owner names counts twice as much as one found by the writer. The wri
 | 2026-12-30 | Merged before a review that was still being written had arrived | writer | merge a few minutes after the last check, then read the reviews again |
 | 2026-12-30 | The whole look: flat colour bands and heavy bars, "like a 2001 design" | the owner | the owner picks a look from pictures; a change of look is never merged without that |
 | 2026-12-30 | The blog's class names met the site's own, and the headline sat on a white box | writer, in a picture before merging | every class of the blog starts with p- |
+| 2026-12-31 | The blog was "almost empty": two dated pages and five topics, no pictures | the owner | trend pages and topic shelves from all of Ranker, a drawing on every page |
