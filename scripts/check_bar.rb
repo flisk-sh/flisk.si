@@ -1,7 +1,7 @@
 #!/usr/bin/env ruby
 # Checks the free API key entry of the shared bar. assets/bar.js is loaded by every Flisk site, so this runs on the
 # built file (_site/assets/bar.js) when it exists, else on the source. It checks that:
-#   - the link goes to inference.flisk.si/?section=keys with utm_source (this page's host), utm_medium=bar, utm_campaign=free-key,
+#   - the link goes to inference.flisk.si/keys with utm_source (this page's host), utm_medium=bar, utm_campaign=free-key,
 #   - the entry is left out on inference.flisk.si itself,
 #   - the compact bar hides the pill and shows the same entry in the Products menu,
 #   - the Dutch and German bars have the label.
@@ -11,8 +11,8 @@ src = File.read(path, encoding: 'UTF-8')
 errors = []
 check = ->(ok, msg) { errors << msg unless ok }
 
-check.(src.include?("https://inference.flisk.si/?section=keys&utm_source=${encodeURIComponent(here)}&utm_medium=bar&utm_campaign=free-key"),
-       'the free key link must be https://inference.flisk.si/?section=keys&utm_source=${encodeURIComponent(here)}&utm_medium=bar&utm_campaign=free-key')
+check.(src.include?("https://inference.flisk.si/keys?utm_source=${encodeURIComponent(here)}&utm_medium=bar&utm_campaign=free-key"),
+       'the free key link must be https://inference.flisk.si/keys?utm_source=${encodeURIComponent(here)}&utm_medium=bar&utm_campaign=free-key')
 check.(src.match?(/here === 'inference\.flisk\.si' \? ''/), 'the free key entry must be left out on inference.flisk.si')
 check.(src.include?("!('freeKey' in OPT)"), 'the key entry must be opt-in through data-free-key')
 check.(src.include?('OPT.keyUrl') && src.include?('u.origin === location.origin'), 'data-key-url must only be honoured for a path on the site\'s own origin')

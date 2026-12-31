@@ -72,7 +72,7 @@
     'learn.flisk.si': { signIn: '/auth/start', switchTo: '/auth/start?switch=1', signOut: { url: '/auth/signout', method: 'POST' }, login: '[data-flisk-login]', as: 'login', console: '/labs' },
     'analytics.flisk.si': { signIn: '/auth/start', switchTo: '/auth/start?switch=1', signOut: { url: '/auth/signout', method: 'POST' }, login: '[data-flisk-login]', console: '/' },
     'chat.flisk.si': { signIn: '/auth/start', switchTo: '/auth/start?switch=1', signOut: { url: '/auth/signout', method: 'GET' }, login: '[data-flisk-login]', as: 'login', console: '/reviews' },
-    'inference.flisk.si': { signIn: '/auth/start', signOut: { url: '/auth/signout', method: 'GET' }, login: '[data-flisk-login]', console: '/?section=keys' },
+    'inference.flisk.si': { signIn: '/auth/start', signOut: { url: '/auth/signout', method: 'GET' }, login: '[data-flisk-login]', console: '/keys' },
     'grow.flisk.si': { signIn: '/auth/start', switchTo: '/auth/start?switch=1', signOut: { url: '/auth/signout', method: 'GET' }, login: '[data-flisk-login]', console: '/me' },
     'traces.flisk.si': { signIn: '/auth/start', switchTo: '/auth/start?switch=1', signOut: { url: '/auth/signout', method: 'GET' }, login: '[data-flisk-login]', console: '/' },
     'roadmap.flisk.si': { signIn: 'https://publish.flisk.si/auth/github?return=https%3A%2F%2Froadmap.flisk.si%2F', signOut: { event: 'flisk:signout' }, login: '[data-flisk-login]', console: '/portfolio/' },
@@ -165,14 +165,14 @@
   // The free inference key: one entry for sites with no key of their own, except on inference.flisk.si itself. The link says which
   // Flisk site sent the visitor (utm_source is this page's host), so analytics shows Source=<site>, Channel=bar, Campaign=free-key.
   // Opt-in: only sites that use keys (script tag has data-free-key) show the button; every other site gets none.
-  // A site that hands out its own keys sets data-key-url to a path on its own origin (for example /console?section=keys), so the button
+  // A site that hands out its own keys sets data-key-url to a path on its own origin (for example /keys), so the button
   // stays on that site. Anything that is not a same-origin path is ignored and the inference link is used.
   const ownKey = (() => {
     const raw = OPT.keyUrl || '';
     if (!raw) return '';
     try { const u = new URL(raw, location.origin); return u.origin === location.origin ? u.href : ''; } catch (e) { return ''; }
   })();
-  const keyUrl = !('freeKey' in OPT) || here === 'inference.flisk.si' ? '' : ownKey || carry(`https://inference.flisk.si/?section=keys&utm_source=${encodeURIComponent(here)}&utm_medium=bar&utm_campaign=free-key`);
+  const keyUrl = !('freeKey' in OPT) || here === 'inference.flisk.si' ? '' : ownKey || carry(`https://inference.flisk.si/keys?utm_source=${encodeURIComponent(here)}&utm_medium=bar&utm_campaign=free-key`);
   // flisk.si and flisk.sh already show the flisk brand in their own header, so the bar leaves its brand out there.
   const ownsBrand = here === 'flisk.si' || here === 'flisk.sh';
   const host = document.createElement('flisk-bar');
