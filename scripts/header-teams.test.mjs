@@ -16,3 +16,8 @@ test('the header leads to the Team page and to Usage, also on a phone', () => {
 test('every language names both links', () => {
   for (const code of ['nl', 'de', 'uk', 'hi']) assert.match(read(`_data/i18n/${code}.yml`), /^ *nav_teams: ".+"\n *nav_usage: ".+"$/m, code);
 });
+
+test('the header has a way to what is trending today', () => {
+  const nav = read('_includes/page_top.html').split('class="top-links"')[1].split('</nav>')[0];
+  assert.match(nav, /<a href="\/blog\/">\{\{ ui\.nav_trending \| default: "Trending" \}\}<\/a>/);
+});

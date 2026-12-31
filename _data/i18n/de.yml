@@ -16,6 +16,7 @@ ui:
   nav_cli: Flisk CLI
   nav_docs: Dokumentation
   nav_blog: "Blog"
+  nav_trending: "Trends"
   nav_teams: "Teams"
   nav_usage: "Nutzung"
   hero_before: Alles, was
