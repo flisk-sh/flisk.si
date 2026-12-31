@@ -162,6 +162,10 @@ test('a scan makes a page with pictures, only https, and leaves search when litt
   const page = scan('games', { items, more: [{ title: 'Bad', url: 'javascript:alert(1)' }] }, '2027-01-04');
   assert.equal(page.path, 'blog/games-2027-01-04');
   assert.equal(page.repos.length, 6);
+  const root = mkdtempSync(join(tmpdir(), 'press-'));
+  write(root, page, '2027-01-04');
+  // The blog front finds today's pages by this line.
+  assert.match(readFileSync(join(root, page.path, 'index.html'), 'utf8'), /\nscan: true\n/);
   assert.ok(page.body.includes('class="p-shot"') && !page.body.includes('javascript:') && !page.body.includes('{{') && !page.body.includes('<0>'));
   assert.equal(scan('games', { items, more: [] }, '2027-01-05', page.repos).noindex, true);
   assert.equal(scan('videos', { items: items.slice(0, 2), more: [] }, '2027-01-04'), null);
