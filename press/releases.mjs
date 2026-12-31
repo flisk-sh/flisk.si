@@ -2,7 +2,7 @@
 //   node press/releases.mjs
 // Releases come from git tags and the commit titles between them; additions from _data/catalog.yml.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -33,6 +33,12 @@ export function change(subject) {
   return { group, text: text[0].toUpperCase() + text.slice(1) };
 }
 
+// Logos are the files flisk-emoji delivers to assets/icons. A repository named differently from its app, or with no app, is named here.
+const ICONS = { 'readme-score': 'readme-checker', pages: 'put-my-page-online', 'flisk-emoji': 'emoji', 'create-flisk': 'flisk-cli', '.github': 'flisk-cli', releases: 'package', 'create-microservices': 'package', linux2wasm: 'lab', md2html: 'doc' };
+const has = (name) => Boolean(name) && existsSync(new URL(`../assets/icons/${name}.svg`, import.meta.url));
+export const icon = (repo) => [ICONS[repo], repo, repo.startsWith('flisk-template-') && 'template', repo.startsWith('codeql-') && 'checks'].find(has) ?? 'checks';
+const logo = (name) => `<img class="p-logo" src="/assets/icons/${has(name) ? name : 'package'}.svg" alt="" width="44" height="44" loading="lazy">`;
+
 const day = (iso) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
 const month = (iso) => new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
 const slug = (r) => `${r.repo.replace(/[^a-z0-9-]+/gi, '-').replace(/^-+|-+$/g, '')}-${r.tag.replace(/^v/, '').replace(/\./g, '-')}`.toLowerCase();
@@ -45,7 +51,7 @@ const worth = (r) => r.changes.length >= 2;
 const lead = (r) => ['added', 'fixed', 'changed'].map((g) => r.changes.find((c) => c.group === g)).find(Boolean)?.text;
 const summary = (r) => Object.entries(LABELS).map(([g, l]) => { const n = r.changes.filter((c) => c.group === g).length; return n ? `${n} ${l.toLowerCase()}` : ''; }).filter(Boolean).join(', ') || 'upkeep only';
 const href = (r, ranked) => (worth(r) ? `/blog/releases/${slug(r)}/` : ours(`${ORG}/${r.repo}`, ranked));
-const card = (r, ranked) => `<a class="p-card" href="${esc(href(r, ranked))}"><span class="p-kick">${day(r.date)}</span><span><h3>${esc(r.repo)} <span class="p-g">${esc(r.tag)}</span></h3><p>${esc(lead(r))}</p></span><span class="p-who">${summary(r)}</span></a>`;
+const card = (r, ranked) => `<a class="p-card" href="${esc(href(r, ranked))}"><span class="p-kick">${day(r.date)}</span><span>${logo(icon(r.repo))}<h3>${esc(r.repo)} <span class="p-g">${esc(r.tag)}</span></h3><p>${esc(lead(r))}</p></span><span class="p-who">${summary(r)}</span></a>`;
 
 export function releasePage(r, ranked = new Set()) {
   if (!worth(r)) return null;
@@ -54,7 +60,7 @@ export function releasePage(r, ranked = new Set()) {
   const groups = Object.entries(LABELS).map(([g, l]) => { const list = r.changes.filter((c) => c.group === g); return list.length ? `<h2>${l}</h2>\n<div class="p-list">\n${list.map((c, i) => `<div class="p-r"><span class="p-no">${i + 1}</span><span class="p-dot p-${g}"></span><span><h3>${esc(c.text)}</h3></span></div>`).join('\n')}\n</div>` : ''; }).filter(Boolean).join('\n');
   return {
     path: `blog/releases/${slug(r)}`, kind: 'release', title, description, noindex: false,
-    body: `${hero(`${day(r.date)} · release`, `${r.repo} ${r.tag}`, description, 'release')}\n<div class="p-wrap">\n${groups}\n<nav class="p-chips">${ranked.has(r.repo) ? `<a class="p-chip" href="${RANKER}/flisk-sh/${esc(r.repo)}">${esc(r.repo)} on Ranker</a>` : ''}<a class="p-chip" href="/blog/releases/">All releases</a></nav>\n</div>\n<p class="p-wrap p-note">The lines are the titles of the changes in this release. A fixed template made this page, without AI.</p>`,
+    body: `${hero(`${day(r.date)} · release`, `${r.repo} ${r.tag}`, description, 'release').replace('<p class="p-kick">', `${logo(icon(r.repo))}<p class="p-kick">`)}\n<div class="p-wrap">\n${groups}\n<nav class="p-chips">${ranked.has(r.repo) ? `<a class="p-chip" href="${RANKER}/flisk-sh/${esc(r.repo)}">${esc(r.repo)} on Ranker</a>` : ''}<a class="p-chip" href="/blog/releases/">All releases</a></nav>\n</div>\n<p class="p-wrap p-note">The lines are the titles of the changes in this release. A fixed template made this page, without AI.</p>`,
   };
 }
 
@@ -72,10 +78,10 @@ export function additions(items, ranked = new Set()) {
   const months = Object.groupBy(items, (i) => month(i.date));
   const title = 'What is new in Flisk';
   const description = `${items.length} products, tools and templates, by the month they arrived.`;
-  return page(title, description, `${hero('New', title, description, 'new')}\n<div class="p-wrap">\n<nav class="p-chips"><a class="p-chip" href="/blog/releases/">All releases</a></nav>\n${Object.entries(months).map(([m, list]) => `<h2>${m}</h2>\n<div class="p-cards">\n${list.map((i) => `<a class="p-card" href="${esc(ours(i.url, ranked))}"><span class="p-kick">${day(i.date)}</span><span><h3>${esc(i.name)}</h3><p>${esc(i.text)}</p></span></a>`).join('\n')}\n</div>`).join('\n')}\n</div>`);
+  return page(title, description, `${hero('New', title, description, 'new')}\n<div class="p-wrap">\n<nav class="p-chips"><a class="p-chip" href="/blog/releases/">All releases</a></nav>\n${Object.entries(months).map(([m, list]) => `<h2>${m}</h2>\n<div class="p-cards">\n${list.map((i) => `<a class="p-card" href="${esc(ours(i.url, ranked))}"><span class="p-kick">${day(i.date)}</span><span>${logo(i.icon)}<h3>${esc(i.name)}</h3><p>${esc(i.text)}</p></span></a>`).join('\n')}\n</div>`).join('\n')}\n</div>`);
 }
 
-const latest = (all, items, ranked) => `<h2><a href="/blog/releases/">Latest Flisk releases</a></h2>\n<div class="p-cards">\n${all.filter(worth).slice(0, 6).map((r) => card(r, ranked)).join('\n')}\n</div>\n<h2><a href="/blog/new/">Recently added to Flisk</a></h2>\n<div class="p-cards">\n${items.slice(0, 6).map((i) => `<a class="p-card p-sum" href="${esc(ours(i.url, ranked))}"><span class="p-kick">${day(i.date)}</span><span><h3>${esc(i.name)}</h3><p>${esc(i.text)}</p></span></a>`).join('\n')}\n</div>\n`;
+const latest = (all, items, ranked) => `<h2><a href="/blog/releases/">Latest Flisk releases</a></h2>\n<div class="p-cards">\n${all.filter(worth).slice(0, 6).map((r) => card(r, ranked)).join('\n')}\n</div>\n<h2><a href="/blog/new/">Recently added to Flisk</a></h2>\n<div class="p-cards">\n${items.slice(0, 6).map((i) => `<a class="p-card p-sum" href="${esc(ours(i.url, ranked))}"><span class="p-kick">${day(i.date)}</span><span>${logo(i.icon)}<h3>${esc(i.name)}</h3><p>${esc(i.text)}</p></span></a>`).join('\n')}\n</div>\n`;
 
 const run = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'pipe'] });
 
@@ -117,7 +123,7 @@ export function catalogued(yaml, repos) {
     const date = field('added') ?? born.get(url?.toLowerCase().replace(/\/$/, ''));
     if (!url?.startsWith('https://') || !text || !date || seen.has(url)) return [];
     seen.add(url);
-    return [{ name, url, text, date }];
+    return [{ name, url, text, date, icon: field('icon') }];
   }).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 }
 

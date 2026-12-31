@@ -73,3 +73,4 @@ body.press { background: #08090a radial-gradient(900px 420px at 70% -80px, #3b2a
 .press .p-find { justify-content: flex-start; }
 .press img.p-shot { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .6rem; background: #ffffff0a; }
 .press .p-find .p-who { margin-top: auto; }
+.press img.p-logo { display: block; width: 44px; height: 44px; margin-bottom: .7rem; }
