@@ -198,3 +198,14 @@ test('the update files in the repository follow the rules', () => {
   assert.throws(() => parseUpdate('2027-01-04-x.md', good.replace('Ask for one.', 'a'.repeat(121))), /120/);
   assert.throws(() => parseUpdate('notes.md', good), /YYYY/);
 });
+
+test('a wrong address gets a page with the shared header and a way back, a program gets JSON', async () => {
+  const ask = (path) => handle(new Request(`https://updates.flisk.si${path}`), { updates: [], feed: () => ({}), waitUntil: () => {} });
+  const page = await ask('/gel-no-such-page');
+  assert.equal(page.status, 404);
+  assert.match(page.headers.get('content-type'), /html/);
+  const body = await page.text();
+  assert.match(body, /assets\/bar\.js/);
+  assert.match(body, /<a href="\/">/);
+  assert.match((await ask('/v1/nothing')).headers.get('content-type'), /json/);
+});

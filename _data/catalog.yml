@@ -115,7 +115,7 @@ bar:
       name: Awesome Claude Agents
       links: [{ label: Skills, url: "https://skills.flisk.si" }, { label: Apps, url: "https://apps.flisk.si" }, { label: MCP servers, url: "https://mcps.flisk.si" }, { label: GitHub, url: "https://github.com/flisk-sh/awesome-claude-agents" }]
   # Sites whose own footer is missing, or is one note without the legal links: the bar loads assets/footer.js there.
-  foots: [analytics.flisk.si, backtogreen.flisk.si, badges.flisk.si, demo.flisk.si, diagram.flisk.si, jobs.flisk.si, os.flisk.si, ranker.flisk.si, readme.flisk.si, roadmap.flisk.si, search.flisk.si, traces.flisk.si, voto.flisk.si]
+  foots: [analytics.flisk.si, backtogreen.flisk.si, badges.flisk.si, cilytics.flisk.si, demo.flisk.si, diagram.flisk.si, jobs.flisk.si, os.flisk.si, ranker.flisk.si, readme.flisk.si, roadmap.flisk.si, search.flisk.si, traces.flisk.si, voto.flisk.si]
   # Flisk sites that are in no list below but load the bar. The bar shows each one's name and icon on its own pages (docs/adr/0003).
   # A site listed below needs no entry here.
   sites:
