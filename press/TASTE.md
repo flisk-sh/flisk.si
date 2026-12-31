@@ -48,3 +48,5 @@ A fault the owner names counts twice as much as one found by the writer. The wri
 | 2026-12-30 | The blog's class names met the site's own, and the headline sat on a white box | writer, in a picture before merging | every class of the blog starts with p- |
 | 2026-12-31 | The blog was "almost empty": two dated pages and five topics, no pictures | the owner | trend pages and topic shelves from all of Ranker, a drawing on every page |
 | 2026-12-31 | The site build failed after a merge: the local Jekyll is newer than GitHub Pages' | writer, after the merge | test; look at the live pages right after each merge |
+| 2026-12-31 | A fifth header link wrapped under the name on a phone | daily review | the header stacks on a phone; test |
+| 2026-12-31 | An address in a website's description ran out of its card | daily review | descriptions may break anywhere; test |

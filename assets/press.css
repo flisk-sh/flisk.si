@@ -46,6 +46,8 @@ body.press { background: #08090a radial-gradient(900px 420px at 70% -80px, #3b2a
   .press .p-card { min-height: 0; }
   .press .p-cards.p-top .p-card:first-child { min-height: 20rem; }
   .press-top, .press .p-wrap { padding-left: 1rem; padding-right: 1rem; }
+  .press-top { flex-direction: column; align-items: flex-start; gap: .6rem; }
+  .press-top nav { gap: 1rem; }
   .press .p-r { grid-template-columns: 2rem minmax(0, 1fr) auto; gap: .75rem; padding: .9rem; }
   .press .p-r .p-no, .press .p-bar i { display: none; }
 }
@@ -74,3 +76,5 @@ body.press { background: #08090a radial-gradient(900px 420px at 70% -80px, #3b2a
 .press img.p-shot { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .6rem; background: #ffffff0a; }
 .press .p-find .p-who { margin-top: auto; }
 .press img.p-logo { display: block; width: 44px; height: 44px; margin-bottom: .7rem; }
+/* A description can hold a whole address, which must not leave its card. */
+.press .p-card > span, .press .p-card p { min-width: 0; overflow-wrap: anywhere; }
