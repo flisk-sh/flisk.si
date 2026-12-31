@@ -64,7 +64,7 @@ export function changelog(every, ranked = new Set()) {
   const all = every.filter((r) => r.changes.length); // a release with nothing to tell is not listed
   const months = Object.groupBy(all, (r) => month(r.date));
   const title = 'Flisk releases';
-  const description = `Every release of Flisk's open-source projects: ${all.length} releases across ${new Set(all.map((r) => r.repo)).size} projects.`;
+  const description = `Releases of Flisk's open-source projects that changed something you would notice: ${all.length} of them, across ${new Set(all.map((r) => r.repo)).size} projects.`;
   return page(title, description, `${hero('Changelog', title, description, 'release')}\n<div class="p-wrap">\n<nav class="p-chips"><a class="p-chip" href="/blog/new/">What is new in Flisk</a><a class="p-chip" href="https://updates.flisk.si">Get a notification for the big ones</a></nav>\n${Object.entries(months).map(([m, list]) => `<h2>${m}</h2>\n<div class="p-cards">\n${list.map((r) => card(r, ranked)).join('\n')}\n</div>`).join('\n')}\n</div>`);
 }
 
