@@ -44,7 +44,8 @@ const said = (tagline, max) => { const s = words(tagline, max); return s ? `<p>$
 const name = (repo) => esc(repo.split('/')[1]).replace(/([-_.])/g, '$1<wbr>').replace(/([a-z])(?=[A-Z])/g, '$1<wbr>');
 const owner = (repo) => esc(repo.split('/')[0]);
 const face = (repo) => `<img class="p-face" src="https://avatars.githubusercontent.com/${owner(repo)}?s=80" alt="" width="32" height="32" loading="lazy">`;
-const link = (r) => `https://github.com/${esc(r.repo)}`;
+// A reader stays with us: a repo opens on Ranker, and GitHub is one step from there.
+const link = (r) => `${RANKER}/${esc(r.repo)}`;
 const art = (key, cls = 'p-art') => `<img class="${cls}" src="/assets/press/art/${key}.svg" alt="" width="480" height="320">`;
 const hero = (kicker, title, lead, drawing = 'rising') => `<header class="p-wrap p-hero"><div><p class="p-kick">${esc(kicker)}</p><h1>${esc(title)}</h1><p class="p-lead">${esc(lead)}</p></div>${art(drawing)}</header>`;
 // New stars for a rising list, all stars for a list of the biggest.
@@ -165,6 +166,7 @@ ${hero(`${date} · Flisk blog`, 'Trending open source, every day', `${num(all.le
 {% for p in today limit: 3 %}<a class="p-card p-tile" href="{{ p.url }}"><img class="p-thumb" src="/assets/press/art/{% if p.kind == 'games' %}play{% elsif p.kind == 'videos' %}rising{% else %}web{% endif %}.svg" alt="" width="480" height="320"><span class="p-kick">{{ p.kind }} · {{ p.date | date: "%-d %B %Y" }}</span><span><h3>{{ p.title | escape }}</h3><p>{{ p.description | escape }}</p></span></a>
 {% endfor %}</div>{% endif %}
 ${periods('')}
+{% include press_latest.html %}
 ${['today', 'week', 'month', 'year'].map(block).filter(Boolean).join('\n')}
 <h2>Every topic</h2>
 <div class="p-cards">
@@ -179,7 +181,7 @@ ${tiles.join('\n')}
 `;
 }
 
-const front = (p, date) => ['---', 'layout: press', `kind: ${p.kind}`, `title: ${JSON.stringify(p.title)}`, `description: ${JSON.stringify(p.description)}`, `date: ${date}`, `noindex: ${p.noindex}`, ...(p.scan ? ['scan: true'] : []), `repos: ${JSON.stringify(p.repos)}`, '---', ''].join('\n');
+const front = (p, date) => ['---', 'layout: press', `kind: ${p.kind}`, `title: ${JSON.stringify(p.title)}`, `description: ${JSON.stringify(p.description)}`, `date: ${date}`, `noindex: ${p.noindex}`, ...(p.scan ? ['scan: true'] : []), ...(p.repos ? [`repos: ${JSON.stringify(p.repos)}`] : []), '---', ''].join('\n');
 // sitemap.xml is one plain list: GEL rewrites it and keeps this site's own lines (flisk-sh/gel ADR 0066). So a page is a line,
 // added after the last page of this site, and a page kept out of search is not one.
 export function listed(map, paths) {

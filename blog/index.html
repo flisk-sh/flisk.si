@@ -12,6 +12,7 @@ description: "What is rising on GitHub today, this week, this month and this yea
 {% for p in today limit: 3 %}<a class="p-card p-tile" href="{{ p.url }}"><img class="p-thumb" src="/assets/press/art/{% if p.kind == 'games' %}play{% elsif p.kind == 'videos' %}rising{% else %}web{% endif %}.svg" alt="" width="480" height="320"><span class="p-kick">{{ p.kind }} · {{ p.date | date: "%-d %B %Y" }}</span><span><h3>{{ p.title | escape }}</h3><p>{{ p.description | escape }}</p></span></a>
 {% endfor %}</div>{% endif %}
 <nav class="p-chips" aria-label="Period"><a class="p-chip" href="/blog/trending/today/">today</a><a class="p-chip" href="/blog/trending/week/">this week</a><a class="p-chip" href="/blog/trending/month/">this month</a><a class="p-chip" href="/blog/trending/year/">this year</a></nav>
+{% include press_latest.html %}
 <h2><a href="/blog/trending/today/">Trending today</a></h2>
 <div class="p-cards">
 <a class="p-card" href="https://github.com/anomalyco/blood" rel="noopener"><span class="p-who"><img class="p-face" src="https://avatars.githubusercontent.com/anomalyco?s=80" alt="" width="32" height="32" loading="lazy">anomalyco</span><span><h3>blood</h3><p>A safe systems programming language with zero unsafe, typed effects, value semantics, and a…</p></span><span class="p-g">+881</span></a>

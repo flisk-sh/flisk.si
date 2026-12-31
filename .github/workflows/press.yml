@@ -32,6 +32,7 @@ jobs:
       - name: Make the pages
         env:
           ASKED: ${{ inputs.what }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           what="$ASKED"
           if [ -z "$what" ]; then
@@ -39,6 +40,8 @@ jobs:
             [ "$(date -u +%u)" = 1 ] && what=all
           fi
           node press/build.mjs "$what"
+          # The releases must not cost the day its pages: a failure there drops its own half-made files only.
+          node press/releases.mjs || { echo "::warning::releases were not rebuilt"; git checkout -q -- blog/releases blog/new _includes/press_latest.html; git clean -qfd blog/releases; }
           node --test scripts/press.test.mjs
           if [ -n "$(git status --porcelain)" ]; then echo "CHANGED=1" >> "$GITHUB_ENV"; fi
       # An App token, because a pull request opened with the workflow's own token starts no checks.
@@ -60,7 +63,7 @@ jobs:
           git config user.name "flisk-gel[bot]"
           git config user.email "flisk-gel[bot]@users.noreply.github.com"
           git checkout -b "$branch"
-          git add blog sitemap.xml
+          git add blog sitemap.xml _includes/press_latest.html
           git commit -m "press: pages of $(date -u +%Y-%m-%d)"
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" "$branch"
           gh pr create --head "$branch" --base main --title "press: pages of $(date -u +%Y-%m-%d)" --body "Made by a fixed template from Flisk Ranker's numbers, without AI (docs/adr/0014)."
