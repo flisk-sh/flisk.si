@@ -1,10 +1,10 @@
 // The fixed templates of Flisk Press: what they refuse to make, and what they keep out of search (docs/adr/0014).
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { catalogued, change, ours, releasePage } from '../press/releases.mjs';
+import { catalogued, change, icon, ours, releasePage } from '../press/releases.mjs';
 import { TOPICS, cover, daily, scan, fit, listed, shelf, trend, weekly, retire, voto, words, write } from '../press/build.mjs';
 
 const list = Array.from({ length: 10 }, (_, i) => ({ repo: `owner/repo-${i}`, gain: 100 - i, tagline: 'Does one thing.', kind: 'code/x', stars: 500 }));
@@ -170,4 +170,9 @@ test('a scan makes a page with pictures, only https, and leaves search when litt
   assert.equal(scan('games', { items, more: [] }, '2027-01-05', page.repos).noindex, true);
   assert.equal(scan('videos', { items: items.slice(0, 2), more: [] }, '2027-01-04'), null);
   assert.equal(scan('videos', null, '2027-01-04'), null);
+});
+
+test('every repository has a logo, and each one is a file on the site', () => {
+  for (const repo of ['gel', 'readme-score', 'flisk-template-vue', 'codeql-goose', 'releases', 'never-heard-of']) assert.ok(existsSync(new URL(`../assets/icons/${icon(repo)}.svg`, import.meta.url)), repo);
+  assert.equal(icon('pages'), 'put-my-page-online');
 });
