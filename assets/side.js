@@ -9,6 +9,7 @@
      account: { name, switchTo, signOut },                        two addresses. A site the bar signs out (ACCOUNT in bar.js) leaves it out
      folded: false, key: true                                     key: false leaves Ctrl K to the site
    }; dispatchEvent(new Event('flisk:menu'))
+   The menu adds the Usage row (platform.flisk.si/usage) itself, unless a row is already called Usage.
    Everything is optional, and only what is true is given: `tone` is good, warn or bad. The same event again shows new answers.
    window.fliskMenu = null and the event take the menu away on sign-out. A page that never asks does not load this.
    While the menu stands beside the page, <html data-flisk-side="column">: a cabinet hides a column of its own with that, so the
@@ -23,6 +24,7 @@
   const webLink = (href) => { try { return ['https:', 'http:'].includes(new URL(href, location.href).protocol); } catch (e) { return false; } };
   const found = (rows, query) => rows.filter((r) => `${r.label} ${r.about || ''}`.toLowerCase().includes(query.trim().toLowerCase()));
   const hostOf = (href) => new URL(href, location.href).hostname.replace(/^www\./, '');
+  const USAGE = { label: 'Usage', href: 'https://platform.flisk.si/usage', picture: 'usage' };
   const KEY = 'flisk_side_folded';
   let folded = null;
   try { folded = localStorage.getItem(KEY); } catch (e) { /* storage blocked: it starts open */ }
@@ -131,7 +133,10 @@
     const menu = window.fliskMenu || {};
     const rowsOf = (rows) => (Array.isArray(rows) ? rows : []).filter((r) => r && r.label && webLink(r.href)).map((r) => ({ ...r, current: r.current ?? new URL(r.href, location.href).href === location.href }));
     const asRow = (s) => ({ label: s.name, href: s.href, picture: s.picture, about: s.about, current: s === here });
-    return { family, all, here, menu, own: rowsOf(menu.rows), foot: rowsOf(menu.foot), asRow };
+    // Usage counts the whole account, so every cabinet has the row and no site writes it. A site with a Usage page of its own keeps that one.
+    const own = rowsOf(menu.rows), foot = rowsOf(menu.foot);
+    if (![...own, ...foot].some((r) => r.label === USAGE.label)) foot.unshift(...rowsOf([USAGE]));
+    return { family, all, here, menu, own, foot, asRow };
   };
 
   const scopeOf = (scope) => (scope && scope.name ? { ...scope, items: (Array.isArray(scope.items) ? scope.items : []).filter((i) => i && i.name && webLink(i.href)) } : null);
