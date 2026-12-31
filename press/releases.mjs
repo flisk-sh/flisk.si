@@ -37,6 +37,11 @@ export function change(subject) {
 const ICONS = { 'readme-score': 'readme-checker', pages: 'put-my-page-online', 'flisk-emoji': 'emoji', 'create-flisk': 'flisk-cli', '.github': 'flisk-cli', releases: 'package', 'create-microservices': 'package', linux2wasm: 'lab', md2html: 'doc' };
 const has = (name) => Boolean(name) && existsSync(new URL(`../assets/icons/${name}.svg`, import.meta.url));
 export const icon = (repo) => [ICONS[repo], repo, repo.startsWith('flisk-template-') && 'template', repo.startsWith('codeql-') && 'checks'].find(has) ?? 'checks';
+/** An app's own logo, by its host, wins over the plainer one the catalog's menu gives it. */
+export const own = (url, listed) => {
+  const host = url.match(/^https:\/\/([a-z0-9-]+)\.flisk\.si\b/)?.[1];
+  return [host === 'mcps' ? 'flisk-mcp' : host, listed].find(has) ?? listed;
+};
 const logo = (name) => `<img class="p-logo" src="/assets/icons/${has(name) ? name : 'package'}.svg" alt="" width="44" height="44" loading="lazy">`;
 
 const day = (iso) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
@@ -78,10 +83,10 @@ export function additions(items, ranked = new Set()) {
   const months = Object.groupBy(items, (i) => month(i.date));
   const title = 'What is new in Flisk';
   const description = `${items.length} products, tools and templates, by the month they arrived.`;
-  return page(title, description, `${hero('New', title, description, 'new')}\n<div class="p-wrap">\n<nav class="p-chips"><a class="p-chip" href="/blog/releases/">All releases</a></nav>\n${Object.entries(months).map(([m, list]) => `<h2>${m}</h2>\n<div class="p-cards">\n${list.map((i) => `<a class="p-card" href="${esc(ours(i.url, ranked))}"><span class="p-kick">${day(i.date)}</span><span>${logo(i.icon)}<h3>${esc(i.name)}</h3><p>${esc(i.text)}</p></span></a>`).join('\n')}\n</div>`).join('\n')}\n</div>`);
+  return page(title, description, `${hero('New', title, description, 'new')}\n<div class="p-wrap">\n<nav class="p-chips"><a class="p-chip" href="/blog/releases/">All releases</a></nav>\n${Object.entries(months).map(([m, list]) => `<h2>${m}</h2>\n<div class="p-cards">\n${list.map((i) => `<a class="p-card" href="${esc(ours(i.url, ranked))}"><span class="p-kick">${day(i.date)}</span><span>${logo(own(i.url, i.icon))}<h3>${esc(i.name)}</h3><p>${esc(i.text)}</p></span></a>`).join('\n')}\n</div>`).join('\n')}\n</div>`);
 }
 
-const latest = (all, items, ranked) => `<h2><a href="/blog/releases/">Latest Flisk releases</a></h2>\n<div class="p-cards">\n${all.filter(worth).slice(0, 6).map((r) => card(r, ranked)).join('\n')}\n</div>\n<h2><a href="/blog/new/">Recently added to Flisk</a></h2>\n<div class="p-cards">\n${items.slice(0, 6).map((i) => `<a class="p-card p-sum" href="${esc(ours(i.url, ranked))}"><span class="p-kick">${day(i.date)}</span><span>${logo(i.icon)}<h3>${esc(i.name)}</h3><p>${esc(i.text)}</p></span></a>`).join('\n')}\n</div>\n`;
+const latest = (all, items, ranked) => `<h2><a href="/blog/releases/">Latest Flisk releases</a></h2>\n<div class="p-cards">\n${all.filter(worth).slice(0, 6).map((r) => card(r, ranked)).join('\n')}\n</div>\n<h2><a href="/blog/new/">Recently added to Flisk</a></h2>\n<div class="p-cards">\n${items.slice(0, 6).map((i) => `<a class="p-card p-sum" href="${esc(ours(i.url, ranked))}"><span class="p-kick">${day(i.date)}</span><span>${logo(own(i.url, i.icon))}<h3>${esc(i.name)}</h3><p>${esc(i.text)}</p></span></a>`).join('\n')}\n</div>\n`;
 
 const run = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'pipe'] });
 
