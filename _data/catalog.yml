@@ -71,6 +71,7 @@ bar:
       - { name: Games, url: "https://games.flisk.si/", icon: games, about: Play in your browser }
       - { name: Websites, url: "https://websites.flisk.si/", icon: websites, about: Sites made with AI models }
       - { name: Ranker, url: "https://ranker.flisk.si/", icon: ranker, about: Rising projects on GitHub }
+      - { name: Free Credits, url: "https://credits.flisk.si/", icon: grow, about: Credits for AI and cloud }
       - { name: Maps, url: "https://maps.flisk.si/", icon: maps, about: Places and directions }
       - { name: Studio, url: "https://studio.flisk.si/", icon: studio, about: Photos and PDFs }
       - { name: Ship, url: "https://ship.flisk.si/", icon: ship, about: Put a repo online }
@@ -290,6 +291,12 @@ sections:
         text: Check that an npm or PyPI package is real before you install it.
         status: production
         added: 2026-12-22
+      - name: Free Credits
+        url: https://credits.flisk.si
+        icon: grow
+        text: Free credits for AI and cloud, for startups, open source and research.
+        status: experimental
+        added: 2027-01-01
       - name: Ranker
         url: https://ranker.flisk.si
         icon: ranker
